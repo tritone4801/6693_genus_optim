@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "/tools/cadence/GENUS/21.16/bin/genus",
+    "-no_gui",
+    "-files",
+    "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/probe_load_raw.tcl"
+  ],
+  "candidate_plan": {
+    "bytes": 5312,
+    "path": "model_candidate/predeclared_plan/native_plan.json",
+    "sha256": "3a7b8fd2a0a66bb783265792c9de8484c692dcd2b5685f9f1b9c8a35f510015c"
+  },
+  "environment": {
+    "SHA_MODEL_CANDIDATE_BINDING": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/runtime_binding.tcl"
+  },
+  "input_files": {
+    "candidate_native_wrapper.py": {
+      "bytes": 9247,
+      "path": "model_candidate/candidate_native_wrapper.py",
+      "sha256": "809fc0a2feda9bac046ce78a4e74f9563db24e50b3ee0f36ece74198b0281799"
+    },
+    "native_manifest.json": {
+      "bytes": 9302,
+      "path": "repair/native_20261026_r7/native_manifest_load001.json",
+      "sha256": "35cbecadd264e2a4c785bf1d43fcad793af71755cd1e2e4a5b163034e92d5897"
+    }
+  },
+  "kind": "model_load_probe",
+  "operation_id": "r7_model_load_001",
+  "phase": "B2_model",
+  "resource_context": "repair/native_20261026_r7/b2_load001_context.json",
+  "selected_inputs": {
+    "bytes": 4356,
+    "path": "model_candidate/input_binding_r7/selected_inputs.json",
+    "sha256": "6d6bb0ee3ec749e8167cf58734ec3841a23454b631a06c1a13b480b8612e4041"
+  },
+  "stage_cap_s": 300,
+  "worker_argv": [
+    "/courses/ee6693/code/python/miniconda3/envs/adam_env/bin/python",
+    "-B",
+    "candidate_native_wrapper.py",
+    "--manifest",
+    "native_manifest.json",
+    "--receipt",
+    "candidate_execution.json",
+    "--",
+    "/tools/cadence/GENUS/21.16/bin/genus",
+    "-no_gui",
+    "-files",
+    "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/probe_load_raw.tcl"
+  ]
+}

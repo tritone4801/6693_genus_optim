@@ -1,0 +1,92 @@
+{
+  "active_phase_concurrency": 1,
+  "automatic_retry_or_new_id_reset": false,
+  "bootstrap_cap_s": 120,
+  "clock": "monotonic_owner_elapsed_including_active_edit_test_wait_transport_parse_cleanup",
+  "closed_phase_reopen": false,
+  "cross_phase_borrowing": false,
+  "deployment_code_cap_s": 120,
+  "external_wait_policy": "close_blocked_checkpoint_no_polling_loop",
+  "groups": [
+    {
+      "group_id": "A",
+      "phase_ids": [
+        "A_repair"
+      ],
+      "wall_cap_s": 7200
+    }
+  ],
+  "maximum_publication_preseal_s": null,
+  "native_attempts_include_failure_and_uncertain_admission": true,
+  "native_trial": {
+    "allowance_check": "effective_child_cap_s - 60 >= 1200",
+    "child_cleanup_reserve_s": 60,
+    "complete_child_cap_s": 3000,
+    "effective_child_cap_formula": "min(3000, owner_remaining_s - owner_reserve_s)",
+    "fixed_or_confirm_min_owner_remaining_s": 1920,
+    "fixed_or_confirm_owner_reserve_s": 660,
+    "force_proof_when_completed_synthesis_can_be_fully_evaluated": true,
+    "minimum_child_execution_allowance_s": 1200,
+    "proof_cap_s": 900,
+    "random_min_owner_remaining_s": 1560,
+    "random_search_owner_reserve_s": 300,
+    "synthesis_and_proof_caps_are_subcaps_not_extra_time": true,
+    "synthesis_cap_s": 1800
+  },
+  "owner_admission_before_internal_readiness": false,
+  "owner_id": "A",
+  "phases": [
+    {
+      "budget_group": "A",
+      "dependency_semantics": "controller_phase_terminal_not_scientific_pass",
+      "depends_on": [],
+      "max_open_instances": 1,
+      "native_operations": [],
+      "native_pending_in_any_managed_root_blocks_new_native": true,
+      "native_success_gates": "task_contract_and_current_science_and_fresh_resource_and_operation_identity",
+      "phase_id": "A_repair",
+      "remote_mutation_operations": [],
+      "reserve_keys": [],
+      "role": "software",
+      "wall_cap_s": 7200
+    }
+  ],
+  "planning_source": {
+    "bytes": 7867,
+    "schema": "sha256_asap7_cadpc_unblock_plan_v1",
+    "sha256": "52b6fe8706b6a4cce115a895699e5e02f01bfe031739918ab3a22a43d2ad6613"
+  },
+  "protocol_id": "SHA256_ASAP7_UNBLOCK_CADPC_R5",
+  "publication_reserve_is_inside_phase": true,
+  "remote_mutation_class_is_not_EDA_permission": true,
+  "reserve_by_role_s": {
+    "confirmation_cleanup": 60,
+    "confirmation_final_checks": 600,
+    "fixed_cleanup": 60,
+    "fixed_final_checks": 600,
+    "model_qualification_cleanup": 60,
+    "publication_conservative_tail": 300,
+    "search_final_and_cleanup": 300
+  },
+  "resource_profile": "cadpc12_fixed_user",
+  "schema": "sha256_execution_budget_v3",
+  "search_enabled": false,
+  "source_contract_bindings": {
+    "baseline_contract": {
+      "bytes": 7225,
+      "file": "baseline_contract.json",
+      "sha256": "cef0d17336e6d4e1e3e43d70abba8214ba6c34ce44f125e95e9f2497ec8720b6",
+      "source_schema": "sha256_baseline_constraints_v3"
+    },
+    "proposal_precommit": {
+      "bytes": 18041,
+      "file": "random_proposals.lock.json",
+      "sha256": "e87810413a52b2f5a7bcaacddeff707dca1fad65fe0730361c8312ae1fafb022",
+      "source_protocol_id": "GENUS_ASAP7_SHA256_RANDOM_V2",
+      "source_schema": "precommitted_random_orders_v1"
+    }
+  },
+  "tail_must_return_before_child_handoff": true,
+  "total_wall_cap_s": 7200,
+  "unknown_role_or_operation_class": "reject"
+}

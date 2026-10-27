@@ -1,0 +1,732 @@
+{
+  "schema": "precommitted_random_orders_v1",
+  "protocol_id": "GENUS_ASAP7_SHA256_RANDOM_V2",
+  "status": "precommitted_plan_requires_native_capability_and_readiness",
+  "domain_semantic_hash_from_parent": "638fec46f18b00670d995651bb376cb9fa1f3878364b8fb107c76555e299cc3c",
+  "parent_domain_file_sha256": "e7cadca1943dd48cf4a42e1c3202c828486259b5496f25f339dc4603767d23b4",
+  "canonicalization": "json.dumps(config,ensure_ascii=True,sort_keys=True,separators=(comma,colon))",
+  "generation": "sort by canonical JSON; remove MMM and HHH; random.Random(seed).shuffle",
+  "generation_python": "3.12.14",
+  "random_generator": "Python_random_Random_Mersenne_Twister",
+  "legal_configurations": [
+    {
+      "syn_generic_effort": "high",
+      "syn_map_effort": "high",
+      "syn_opt_effort": "extreme"
+    },
+    {
+      "syn_generic_effort": "high",
+      "syn_map_effort": "high",
+      "syn_opt_effort": "high"
+    },
+    {
+      "syn_generic_effort": "high",
+      "syn_map_effort": "high",
+      "syn_opt_effort": "low"
+    },
+    {
+      "syn_generic_effort": "high",
+      "syn_map_effort": "high",
+      "syn_opt_effort": "medium"
+    },
+    {
+      "syn_generic_effort": "high",
+      "syn_map_effort": "low",
+      "syn_opt_effort": "extreme"
+    },
+    {
+      "syn_generic_effort": "high",
+      "syn_map_effort": "low",
+      "syn_opt_effort": "high"
+    },
+    {
+      "syn_generic_effort": "high",
+      "syn_map_effort": "low",
+      "syn_opt_effort": "low"
+    },
+    {
+      "syn_generic_effort": "high",
+      "syn_map_effort": "low",
+      "syn_opt_effort": "medium"
+    },
+    {
+      "syn_generic_effort": "high",
+      "syn_map_effort": "medium",
+      "syn_opt_effort": "extreme"
+    },
+    {
+      "syn_generic_effort": "high",
+      "syn_map_effort": "medium",
+      "syn_opt_effort": "high"
+    },
+    {
+      "syn_generic_effort": "high",
+      "syn_map_effort": "medium",
+      "syn_opt_effort": "low"
+    },
+    {
+      "syn_generic_effort": "high",
+      "syn_map_effort": "medium",
+      "syn_opt_effort": "medium"
+    },
+    {
+      "syn_generic_effort": "low",
+      "syn_map_effort": "high",
+      "syn_opt_effort": "extreme"
+    },
+    {
+      "syn_generic_effort": "low",
+      "syn_map_effort": "high",
+      "syn_opt_effort": "high"
+    },
+    {
+      "syn_generic_effort": "low",
+      "syn_map_effort": "high",
+      "syn_opt_effort": "low"
+    },
+    {
+      "syn_generic_effort": "low",
+      "syn_map_effort": "high",
+      "syn_opt_effort": "medium"
+    },
+    {
+      "syn_generic_effort": "low",
+      "syn_map_effort": "low",
+      "syn_opt_effort": "extreme"
+    },
+    {
+      "syn_generic_effort": "low",
+      "syn_map_effort": "low",
+      "syn_opt_effort": "high"
+    },
+    {
+      "syn_generic_effort": "low",
+      "syn_map_effort": "low",
+      "syn_opt_effort": "low"
+    },
+    {
+      "syn_generic_effort": "low",
+      "syn_map_effort": "low",
+      "syn_opt_effort": "medium"
+    },
+    {
+      "syn_generic_effort": "low",
+      "syn_map_effort": "medium",
+      "syn_opt_effort": "extreme"
+    },
+    {
+      "syn_generic_effort": "low",
+      "syn_map_effort": "medium",
+      "syn_opt_effort": "high"
+    },
+    {
+      "syn_generic_effort": "low",
+      "syn_map_effort": "medium",
+      "syn_opt_effort": "low"
+    },
+    {
+      "syn_generic_effort": "low",
+      "syn_map_effort": "medium",
+      "syn_opt_effort": "medium"
+    },
+    {
+      "syn_generic_effort": "medium",
+      "syn_map_effort": "high",
+      "syn_opt_effort": "extreme"
+    },
+    {
+      "syn_generic_effort": "medium",
+      "syn_map_effort": "high",
+      "syn_opt_effort": "high"
+    },
+    {
+      "syn_generic_effort": "medium",
+      "syn_map_effort": "high",
+      "syn_opt_effort": "low"
+    },
+    {
+      "syn_generic_effort": "medium",
+      "syn_map_effort": "high",
+      "syn_opt_effort": "medium"
+    },
+    {
+      "syn_generic_effort": "medium",
+      "syn_map_effort": "low",
+      "syn_opt_effort": "extreme"
+    },
+    {
+      "syn_generic_effort": "medium",
+      "syn_map_effort": "low",
+      "syn_opt_effort": "high"
+    },
+    {
+      "syn_generic_effort": "medium",
+      "syn_map_effort": "low",
+      "syn_opt_effort": "low"
+    },
+    {
+      "syn_generic_effort": "medium",
+      "syn_map_effort": "low",
+      "syn_opt_effort": "medium"
+    },
+    {
+      "syn_generic_effort": "medium",
+      "syn_map_effort": "medium",
+      "syn_opt_effort": "extreme"
+    },
+    {
+      "syn_generic_effort": "medium",
+      "syn_map_effort": "medium",
+      "syn_opt_effort": "high"
+    },
+    {
+      "syn_generic_effort": "medium",
+      "syn_map_effort": "medium",
+      "syn_opt_effort": "low"
+    },
+    {
+      "syn_generic_effort": "medium",
+      "syn_map_effort": "medium",
+      "syn_opt_effort": "medium"
+    }
+  ],
+  "controls": {
+    "MMM": {
+      "syn_generic_effort": "medium",
+      "syn_map_effort": "medium",
+      "syn_opt_effort": "medium"
+    },
+    "HHH": {
+      "syn_generic_effort": "high",
+      "syn_map_effort": "high",
+      "syn_opt_effort": "high"
+    }
+  },
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "full_orders": {
+    "11": [
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "high"
+      }
+    ],
+    "29": [
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "high"
+      }
+    ],
+    "47": [
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "high",
+        "syn_opt_effort": "medium"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "low"
+      },
+      {
+        "syn_generic_effort": "medium",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "extreme"
+      },
+      {
+        "syn_generic_effort": "high",
+        "syn_map_effort": "low",
+        "syn_opt_effort": "high"
+      },
+      {
+        "syn_generic_effort": "low",
+        "syn_map_effort": "medium",
+        "syn_opt_effort": "medium"
+      }
+    ]
+  },
+  "ordering_binding": "these_exact_arrays_are_authoritative_across_runtime_versions",
+  "can_change_after_any_new_full_SHA": false,
+  "automatic_domain_shrink_expand_or_reshuffle": false,
+  "capability_mismatch": "stop_and_report_no_new_domain_in_this_envelope"
+}

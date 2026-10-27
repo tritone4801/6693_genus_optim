@@ -1,0 +1,31 @@
+{
+  "schema": "r7_source_semantic_interpretation_v1",
+  "technology_source": {
+    "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef",
+    "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e",
+    "bytes": 22318,
+    "Pad_block": "LAYER Pad\n  TYPE ROUTING ;\n  DIRECTION HORIZONTAL ;\n  PITCH 0.32 0.32 ;\n  WIDTH 0.16 ;\n  SPACINGTABLE\n    PARALLELRUNLENGTH 0 47.999 \n    WIDTH 0 8 8 \n    WIDTH 47.999 8 12 ;\n  MINIMUMCUT 1 WIDTH 0.16 WITHIN 6.82 FROMBELOW ;\n  MINIMUMCUT 1 WIDTH 1.44 WITHIN 6.82 FROMBELOW ;\n  MINIMUMCUT 2 WIDTH 7.22 WITHIN 6.82 FROMBELOW ;\n  MINIMUMDENSITY 80 ;\n  MAXIMUMDENSITY 320 ;\n  DENSITYCHECKWINDOW 400 400 ;\n  DENSITYCHECKSTEP 200 ;\nEND Pad"
+  },
+  "evidence": [
+    {
+      "path": "model_candidate/input_binding_r7/ple_pad_docs.json",
+      "sha256": "8d1d59ecc763c7e20df19b20ed0371c3c34de56e153fde17ad99b0d3093d5b66",
+      "bytes": 330979
+    },
+    {
+      "path": "model_candidate/input_binding_r7/offset_definition.json",
+      "sha256": "591f65506999d98d6fe84a9d757a978f14562de30e3a88c81769a56f15e122e0",
+      "bytes": 65194
+    },
+    {
+      "path": "model_candidate/input_binding_r7/ple_pad_sections.json",
+      "sha256": "3ff0e93e6fa09398231353445b2cefb38c166a8780d58a49fc6936f01e1f7c14",
+      "bytes": 300052
+    }
+  ],
+  "offset_rule": "The software is allowed to determine its own offset values for preferred and non-preferred routing tracks.",
+  "spacing_rule": "The first spacing value is the minimum spacing for a given width, even if the PRL value is not met.",
+  "offset_claim": "Pad has no explicit OFFSET; 0.16 is an actual Genus-chosen value in the source warning, not a declared source constant or a claimed pitch/2 default.",
+  "PLE_site_size_claim": "Native PLE site-size scalar is preserved separately with source and units. Its derivation is not established; it is not equated to SITE object height. Source SITE dimensions are checked strictly against native getters.",
+  "change": "Parser coverage correction for already selected source SPACINGTABLE and documented absent OFFSET semantics; no numeric RC expectations or frozen source constraints changed."
+}

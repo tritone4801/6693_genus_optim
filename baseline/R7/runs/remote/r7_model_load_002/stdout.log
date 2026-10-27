@@ -1,0 +1,2503 @@
+TMPDIR is being set to /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/tmp/genus_temp_3844707_cadpc12_sh4801_8pNalU
+Cadence Genus(TM) Synthesis Solution.
+Copyright 2022 Cadence Design Systems, Inc. All rights reserved worldwide.
+Cadence and the Cadence logo are registered trademarks and Genus is a trademark
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+[14:10:17.022385] Configured Lic search path (21.01-s002): 5280@bioeelincad.ee.columbia.edu
+
+Version: 21.16-s062_1, built Tue Dec 13 14:16:30 PST 2022
+Options: -no_gui -files /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/probe_load_raw.tcl 
+Date:    Mon Oct 26 14:10:17 2026
+Host:    cadpc12 (x86_64 w/Linux 4.18.0-553.170.1.el8_10.x86_64) (8cores*16cpus*1physical cpu*11th Gen Intel(R) Core(TM) i9-11900 @ 2.50GHz 16384KB) (65401508KB)
+PID:     3844707
+OS:      Red Hat Enterprise Linux release 8.10 (Ootpa)
+
+
+[14:10:17.200280] Periodic Lic check successful
+[14:10:17.200283] Feature usage summary:
+[14:10:17.200283] Genus_Synthesis
+Checking out license: Genus_Synthesis
+
+
+***********************************************************************************************************
+***********************************************************************************************************
+
+
+
+Loading tool scripts...
+Finished loading tool scripts (19 seconds elapsed).
+
+#@ Processing -files option
+@genus 1> source /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/probe_load_raw.tcl
+#@ Begin verbose source /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/probe_load_raw.tcl
+@file(probe_load_raw.tcl) 4: proc mc_clean ...
+@file(probe_load_raw.tcl) 5: proc mc_read ...
+@file(probe_load_raw.tcl) 15: set mc_failures {}
+@file(probe_load_raw.tcl) 16: set mc_raw ""
+@file(probe_load_raw.tcl) 17: set mc_code [catch {
+    if {![info exists ::env(SHA_MODEL_CANDIDATE_BINDING)]} {error "Explicit input binding required"}
+    set mc_binding_path $::env(SHA_MODEL_CANDIDATE_BINDING)
+    if {![file isfile $mc_binding_path] || ![file readable $mc_binding_path]} {error "Input binding is unreadable"}
+    source $mc_binding_path
+    if {![info exists ::model_candidate_binding]} {error "Binding dictionary missing"}
+    set mc_binding $::model_candidate_binding
+    if {[dict get $mc_binding schema] ne "asap7_candidate_runtime_binding_v2"} {error "Unknown runtime binding"}
+    set mc_stage [dict get $mc_binding stage]
+    if {$mc_stage ni {first_load repeat_stability tiny_qualification}} {error "Unknown candidate stage"}
+    if {$mc_stage ne "first_load"} {
+        # This receipt is a worker admission precondition, not independent proof.
+        # The controller must verify its bound first evidence before rendering.
+        foreach mc_key {first_operation_id first_validation_path first_validation_sha256} {
+            if {[dict get $mc_binding $mc_key] eq ""} {error "Repeat lacks prior validation binding"}
+        }
+        set mc_first [dict get $mc_binding first_validation_path]
+        if {![file isfile $mc_first] || ![file readable $mc_first]} {error "Repeat first-validation file is unavailable"}
+    }
+    foreach mc_name {candidate_readbacks.tsv current_ple.rpt raw_complete.txt} {
+        if {[file exists $mc_name]} {error "Fresh output directory required: $mc_name exists"}
+    }
+    set mc_raw [open candidate_readbacks.tsv {WRONLY CREAT EXCL}]
+    puts $mc_raw "name\tcode\tvalue"
+    puts "CANDIDATE_STAGE $mc_stage"
+    puts "CANDIDATE_REPEAT_PURPOSE repeat_stability_only_after_first_valid"
+    set_db max_cpus_per_server 8
+    set mc_version [mc_read tool_version {get_db program_version}]
+    if {$mc_version ne [dict get $mc_binding tool_build]} {error "Unexpected actual Genus build: $mc_version"}
+    mc_read max_cpus {get_db max_cpus_per_server}
+    # Current Genus comref/general documents wildcard unsuppress_msg. Retain
+    # all physical-input diagnostics instead of losing repeated LEF messages.
+    unsuppress_msg PHYS-*
+    set libs [dict get $mc_binding libraries]
+    set lefs [dict get $mc_binding lefs]
+    set qrc [dict get $mc_binding qrc]
+    set ::env(SHA_MODEL_LAYER_MAP) [dict get $mc_binding layer_map]
+    set mc_loader [dict get $mc_binding loading_script]
+    if {![file isfile $mc_loader] || ![file readable $mc_loader]} {error "Common loader unavailable"}
+    puts "CANDIDATE_DECLARED_TECHNOLOGY_ID [dict get $mc_binding technology_input_sha256]"
+    puts "CANDIDATE_DECLARED_SETUP_ID [dict get $mc_binding model_setup_sha256]"
+    source $mc_loader
+    # Preserve the technology-only state, then create the design context that
+    # report_ple requires. No native optimization occurs in load/repeat stages.
+    mc_read pre_elaboration_layers {get_db layers}
+    mc_read pre_elaboration_layer_attributes {get_db [get_db layers] .*}
+    set mc_fixture [dict get $mc_binding tiny_source]
+    set mc_top [dict get $mc_binding tiny_top]
+    if {$mc_top ne "closure_ple_tiny"} {error "Unexpected bound tiny top"}
+    if {![file isfile $mc_fixture] || ![file readable $mc_fixture]} {error "Bound tiny HDL is unavailable"}
+    mc_read fixture_source {set mc_fixture}
+    mc_read fixture_top {set mc_top}
+    read_hdl $mc_fixture
+    elaborate $mc_top
+    set mc_design [mc_read current_design {get_db current_design}]
+    if {$mc_design eq "" || $mc_design eq "no_value"} {error "Bound tiny design was not elaborated"}
+    if {$mc_stage eq "tiny_qualification"} {
+        # Separately admitted 600-second tiny stage, never a full-SHA result.
+        # These units/constraints follow the archived working tiny flow.
+        mc_read pre_synthesis_layers {get_db layers}
+        mc_read pre_synthesis_layer_attributes {get_db [get_db layers] .*}
+        mc_read pre_synthesis_report_ple {report_ple > pre_synthesis_ple.rpt}
+        set_units -time ns -capacitance pF
+        create_clock -name clk -period 1.0 -waveform {0 0.5} [get_ports clk]
+        set_clock_transition 0.020 [get_clocks clk]
+        set_input_transition 0.050 [get_ports {a* b* en reset_n}]
+        set_input_delay -max -clock clk 0.200 [get_ports {a* b* en}]
+        set_input_delay -min -clock clk 0.0 [get_ports {a* b* en}]
+        set_output_delay -max -clock clk 0.200 [all_outputs]
+        set_output_delay -min -clock clk 0.0 [all_outputs]
+        set_load 0.002573 [all_outputs]
+        set_max_transition 0.200 [get_db current_design]
+        set_db syn_generic_effort medium
+        set_db syn_map_effort medium
+        set_db syn_opt_effort medium
+        syn_generic
+        syn_map
+        syn_opt
+        report_area > tiny_area.rpt
+        report_timing > tiny_timing.rpt
+        write_hdl > tiny_final.v
+        write_sdc > tiny_final.sdc
+    }
+    foreach mc_attr {library lef_library qrc_tech_file extract_rc_lef_tech_file_map interconnect_mode shrink_factor scale_of_cap_per_unit_length scale_of_res_per_unit_length} {
+        mc_read $mc_attr [list get_db $mc_attr]
+    }
+    set mc_layers [mc_read layers {get_db layers}]
+    mc_read layer_attributes [list get_db $mc_layers .*]
+    # pitch_x/pitch_y preserve the two-axis M2 and top-metal declarations.
+    # These properties are visible in the historical Genus 21.16 actual dump.
+    foreach mc_layer $mc_layers {
+        foreach mc_attr {name cap_table_name direction width pitch pitch_x pitch_y type used utilization} {
+            mc_read "layer/$mc_layer/$mc_attr" [list get_db $mc_layer .$mc_attr]
+        }
+    }
+    # Native site dimensions remain in their documented micron coordinates.
+    # Genus physical attributes define width, height, class, symmetry and size.
+    set mc_sites [mc_read sites {get_db sites}]
+    mc_read site_attributes [list get_db $mc_sites .*]
+    if {[llength $mc_sites] == 0} {error "Loaded physical site inventory is empty"}
+    foreach mc_site $mc_sites {
+        foreach mc_attr {name class width height size symmetry} {
+            mc_read "site/$mc_site/$mc_attr" [list get_db $mc_site .$mc_attr]
+        }
+    }
+    mc_read report_ple {report_ple > current_ple.rpt}
+    if {![file isfile current_ple.rpt] || [file size current_ple.rpt] == 0} {error "Raw PLE report absent/empty"}
+    if {[llength $mc_failures]} {error "Native getter/report failures: $mc_failures"}
+    puts $mc_raw END_RAW_TABLE
+    close $mc_raw
+    set mc_raw ""
+    set mc_done [open raw_complete.txt {WRONLY CREAT EXCL}]
+    puts $mc_done RAW_OBSERVATION_COMPLETE_NOT_QUALIFICATION
+    close $mc_done
+    puts CANDIDATE_RAW_COMPLETE_NOT_QUALIFICATION
+} mc_why]
+Sourcing '/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/operations/r7_model_load_002/runtime_binding.tcl' (Mon Oct 26 14:10:36 EDT 2026)...
+#@ Begin verbose source /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/operations/r7_model_load_002/runtime_binding.tcl
+@file(runtime_binding.tcl) 3: set ::model_candidate_binding [dict create]
+@file(runtime_binding.tcl) 4: dict set ::model_candidate_binding "schema" "asap7_candidate_runtime_binding_v2"
+@file(runtime_binding.tcl) 5: dict set ::model_candidate_binding "stage" "repeat_stability"
+@file(runtime_binding.tcl) 6: dict set ::model_candidate_binding "tool_build" "21.16-s062_1"
+@file(runtime_binding.tcl) 7: dict set ::model_candidate_binding "qrc" "/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06"
+@file(runtime_binding.tcl) 8: dict set ::model_candidate_binding "loading_script" "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/loader.tcl"
+@file(runtime_binding.tcl) 9: dict set ::model_candidate_binding "layer_map" "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/asap7_identity_none.ccl"
+@file(runtime_binding.tcl) 10: dict set ::model_candidate_binding "tiny_source" "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/fixture.v"
+@file(runtime_binding.tcl) 11: dict set ::model_candidate_binding "tiny_top" "closure_ple_tiny"
+@file(runtime_binding.tcl) 12: dict set ::model_candidate_binding "technology_input_sha256" "d237c84192a0bd45d084ba2b4248a3497d259442703db1bbee011ce509646d33"
+@file(runtime_binding.tcl) 13: dict set ::model_candidate_binding "model_setup_sha256" "24c7160431be78267d9988d41422ed372bfc4158b7b9ff131635cc2625b2fb3d"
+@file(runtime_binding.tcl) 14: dict set ::model_candidate_binding "first_operation_id" "r7_model_load_001"
+@file(runtime_binding.tcl) 15: dict set ::model_candidate_binding "first_validation_path" "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/operations/r7_model_load_002/preceding_validation.json"
+@file(runtime_binding.tcl) 16: dict set ::model_candidate_binding "first_validation_sha256" "7e975bb48838e38bd1e901efcc81e1e8d6601a0bedccd6d4a5c35348d20f02d0"
+@file(runtime_binding.tcl) 17: dict set ::model_candidate_binding "libraries" [list "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz" "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz" "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz" "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz" "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz"]
+@file(runtime_binding.tcl) 18: dict set ::model_candidate_binding "lefs" [list "/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef" "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef" "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef" "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef"]
+#@ End verbose source /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/operations/r7_model_load_002/runtime_binding.tcl
+CANDIDATE_STAGE repeat_stability
+CANDIDATE_REPEAT_PURPOSE repeat_stability_only_after_first_valid
+  Setting attribute of root '/': 'max_cpus_per_server' = 8
+CANDIDATE_READBACK tool_version code=0 value=21.16-s062_1
+CANDIDATE_READBACK max_cpus code=0 value=8
+  Setting attribute of message 'PHYS-1': 'max_print' = inf
+  Setting attribute of message 'PHYS-10': 'max_print' = inf
+  Setting attribute of message 'PHYS-12': 'max_print' = inf
+  Setting attribute of message 'PHYS-13': 'max_print' = inf
+  Setting attribute of message 'PHYS-14': 'max_print' = inf
+  Setting attribute of message 'PHYS-15': 'max_print' = inf
+  Setting attribute of message 'PHYS-16': 'max_print' = inf
+  Setting attribute of message 'PHYS-17': 'max_print' = inf
+  Setting attribute of message 'PHYS-18': 'max_print' = inf
+  Setting attribute of message 'PHYS-20': 'max_print' = inf
+  Setting attribute of message 'PHYS-22': 'max_print' = inf
+  Setting attribute of message 'PHYS-23': 'max_print' = inf
+  Setting attribute of message 'PHYS-24': 'max_print' = inf
+  Setting attribute of message 'PHYS-25': 'max_print' = inf
+  Setting attribute of message 'PHYS-26': 'max_print' = inf
+  Setting attribute of message 'PHYS-27': 'max_print' = inf
+  Setting attribute of message 'PHYS-28': 'max_print' = inf
+  Setting attribute of message 'PHYS-29': 'max_print' = inf
+  Setting attribute of message 'PHYS-30': 'max_print' = inf
+  Setting attribute of message 'PHYS-50': 'max_print' = inf
+  Setting attribute of message 'PHYS-51': 'max_print' = inf
+  Setting attribute of message 'PHYS-52': 'max_print' = inf
+  Setting attribute of message 'PHYS-53': 'max_print' = inf
+  Setting attribute of message 'PHYS-54': 'max_print' = inf
+  Setting attribute of message 'PHYS-55': 'max_print' = inf
+  Setting attribute of message 'PHYS-56': 'max_print' = inf
+  Setting attribute of message 'PHYS-57': 'max_print' = inf
+  Setting attribute of message 'PHYS-58': 'max_print' = inf
+  Setting attribute of message 'PHYS-59': 'max_print' = inf
+  Setting attribute of message 'PHYS-60': 'max_print' = inf
+  Setting attribute of message 'PHYS-61': 'max_print' = inf
+  Setting attribute of message 'PHYS-62': 'max_print' = inf
+  Setting attribute of message 'PHYS-63': 'max_print' = inf
+  Setting attribute of message 'PHYS-64': 'max_print' = inf
+  Setting attribute of message 'PHYS-65': 'max_print' = inf
+  Setting attribute of message 'PHYS-66': 'max_print' = inf
+  Setting attribute of message 'PHYS-67': 'max_print' = inf
+  Setting attribute of message 'PHYS-68': 'max_print' = inf
+  Setting attribute of message 'PHYS-69': 'max_print' = inf
+  Setting attribute of message 'PHYS-90': 'max_print' = inf
+  Setting attribute of message 'PHYS-91': 'max_print' = inf
+  Setting attribute of message 'PHYS-92': 'max_print' = inf
+  Setting attribute of message 'PHYS-93': 'max_print' = inf
+  Setting attribute of message 'PHYS-100': 'max_print' = inf
+  Setting attribute of message 'PHYS-101': 'max_print' = inf
+  Setting attribute of message 'PHYS-102': 'max_print' = inf
+  Setting attribute of message 'PHYS-103': 'max_print' = inf
+  Setting attribute of message 'PHYS-104': 'max_print' = inf
+  Setting attribute of message 'PHYS-105': 'max_print' = inf
+  Setting attribute of message 'PHYS-106': 'max_print' = inf
+  Setting attribute of message 'PHYS-107': 'max_print' = inf
+  Setting attribute of message 'PHYS-108': 'max_print' = inf
+  Setting attribute of message 'PHYS-109': 'max_print' = inf
+  Setting attribute of message 'PHYS-110': 'max_print' = inf
+  Setting attribute of message 'PHYS-111': 'max_print' = inf
+  Setting attribute of message 'PHYS-112': 'max_print' = inf
+  Setting attribute of message 'PHYS-113': 'max_print' = inf
+  Setting attribute of message 'PHYS-114': 'max_print' = inf
+  Setting attribute of message 'PHYS-115': 'max_print' = inf
+  Setting attribute of message 'PHYS-116': 'max_print' = inf
+  Setting attribute of message 'PHYS-117': 'max_print' = inf
+  Setting attribute of message 'PHYS-118': 'max_print' = inf
+  Setting attribute of message 'PHYS-119': 'max_print' = inf
+  Setting attribute of message 'PHYS-120': 'max_print' = inf
+  Setting attribute of message 'PHYS-121': 'max_print' = inf
+  Setting attribute of message 'PHYS-122': 'max_print' = inf
+  Setting attribute of message 'PHYS-123': 'max_print' = inf
+  Setting attribute of message 'PHYS-124': 'max_print' = inf
+  Setting attribute of message 'PHYS-125': 'max_print' = inf
+  Setting attribute of message 'PHYS-126': 'max_print' = inf
+  Setting attribute of message 'PHYS-127': 'max_print' = inf
+  Setting attribute of message 'PHYS-128': 'max_print' = inf
+  Setting attribute of message 'PHYS-129': 'max_print' = inf
+  Setting attribute of message 'PHYS-130': 'max_print' = inf
+  Setting attribute of message 'PHYS-131': 'max_print' = inf
+  Setting attribute of message 'PHYS-132': 'max_print' = inf
+  Setting attribute of message 'PHYS-133': 'max_print' = inf
+  Setting attribute of message 'PHYS-134': 'max_print' = inf
+  Setting attribute of message 'PHYS-135': 'max_print' = inf
+  Setting attribute of message 'PHYS-136': 'max_print' = inf
+  Setting attribute of message 'PHYS-140': 'max_print' = inf
+  Setting attribute of message 'PHYS-141': 'max_print' = inf
+  Setting attribute of message 'PHYS-142': 'max_print' = inf
+  Setting attribute of message 'PHYS-143': 'max_print' = inf
+  Setting attribute of message 'PHYS-145': 'max_print' = inf
+  Setting attribute of message 'PHYS-146': 'max_print' = inf
+  Setting attribute of message 'PHYS-147': 'max_print' = inf
+  Setting attribute of message 'PHYS-148': 'max_print' = inf
+  Setting attribute of message 'PHYS-149': 'max_print' = inf
+  Setting attribute of message 'PHYS-150': 'max_print' = inf
+  Setting attribute of message 'PHYS-151': 'max_print' = inf
+  Setting attribute of message 'PHYS-152': 'max_print' = inf
+  Setting attribute of message 'PHYS-153': 'max_print' = inf
+  Setting attribute of message 'PHYS-154': 'max_print' = inf
+  Setting attribute of message 'PHYS-155': 'max_print' = inf
+  Setting attribute of message 'PHYS-156': 'max_print' = inf
+  Setting attribute of message 'PHYS-157': 'max_print' = inf
+  Setting attribute of message 'PHYS-158': 'max_print' = inf
+  Setting attribute of message 'PHYS-159': 'max_print' = inf
+  Setting attribute of message 'PHYS-160': 'max_print' = inf
+  Setting attribute of message 'PHYS-168': 'max_print' = inf
+  Setting attribute of message 'PHYS-169': 'max_print' = inf
+  Setting attribute of message 'PHYS-170': 'max_print' = inf
+  Setting attribute of message 'PHYS-171': 'max_print' = inf
+  Setting attribute of message 'PHYS-172': 'max_print' = inf
+  Setting attribute of message 'PHYS-173': 'max_print' = inf
+  Setting attribute of message 'PHYS-174': 'max_print' = inf
+  Setting attribute of message 'PHYS-175': 'max_print' = inf
+  Setting attribute of message 'PHYS-176': 'max_print' = inf
+  Setting attribute of message 'PHYS-177': 'max_print' = inf
+  Setting attribute of message 'PHYS-178': 'max_print' = inf
+  Setting attribute of message 'PHYS-179': 'max_print' = inf
+  Setting attribute of message 'PHYS-180': 'max_print' = inf
+  Setting attribute of message 'PHYS-181': 'max_print' = inf
+  Setting attribute of message 'PHYS-182': 'max_print' = inf
+  Setting attribute of message 'PHYS-183': 'max_print' = inf
+  Setting attribute of message 'PHYS-184': 'max_print' = inf
+  Setting attribute of message 'PHYS-185': 'max_print' = inf
+  Setting attribute of message 'PHYS-186': 'max_print' = inf
+  Setting attribute of message 'PHYS-187': 'max_print' = inf
+  Setting attribute of message 'PHYS-188': 'max_print' = inf
+  Setting attribute of message 'PHYS-189': 'max_print' = inf
+  Setting attribute of message 'PHYS-190': 'max_print' = inf
+  Setting attribute of message 'PHYS-191': 'max_print' = inf
+  Setting attribute of message 'PHYS-192': 'max_print' = inf
+  Setting attribute of message 'PHYS-193': 'max_print' = inf
+  Setting attribute of message 'PHYS-194': 'max_print' = inf
+  Setting attribute of message 'PHYS-195': 'max_print' = inf
+  Setting attribute of message 'PHYS-196': 'max_print' = inf
+  Setting attribute of message 'PHYS-197': 'max_print' = inf
+  Setting attribute of message 'PHYS-198': 'max_print' = inf
+  Setting attribute of message 'PHYS-199': 'max_print' = inf
+  Setting attribute of message 'PHYS-200': 'max_print' = inf
+  Setting attribute of message 'PHYS-201': 'max_print' = inf
+  Setting attribute of message 'PHYS-202': 'max_print' = inf
+  Setting attribute of message 'PHYS-203': 'max_print' = inf
+  Setting attribute of message 'PHYS-204': 'max_print' = inf
+  Setting attribute of message 'PHYS-205': 'max_print' = inf
+  Setting attribute of message 'PHYS-206': 'max_print' = inf
+  Setting attribute of message 'PHYS-207': 'max_print' = inf
+  Setting attribute of message 'PHYS-208': 'max_print' = inf
+  Setting attribute of message 'PHYS-209': 'max_print' = inf
+  Setting attribute of message 'PHYS-210': 'max_print' = inf
+  Setting attribute of message 'PHYS-211': 'max_print' = inf
+  Setting attribute of message 'PHYS-212': 'max_print' = inf
+  Setting attribute of message 'PHYS-213': 'max_print' = inf
+  Setting attribute of message 'PHYS-214': 'max_print' = inf
+  Setting attribute of message 'PHYS-215': 'max_print' = inf
+  Setting attribute of message 'PHYS-216': 'max_print' = inf
+  Setting attribute of message 'PHYS-217': 'max_print' = inf
+  Setting attribute of message 'PHYS-218': 'max_print' = inf
+  Setting attribute of message 'PHYS-219': 'max_print' = inf
+  Setting attribute of message 'PHYS-220': 'max_print' = inf
+  Setting attribute of message 'PHYS-221': 'max_print' = inf
+  Setting attribute of message 'PHYS-222': 'max_print' = inf
+  Setting attribute of message 'PHYS-223': 'max_print' = inf
+  Setting attribute of message 'PHYS-224': 'max_print' = inf
+  Setting attribute of message 'PHYS-225': 'max_print' = inf
+  Setting attribute of message 'PHYS-226': 'max_print' = inf
+  Setting attribute of message 'PHYS-227': 'max_print' = inf
+  Setting attribute of message 'PHYS-228': 'max_print' = inf
+  Setting attribute of message 'PHYS-229': 'max_print' = inf
+  Setting attribute of message 'PHYS-230': 'max_print' = inf
+  Setting attribute of message 'PHYS-231': 'max_print' = inf
+  Setting attribute of message 'PHYS-232': 'max_print' = inf
+  Setting attribute of message 'PHYS-235': 'max_print' = inf
+  Setting attribute of message 'PHYS-236': 'max_print' = inf
+  Setting attribute of message 'PHYS-240': 'max_print' = inf
+  Setting attribute of message 'PHYS-241': 'max_print' = inf
+  Setting attribute of message 'PHYS-242': 'max_print' = inf
+  Setting attribute of message 'PHYS-243': 'max_print' = inf
+  Setting attribute of message 'PHYS-244': 'max_print' = inf
+  Setting attribute of message 'PHYS-245': 'max_print' = inf
+  Setting attribute of message 'PHYS-246': 'max_print' = inf
+  Setting attribute of message 'PHYS-250': 'max_print' = inf
+  Setting attribute of message 'PHYS-251': 'max_print' = inf
+  Setting attribute of message 'PHYS-252': 'max_print' = inf
+  Setting attribute of message 'PHYS-253': 'max_print' = inf
+  Setting attribute of message 'PHYS-254': 'max_print' = inf
+  Setting attribute of message 'PHYS-255': 'max_print' = inf
+  Setting attribute of message 'PHYS-256': 'max_print' = inf
+  Setting attribute of message 'PHYS-257': 'max_print' = inf
+  Setting attribute of message 'PHYS-258': 'max_print' = inf
+  Setting attribute of message 'PHYS-259': 'max_print' = inf
+  Setting attribute of message 'PHYS-260': 'max_print' = inf
+  Setting attribute of message 'PHYS-261': 'max_print' = inf
+  Setting attribute of message 'PHYS-262': 'max_print' = inf
+  Setting attribute of message 'PHYS-263': 'max_print' = inf
+  Setting attribute of message 'PHYS-264': 'max_print' = inf
+  Setting attribute of message 'PHYS-265': 'max_print' = inf
+  Setting attribute of message 'PHYS-266': 'max_print' = inf
+  Setting attribute of message 'PHYS-267': 'max_print' = inf
+  Setting attribute of message 'PHYS-270': 'max_print' = inf
+  Setting attribute of message 'PHYS-271': 'max_print' = inf
+  Setting attribute of message 'PHYS-272': 'max_print' = inf
+  Setting attribute of message 'PHYS-273': 'max_print' = inf
+  Setting attribute of message 'PHYS-274': 'max_print' = inf
+  Setting attribute of message 'PHYS-275': 'max_print' = inf
+  Setting attribute of message 'PHYS-276': 'max_print' = inf
+  Setting attribute of message 'PHYS-277': 'max_print' = inf
+  Setting attribute of message 'PHYS-278': 'max_print' = inf
+  Setting attribute of message 'PHYS-279': 'max_print' = inf
+  Setting attribute of message 'PHYS-280': 'max_print' = inf
+  Setting attribute of message 'PHYS-290': 'max_print' = inf
+  Setting attribute of message 'PHYS-291': 'max_print' = inf
+  Setting attribute of message 'PHYS-296': 'max_print' = inf
+  Setting attribute of message 'PHYS-297': 'max_print' = inf
+  Setting attribute of message 'PHYS-298': 'max_print' = inf
+  Setting attribute of message 'PHYS-299': 'max_print' = inf
+  Setting attribute of message 'PHYS-300': 'max_print' = inf
+  Setting attribute of message 'PHYS-301': 'max_print' = inf
+  Setting attribute of message 'PHYS-302': 'max_print' = inf
+  Setting attribute of message 'PHYS-305': 'max_print' = inf
+  Setting attribute of message 'PHYS-310': 'max_print' = inf
+  Setting attribute of message 'PHYS-311': 'max_print' = inf
+  Setting attribute of message 'PHYS-320': 'max_print' = inf
+  Setting attribute of message 'PHYS-330': 'max_print' = inf
+  Setting attribute of message 'PHYS-350': 'max_print' = inf
+  Setting attribute of message 'PHYS-351': 'max_print' = inf
+  Setting attribute of message 'PHYS-352': 'max_print' = inf
+  Setting attribute of message 'PHYS-353': 'max_print' = inf
+  Setting attribute of message 'PHYS-354': 'max_print' = inf
+  Setting attribute of message 'PHYS-356': 'max_print' = inf
+  Setting attribute of message 'PHYS-358': 'max_print' = inf
+  Setting attribute of message 'PHYS-359': 'max_print' = inf
+  Setting attribute of message 'PHYS-360': 'max_print' = inf
+  Setting attribute of message 'PHYS-361': 'max_print' = inf
+  Setting attribute of message 'PHYS-362': 'max_print' = inf
+  Setting attribute of message 'PHYS-364': 'max_print' = inf
+  Setting attribute of message 'PHYS-370': 'max_print' = inf
+  Setting attribute of message 'PHYS-380': 'max_print' = inf
+  Setting attribute of message 'PHYS-381': 'max_print' = inf
+  Setting attribute of message 'PHYS-382': 'max_print' = inf
+  Setting attribute of message 'PHYS-383': 'max_print' = inf
+  Setting attribute of message 'PHYS-384': 'max_print' = inf
+  Setting attribute of message 'PHYS-385': 'max_print' = inf
+  Setting attribute of message 'PHYS-386': 'max_print' = inf
+  Setting attribute of message 'PHYS-387': 'max_print' = inf
+  Setting attribute of message 'PHYS-388': 'max_print' = inf
+  Setting attribute of message 'PHYS-389': 'max_print' = inf
+  Setting attribute of message 'PHYS-390': 'max_print' = inf
+  Setting attribute of message 'PHYS-391': 'max_print' = inf
+  Setting attribute of message 'PHYS-392': 'max_print' = inf
+  Setting attribute of message 'PHYS-393': 'max_print' = inf
+  Setting attribute of message 'PHYS-394': 'max_print' = inf
+  Setting attribute of message 'PHYS-395': 'max_print' = inf
+  Setting attribute of message 'PHYS-396': 'max_print' = inf
+  Setting attribute of message 'PHYS-397': 'max_print' = inf
+  Setting attribute of message 'PHYS-398': 'max_print' = inf
+  Setting attribute of message 'PHYS-399': 'max_print' = inf
+  Setting attribute of message 'PHYS-400': 'max_print' = inf
+  Setting attribute of message 'PHYS-401': 'max_print' = inf
+  Setting attribute of message 'PHYS-402': 'max_print' = inf
+  Setting attribute of message 'PHYS-403': 'max_print' = inf
+  Setting attribute of message 'PHYS-404': 'max_print' = inf
+  Setting attribute of message 'PHYS-405': 'max_print' = inf
+  Setting attribute of message 'PHYS-406': 'max_print' = inf
+  Setting attribute of message 'PHYS-407': 'max_print' = inf
+  Setting attribute of message 'PHYS-408': 'max_print' = inf
+  Setting attribute of message 'PHYS-409': 'max_print' = inf
+  Setting attribute of message 'PHYS-410': 'max_print' = inf
+  Setting attribute of message 'PHYS-411': 'max_print' = inf
+  Setting attribute of message 'PHYS-412': 'max_print' = inf
+  Setting attribute of message 'PHYS-413': 'max_print' = inf
+  Setting attribute of message 'PHYS-414': 'max_print' = inf
+  Setting attribute of message 'PHYS-415': 'max_print' = inf
+  Setting attribute of message 'PHYS-416': 'max_print' = inf
+  Setting attribute of message 'PHYS-417': 'max_print' = inf
+  Setting attribute of message 'PHYS-418': 'max_print' = inf
+  Setting attribute of message 'PHYS-419': 'max_print' = inf
+  Setting attribute of message 'PHYS-420': 'max_print' = inf
+  Setting attribute of message 'PHYS-421': 'max_print' = inf
+  Setting attribute of message 'PHYS-422': 'max_print' = inf
+  Setting attribute of message 'PHYS-423': 'max_print' = inf
+  Setting attribute of message 'PHYS-424': 'max_print' = inf
+  Setting attribute of message 'PHYS-425': 'max_print' = inf
+  Setting attribute of message 'PHYS-426': 'max_print' = inf
+  Setting attribute of message 'PHYS-427': 'max_print' = inf
+  Setting attribute of message 'PHYS-428': 'max_print' = inf
+  Setting attribute of message 'PHYS-429': 'max_print' = inf
+  Setting attribute of message 'PHYS-430': 'max_print' = inf
+  Setting attribute of message 'PHYS-431': 'max_print' = inf
+  Setting attribute of message 'PHYS-432': 'max_print' = inf
+  Setting attribute of message 'PHYS-433': 'max_print' = inf
+  Setting attribute of message 'PHYS-434': 'max_print' = inf
+  Setting attribute of message 'PHYS-435': 'max_print' = inf
+  Setting attribute of message 'PHYS-436': 'max_print' = inf
+  Setting attribute of message 'PHYS-437': 'max_print' = inf
+  Setting attribute of message 'PHYS-438': 'max_print' = inf
+  Setting attribute of message 'PHYS-439': 'max_print' = inf
+  Setting attribute of message 'PHYS-440': 'max_print' = inf
+  Setting attribute of message 'PHYS-441': 'max_print' = inf
+  Setting attribute of message 'PHYS-442': 'max_print' = inf
+  Setting attribute of message 'PHYS-443': 'max_print' = inf
+  Setting attribute of message 'PHYS-444': 'max_print' = inf
+  Setting attribute of message 'PHYS-445': 'max_print' = inf
+  Setting attribute of message 'PHYS-446': 'max_print' = inf
+  Setting attribute of message 'PHYS-447': 'max_print' = inf
+  Setting attribute of message 'PHYS-448': 'max_print' = inf
+  Setting attribute of message 'PHYS-500': 'max_print' = inf
+  Setting attribute of message 'PHYS-501': 'max_print' = inf
+  Setting attribute of message 'PHYS-502': 'max_print' = inf
+  Setting attribute of message 'PHYS-510': 'max_print' = inf
+  Setting attribute of message 'PHYS-599': 'max_print' = inf
+  Setting attribute of message 'PHYS-600': 'max_print' = inf
+  Setting attribute of message 'PHYS-601': 'max_print' = inf
+  Setting attribute of message 'PHYS-602': 'max_print' = inf
+  Setting attribute of message 'PHYS-603': 'max_print' = inf
+  Setting attribute of message 'PHYS-604': 'max_print' = inf
+  Setting attribute of message 'PHYS-605': 'max_print' = inf
+  Setting attribute of message 'PHYS-606': 'max_print' = inf
+  Setting attribute of message 'PHYS-607': 'max_print' = inf
+  Setting attribute of message 'PHYS-700': 'max_print' = inf
+  Setting attribute of message 'PHYS-752': 'max_print' = inf
+  Setting attribute of message 'PHYS-800': 'max_print' = inf
+  Setting attribute of message 'PHYS-900': 'max_print' = inf
+  Setting attribute of message 'PHYS-1000': 'max_print' = inf
+  Setting attribute of message 'PHYS-1001': 'max_print' = inf
+  Setting attribute of message 'PHYS-1002': 'max_print' = inf
+  Setting attribute of message 'PHYS-1003': 'max_print' = inf
+  Setting attribute of message 'PHYS-1009': 'max_print' = inf
+  Setting attribute of message 'PHYS-1010': 'max_print' = inf
+  Setting attribute of message 'PHYS-1011': 'max_print' = inf
+  Setting attribute of message 'PHYS-1012': 'max_print' = inf
+  Setting attribute of message 'PHYS-1013': 'max_print' = inf
+  Setting attribute of message 'PHYS-1014': 'max_print' = inf
+  Setting attribute of message 'PHYS-1015': 'max_print' = inf
+  Setting attribute of message 'PHYS-1016': 'max_print' = inf
+  Setting attribute of message 'PHYS-1017': 'max_print' = inf
+  Setting attribute of message 'PHYS-1018': 'max_print' = inf
+  Setting attribute of message 'PHYS-1019': 'max_print' = inf
+  Setting attribute of message 'PHYS-1020': 'max_print' = inf
+  Setting attribute of message 'PHYS-1021': 'max_print' = inf
+  Setting attribute of message 'PHYS-1022': 'max_print' = inf
+  Setting attribute of message 'PHYS-1023': 'max_print' = inf
+  Setting attribute of message 'PHYS-1024': 'max_print' = inf
+  Setting attribute of message 'PHYS-1025': 'max_print' = inf
+  Setting attribute of message 'PHYS-1026': 'max_print' = inf
+  Setting attribute of message 'PHYS-1100': 'max_print' = inf
+  Setting attribute of message 'PHYS-1101': 'max_print' = inf
+  Setting attribute of message 'PHYS-1102': 'max_print' = inf
+  Setting attribute of message 'PHYS-1211': 'max_print' = inf
+  Setting attribute of message 'PHYS-1212': 'max_print' = inf
+  Setting attribute of message 'PHYS-1213': 'max_print' = inf
+  Setting attribute of message 'PHYS-1214': 'max_print' = inf
+  Setting attribute of message 'PHYS-1215': 'max_print' = inf
+  Setting attribute of message 'PHYS-1306': 'max_print' = inf
+  Setting attribute of message 'PHYS-1405': 'max_print' = inf
+  Setting attribute of message 'PHYS-1406': 'max_print' = inf
+  Setting attribute of message 'PHYS-2029': 'max_print' = inf
+  Setting attribute of message 'PHYS-2040': 'max_print' = inf
+  Setting attribute of message 'PHYS-2089': 'max_print' = inf
+  Setting attribute of message 'PHYS-2228': 'max_print' = inf
+  Setting attribute of message 'PHYS-2257': 'max_print' = inf
+  Setting attribute of message 'PHYS-2258': 'max_print' = inf
+  Setting attribute of message 'PHYS-2328': 'max_print' = inf
+  Setting attribute of message 'PHYS-2381': 'max_print' = inf
+  Setting attribute of message 'PHYS-2400': 'max_print' = inf
+  Setting attribute of message 'PHYS-2401': 'max_print' = inf
+  Setting attribute of message 'PHYS-2402': 'max_print' = inf
+  Setting attribute of message 'PHYS-2421': 'max_print' = inf
+  Setting attribute of message 'PHYS-2425': 'max_print' = inf
+  Setting attribute of message 'PHYS-2426': 'max_print' = inf
+  Setting attribute of message 'PHYS-6185': 'max_print' = inf
+  Setting attribute of message 'PHYS-6186': 'max_print' = inf
+  Setting attribute of message 'PHYS-6187': 'max_print' = inf
+  Setting attribute of message 'PHYS-6189': 'max_print' = inf
+  Setting attribute of message 'PHYS-11211': 'max_print' = inf
+  Setting attribute of message 'PHYS-11224': 'max_print' = inf
+  Setting attribute of message 'PHYS-15029': 'max_print' = inf
+  Setting attribute of message 'PHYS-16185': 'max_print' = inf
+  Setting attribute of message 'PHYS-16186': 'max_print' = inf
+CANDIDATE_DECLARED_TECHNOLOGY_ID d237c84192a0bd45d084ba2b4248a3497d259442703db1bbee011ce509646d33
+CANDIDATE_DECLARED_SETUP_ID 24c7160431be78267d9988d41422ed372bfc4158b7b9ff131635cc2625b2fb3d
+Sourcing '/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/loader.tcl' (Mon Oct 26 14:10:36 EDT 2026)...
+#@ Begin verbose source /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/loader.tcl
+@file(loader.tcl) 5: foreach mc_required {libs lefs qrc} {
+    if {![info exists $mc_required]} {error "Missing ordered input variable: $mc_required"}
+}
+@file(loader.tcl) 8: if {[llength $libs] != 5 || [llength $lefs] != 4 || [llength $qrc] != 1} {
+    error "Candidate requires five Liberty, technology LEF plus L/R/SL LEFs, and one QRC"
+}
+@file(loader.tcl) 11: set mc_inputs [concat $libs $lefs [list $qrc]]
+@file(loader.tcl) 12: if {[llength [lsort -unique $mc_inputs]] != 10} {error "Duplicate candidate input path"}
+@file(loader.tcl) 13: foreach mc_path $mc_inputs {
+    if {![file isfile $mc_path] || ![file readable $mc_path]} {error "Unreadable candidate input: $mc_path"}
+}
+@file(loader.tcl) 16: if {![info exists ::env(SHA_MODEL_LAYER_MAP)] || $::env(SHA_MODEL_LAYER_MAP) eq ""} {
+    error "Explicit bound candidate layer map required"
+}
+@file(loader.tcl) 19: set mc_map $::env(SHA_MODEL_LAYER_MAP)
+@file(loader.tcl) 20: if {![file isfile $mc_map] || ![file readable $mc_map]} {error "Unreadable candidate layer map"}
+@file(loader.tcl) 22: set mc_prior_qrc [get_db qrc_tech_file]
+@file(loader.tcl) 23: if {$mc_prior_qrc ni {{} no_value}} {error "Fresh process required; QRC already loaded"}
+@file(loader.tcl) 24: set_db / .library $libs
+
+Threads Configured:8
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.700000, 25.000000) in library 'asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz'.
+        : The nominal operating condition is represented, either by the nominal PVT values specified in the library source (via nom_process,nom_voltage and nom_temperature respectively), or by the default PVT values (1.0,1.0,1.0).
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.700000, 25.000000) in library 'asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz'.
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.700000, 25.000000) in library 'asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz'.
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.700000, 25.000000) in library 'asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz'.
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.700000, 25.000000) in library 'asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz'.
+  Setting attribute of root '/': 'library' = /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz
+@file(loader.tcl) 25: set_db lef_library $lefs
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'VIA9Pad' has no resistance value.
+        : If this is the expected behavior, this message can be ignored.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'VIA89' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'VIA78' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'VIA67' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'VIA56' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'VIA45' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'VIA34' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'VIA23' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'VIA12' has no resistance value.
+Warning : Site already defined before, duplicated site will be ignored. [PHYS-106]
+        : Site 'asap7sc7p5t' read already, this site in file '/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef' is ignored.
+Warning : Site already defined before, duplicated site will be ignored. [PHYS-106]
+        : Site 'asap7sc7p5t' read already, this site in file '/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef' is ignored.
+
+  According to lef_library, there are total 10 routing layers [ V(5) / H(5) ]
+
+Warning : Missing wire parameter. [PHYS-15]
+        : 'EDGECAPACITANCE' parameter is missing for layer 'M1' [line 132 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+        : Check the wire parameter in LEF technology files.
+Warning : Missing wire parameter. [PHYS-15]
+        : 'EDGECAPACITANCE' parameter is missing for layer 'M2' [line 197 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'EDGECAPACITANCE' parameter is missing for layer 'M3' [line 248 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'EDGECAPACITANCE' parameter is missing for layer 'M4' [line 328 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'EDGECAPACITANCE' parameter is missing for layer 'M5' [line 413 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'EDGECAPACITANCE' parameter is missing for layer 'M6' [line 494 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'EDGECAPACITANCE' parameter is missing for layer 'M7' [line 570 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'EDGECAPACITANCE' parameter is missing for layer 'M8' [line 598 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'EDGECAPACITANCE' parameter is missing for layer 'M9' [line 625 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'EDGECAPACITANCE' parameter is missing for layer 'Pad' [line 649 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'CPERSQDIST' parameter is missing for layer 'M1' [line 132 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'CPERSQDIST' parameter is missing for layer 'M2' [line 197 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'CPERSQDIST' parameter is missing for layer 'M3' [line 248 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'CPERSQDIST' parameter is missing for layer 'M4' [line 328 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'CPERSQDIST' parameter is missing for layer 'M5' [line 413 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'CPERSQDIST' parameter is missing for layer 'M6' [line 494 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'CPERSQDIST' parameter is missing for layer 'M7' [line 570 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'CPERSQDIST' parameter is missing for layer 'M8' [line 598 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'CPERSQDIST' parameter is missing for layer 'M9' [line 625 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'CPERSQDIST' parameter is missing for layer 'Pad' [line 649 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'RPERSQ' parameter is missing for layer 'M1' [line 132 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'RPERSQ' parameter is missing for layer 'M2' [line 197 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'RPERSQ' parameter is missing for layer 'M3' [line 248 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'RPERSQ' parameter is missing for layer 'M4' [line 328 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'RPERSQ' parameter is missing for layer 'M5' [line 413 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'RPERSQ' parameter is missing for layer 'M6' [line 494 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'RPERSQ' parameter is missing for layer 'M7' [line 570 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'RPERSQ' parameter is missing for layer 'M8' [line 598 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'RPERSQ' parameter is missing for layer 'M9' [line 625 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : Missing wire parameter. [PHYS-15]
+        : 'RPERSQ' parameter is missing for layer 'Pad' [line 649 in file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef]
+Warning : The variant range of wire parameters is too large. An example of wire parameters are, a WIDTH for layer, PITCH for layer, MINSPACING for layers, etc. [PHYS-12]
+        : The variant range (0.012, 0.16) of 'OFFSET' for layers 'M4' and 'Pad' is too large.
+        : Check the consistency of the parameters, and see if you can ignore this message or you're using different LEF file with wrong parameters.
+Warning : The value of the wire parameter is too small. [PHYS-14]
+        : The 'OFFSET: 0.012' of layer 'M4' is much less than others.
+        : Check the consistency of the specified wire parameter.
+Warning : The value of the wire parameter is too small. [PHYS-14]
+        : The 'OFFSET: 0.012' of layer 'M4' is much less than others.
+Warning : The value of the wire parameter is too small. [PHYS-14]
+        : The 'OFFSET: 0.012' of layer 'M4' is much less than others.
+Warning : The value of the wire parameter is too small. [PHYS-14]
+        : The 'OFFSET: 0.012' of layer 'M4' is much less than others.
+Warning : The value of the wire parameter is too small. [PHYS-14]
+        : The 'OFFSET: 0.012' of layer 'M4' is much less than others.
+Warning : The variant range of wire parameters is too large. An example of wire parameters are, a WIDTH for layer, PITCH for layer, MINSPACING for layers, etc. [PHYS-12]
+        : The variant range (0.072, 8) of 'MINSPACING' for layers 'M1' and 'Pad' is too large.
+Warning : The value of the wire parameter is too big. [PHYS-13]
+        : The 'MINSPACING: 8' of layer 'Pad' is much bigger than others.
+        : Check the consistency of the specified wire parameter.
+  Libraries have 167 usable logic and 23 usable sequential lib-cells.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx10_ASAP7_75t_L cannot be found in library.
+        : Ensure that the proper library files are available and have been imported.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx1_ASAP7_75t_L cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx2_ASAP7_75t_L cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx2b_ASAP7_75t_L cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx4_ASAP7_75t_L cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx6_ASAP7_75t_L cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILLER_ASAP7_75t_L cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILLERxp5_ASAP7_75t_L cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell TAPCELL_ASAP7_75t_L cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell TAPCELL_WITH_FILLER_ASAP7_75t_L cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell A2O1A1Ixp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell A2O1A1O1Ixp25_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND2x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND2x4_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND2x6_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND3x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND3x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND3x4_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND4x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND4x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND5x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND5x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO211x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO21x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO21x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO221x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO221x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO222x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO22x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO22x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO31x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO322x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO32x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO32x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO331x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO331x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO332x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO332x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO333x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO333x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO33x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI211x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI211xp5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI21x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI21xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI21xp5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI221x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI221xp5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI222xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI22x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI22xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI22xp5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI311xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI31xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI31xp67_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI321xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI322xp5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI32xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI331xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI332xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI333xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI33xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx10_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx12_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx12f_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx16f_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx24_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx3_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx4_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx4f_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx6f_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx8_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx10_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx11_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx12_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx14_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx16_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx20_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx5p33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx6p67_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx8_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx9p33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx10_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx2b_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx4_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx6_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFASRHQNx1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFHQNx1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFHQNx2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFHQNx3_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFHQx4_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFLQNx1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFLQNx2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFLQNx3_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFLQx4_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DHLx1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DHLx2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DHLx3_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DLLx1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DLLx2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DLLx3_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FAx1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILLER_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILLERxp5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HAxp5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HB1xp67_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HB2xp67_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HB3xp67_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HB4xp67_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx2p67DC_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx3_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx4DC_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx4_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx5p33DC_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx6p67DC_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx8DC_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx11_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx13_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx3_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx4_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx6_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx8_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVxp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVxp67_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell MAJIxp5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell MAJx2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell MAJx3_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND2x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND2x1p5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND2x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND2xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND2xp5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND2xp67_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND3x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND3x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND3xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND4xp25_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND4xp75_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND5xp2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR2x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR2x1p5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR2x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR2xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR2xp67_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR3x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR3x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR3xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR4xp25_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR4xp75_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR5xp2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell O2A1O1Ixp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell O2A1O1Ixp5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA211x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA21x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA221x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA222x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA22x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA31x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA331x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA331x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA332x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA332x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA333x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA333x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA33x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI211xp5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI21x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI21xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI21xp5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI221xp5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI222xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI22x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI22xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI22xp5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI311xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI31xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI31xp67_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI321xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI322xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI32xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI331xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI332xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI333xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI33xp33_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR2x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR2x4_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR2x6_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR3x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR3x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR3x4_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR4x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR4x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR5x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR5x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell SDFHx1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell SDFHx2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell SDFHx3_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell SDFHx4_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell SDFLx1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell SDFLx2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell SDFLx3_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell SDFLx4_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell TAPCELL_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell TAPCELL_WITH_FILLER_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell TIEHIx1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell TIELOx1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell XNOR2x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell XNOR2x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell XNOR2xp5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell XOR2x1_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell XOR2x2_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell XOR2xp5_ASAP7_75t_R cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell A2O1A1Ixp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell A2O1A1O1Ixp25_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND2x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND2x4_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND2x6_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND3x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND3x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND3x4_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND4x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND4x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND5x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AND5x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO211x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO21x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO21x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO221x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO221x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO222x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO22x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO22x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO31x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO322x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO32x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO32x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO331x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO331x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO332x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO332x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO333x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO333x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AO33x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI211x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI211xp5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI21x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI21xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI21xp5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI221x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI221xp5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI222xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI22x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI22xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI22xp5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI311xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI31xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI31xp67_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI321xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI322xp5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI32xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI331xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI332xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI333xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell AOI33xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx10_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx12_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx12f_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx16f_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx24_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx3_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx4_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx4f_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx6f_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell BUFx8_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx10_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx11_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx12_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx14_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx16_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx20_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx5p33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx6p67_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx8_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell CKINVDCx9p33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx10_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx2b_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx4_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DECAPx6_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFASRHQNx1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFHQNx1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFHQNx2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFHQNx3_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFHQx4_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFLQNx1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFLQNx2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFLQNx3_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFFLQx4_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DHLx1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DHLx2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DHLx3_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DLLx1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DLLx2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DLLx3_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FAx1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILLER_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILLERxp5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HAxp5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HB1xp67_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HB2xp67_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HB3xp67_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HB4xp67_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx2p67DC_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx3_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx4DC_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx4_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx5p33DC_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx6p67DC_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell ICGx8DC_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx11_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx13_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx3_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx4_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx6_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVx8_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVxp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell INVxp67_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell MAJIxp5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell MAJx2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell MAJx3_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND2x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND2x1p5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND2x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND2xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND2xp5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND2xp67_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND3x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND3x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND3xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND4xp25_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND4xp75_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NAND5xp2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR2x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR2x1p5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR2x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR2xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR2xp67_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR3x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR3x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR3xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR4xp25_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR4xp75_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell NOR5xp2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell O2A1O1Ixp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell O2A1O1Ixp5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA211x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA21x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA221x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA222x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA22x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA31x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA331x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA331x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA332x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA332x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA333x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA333x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OA33x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI211xp5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI21x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI21xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI21xp5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI221xp5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI222xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI22x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI22xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI22xp5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI311xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI31xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI31xp67_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI321xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI322xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI32xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI331xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI332xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI333xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OAI33xp33_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR2x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR2x4_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR2x6_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR3x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR3x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR3x4_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR4x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR4x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR5x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell OR5x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell SDFHx1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell SDFHx2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell SDFHx3_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell SDFHx4_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell SDFLx1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell SDFLx2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell SDFLx3_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell SDFLx4_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell TAPCELL_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell TAPCELL_WITH_FILLER_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell TIEHIx1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell TIELOx1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell XNOR2x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell XNOR2x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell XNOR2xp5_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell XOR2x1_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell XOR2x2_ASAP7_75t_SL cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell XOR2xp5_ASAP7_75t_SL cannot be found in library.
+  Setting attribute of root '/': 'lef_library' = /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef /courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef /courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef /courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef
+@file(loader.tcl) 27: set_db extract_rc_lef_tech_file_map $mc_map
+  Setting attribute of root '/': 'extract_rc_lef_tech_file_map' = /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/asap7_identity_none.ccl
+@file(loader.tcl) 28: if {[get_db extract_rc_lef_tech_file_map] ne $mc_map} {error "Candidate map readback differs"}
+@file(loader.tcl) 29: set_db qrc_tech_file $qrc
+
+  According to qrc_tech_file, there are total 9 routing layers [ V(5) / H(4) ]
+
+Warning : LEF has more layers than cap table. [PHYS-24]
+        : Lef 'asap7_tech_4x_201209.lef' has '10' routing layers, technology file 'qrcTechFile_typ03_scaled4xV06' has '9' layers. Use technology file layers
+        : Check LEF and cap table file. Set attribute 'lef_cap_consistency_check_enable' false to skip the check.
+  Setting attribute of root '/': 'qrc_tech_file' = /courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06
+@file(loader.tcl) 30: if {[get_db library] ne $libs || [get_db lef_library] ne $lefs || [get_db qrc_tech_file] ne $qrc} {
+    error "Candidate technology input readback/order differs"
+}
+@file(loader.tcl) 33: if {[get_db interconnect_mode] ne "ple"} {error "Candidate requires actual PLE mode"}
+@file(loader.tcl) 35: if {[get_db shrink_factor] ne "no_value"} {error "Unexpected shrink_factor; no geometric correction admitted"}
+@file(loader.tcl) 36: foreach mc_attr {scale_of_cap_per_unit_length scale_of_res_per_unit_length} {
+    set mc_value [get_db $mc_attr]
+    if {![string is double -strict $mc_value] || $mc_value != 1.0} {error "Unexpected $mc_attr: $mc_value"}
+}
+@file(loader.tcl) 40: unset mc_required mc_inputs mc_path mc_map mc_prior_qrc mc_attr mc_value
+#@ End verbose source /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/loader.tcl
+CANDIDATE_READBACK pre_elaboration_layers code=0 value=layer:M1 layer:M2 layer:M3 layer:M4 layer:M5 layer:M6 layer:M7 layer:M8 layer:M9 layer:Pad
+Object: layer:M1
+  area:                  0.010656
+  base_name:             M1
+  cap_multiplier:        1.0
+  cap_table_name:        M1
+  capacitance:           0.0
+  color:                 {}
+  direction:             vertical
+  eol_keepout:           width 0.073 backwardExt 0.0 sideExt 0.0 forwardExt 0.124
+  eol_spacing:           0.0
+  escaped_name:          M1
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           0.072
+  min_width:             0.0
+  name:                  M1
+  obj_type:              layer
+  offset:                0.0
+  offset_x:              0.0
+  offset_y:              0.0
+  pitch:                 0.144
+  pitch_x:               0.144
+  pitch_y:               0.144
+  resistance:            0.0
+  route_index:           1
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.072
+  type:                  routing
+  used:                  true
+  utilization:           0.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.072
+Object: layer:M2
+  area:                  0.010656
+  base_name:             M2
+  cap_multiplier:        1.0
+  cap_table_name:        M2
+  capacitance:           0.0
+  color:                 {}
+  direction:             horizontal
+  eol_keepout:           width 0.1 backwardExt 0.0 sideExt 0.05 forwardExt 0.124
+  eol_spacing:           0.1
+  escaped_name:          M2
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           0.072
+  min_width:             0.0
+  name:                  M2
+  obj_type:              layer
+  offset:                -1.08
+  offset_x:              -1.08
+  offset_y:              -1.08
+  pitch:                 0.144
+  pitch_x:               0.18
+  pitch_y:               0.144
+  resistance:            0.0
+  route_index:           2
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.072
+  type:                  routing
+  used:                  true
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.072
+Object: layer:M3
+  area:                  0.010656
+  base_name:             M3
+  cap_multiplier:        1.0
+  cap_table_name:        M3
+  capacitance:           0.0
+  color:                 {}
+  direction:             vertical
+  eol_keepout:           width 0.1 backwardExt 0.0 sideExt 0.05 forwardExt 0.124
+  eol_spacing:           0.1
+  escaped_name:          M3
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           0.072
+  min_width:             0.0
+  name:                  M3
+  obj_type:              layer
+  offset:                0.0
+  offset_x:              0.0
+  offset_y:              0.0
+  pitch:                 0.144
+  pitch_x:               0.144
+  pitch_y:               0.144
+  resistance:            0.0
+  route_index:           3
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.072
+  type:                  routing
+  used:                  true
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.072
+Object: layer:M4
+  area:                  0.032
+  base_name:             M4
+  cap_multiplier:        1.0
+  cap_table_name:        M4
+  capacitance:           0.0
+  color:                 {}
+  direction:             horizontal
+  eol_keepout:           width 0.1 backwardExt 0.192 sideExt 0.097 forwardExt 0.192
+  eol_spacing:           0.1
+  escaped_name:          M4
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           0.096
+  min_width:             0.0
+  name:                  M4
+  obj_type:              layer
+  offset:                0.012
+  offset_x:              0.012
+  offset_y:              0.012
+  pitch:                 0.192
+  pitch_x:               0.192
+  pitch_y:               0.192
+  resistance:            0.0
+  route_index:           4
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.096
+  type:                  routing
+  used:                  true
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.096
+Object: layer:M5
+  area:                  0.032
+  base_name:             M5
+  cap_multiplier:        1.0
+  cap_table_name:        M5
+  capacitance:           0.0
+  color:                 {}
+  direction:             vertical
+  eol_keepout:           width 0.1 backwardExt 0.192 sideExt 0.097 forwardExt 0.192
+  eol_spacing:           0.1
+  escaped_name:          M5
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           0.096
+  min_width:             0.0
+  name:                  M5
+  obj_type:              layer
+  offset:                0.0
+  offset_x:              0.0
+  offset_y:              0.0
+  pitch:                 0.192
+  pitch_x:               0.192
+  pitch_y:               0.192
+  resistance:            0.0
+  route_index:           5
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.096
+  type:                  routing
+  used:                  true
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.096
+Object: layer:M6
+  area:                  0.035
+  base_name:             M6
+  cap_multiplier:        1.0
+  cap_table_name:        M6
+  capacitance:           0.0
+  color:                 {}
+  direction:             horizontal
+  eol_keepout:           width 0.2 backwardExt 0.192 sideExt 0.129 forwardExt 0.192
+  eol_spacing:           0.15
+  escaped_name:          M6
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           0.128
+  min_width:             0.0
+  name:                  M6
+  obj_type:              layer
+  offset:                0.128
+  offset_x:              0.128
+  offset_y:              0.128
+  pitch:                 0.256
+  pitch_x:               0.256
+  pitch_y:               0.256
+  resistance:            0.0
+  route_index:           6
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.128
+  type:                  routing
+  used:                  true
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.128
+Object: layer:M7
+  area:                  0.035
+  base_name:             M7
+  cap_multiplier:        1.0
+  cap_table_name:        M7
+  capacitance:           0.0
+  color:                 {}
+  direction:             vertical
+  eol_keepout:           width 0.2 backwardExt 0.192 sideExt 0.129 forwardExt 0.192
+  eol_spacing:           0.15
+  escaped_name:          M7
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           0.128
+  min_width:             0.0
+  name:                  M7
+  obj_type:              layer
+  offset:                0.128
+  offset_x:              0.128
+  offset_y:              0.128
+  pitch:                 0.256
+  pitch_x:               0.256
+  pitch_y:               0.256
+  resistance:            0.0
+  route_index:           7
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.128
+  type:                  routing
+  used:                  true
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.128
+Object: layer:M8
+  area:                  0.12032
+  base_name:             M8
+  cap_multiplier:        1.0
+  cap_table_name:        M8
+  capacitance:           0.0
+  color:                 {}
+  direction:             horizontal
+  eol_keepout:           width 0.0 backwardExt 0.0 sideExt 0.0 forwardExt 0.0
+  eol_spacing:           0.0
+  escaped_name:          M8
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             8.0
+  min_spacing:           0.16
+  min_width:             0.0
+  name:                  M8
+  obj_type:              layer
+  offset:                0.16
+  offset_x:              0.16
+  offset_y:              0.16
+  pitch:                 0.32
+  pitch_x:               0.32
+  pitch_y:               0.32
+  resistance:            0.0
+  route_index:           8
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.16
+  type:                  routing
+  used:                  true
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.16
+Object: layer:M9
+  area:                  0.12032
+  base_name:             M9
+  cap_multiplier:        1.0
+  cap_table_name:        M9
+  capacitance:           0.0
+  color:                 {}
+  direction:             vertical
+  eol_keepout:           width 0.0 backwardExt 0.0 sideExt 0.0 forwardExt 0.0
+  eol_spacing:           0.0
+  escaped_name:          M9
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           0.16
+  min_width:             0.0
+  name:                  M9
+  obj_type:              layer
+  offset:                0.16
+  offset_x:              0.16
+  offset_y:              0.16
+  pitch:                 0.32
+  pitch_x:               0.32
+  pitch_y:               0.32
+  resistance:            0.0
+  route_index:           9
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.16
+  type:                  routing
+  used:                  true
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.16
+Object: layer:Pad
+  area:                  0.0
+  base_name:             Pad
+  cap_multiplier:        1.0
+  cap_table_name:        no_value
+  capacitance:           0.0
+  color:                 {}
+  direction:             horizontal
+  eol_keepout:           width 0.0 backwardExt 0.0 sideExt 0.0 forwardExt 0.0
+  eol_spacing:           0.0
+  escaped_name:          Pad
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           8.0
+  min_width:             0.0
+  name:                  Pad
+  obj_type:              layer
+  offset:                0.16
+  offset_x:              0.16
+  offset_y:              0.16
+  pitch:                 0.32
+  pitch_x:               0.32
+  pitch_y:               0.32
+  resistance:            0.0
+  route_index:           10
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  8.0
+  type:                  routing
+  used:                  false
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.16
+CANDIDATE_READBACK pre_elaboration_layer_attributes code=0 value=
+CANDIDATE_READBACK fixture_source code=0 value=/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/fixture.v
+CANDIDATE_READBACK fixture_top code=0 value=closure_ple_tiny
+Info    : Elaborating Design. [ELAB-1]
+        : Elaborating top-level block 'closure_ple_tiny' from file '/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/fixture.v'.
+Info    : Done Elaborating Design. [ELAB-3]
+        : Done elaborating 'closure_ple_tiny'.
+Checking for analog nets...
+Check completed for analog nets.
+Checking for source RTL...
+Check completed for source RTL.
+Running Unified Mux Engine Tricks...
+Completed Unified Mux Engine Tricks
+
+Stage: post_elab
+--------------------------------------------------------
+| Trick             | Accepts | Rejects | Runtime (ms) | 
+--------------------------------------------------------
+| ume_constant_bmux |       0 |       0 |         0.00 | 
+--------------------------------------------------------
+Starting clip mux common data inputs [v1.0] (stage: post_elab, startdef: closure_ple_tiny, recur: true)
+Completed clip mux common data inputs (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting clip the non-user hierarchies [v2.0] (stage: post_elab, startdef: closure_ple_tiny, recur: true)
+Completed clip the non-user hierarchies (accepts: 0, rejects: 0, runtime: 0.000s)
+
+Stage: post_elab
+---------------------------------------------------------
+| Transform          | Accepts | Rejects | Runtime (ms) | 
+---------------------------------------------------------
+| hlo_clip_mux_input |       0 |       0 |         0.00 | 
+| hlo_clip           |       0 |       0 |         0.00 | 
+---------------------------------------------------------
+UM:   flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
+UM:*                                                                   elaborate
+CANDIDATE_READBACK current_design code=0 value=design:closure_ple_tiny
+CANDIDATE_READBACK library code=0 value=/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz
+CANDIDATE_READBACK lef_library code=0 value=/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef /courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef /courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef /courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef
+CANDIDATE_READBACK qrc_tech_file code=0 value=/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06
+CANDIDATE_READBACK extract_rc_lef_tech_file_map code=0 value=/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/asap7_identity_none.ccl
+CANDIDATE_READBACK interconnect_mode code=0 value=ple
+CANDIDATE_READBACK shrink_factor code=0 value=no_value
+CANDIDATE_READBACK scale_of_cap_per_unit_length code=0 value=1.0
+CANDIDATE_READBACK scale_of_res_per_unit_length code=0 value=1.0
+CANDIDATE_READBACK layers code=0 value=layer:M1 layer:M2 layer:M3 layer:M4 layer:M5 layer:M6 layer:M7 layer:M8 layer:M9 layer:Pad
+Object: layer:M1
+  area:                  0.010656
+  base_name:             M1
+  cap_multiplier:        1.0
+  cap_table_name:        M1
+  capacitance:           0.0
+  color:                 {}
+  direction:             vertical
+  eol_keepout:           width 0.073 backwardExt 0.0 sideExt 0.0 forwardExt 0.124
+  eol_spacing:           0.0
+  escaped_name:          M1
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           0.072
+  min_width:             0.0
+  name:                  M1
+  obj_type:              layer
+  offset:                0.0
+  offset_x:              0.0
+  offset_y:              0.0
+  pitch:                 0.144
+  pitch_x:               0.144
+  pitch_y:               0.144
+  resistance:            0.0
+  route_index:           1
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.072
+  type:                  routing
+  used:                  true
+  utilization:           0.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.072
+Object: layer:M2
+  area:                  0.010656
+  base_name:             M2
+  cap_multiplier:        1.0
+  cap_table_name:        M2
+  capacitance:           0.0
+  color:                 {}
+  direction:             horizontal
+  eol_keepout:           width 0.1 backwardExt 0.0 sideExt 0.05 forwardExt 0.124
+  eol_spacing:           0.1
+  escaped_name:          M2
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           0.072
+  min_width:             0.0
+  name:                  M2
+  obj_type:              layer
+  offset:                -1.08
+  offset_x:              -1.08
+  offset_y:              -1.08
+  pitch:                 0.144
+  pitch_x:               0.18
+  pitch_y:               0.144
+  resistance:            0.0
+  route_index:           2
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.072
+  type:                  routing
+  used:                  true
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.072
+Object: layer:M3
+  area:                  0.010656
+  base_name:             M3
+  cap_multiplier:        1.0
+  cap_table_name:        M3
+  capacitance:           0.0
+  color:                 {}
+  direction:             vertical
+  eol_keepout:           width 0.1 backwardExt 0.0 sideExt 0.05 forwardExt 0.124
+  eol_spacing:           0.1
+  escaped_name:          M3
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           0.072
+  min_width:             0.0
+  name:                  M3
+  obj_type:              layer
+  offset:                0.0
+  offset_x:              0.0
+  offset_y:              0.0
+  pitch:                 0.144
+  pitch_x:               0.144
+  pitch_y:               0.144
+  resistance:            0.0
+  route_index:           3
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.072
+  type:                  routing
+  used:                  true
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.072
+Object: layer:M4
+  area:                  0.032
+  base_name:             M4
+  cap_multiplier:        1.0
+  cap_table_name:        M4
+  capacitance:           0.0
+  color:                 {}
+  direction:             horizontal
+  eol_keepout:           width 0.1 backwardExt 0.192 sideExt 0.097 forwardExt 0.192
+  eol_spacing:           0.1
+  escaped_name:          M4
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           0.096
+  min_width:             0.0
+  name:                  M4
+  obj_type:              layer
+  offset:                0.012
+  offset_x:              0.012
+  offset_y:              0.012
+  pitch:                 0.192
+  pitch_x:               0.192
+  pitch_y:               0.192
+  resistance:            0.0
+  route_index:           4
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.096
+  type:                  routing
+  used:                  true
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.096
+Object: layer:M5
+  area:                  0.032
+  base_name:             M5
+  cap_multiplier:        1.0
+  cap_table_name:        M5
+  capacitance:           0.0
+  color:                 {}
+  direction:             vertical
+  eol_keepout:           width 0.1 backwardExt 0.192 sideExt 0.097 forwardExt 0.192
+  eol_spacing:           0.1
+  escaped_name:          M5
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           0.096
+  min_width:             0.0
+  name:                  M5
+  obj_type:              layer
+  offset:                0.0
+  offset_x:              0.0
+  offset_y:              0.0
+  pitch:                 0.192
+  pitch_x:               0.192
+  pitch_y:               0.192
+  resistance:            0.0
+  route_index:           5
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.096
+  type:                  routing
+  used:                  true
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.096
+Object: layer:M6
+  area:                  0.035
+  base_name:             M6
+  cap_multiplier:        1.0
+  cap_table_name:        M6
+  capacitance:           0.0
+  color:                 {}
+  direction:             horizontal
+  eol_keepout:           width 0.2 backwardExt 0.192 sideExt 0.129 forwardExt 0.192
+  eol_spacing:           0.15
+  escaped_name:          M6
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           0.128
+  min_width:             0.0
+  name:                  M6
+  obj_type:              layer
+  offset:                0.128
+  offset_x:              0.128
+  offset_y:              0.128
+  pitch:                 0.256
+  pitch_x:               0.256
+  pitch_y:               0.256
+  resistance:            0.0
+  route_index:           6
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.128
+  type:                  routing
+  used:                  true
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.128
+Object: layer:M7
+  area:                  0.035
+  base_name:             M7
+  cap_multiplier:        1.0
+  cap_table_name:        M7
+  capacitance:           0.0
+  color:                 {}
+  direction:             vertical
+  eol_keepout:           width 0.2 backwardExt 0.192 sideExt 0.129 forwardExt 0.192
+  eol_spacing:           0.15
+  escaped_name:          M7
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           0.128
+  min_width:             0.0
+  name:                  M7
+  obj_type:              layer
+  offset:                0.128
+  offset_x:              0.128
+  offset_y:              0.128
+  pitch:                 0.256
+  pitch_x:               0.256
+  pitch_y:               0.256
+  resistance:            0.0
+  route_index:           7
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.128
+  type:                  routing
+  used:                  true
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.128
+Object: layer:M8
+  area:                  0.12032
+  base_name:             M8
+  cap_multiplier:        1.0
+  cap_table_name:        M8
+  capacitance:           0.0
+  color:                 {}
+  direction:             horizontal
+  eol_keepout:           width 0.0 backwardExt 0.0 sideExt 0.0 forwardExt 0.0
+  eol_spacing:           0.0
+  escaped_name:          M8
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             8.0
+  min_spacing:           0.16
+  min_width:             0.0
+  name:                  M8
+  obj_type:              layer
+  offset:                0.16
+  offset_x:              0.16
+  offset_y:              0.16
+  pitch:                 0.32
+  pitch_x:               0.32
+  pitch_y:               0.32
+  resistance:            0.0
+  route_index:           8
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.16
+  type:                  routing
+  used:                  true
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.16
+Object: layer:M9
+  area:                  0.12032
+  base_name:             M9
+  cap_multiplier:        1.0
+  cap_table_name:        M9
+  capacitance:           0.0
+  color:                 {}
+  direction:             vertical
+  eol_keepout:           width 0.0 backwardExt 0.0 sideExt 0.0 forwardExt 0.0
+  eol_spacing:           0.0
+  escaped_name:          M9
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           0.16
+  min_width:             0.0
+  name:                  M9
+  obj_type:              layer
+  offset:                0.16
+  offset_x:              0.16
+  offset_y:              0.16
+  pitch:                 0.32
+  pitch_x:               0.32
+  pitch_y:               0.32
+  resistance:            0.0
+  route_index:           9
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  0.16
+  type:                  routing
+  used:                  true
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.16
+Object: layer:Pad
+  area:                  0.0
+  base_name:             Pad
+  cap_multiplier:        1.0
+  cap_table_name:        no_value
+  capacitance:           0.0
+  color:                 {}
+  direction:             horizontal
+  eol_keepout:           width 0.0 backwardExt 0.0 sideExt 0.0 forwardExt 0.0
+  eol_spacing:           0.0
+  escaped_name:          Pad
+  first_column_cut_spacing:  0.0
+  mask:                  1
+  max_adjacent_spacing:  0.0
+  max_cut_spacing:       0.0
+  max_width:             0.0
+  min_spacing:           8.0
+  min_width:             0.0
+  name:                  Pad
+  obj_type:              layer
+  offset:                0.16
+  offset_x:              0.16
+  offset_y:              0.16
+  pitch:                 0.32
+  pitch_x:               0.32
+  pitch_y:               0.32
+  resistance:            0.0
+  route_index:           10
+  same_mask_spacing:     0.0
+  smallest_min_spacing:  8.0
+  type:                  routing
+  used:                  false
+  utilization:           1.0
+  via_length:            0.0
+  via_width:             0.0
+  visible:               true
+  width:                 0.16
+CANDIDATE_READBACK layer_attributes code=0 value=
+CANDIDATE_READBACK layer/layer:M1/name code=0 value=M1
+CANDIDATE_READBACK layer/layer:M1/cap_table_name code=0 value=M1
+CANDIDATE_READBACK layer/layer:M1/direction code=0 value=vertical
+CANDIDATE_READBACK layer/layer:M1/width code=0 value=0.072
+CANDIDATE_READBACK layer/layer:M1/pitch code=0 value=0.144
+CANDIDATE_READBACK layer/layer:M1/pitch_x code=0 value=0.144
+CANDIDATE_READBACK layer/layer:M1/pitch_y code=0 value=0.144
+CANDIDATE_READBACK layer/layer:M1/type code=0 value=routing
+CANDIDATE_READBACK layer/layer:M1/used code=0 value=true
+CANDIDATE_READBACK layer/layer:M1/utilization code=0 value=0.0
+CANDIDATE_READBACK layer/layer:M2/name code=0 value=M2
+CANDIDATE_READBACK layer/layer:M2/cap_table_name code=0 value=M2
+CANDIDATE_READBACK layer/layer:M2/direction code=0 value=horizontal
+CANDIDATE_READBACK layer/layer:M2/width code=0 value=0.072
+CANDIDATE_READBACK layer/layer:M2/pitch code=0 value=0.144
+CANDIDATE_READBACK layer/layer:M2/pitch_x code=0 value=0.18
+CANDIDATE_READBACK layer/layer:M2/pitch_y code=0 value=0.144
+CANDIDATE_READBACK layer/layer:M2/type code=0 value=routing
+CANDIDATE_READBACK layer/layer:M2/used code=0 value=true
+CANDIDATE_READBACK layer/layer:M2/utilization code=0 value=1.0
+CANDIDATE_READBACK layer/layer:M3/name code=0 value=M3
+CANDIDATE_READBACK layer/layer:M3/cap_table_name code=0 value=M3
+CANDIDATE_READBACK layer/layer:M3/direction code=0 value=vertical
+CANDIDATE_READBACK layer/layer:M3/width code=0 value=0.072
+CANDIDATE_READBACK layer/layer:M3/pitch code=0 value=0.144
+CANDIDATE_READBACK layer/layer:M3/pitch_x code=0 value=0.144
+CANDIDATE_READBACK layer/layer:M3/pitch_y code=0 value=0.144
+CANDIDATE_READBACK layer/layer:M3/type code=0 value=routing
+CANDIDATE_READBACK layer/layer:M3/used code=0 value=true
+CANDIDATE_READBACK layer/layer:M3/utilization code=0 value=1.0
+CANDIDATE_READBACK layer/layer:M4/name code=0 value=M4
+CANDIDATE_READBACK layer/layer:M4/cap_table_name code=0 value=M4
+CANDIDATE_READBACK layer/layer:M4/direction code=0 value=horizontal
+CANDIDATE_READBACK layer/layer:M4/width code=0 value=0.096
+CANDIDATE_READBACK layer/layer:M4/pitch code=0 value=0.192
+CANDIDATE_READBACK layer/layer:M4/pitch_x code=0 value=0.192
+CANDIDATE_READBACK layer/layer:M4/pitch_y code=0 value=0.192
+CANDIDATE_READBACK layer/layer:M4/type code=0 value=routing
+CANDIDATE_READBACK layer/layer:M4/used code=0 value=true
+CANDIDATE_READBACK layer/layer:M4/utilization code=0 value=1.0
+CANDIDATE_READBACK layer/layer:M5/name code=0 value=M5
+CANDIDATE_READBACK layer/layer:M5/cap_table_name code=0 value=M5
+CANDIDATE_READBACK layer/layer:M5/direction code=0 value=vertical
+CANDIDATE_READBACK layer/layer:M5/width code=0 value=0.096
+CANDIDATE_READBACK layer/layer:M5/pitch code=0 value=0.192
+CANDIDATE_READBACK layer/layer:M5/pitch_x code=0 value=0.192
+CANDIDATE_READBACK layer/layer:M5/pitch_y code=0 value=0.192
+CANDIDATE_READBACK layer/layer:M5/type code=0 value=routing
+CANDIDATE_READBACK layer/layer:M5/used code=0 value=true
+CANDIDATE_READBACK layer/layer:M5/utilization code=0 value=1.0
+CANDIDATE_READBACK layer/layer:M6/name code=0 value=M6
+CANDIDATE_READBACK layer/layer:M6/cap_table_name code=0 value=M6
+CANDIDATE_READBACK layer/layer:M6/direction code=0 value=horizontal
+CANDIDATE_READBACK layer/layer:M6/width code=0 value=0.128
+CANDIDATE_READBACK layer/layer:M6/pitch code=0 value=0.256
+CANDIDATE_READBACK layer/layer:M6/pitch_x code=0 value=0.256
+CANDIDATE_READBACK layer/layer:M6/pitch_y code=0 value=0.256
+CANDIDATE_READBACK layer/layer:M6/type code=0 value=routing
+CANDIDATE_READBACK layer/layer:M6/used code=0 value=true
+CANDIDATE_READBACK layer/layer:M6/utilization code=0 value=1.0
+CANDIDATE_READBACK layer/layer:M7/name code=0 value=M7
+CANDIDATE_READBACK layer/layer:M7/cap_table_name code=0 value=M7
+CANDIDATE_READBACK layer/layer:M7/direction code=0 value=vertical
+CANDIDATE_READBACK layer/layer:M7/width code=0 value=0.128
+CANDIDATE_READBACK layer/layer:M7/pitch code=0 value=0.256
+CANDIDATE_READBACK layer/layer:M7/pitch_x code=0 value=0.256
+CANDIDATE_READBACK layer/layer:M7/pitch_y code=0 value=0.256
+CANDIDATE_READBACK layer/layer:M7/type code=0 value=routing
+CANDIDATE_READBACK layer/layer:M7/used code=0 value=true
+CANDIDATE_READBACK layer/layer:M7/utilization code=0 value=1.0
+CANDIDATE_READBACK layer/layer:M8/name code=0 value=M8
+CANDIDATE_READBACK layer/layer:M8/cap_table_name code=0 value=M8
+CANDIDATE_READBACK layer/layer:M8/direction code=0 value=horizontal
+CANDIDATE_READBACK layer/layer:M8/width code=0 value=0.16
+CANDIDATE_READBACK layer/layer:M8/pitch code=0 value=0.32
+CANDIDATE_READBACK layer/layer:M8/pitch_x code=0 value=0.32
+CANDIDATE_READBACK layer/layer:M8/pitch_y code=0 value=0.32
+CANDIDATE_READBACK layer/layer:M8/type code=0 value=routing
+CANDIDATE_READBACK layer/layer:M8/used code=0 value=true
+CANDIDATE_READBACK layer/layer:M8/utilization code=0 value=1.0
+CANDIDATE_READBACK layer/layer:M9/name code=0 value=M9
+CANDIDATE_READBACK layer/layer:M9/cap_table_name code=0 value=M9
+CANDIDATE_READBACK layer/layer:M9/direction code=0 value=vertical
+CANDIDATE_READBACK layer/layer:M9/width code=0 value=0.16
+CANDIDATE_READBACK layer/layer:M9/pitch code=0 value=0.32
+CANDIDATE_READBACK layer/layer:M9/pitch_x code=0 value=0.32
+CANDIDATE_READBACK layer/layer:M9/pitch_y code=0 value=0.32
+CANDIDATE_READBACK layer/layer:M9/type code=0 value=routing
+CANDIDATE_READBACK layer/layer:M9/used code=0 value=true
+CANDIDATE_READBACK layer/layer:M9/utilization code=0 value=1.0
+CANDIDATE_READBACK layer/layer:Pad/name code=0 value=Pad
+CANDIDATE_READBACK layer/layer:Pad/cap_table_name code=0 value=no_value
+CANDIDATE_READBACK layer/layer:Pad/direction code=0 value=horizontal
+CANDIDATE_READBACK layer/layer:Pad/width code=0 value=0.16
+CANDIDATE_READBACK layer/layer:Pad/pitch code=0 value=0.32
+CANDIDATE_READBACK layer/layer:Pad/pitch_x code=0 value=0.32
+CANDIDATE_READBACK layer/layer:Pad/pitch_y code=0 value=0.32
+CANDIDATE_READBACK layer/layer:Pad/type code=0 value=routing
+CANDIDATE_READBACK layer/layer:Pad/used code=0 value=false
+CANDIDATE_READBACK layer/layer:Pad/utilization code=0 value=1.0
+CANDIDATE_READBACK sites code=0 value=site:asap7sc7p5t
+Object: site:asap7sc7p5t
+  base_name:             asap7sc7p5t
+  class:                 CORE
+  escaped_name:          asap7sc7p5t
+  height:                1.08000
+  name:                  asap7sc7p5t
+  obj_type:              site
+  row_pattern:           {}
+  size:                  {0.216 1.08}
+  symmetry:              Y
+  width:                 0.21600
+CANDIDATE_READBACK site_attributes code=0 value=
+CANDIDATE_READBACK site/site:asap7sc7p5t/name code=0 value=asap7sc7p5t
+CANDIDATE_READBACK site/site:asap7sc7p5t/class code=0 value=CORE
+CANDIDATE_READBACK site/site:asap7sc7p5t/width code=0 value=0.21600
+CANDIDATE_READBACK site/site:asap7sc7p5t/height code=0 value=1.08000
+CANDIDATE_READBACK site/site:asap7sc7p5t/size code=0 value={0.216 1.08}
+CANDIDATE_READBACK site/site:asap7sc7p5t/symmetry code=0 value=Y
+CANDIDATE_READBACK report_ple code=0 value=
+CANDIDATE_RAW_COMPLETE_NOT_QUALIFICATION
+@file(probe_load_raw.tcl) 133: if {$mc_raw ne ""} {catch {close $mc_raw}}
+@file(probe_load_raw.tcl) 134: if {$mc_code} {puts stderr "CANDIDATE_RAW_ERROR $mc_why"; exit 2}
+@file(probe_load_raw.tcl) 135: exit 0
+
+Lic Summary:
+[14:10:43.092786] Cdslmd servers: bioeelincad
+[14:10:43.092795] Feature usage summary:
+[14:10:43.092795] Genus_Synthesis
+
+Normal exit.

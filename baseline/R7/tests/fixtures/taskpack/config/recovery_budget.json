@@ -1,0 +1,191 @@
+{
+  "schema": "sha256_execution_budget_v3",
+  "protocol_id": "SHA256_ASAP7_ADVANCE_20261025_R3",
+  "search_enabled": false,
+  "total_wall_cap_s": 21300,
+  "clock": "monotonic_owner_elapsed_including_active_edit_test_wait_transport_parse_cleanup",
+  "phases": [
+    {
+      "phase_id": "P0_evidence",
+      "role": "evidence",
+      "wall_cap_s": 900,
+      "max_open_instances": 1,
+      "depends_on": [],
+      "dependency_semantics": "controller_phase_terminal_not_scientific_pass",
+      "budget_group": "maintenance_model_delivery",
+      "native_operations": [],
+      "reserve_keys": [],
+      "remote_mutation_operations": [],
+      "native_success_gates": "task_contract_and_current_science_and_fresh_resource_and_operation_identity",
+      "native_pending_in_any_managed_root_blocks_new_native": true
+    },
+    {
+      "phase_id": "P1_software",
+      "role": "software",
+      "wall_cap_s": 7200,
+      "max_open_instances": 1,
+      "depends_on": [
+        "P0_evidence"
+      ],
+      "dependency_semantics": "controller_phase_terminal_not_scientific_pass",
+      "budget_group": "maintenance_model_delivery",
+      "native_operations": [],
+      "reserve_keys": [],
+      "remote_mutation_operations": [],
+      "native_success_gates": "task_contract_and_current_science_and_fresh_resource_and_operation_identity",
+      "native_pending_in_any_managed_root_blocks_new_native": true
+    },
+    {
+      "phase_id": "P2_resources",
+      "role": "resource_deployment",
+      "wall_cap_s": 1800,
+      "max_open_instances": 1,
+      "depends_on": [
+        "P1_software"
+      ],
+      "dependency_semantics": "controller_phase_terminal_not_scientific_pass",
+      "budget_group": "maintenance_model_delivery",
+      "native_operations": [],
+      "reserve_keys": [],
+      "remote_mutation_operations": [
+        "workspace_bootstrap",
+        "bounded_deployment"
+      ],
+      "native_success_gates": "task_contract_and_current_science_and_fresh_resource_and_operation_identity",
+      "native_pending_in_any_managed_root_blocks_new_native": true
+    },
+    {
+      "phase_id": "P3_model",
+      "role": "model_qualification",
+      "wall_cap_s": 3600,
+      "max_open_instances": 1,
+      "depends_on": [
+        "P2_resources"
+      ],
+      "dependency_semantics": "controller_phase_terminal_not_scientific_pass",
+      "budget_group": "maintenance_model_delivery",
+      "native_operations": [
+        {
+          "operation_class": "model_load_probe",
+          "max_attempts": 2,
+          "wall_cap_s": 300
+        },
+        {
+          "operation_class": "model_tiny_probe",
+          "max_attempts": 1,
+          "wall_cap_s": 600
+        }
+      ],
+      "reserve_keys": [
+        "model_qualification_cleanup"
+      ],
+      "remote_mutation_operations": [],
+      "native_success_gates": "task_contract_and_current_science_and_fresh_resource_and_operation_identity",
+      "native_pending_in_any_managed_root_blocks_new_native": true
+    },
+    {
+      "phase_id": "P4_fixed",
+      "role": "fixed_validation",
+      "wall_cap_s": 5400,
+      "max_open_instances": 1,
+      "depends_on": [
+        "P3_model"
+      ],
+      "dependency_semantics": "controller_phase_terminal_not_scientific_pass",
+      "budget_group": "fixed_validation",
+      "native_operations": [
+        {
+          "operation_class": "fixed_sha_trial",
+          "max_attempts": 5,
+          "wall_cap_s": 3000,
+          "branch_limit_ref": "config/model_and_fixed_policy.json"
+        }
+      ],
+      "reserve_keys": [
+        "fixed_final_checks",
+        "fixed_cleanup"
+      ],
+      "remote_mutation_operations": [],
+      "native_success_gates": "task_contract_and_current_science_and_fresh_resource_and_operation_identity",
+      "native_pending_in_any_managed_root_blocks_new_native": true
+    },
+    {
+      "phase_id": "P5_publish",
+      "role": "publication",
+      "wall_cap_s": 2400,
+      "max_open_instances": 1,
+      "depends_on": [
+        "P0_evidence",
+        "P1_software",
+        "P2_resources",
+        "P3_model",
+        "P4_fixed"
+      ],
+      "dependency_semantics": "controller_phase_terminal_not_scientific_pass",
+      "budget_group": "maintenance_model_delivery",
+      "native_operations": [],
+      "reserve_keys": [
+        "publication_conservative_tail"
+      ],
+      "remote_mutation_operations": [],
+      "native_success_gates": "task_contract_and_current_science_and_fresh_resource_and_operation_identity",
+      "native_pending_in_any_managed_root_blocks_new_native": true
+    }
+  ],
+  "unknown_role_or_operation_class": "reject",
+  "native_attempts_include_failure_and_uncertain_admission": true,
+  "remote_mutation_class_is_not_EDA_permission": true,
+  "active_phase_concurrency": 1,
+  "cross_phase_borrowing": false,
+  "closed_phase_reopen": false,
+  "automatic_retry_or_new_id_reset": false,
+  "unstarted_phase_accounting": "terminal_skip_with_reason_charge_actual_control_work_only",
+  "external_wait_policy": "no_indefinite_wait_close_blocked_and_finish_unaffected_work",
+  "reserve_by_role_s": {
+    "model_qualification_cleanup": 60,
+    "fixed_final_checks": 600,
+    "fixed_cleanup": 60,
+    "search_final_and_cleanup": 300,
+    "confirmation_final_checks": 600,
+    "confirmation_cleanup": 60,
+    "publication_conservative_tail": 120
+  },
+  "publication_reserve_is_inside_phase": true,
+  "tail_must_return_before_child_handoff": true,
+  "groups": [
+    {
+      "group_id": "maintenance_model_delivery",
+      "phase_ids": [
+        "P0_evidence",
+        "P1_software",
+        "P2_resources",
+        "P3_model",
+        "P5_publish"
+      ],
+      "wall_cap_s": 15900
+    },
+    {
+      "group_id": "fixed_validation",
+      "phase_ids": [
+        "P4_fixed"
+      ],
+      "wall_cap_s": 5400
+    }
+  ],
+  "pre_phase_work": "start_controller_envelope_before_task_work_or_explicitly_charge_observed_prestart",
+  "native_trial": {
+    "synthesis_cap_s": 1800,
+    "proof_cap_s": 900,
+    "complete_child_cap_s": 3000,
+    "child_cleanup_reserve_s": 60,
+    "minimum_child_execution_allowance_s": 1200,
+    "fixed_or_confirm_owner_reserve_s": 660,
+    "random_search_owner_reserve_s": 300,
+    "fixed_or_confirm_min_owner_remaining_s": 1920,
+    "random_min_owner_remaining_s": 1560,
+    "effective_child_cap_formula": "min(3000, owner_remaining_s - owner_reserve_s)",
+    "allowance_check": "effective_child_cap_s - 60 >= 1200",
+    "synthesis_and_proof_caps_are_subcaps_not_extra_time": true,
+    "force_proof_when_completed_synthesis_can_be_fully_evaluated": true
+  }
+}

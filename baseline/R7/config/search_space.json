@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "state": "proposed_requires_native_capability_admission",
+  "dimensions": [
+    {
+      "attribute": "syn_generic_effort",
+      "proposed_values": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    {
+      "attribute": "syn_map_effort",
+      "proposed_values": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    {
+      "attribute": "syn_opt_effort",
+      "proposed_values": [
+        "low",
+        "medium",
+        "high",
+        "extreme"
+      ]
+    }
+  ],
+  "admission_evidence": [
+    "installed_documentation",
+    "setter_success",
+    "native_readback",
+    "associated_stage_executes"
+  ],
+  "extreme_is_conditional": true,
+  "collapse_only_demonstrated_native_aliases_before_freeze": true,
+  "reference_medium": {
+    "syn_generic_effort": "medium",
+    "syn_map_effort": "medium",
+    "syn_opt_effort": "medium"
+  },
+  "strong_high": {
+    "syn_generic_effort": "high",
+    "syn_map_effort": "high",
+    "syn_opt_effort": "high"
+  },
+  "control_order": [
+    "reference_medium",
+    "strong_high"
+  ],
+  "controls_rerun_and_charged_per_seed": true,
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "sampling": "uniform_random_permutation_without_replacement",
+  "rng": "Python_random.Random_seed",
+  "canonical_order": "sort_canonical_JSON_configuration_strings",
+  "persist_full_order_and_python_version_before_trials": true,
+  "exclude_fixed_controls_from_random_list": true,
+  "max_new_configurations_rule": "min(12, floor((N_legal - 2) / 2))",
+  "minimum_legal_space_size": 8,
+  "cross_seed_free_result_cache": false,
+  "history_may_reorder_proposals": false,
+  "post_freeze_PPA_based_domain_filtering": false,
+  "ranking": [
+    "eligible_only",
+    "mapped_standard_cell_area_ascending",
+    "complete_trial_wall_s_ascending_on_exact_area_tie",
+    "canonical_configuration_id"
+  ],
+  "resolved_legal_configurations": null,
+  "resolved_random_orders": null,
+  "not_search_dimensions": [
+    "clock_period",
+    "uncertainty",
+    "IO_delays",
+    "slew",
+    "load",
+    "library",
+    "corner",
+    "VT",
+    "RTL",
+    "clock_gating",
+    "retiming",
+    "scan",
+    "auto_ungroup",
+    "incremental_pass_count",
+    "independent_power_modes"
+  ],
+  "fixed_controls_legal_and_distinct_after_alias_normalization_required": true,
+  "fresh_medium_control_must_be_eligible_before_random_trials": true,
+  "high_control_PPA_infeasibility_stops_seed": false
+}

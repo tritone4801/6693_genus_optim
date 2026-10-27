@@ -1,0 +1,131 @@
+name	code	value
+tool_version	0	21.16-s062_1
+max_cpus	0	8
+pre_elaboration_layers	0	layer:M1 layer:M2 layer:M3 layer:M4 layer:M5 layer:M6 layer:M7 layer:M8 layer:M9 layer:Pad
+pre_elaboration_layer_attributes	0	
+fixture_source	0	/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/fixture.v
+fixture_top	0	closure_ple_tiny
+current_design	0	design:closure_ple_tiny
+pre_synthesis_layers	0	layer:M1 layer:M2 layer:M3 layer:M4 layer:M5 layer:M6 layer:M7 layer:M8 layer:M9 layer:Pad
+pre_synthesis_layer_attributes	0	
+pre_synthesis_report_ple	0	
+library	0	/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz
+lef_library	0	/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef /courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef /courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef /courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef
+qrc_tech_file	0	/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06
+extract_rc_lef_tech_file_map	0	/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/asap7_identity_none.ccl
+interconnect_mode	0	ple
+shrink_factor	0	no_value
+scale_of_cap_per_unit_length	0	1.0
+scale_of_res_per_unit_length	0	1.0
+layers	0	layer:M1 layer:M2 layer:M3 layer:M4 layer:M5 layer:M6 layer:M7 layer:M8 layer:M9 layer:Pad
+layer_attributes	0	
+layer/layer:M1/name	0	M1
+layer/layer:M1/cap_table_name	0	M1
+layer/layer:M1/direction	0	vertical
+layer/layer:M1/width	0	0.072
+layer/layer:M1/pitch	0	0.144
+layer/layer:M1/pitch_x	0	0.144
+layer/layer:M1/pitch_y	0	0.144
+layer/layer:M1/type	0	routing
+layer/layer:M1/used	0	true
+layer/layer:M1/utilization	0	0.0
+layer/layer:M2/name	0	M2
+layer/layer:M2/cap_table_name	0	M2
+layer/layer:M2/direction	0	horizontal
+layer/layer:M2/width	0	0.072
+layer/layer:M2/pitch	0	0.144
+layer/layer:M2/pitch_x	0	0.18
+layer/layer:M2/pitch_y	0	0.144
+layer/layer:M2/type	0	routing
+layer/layer:M2/used	0	true
+layer/layer:M2/utilization	0	1.0
+layer/layer:M3/name	0	M3
+layer/layer:M3/cap_table_name	0	M3
+layer/layer:M3/direction	0	vertical
+layer/layer:M3/width	0	0.072
+layer/layer:M3/pitch	0	0.144
+layer/layer:M3/pitch_x	0	0.144
+layer/layer:M3/pitch_y	0	0.144
+layer/layer:M3/type	0	routing
+layer/layer:M3/used	0	true
+layer/layer:M3/utilization	0	1.0
+layer/layer:M4/name	0	M4
+layer/layer:M4/cap_table_name	0	M4
+layer/layer:M4/direction	0	horizontal
+layer/layer:M4/width	0	0.096
+layer/layer:M4/pitch	0	0.192
+layer/layer:M4/pitch_x	0	0.192
+layer/layer:M4/pitch_y	0	0.192
+layer/layer:M4/type	0	routing
+layer/layer:M4/used	0	true
+layer/layer:M4/utilization	0	1.0
+layer/layer:M5/name	0	M5
+layer/layer:M5/cap_table_name	0	M5
+layer/layer:M5/direction	0	vertical
+layer/layer:M5/width	0	0.096
+layer/layer:M5/pitch	0	0.192
+layer/layer:M5/pitch_x	0	0.192
+layer/layer:M5/pitch_y	0	0.192
+layer/layer:M5/type	0	routing
+layer/layer:M5/used	0	true
+layer/layer:M5/utilization	0	1.0
+layer/layer:M6/name	0	M6
+layer/layer:M6/cap_table_name	0	M6
+layer/layer:M6/direction	0	horizontal
+layer/layer:M6/width	0	0.128
+layer/layer:M6/pitch	0	0.256
+layer/layer:M6/pitch_x	0	0.256
+layer/layer:M6/pitch_y	0	0.256
+layer/layer:M6/type	0	routing
+layer/layer:M6/used	0	true
+layer/layer:M6/utilization	0	1.0
+layer/layer:M7/name	0	M7
+layer/layer:M7/cap_table_name	0	M7
+layer/layer:M7/direction	0	vertical
+layer/layer:M7/width	0	0.128
+layer/layer:M7/pitch	0	0.256
+layer/layer:M7/pitch_x	0	0.256
+layer/layer:M7/pitch_y	0	0.256
+layer/layer:M7/type	0	routing
+layer/layer:M7/used	0	true
+layer/layer:M7/utilization	0	1.0
+layer/layer:M8/name	0	M8
+layer/layer:M8/cap_table_name	0	M8
+layer/layer:M8/direction	0	horizontal
+layer/layer:M8/width	0	0.16
+layer/layer:M8/pitch	0	0.32
+layer/layer:M8/pitch_x	0	0.32
+layer/layer:M8/pitch_y	0	0.32
+layer/layer:M8/type	0	routing
+layer/layer:M8/used	0	true
+layer/layer:M8/utilization	0	1.0
+layer/layer:M9/name	0	M9
+layer/layer:M9/cap_table_name	0	M9
+layer/layer:M9/direction	0	vertical
+layer/layer:M9/width	0	0.16
+layer/layer:M9/pitch	0	0.32
+layer/layer:M9/pitch_x	0	0.32
+layer/layer:M9/pitch_y	0	0.32
+layer/layer:M9/type	0	routing
+layer/layer:M9/used	0	true
+layer/layer:M9/utilization	0	1.0
+layer/layer:Pad/name	0	Pad
+layer/layer:Pad/cap_table_name	0	no_value
+layer/layer:Pad/direction	0	horizontal
+layer/layer:Pad/width	0	0.16
+layer/layer:Pad/pitch	0	0.32
+layer/layer:Pad/pitch_x	0	0.32
+layer/layer:Pad/pitch_y	0	0.32
+layer/layer:Pad/type	0	routing
+layer/layer:Pad/used	0	false
+layer/layer:Pad/utilization	0	1.0
+sites	0	site:asap7sc7p5t
+site_attributes	0	
+site/site:asap7sc7p5t/name	0	asap7sc7p5t
+site/site:asap7sc7p5t/class	0	CORE
+site/site:asap7sc7p5t/width	0	0.21600
+site/site:asap7sc7p5t/height	0	1.08000
+site/site:asap7sc7p5t/size	0	{0.216 1.08}
+site/site:asap7sc7p5t/symmetry	0	Y
+report_ple	0	
+END_RAW_TABLE

@@ -1,0 +1,285 @@
+{
+  "schema": "sha256_execution_budget_v3",
+  "protocol_id": "GENUS_ASAP7_SHA256_RANDOM_V2",
+  "search_enabled": true,
+  "total_wall_cap_s": 31800,
+  "clock": "monotonic_owner_elapsed_including_active_edit_test_wait_transport_parse_cleanup",
+  "phases": [
+    {
+      "phase_id": "R0_freeze",
+      "role": "readiness",
+      "wall_cap_s": 600,
+      "max_open_instances": 1,
+      "depends_on": [],
+      "dependency_semantics": "controller_phase_terminal_not_scientific_pass",
+      "budget_group": "readiness",
+      "native_operations": [],
+      "reserve_keys": [],
+      "remote_mutation_operations": [],
+      "native_success_gates": "task_contract_and_current_science_and_fresh_resource_and_operation_identity",
+      "native_pending_in_any_managed_root_blocks_new_native": true
+    },
+    {
+      "phase_id": "R11_search",
+      "role": "search",
+      "wall_cap_s": 7200,
+      "max_open_instances": 1,
+      "depends_on": [
+        "R0_freeze"
+      ],
+      "dependency_semantics": "controller_phase_terminal_not_scientific_pass",
+      "budget_group": "seed_11",
+      "native_operations": [
+        {
+          "operation_class": "fresh_control_sha_trial",
+          "max_attempts": 2,
+          "wall_cap_s": 3000
+        },
+        {
+          "operation_class": "random_sha_trial",
+          "max_attempts": 12,
+          "wall_cap_s": 3000
+        }
+      ],
+      "reserve_keys": [
+        "search_final_and_cleanup"
+      ],
+      "remote_mutation_operations": [],
+      "native_success_gates": "task_contract_and_current_science_and_fresh_resource_and_operation_identity",
+      "native_pending_in_any_managed_root_blocks_new_native": true
+    },
+    {
+      "phase_id": "R11_confirm",
+      "role": "confirmation",
+      "wall_cap_s": 2400,
+      "max_open_instances": 1,
+      "depends_on": [
+        "R11_search"
+      ],
+      "dependency_semantics": "controller_phase_terminal_not_scientific_pass",
+      "budget_group": "seed_11",
+      "native_operations": [
+        {
+          "operation_class": "confirmation_sha_trial",
+          "max_attempts": 1,
+          "wall_cap_s": 3000
+        }
+      ],
+      "reserve_keys": [
+        "confirmation_final_checks",
+        "confirmation_cleanup"
+      ],
+      "remote_mutation_operations": [],
+      "native_success_gates": "task_contract_and_current_science_and_fresh_resource_and_operation_identity",
+      "native_pending_in_any_managed_root_blocks_new_native": true
+    },
+    {
+      "phase_id": "R29_search",
+      "role": "search",
+      "wall_cap_s": 7200,
+      "max_open_instances": 1,
+      "depends_on": [
+        "R11_confirm"
+      ],
+      "dependency_semantics": "controller_phase_terminal_not_scientific_pass",
+      "budget_group": "seed_29",
+      "native_operations": [
+        {
+          "operation_class": "fresh_control_sha_trial",
+          "max_attempts": 2,
+          "wall_cap_s": 3000
+        },
+        {
+          "operation_class": "random_sha_trial",
+          "max_attempts": 12,
+          "wall_cap_s": 3000
+        }
+      ],
+      "reserve_keys": [
+        "search_final_and_cleanup"
+      ],
+      "remote_mutation_operations": [],
+      "native_success_gates": "task_contract_and_current_science_and_fresh_resource_and_operation_identity",
+      "native_pending_in_any_managed_root_blocks_new_native": true
+    },
+    {
+      "phase_id": "R29_confirm",
+      "role": "confirmation",
+      "wall_cap_s": 2400,
+      "max_open_instances": 1,
+      "depends_on": [
+        "R29_search"
+      ],
+      "dependency_semantics": "controller_phase_terminal_not_scientific_pass",
+      "budget_group": "seed_29",
+      "native_operations": [
+        {
+          "operation_class": "confirmation_sha_trial",
+          "max_attempts": 1,
+          "wall_cap_s": 3000
+        }
+      ],
+      "reserve_keys": [
+        "confirmation_final_checks",
+        "confirmation_cleanup"
+      ],
+      "remote_mutation_operations": [],
+      "native_success_gates": "task_contract_and_current_science_and_fresh_resource_and_operation_identity",
+      "native_pending_in_any_managed_root_blocks_new_native": true
+    },
+    {
+      "phase_id": "R47_search",
+      "role": "search",
+      "wall_cap_s": 7200,
+      "max_open_instances": 1,
+      "depends_on": [
+        "R29_confirm"
+      ],
+      "dependency_semantics": "controller_phase_terminal_not_scientific_pass",
+      "budget_group": "seed_47",
+      "native_operations": [
+        {
+          "operation_class": "fresh_control_sha_trial",
+          "max_attempts": 2,
+          "wall_cap_s": 3000
+        },
+        {
+          "operation_class": "random_sha_trial",
+          "max_attempts": 12,
+          "wall_cap_s": 3000
+        }
+      ],
+      "reserve_keys": [
+        "search_final_and_cleanup"
+      ],
+      "remote_mutation_operations": [],
+      "native_success_gates": "task_contract_and_current_science_and_fresh_resource_and_operation_identity",
+      "native_pending_in_any_managed_root_blocks_new_native": true
+    },
+    {
+      "phase_id": "R47_confirm",
+      "role": "confirmation",
+      "wall_cap_s": 2400,
+      "max_open_instances": 1,
+      "depends_on": [
+        "R47_search"
+      ],
+      "dependency_semantics": "controller_phase_terminal_not_scientific_pass",
+      "budget_group": "seed_47",
+      "native_operations": [
+        {
+          "operation_class": "confirmation_sha_trial",
+          "max_attempts": 1,
+          "wall_cap_s": 3000
+        }
+      ],
+      "reserve_keys": [
+        "confirmation_final_checks",
+        "confirmation_cleanup"
+      ],
+      "remote_mutation_operations": [],
+      "native_success_gates": "task_contract_and_current_science_and_fresh_resource_and_operation_identity",
+      "native_pending_in_any_managed_root_blocks_new_native": true
+    },
+    {
+      "phase_id": "R9_publish",
+      "role": "publication",
+      "wall_cap_s": 2400,
+      "max_open_instances": 1,
+      "depends_on": [
+        "R0_freeze",
+        "R11_search",
+        "R11_confirm",
+        "R29_search",
+        "R29_confirm",
+        "R47_search",
+        "R47_confirm"
+      ],
+      "dependency_semantics": "controller_phase_terminal_not_scientific_pass",
+      "budget_group": "publication",
+      "native_operations": [],
+      "reserve_keys": [
+        "publication_conservative_tail"
+      ],
+      "remote_mutation_operations": [],
+      "native_success_gates": "task_contract_and_current_science_and_fresh_resource_and_operation_identity",
+      "native_pending_in_any_managed_root_blocks_new_native": true
+    }
+  ],
+  "unknown_role_or_operation_class": "reject",
+  "native_attempts_include_failure_and_uncertain_admission": true,
+  "remote_mutation_class_is_not_EDA_permission": true,
+  "active_phase_concurrency": 1,
+  "cross_phase_borrowing": false,
+  "closed_phase_reopen": false,
+  "automatic_retry_or_new_id_reset": false,
+  "unstarted_phase_accounting": "terminal_skip_with_reason_charge_actual_control_work_only",
+  "external_wait_policy": "no_indefinite_wait_close_blocked_and_finish_unaffected_work",
+  "reserve_by_role_s": {
+    "model_qualification_cleanup": 60,
+    "fixed_final_checks": 600,
+    "fixed_cleanup": 60,
+    "search_final_and_cleanup": 300,
+    "confirmation_final_checks": 600,
+    "confirmation_cleanup": 60,
+    "publication_conservative_tail": 120
+  },
+  "publication_reserve_is_inside_phase": true,
+  "tail_must_return_before_child_handoff": true,
+  "groups": [
+    {
+      "group_id": "readiness",
+      "phase_ids": [
+        "R0_freeze"
+      ],
+      "wall_cap_s": 600
+    },
+    {
+      "group_id": "seed_11",
+      "phase_ids": [
+        "R11_search",
+        "R11_confirm"
+      ],
+      "wall_cap_s": 9600
+    },
+    {
+      "group_id": "seed_29",
+      "phase_ids": [
+        "R29_search",
+        "R29_confirm"
+      ],
+      "wall_cap_s": 9600
+    },
+    {
+      "group_id": "seed_47",
+      "phase_ids": [
+        "R47_search",
+        "R47_confirm"
+      ],
+      "wall_cap_s": 9600
+    },
+    {
+      "group_id": "publication",
+      "phase_ids": [
+        "R9_publish"
+      ],
+      "wall_cap_s": 2400
+    }
+  ],
+  "pre_phase_work": "start_controller_envelope_before_task_work_or_explicitly_charge_observed_prestart",
+  "native_trial": {
+    "synthesis_cap_s": 1800,
+    "proof_cap_s": 900,
+    "complete_child_cap_s": 3000,
+    "child_cleanup_reserve_s": 60,
+    "minimum_child_execution_allowance_s": 1200,
+    "fixed_or_confirm_owner_reserve_s": 660,
+    "random_search_owner_reserve_s": 300,
+    "fixed_or_confirm_min_owner_remaining_s": 1920,
+    "random_min_owner_remaining_s": 1560,
+    "effective_child_cap_formula": "min(3000, owner_remaining_s - owner_reserve_s)",
+    "allowance_check": "effective_child_cap_s - 60 >= 1200",
+    "synthesis_and_proof_caps_are_subcaps_not_extra_time": true,
+    "force_proof_when_completed_synthesis_can_be_fully_evaluated": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "r8_delivery_package_v1",
+  "created_utc": "2026-10-27T00:24:36.869147+00:00",
+  "R8_entries_and_dependency_entries": 3152,
+  "excluded_file_count": 219,
+  "R7_dependency_archive": "SHA256_ASAP7_MODEL_R7_CHECKPOINT_20261026.zip",
+  "functional_parent_sources": [
+    "D:\\Cadence_projects\\GENUS_ASAP7_SHA256_RANDOM_V1_20261023_R1"
+  ],
+  "missing_dependencies": [],
+  "report_diagnostics": [],
+  "protected_PDK_and_tool_installations_included": false,
+  "fully_standalone_replay": false,
+  "external_requirements": [
+    "Columbia access and current remote authority",
+    "Cadence tools and licenses",
+    "Authorized remote ASAP7 PDK inputs",
+    "Original absolute-path receipt bindings need explicit porting",
+    "Exact functional receipt replay also verifies external Verilator 5.050 binaries/includes under 6693_PROJECT_R2_20261022/runs/dependencies/verilator-5.050; these tool-installation bytes are not bundled"
+  ]
+}

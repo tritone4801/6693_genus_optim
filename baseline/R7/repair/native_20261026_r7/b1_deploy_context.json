@@ -1,0 +1,279 @@
+{
+  "admission_implementation_sha256": "603f5cc04e6c5c628cf3dcfc2fa33474299ccacce5ae24bdc23465325fffb624",
+  "boot_id": "5683b3bc-df47-462c-8ffb-f4831cce731e",
+  "canonical_root": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7",
+  "experiment_id": "SHA256_ASAP7_QUALIFY_FIXED_CADPC_R5_R7",
+  "host": "cadpc12.ee.columbia.edu",
+  "implementation_sha256": "77c8408ccbbc6b58335c0a7c68c4938067ffdd6641fb6f07109e3f14b8b3cf61",
+  "managed_roots": [
+    "/user/stud/fall25/sh4801/codex-runs/GENUS_ASAP7_SHA256_RANDOM_V1_20261023_R1",
+    "/user/stud/fall25/sh4801/codex-runs/SHA256_ASAP7_CLOSURE_20261024_R1",
+    "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R6",
+    "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7"
+  ],
+  "model_id": "ASAP7_21_16_identity_none_source_semantics_R7",
+  "mount_identity": {
+    "dev": 66308,
+    "fsroot": "/",
+    "fstype": "xfs",
+    "major_minor": "259:4",
+    "mount_id": 128,
+    "optional_fields": [
+      "shared:69"
+    ],
+    "options": "rw,relatime",
+    "parent_id": 101,
+    "source": "/dev/nvme0n1p4",
+    "super_options": "rw,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+    "target": "/workdir"
+  },
+  "mount_namespace": {
+    "fixed_host_profile": "cadpc12_fixed_user",
+    "namespace_attestation": "not_required"
+  },
+  "operation_class": "bounded_deployment",
+  "owner_budget_policy_sha256": "d9c6f7fb7fabf30286aa153c08b8ff93dd232c751fca3dcbc55a874c95318737",
+  "owner_budget_policy_source_utf8": "{\n  \"active_phase_concurrency\": 1,\n  \"automatic_retry_or_new_id_reset\": false,\n  \"bootstrap_cap_s\": 120,\n  \"clock\": \"monotonic_owner_elapsed_including_active_edit_test_wait_transport_parse_cleanup\",\n  \"closed_phase_reopen\": false,\n  \"cross_phase_borrowing\": false,\n  \"deployment_code_cap_s\": 120,\n  \"external_wait_policy\": \"close_blocked_checkpoint_no_polling_loop\",\n  \"groups\": [\n    {\n      \"group_id\": \"B1\",\n      \"phase_ids\": [\n        \"B1_resources\"\n      ],\n      \"wall_cap_s\": 1200\n    },\n    {\n      \"group_id\": \"B2\",\n      \"phase_ids\": [\n        \"B2_model\"\n      ],\n      \"wall_cap_s\": 1800\n    },\n    {\n      \"group_id\": \"B3\",\n      \"phase_ids\": [\n        \"B3_fixed\"\n      ],\n      \"wall_cap_s\": 16200\n    },\n    {\n      \"group_id\": \"B4\",\n      \"phase_ids\": [\n        \"B4_publish\"\n      ],\n      \"wall_cap_s\": 2400\n    }\n  ],\n  \"maximum_publication_preseal_s\": 2100,\n  \"native_attempts_include_failure_and_uncertain_admission\": true,\n  \"native_trial\": {\n    \"allowance_check\": \"effective_child_cap_s - 60 >= 1200\",\n    \"child_cleanup_reserve_s\": 60,\n    \"complete_child_cap_s\": 3000,\n    \"effective_child_cap_formula\": \"min(3000, owner_remaining_s - owner_reserve_s)\",\n    \"fixed_or_confirm_min_owner_remaining_s\": 1920,\n    \"fixed_or_confirm_owner_reserve_s\": 660,\n    \"force_proof_when_completed_synthesis_can_be_fully_evaluated\": true,\n    \"minimum_child_execution_allowance_s\": 1200,\n    \"proof_cap_s\": 900,\n    \"random_min_owner_remaining_s\": 1560,\n    \"random_search_owner_reserve_s\": 300,\n    \"synthesis_and_proof_caps_are_subcaps_not_extra_time\": true,\n    \"synthesis_cap_s\": 1800\n  },\n  \"owner_admission_before_internal_readiness\": false,\n  \"owner_id\": \"B\",\n  \"phases\": [\n    {\n      \"budget_group\": \"B1\",\n      \"dependency_semantics\": \"controller_phase_terminal_not_scientific_pass\",\n      \"depends_on\": [],\n      \"max_open_instances\": 1,\n      \"native_operations\": [],\n      \"native_pending_in_any_managed_root_blocks_new_native\": true,\n      \"native_success_gates\": \"task_contract_and_current_science_and_fresh_resource_and_operation_identity\",\n      \"phase_id\": \"B1_resources\",\n      \"remote_mutation_operations\": [\n        \"workspace_bootstrap\",\n        \"bounded_deployment\"\n      ],\n      \"reserve_keys\": [],\n      \"role\": \"resource_deployment\",\n      \"wall_cap_s\": 1200\n    },\n    {\n      \"budget_group\": \"B2\",\n      \"dependency_semantics\": \"controller_phase_terminal_not_scientific_pass\",\n      \"depends_on\": [\n        \"B1_resources\"\n      ],\n      \"max_open_instances\": 1,\n      \"native_operations\": [\n        {\n          \"max_attempts\": 2,\n          \"operation_class\": \"model_load_probe\",\n          \"wall_cap_s\": 300\n        },\n        {\n          \"max_attempts\": 1,\n          \"operation_class\": \"model_tiny_probe\",\n          \"wall_cap_s\": 600\n        }\n      ],\n      \"native_pending_in_any_managed_root_blocks_new_native\": true,\n      \"native_success_gates\": \"task_contract_and_current_science_and_fresh_resource_and_operation_identity\",\n      \"phase_id\": \"B2_model\",\n      \"remote_mutation_operations\": [],\n      \"reserve_keys\": [\n        \"model_qualification_cleanup\"\n      ],\n      \"role\": \"model_qualification\",\n      \"wall_cap_s\": 1800\n    },\n    {\n      \"budget_group\": \"B3\",\n      \"dependency_semantics\": \"controller_phase_terminal_not_scientific_pass\",\n      \"depends_on\": [\n        \"B2_model\"\n      ],\n      \"max_open_instances\": 1,\n      \"native_operations\": [\n        {\n          \"max_attempts\": 5,\n          \"operation_class\": \"fixed_sha_trial\",\n          \"wall_cap_s\": 3000\n        }\n      ],\n      \"native_pending_in_any_managed_root_blocks_new_native\": true,\n      \"native_success_gates\": \"task_contract_and_current_science_and_fresh_resource_and_operation_identity\",\n      \"phase_id\": \"B3_fixed\",\n      \"remote_mutation_operations\": [],\n      \"reserve_keys\": [\n        \"fixed_final_checks\",\n        \"fixed_cleanup\"\n      ],\n      \"role\": \"fixed_validation\",\n      \"wall_cap_s\": 16200\n    },\n    {\n      \"budget_group\": \"B4\",\n      \"dependency_semantics\": \"controller_phase_terminal_not_scientific_pass\",\n      \"depends_on\": [\n        \"B1_resources\",\n        \"B2_model\",\n        \"B3_fixed\"\n      ],\n      \"max_open_instances\": 1,\n      \"native_operations\": [],\n      \"native_pending_in_any_managed_root_blocks_new_native\": true,\n      \"native_success_gates\": \"task_contract_and_current_science_and_fresh_resource_and_operation_identity\",\n      \"phase_id\": \"B4_publish\",\n      \"remote_mutation_operations\": [],\n      \"reserve_keys\": [\n        \"publication_conservative_tail\"\n      ],\n      \"role\": \"publication\",\n      \"wall_cap_s\": 2400\n    }\n  ],\n  \"planning_source\": {\n    \"bytes\": 7867,\n    \"schema\": \"sha256_asap7_cadpc_unblock_plan_v1\",\n    \"sha256\": \"52b6fe8706b6a4cce115a895699e5e02f01bfe031739918ab3a22a43d2ad6613\"\n  },\n  \"protocol_id\": \"SHA256_ASAP7_QUALIFY_FIXED_CADPC_R5\",\n  \"publication_reserve_is_inside_phase\": true,\n  \"remote_mutation_class_is_not_EDA_permission\": true,\n  \"reserve_by_role_s\": {\n    \"confirmation_cleanup\": 60,\n    \"confirmation_final_checks\": 600,\n    \"fixed_cleanup\": 60,\n    \"fixed_final_checks\": 600,\n    \"model_qualification_cleanup\": 60,\n    \"publication_conservative_tail\": 300,\n    \"search_final_and_cleanup\": 300\n  },\n  \"resource_profile\": \"cadpc12_fixed_user\",\n  \"schema\": \"sha256_execution_budget_v3\",\n  \"search_enabled\": false,\n  \"source_contract_bindings\": {\n    \"baseline_contract\": {\n      \"bytes\": 7225,\n      \"file\": \"baseline_contract.json\",\n      \"sha256\": \"cef0d17336e6d4e1e3e43d70abba8214ba6c34ce44f125e95e9f2497ec8720b6\",\n      \"source_schema\": \"sha256_baseline_constraints_v3\"\n    },\n    \"proposal_precommit\": {\n      \"bytes\": 18041,\n      \"file\": \"random_proposals.lock.json\",\n      \"sha256\": \"e87810413a52b2f5a7bcaacddeff707dca1fad65fe0730361c8312ae1fafb022\",\n      \"source_protocol_id\": \"GENUS_ASAP7_SHA256_RANDOM_V2\",\n      \"source_schema\": \"precommitted_random_orders_v1\"\n    }\n  },\n  \"tail_must_return_before_child_handoff\": true,\n  \"total_wall_cap_s\": 21600,\n  \"unknown_role_or_operation_class\": \"reject\"\n}\n",
+  "owner_checked_utc": 1793037613.8131528,
+  "owner_deadline_utc": 1793038762.4261875,
+  "owner_envelope_sha256": "d9c6f7fb7fabf30286aa153c08b8ff93dd232c751fca3dcbc55a874c95318737",
+  "owner_phase_id": "B1_resources",
+  "owner_phase_start": 1793037562.5135267,
+  "owner_protocol_id": "SHA256_ASAP7_QUALIFY_FIXED_CADPC_R5",
+  "owner_role": "resource_deployment",
+  "owner_status": "active",
+  "parent_A_cost": {
+    "bytes": 705,
+    "charged_s": 3136.633381303797,
+    "sha256": "54cc7fda99fb4fed3ae3df3e101971c7c73ddcfc1fa1b014ebc365102c946b48"
+  },
+  "policy": {
+    "admission": {
+      "ambiguous_mount_or_same_device_bind": "deny_if_not_uniquely_resolved",
+      "current_parent_symlink_or_mount_changed": "deny",
+      "denial_receipts_destination": "new_controller_directory",
+      "early_before_upload_mkdir_log": true,
+      "existing_NFS_lock_open_flags": [
+        "O_RDWR",
+        "O_NOFOLLOW"
+      ],
+      "final_before_run_input_write_and_native_start": true,
+      "lock_create_truncate_content_write_allowed": false,
+      "lock_time_fresh_resample_required": true,
+      "mount_selection": "fdinfo_mnt_id_plus_mountinfo_with_device_and_parent_crosschecks",
+      "observation_max_age_s": 60,
+      "probe_and_production_use_same_lock_helper": true,
+      "quota_authority_hash_proves_issuer_authority": false,
+      "read_only_existing_anchor_fd_mount_identity_required": true,
+      "sampler_command_timeout_s": 10,
+      "sampler_total_timeout_s": 25,
+      "shared_lock_scope": "same_UID_and_SHA_project_all_roots_and_maintenance_on_host_shared_NFS",
+      "stable_lock_recreate_or_unlink_allowed": false
+    },
+    "bootstrap": {
+      "follow_symlinks": false,
+      "manifest_byte_file_caps_before_write": true,
+      "ordinary_gate_requires_root_exists": true,
+      "overwrite_existing_root": false,
+      "parent_lock_and_fresh_gate_before_mkdir": true,
+      "path_components_created_recursively": false,
+      "same_operation_reconciliation_only_no_auto_retry": true,
+      "separate_operation_class": true,
+      "single_new_basename_under_approved_existing_parent": true,
+      "wall_cap_s": 120
+    },
+    "cleanup": {
+      "approved_alternate_persistent_workspace_allowed": true,
+      "broad_home_cleanup": false,
+      "delete_unique_evidence": false,
+      "resource_recovery_mutation_in_this_task": false,
+      "tmp_or_same_quota_rename_is_solution": false,
+      "whole_old_root_delete": false
+    },
+    "deployment": {
+      "early_gate_alone_is_sufficient": false,
+      "immutable_manifest_and_readback_sha_required": true,
+      "locked_fresh_gate_required": true,
+      "wall_cap_s": 120
+    },
+    "historical_uid": 35234,
+    "host": "cadpc12.ee.columbia.edu",
+    "inputs_and_outputs": {
+      "controller_capacity_counts_unique_nested_archive_DAG": true,
+      "new_outputs_TMP_control_logs_must_resolve_to_approved_write_domain": true,
+      "protected_old_RTL_PDK_readonly_use_allowed": true,
+      "remote_full_PDK_or_history_copy_allowed": false
+    },
+    "maintenance": {
+      "concurrent_native_allowed": false,
+      "large_remote_archive_staging_allowed": false,
+      "max_remote_logical_cpus": 2
+    },
+    "memory": {
+      "RLIMIT_AS_allowed": false,
+      "min_MemAvailable_bytes": 8589934592,
+      "new_cgroup_or_service_allowed": false
+    },
+    "native": {
+      "allowed_cpu_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "automatic_16_threads": false,
+      "automatic_cpu_id_substitution": false,
+      "automatic_host_migration": false,
+      "conformal_compare_threads": "1,8",
+      "genus_max_cpus_per_server": 8,
+      "max_concurrent_jobs": 1,
+      "max_logical_cpus": 8,
+      "preferred_cpu_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "require_distinct_physical_core_mapping": true
+    },
+    "policy_nature": "project_specific_conservative_limits_not_Columbia_allocation_or_industry_constants",
+    "process": {
+      "global_pkill": false,
+      "kill_only_owned_birth_and_boot_verified_descendants": true,
+      "unknown_terminal_state": "pending_stop_new_native",
+      "unknown_transport_outcome_is_safe_to_retry": false
+    },
+    "schema": "cadpc_resource_policy_v3",
+    "storage": {
+      "additional_required_growth": [
+        "new_input_collateral",
+        "tmp",
+        "failed_partial_outputs",
+        "control_logs",
+        "worker_deployment",
+        "operation_receipts"
+      ],
+      "campaign_start_bytes_rule": "H_start >= G_remaining_retained_bytes + max(5368709120,2*P_next_operation_bytes)",
+      "campaign_start_inodes_rule": "H_i_start >= G_remaining_retained_inodes + max(10000,2*P_next_operation_inodes)",
+      "cumulative_prediction_counts_as_reservation": false,
+      "double_debit_existing_outputs": false,
+      "empty_or_error_or_unexplained_zero_quota": "unknown_not_unlimited",
+      "maximum_retained_full_pairs": 50,
+      "maximum_retained_pair_total_bytes": 896409600,
+      "maximum_retained_pair_total_inodes": 3950,
+      "minimum_byte_headroom": 5368709120,
+      "minimum_inode_headroom": 10000,
+      "nonzero_quota_exit_with_valid_overlimit_record": "parse_and_deny_not_RPC_error",
+      "normal_boundary": "minimum_applicable_positive_soft_hard_and_filesystem_headroom",
+      "over_soft_with_grace": "deny",
+      "per_operation_bytes_rule": "H >= max(5368709120,2*P_incremental_peak_bytes)",
+      "per_operation_inodes_rule": "H_i >= max(10000,2*P_incremental_peak_inodes)",
+      "planning_pair_values_are_transient_measurements": false,
+      "planning_retained_pair_bytes": 17928192,
+      "planning_retained_pair_inodes": 79,
+      "same_shared_home_other_host_is_new_quota": false,
+      "transient_prediction_multiplier": 2,
+      "unknown_applicability_or_limit": "deny",
+      "unknown_transient_prediction": "explicit_conservative_bound_with_basis_or_deny"
+    },
+    "user": "sh4801",
+    "verify_identity_boot_topology_fresh": true
+  },
+  "policy_sha256": "20c4c7ff3386cbe2b5f1390edb8e8c7c412448319d0c193e71409e76c2c6ad24",
+  "policy_source_utf8": "{\n  \"schema\": \"cadpc_resource_policy_v3\",\n  \"policy_nature\": \"project_specific_conservative_limits_not_Columbia_allocation_or_industry_constants\",\n  \"host\": \"cadpc12.ee.columbia.edu\",\n  \"user\": \"sh4801\",\n  \"historical_uid\": 35234,\n  \"verify_identity_boot_topology_fresh\": true,\n  \"native\": {\n    \"max_concurrent_jobs\": 1,\n    \"max_logical_cpus\": 8,\n    \"preferred_cpu_ids\": [\n      0,\n      1,\n      2,\n      3,\n      4,\n      5,\n      6,\n      7\n    ],\n    \"allowed_cpu_ids\": [\n      0,\n      1,\n      2,\n      3,\n      4,\n      5,\n      6,\n      7\n    ],\n    \"automatic_cpu_id_substitution\": false,\n    \"require_distinct_physical_core_mapping\": true,\n    \"genus_max_cpus_per_server\": 8,\n    \"conformal_compare_threads\": \"1,8\",\n    \"automatic_host_migration\": false,\n    \"automatic_16_threads\": false\n  },\n  \"maintenance\": {\n    \"max_remote_logical_cpus\": 2,\n    \"concurrent_native_allowed\": false,\n    \"large_remote_archive_staging_allowed\": false\n  },\n  \"memory\": {\n    \"min_MemAvailable_bytes\": 8589934592,\n    \"RLIMIT_AS_allowed\": false,\n    \"new_cgroup_or_service_allowed\": false\n  },\n  \"storage\": {\n    \"minimum_byte_headroom\": 5368709120,\n    \"minimum_inode_headroom\": 10000,\n    \"transient_prediction_multiplier\": 2,\n    \"per_operation_bytes_rule\": \"H >= max(5368709120,2*P_incremental_peak_bytes)\",\n    \"per_operation_inodes_rule\": \"H_i >= max(10000,2*P_incremental_peak_inodes)\",\n    \"campaign_start_bytes_rule\": \"H_start >= G_remaining_retained_bytes + max(5368709120,2*P_next_operation_bytes)\",\n    \"campaign_start_inodes_rule\": \"H_i_start >= G_remaining_retained_inodes + max(10000,2*P_next_operation_inodes)\",\n    \"cumulative_prediction_counts_as_reservation\": false,\n    \"double_debit_existing_outputs\": false,\n    \"normal_boundary\": \"minimum_applicable_positive_soft_hard_and_filesystem_headroom\",\n    \"over_soft_with_grace\": \"deny\",\n    \"unknown_applicability_or_limit\": \"deny\",\n    \"nonzero_quota_exit_with_valid_overlimit_record\": \"parse_and_deny_not_RPC_error\",\n    \"empty_or_error_or_unexplained_zero_quota\": \"unknown_not_unlimited\",\n    \"same_shared_home_other_host_is_new_quota\": false,\n    \"planning_retained_pair_bytes\": 17928192,\n    \"planning_retained_pair_inodes\": 79,\n    \"maximum_retained_full_pairs\": 50,\n    \"maximum_retained_pair_total_bytes\": 896409600,\n    \"maximum_retained_pair_total_inodes\": 3950,\n    \"planning_pair_values_are_transient_measurements\": false,\n    \"additional_required_growth\": [\n      \"new_input_collateral\",\n      \"tmp\",\n      \"failed_partial_outputs\",\n      \"control_logs\",\n      \"worker_deployment\",\n      \"operation_receipts\"\n    ],\n    \"unknown_transient_prediction\": \"explicit_conservative_bound_with_basis_or_deny\"\n  },\n  \"admission\": {\n    \"sampler_total_timeout_s\": 25,\n    \"sampler_command_timeout_s\": 10,\n    \"observation_max_age_s\": 60,\n    \"lock_time_fresh_resample_required\": true,\n    \"shared_lock_scope\": \"same_UID_and_SHA_project_all_roots_and_maintenance_on_host_shared_NFS\",\n    \"stable_lock_recreate_or_unlink_allowed\": false,\n    \"existing_NFS_lock_open_flags\": [\n      \"O_RDWR\",\n      \"O_NOFOLLOW\"\n    ],\n    \"lock_create_truncate_content_write_allowed\": false,\n    \"probe_and_production_use_same_lock_helper\": true,\n    \"read_only_existing_anchor_fd_mount_identity_required\": true,\n    \"mount_selection\": \"fdinfo_mnt_id_plus_mountinfo_with_device_and_parent_crosschecks\",\n    \"ambiguous_mount_or_same_device_bind\": \"deny_if_not_uniquely_resolved\",\n    \"quota_authority_hash_proves_issuer_authority\": false,\n    \"current_parent_symlink_or_mount_changed\": \"deny\",\n    \"early_before_upload_mkdir_log\": true,\n    \"final_before_run_input_write_and_native_start\": true,\n    \"denial_receipts_destination\": \"new_controller_directory\"\n  },\n  \"bootstrap\": {\n    \"ordinary_gate_requires_root_exists\": true,\n    \"separate_operation_class\": true,\n    \"wall_cap_s\": 120,\n    \"single_new_basename_under_approved_existing_parent\": true,\n    \"path_components_created_recursively\": false,\n    \"follow_symlinks\": false,\n    \"overwrite_existing_root\": false,\n    \"parent_lock_and_fresh_gate_before_mkdir\": true,\n    \"manifest_byte_file_caps_before_write\": true,\n    \"same_operation_reconciliation_only_no_auto_retry\": true\n  },\n  \"deployment\": {\n    \"wall_cap_s\": 120,\n    \"immutable_manifest_and_readback_sha_required\": true,\n    \"locked_fresh_gate_required\": true,\n    \"early_gate_alone_is_sufficient\": false\n  },\n  \"cleanup\": {\n    \"broad_home_cleanup\": false,\n    \"whole_old_root_delete\": false,\n    \"delete_unique_evidence\": false,\n    \"resource_recovery_mutation_in_this_task\": false,\n    \"approved_alternate_persistent_workspace_allowed\": true,\n    \"tmp_or_same_quota_rename_is_solution\": false\n  },\n  \"inputs_and_outputs\": {\n    \"protected_old_RTL_PDK_readonly_use_allowed\": true,\n    \"new_outputs_TMP_control_logs_must_resolve_to_approved_write_domain\": true,\n    \"remote_full_PDK_or_history_copy_allowed\": false,\n    \"controller_capacity_counts_unique_nested_archive_DAG\": true\n  },\n  \"process\": {\n    \"kill_only_owned_birth_and_boot_verified_descendants\": true,\n    \"global_pkill\": false,\n    \"unknown_terminal_state\": \"pending_stop_new_native\",\n    \"unknown_transport_outcome_is_safe_to_retry\": false\n  }\n}\n",
+  "prediction": {
+    "basis": "Exact declared new text/control staging plus plan first-native 1GiB/2000-inode conservative allowance; not a measured peak",
+    "bytes": 1074167122,
+    "inodes": 2027
+  },
+  "preparation_sources": {
+    "allocation": {
+      "bytes": 867,
+      "path": "repair/native_20261026_r7/allocation.json",
+      "sha256": "ebc6c7d295398ff64fc91261cf0635fa92dfbacb94177520ebffb830c56a1ca7"
+    },
+    "facts": {
+      "bytes": 2247,
+      "path": "repair/native_20261026_r7/b1_deploy_facts.json",
+      "sha256": "2827195243d727f23c3571db4c5fdf60725e44200f512f54eaf45243531b0c32"
+    }
+  },
+  "quota_domain": "/dev/nvme0n1p4",
+  "repair_owner_return": {
+    "bytes": 705,
+    "path": "parent_A_return.json",
+    "sha256": "54cc7fda99fb4fed3ae3df3e101971c7c73ddcfc1fa1b014ebc365102c946b48"
+  },
+  "resource_profile": "cadpc12_fixed_user",
+  "retained_growth": {
+    "basis": "At most three B2 probes; historical pair size used only as retention planning plus 128MiB/1000 controls and failure margin, not peak",
+    "bytes": 188002304,
+    "inodes": 1237
+  },
+  "sampler_sha256": "a3ecd24279bbcc845c9fae7e26f640ef645052756d033e5a85a1361bce2e2630",
+  "schema": "native_resource_admission_v3",
+  "shared_lock": {
+    "dev": 57,
+    "ino": 75852666,
+    "path": "/user/stud/fall25/sh4801/codex-runs/GENUS_ASAP7_SHA256_RANDOM_V1_20261023_R1/.expensive_job.lock",
+    "uid": 35234
+  },
+  "storage_risk_disposition": {
+    "loss_consumes_attempt_and_elapsed_no_automatic_retry": true,
+    "persistence_through_experiment_proven": false,
+    "source": {
+      "bytes": 2958,
+      "path": "AUTHORIZATION_R7.md",
+      "sha256": "7f1e8a0c94ba69657e35b1821a6192916aff805817ee0e368b066e1e557a6827"
+    },
+    "terminal_outputs_require_local_return_and_readback": true,
+    "working_copy_is_ephemeral": true
+  },
+  "supervisor_sha256": "b21d6e1454ca14fd3ecb5fbe10d71008a324c73482c551be55204e037315f91d",
+  "tmp_root": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/tmp",
+  "uid": 35234,
+  "user": "sh4801",
+  "workspace_authority": {
+    "canonical_root": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7",
+    "host": "cadpc12.ee.columbia.edu",
+    "parent": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2",
+    "parent_identity": {
+      "dev": 66308,
+      "gid": 17001,
+      "ino": 805498318,
+      "mode": 16877,
+      "uid": 35234
+    },
+    "quota_domain": "/dev/nvme0n1p4",
+    "schema": "workspace_authority_v3",
+    "source": {
+      "bytes": 2958,
+      "kind": "user_project_authorization",
+      "path": "AUTHORIZATION_R7.md",
+      "sha256": "7f1e8a0c94ba69657e35b1821a6192916aff805817ee0e368b066e1e557a6827"
+    },
+    "uid": 35234
+  },
+  "workspace_identity": {
+    "dev": 66308,
+    "gid": 17001,
+    "ino": 1806511,
+    "mode": 16832,
+    "uid": 35234
+  },
+  "workspace_implementation_sha256": "f300e71b006a391ce4db598e330873469ed0b958c2b6aa0b9584ddefd524f6c8",
+  "workspace_lock": {
+    "dev": 66308,
+    "ino": 1806514,
+    "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/.expensive_job.lock",
+    "uid": 35234
+  }
+}

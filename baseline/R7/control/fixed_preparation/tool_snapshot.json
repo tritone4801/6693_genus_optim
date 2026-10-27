@@ -1,0 +1,26 @@
+{
+  "EDA_launches": 0,
+  "host": "cadpc12.ee.columbia.edu",
+  "observed_utc": 1793037834.0700395,
+  "real_remote_observation": true,
+  "remote_writes": 0,
+  "schema": "r7_fixed_tool_snapshot_v1",
+  "tools": [
+    {
+      "bytes": 8738,
+      "path": "/tools/cadence/GENUS/21.16/bin/genus",
+      "sha256": "bfb486c27122b924d839ea8eab8c350618040ae1d12ca6532695089e676dd409"
+    },
+    {
+      "bytes": 8738,
+      "path": "/tools/cadence/CONFRML/21.20/bin/lec",
+      "sha256": "6f3538a16924fe3aad21f9a7d92ccddf2c078526716809a2ffa16eed54984e2e"
+    },
+    {
+      "bytes": 24526776,
+      "path": "/courses/ee6693/code/python/miniconda3/envs/adam_env/bin/python",
+      "sha256": "9c93d7f8dd479e73165ff69f2269727beb433b0d94e74064e122fdcd5047b0a4"
+    }
+  ],
+  "user": "sh4801"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "readonly_fixed_sequence_counterexample_v1",
+  "source_root": "/workspace/scratch/c030d21f6592/current_recovery_r2_audit/extracted",
+  "source_file": "/workspace/scratch/c030d21f6592/current_recovery_r2_audit/extracted/src/genus_random/reproduce_fixed.py",
+  "source_sha256": "bb481bd0c073077a8dba9ae4841c68298cf759256d71da54edee2eee34daf14e",
+  "scope": "Direct pure-function calls only; no model qualification, trial, SSH or native EDA is executed.",
+  "ssh_calls": 0,
+  "native_eda_launches": 0,
+  "source_mutations": 0,
+  "fixture_receipt": {
+    "status": "completed",
+    "observation_status": "valid_feasible",
+    "configuration": {
+      "syn_generic_effort": "high",
+      "syn_map_effort": "high",
+      "syn_opt_effort": "high"
+    },
+    "reproduction_id": "same_wrong_hhh"
+  },
+  "arguments_common": {
+    "branch": "qualified_revised",
+    "repeatability_passed": true
+  },
+  "three_duplicate_hhh_result": {
+    "action": "next",
+    "next_index": 3,
+    "baseline_admission": "passed"
+  },
+  "five_duplicate_hhh_result": {
+    "action": "complete",
+    "next_index": 5,
+    "baseline_admission": "passed"
+  },
+  "interpretation": "The helper accepts duplicate non-MMM records as baseline completion and trusts a caller boolean for repeatability. This is a latent future-validation gap; it does not imply any improper native trial occurred in the actually skipped R2 S4 phase."
+}

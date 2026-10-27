@@ -1,0 +1,140 @@
+{
+  "diagnostics": [],
+  "identity_before_after_equal": true,
+  "kind": "proof",
+  "model_setup_sha256": "24c7160431be78267d9988d41422ed372bfc4158b7b9ff131635cc2625b2fb3d",
+  "native_exit_code": 0,
+  "proof_binding": {
+    "argv": [
+      "/tools/cadence/CONFRML/21.20/bin/lec",
+      "-xl",
+      "-nogui",
+      "-nobanner",
+      "-nolicwait",
+      "-dofile",
+      "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_lec/proof/proof.do",
+      "-logfile",
+      "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_lec/proof/cli.log"
+    ],
+    "dofile": {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_lec/proof/proof.do",
+      "sha256": "453332780a492551a19eef3aa2e674c1d8dbe590dc829b90ac0df365b478a821"
+    },
+    "expected_output_bits": [
+      "read_data[31]",
+      "read_data[30]",
+      "read_data[29]",
+      "read_data[28]",
+      "read_data[27]",
+      "read_data[26]",
+      "read_data[25]",
+      "read_data[24]",
+      "read_data[23]",
+      "read_data[22]",
+      "read_data[21]",
+      "read_data[20]",
+      "read_data[19]",
+      "read_data[18]",
+      "read_data[17]",
+      "read_data[16]",
+      "read_data[15]",
+      "read_data[14]",
+      "read_data[13]",
+      "read_data[12]",
+      "read_data[11]",
+      "read_data[10]",
+      "read_data[9]",
+      "read_data[8]",
+      "read_data[7]",
+      "read_data[6]",
+      "read_data[5]",
+      "read_data[4]",
+      "read_data[3]",
+      "read_data[2]",
+      "read_data[1]",
+      "read_data[0]",
+      "error"
+    ],
+    "generated_evidence": {
+      "golden_export": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_lec/proof/golden_native.v",
+      "revised_export": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_lec/proof/revised_native.v"
+    },
+    "golden_sources": [
+      {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_lec/rtl/sha256_k_constants.v",
+        "sha256": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4"
+      },
+      {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_lec/rtl/sha256_w_mem.v",
+        "sha256": "bb752173d17a2602cf512ea55ea94dcb967aa1c344521496782876b2c52c93d8"
+      },
+      {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_lec/rtl/sha256_core.v",
+        "sha256": "9ba35b47ab8c367c6a986a8e57390905343465e2992135fcb875e354b019f07e"
+      },
+      {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_lec/rtl/sha256.v",
+        "sha256": "0d0117e4138841edecdf646c7e13945f1966adad2f3c4ff4514ea63d2c276dcc"
+      }
+    ],
+    "implementation": {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_lec/pylib/genus_random/preservation_merge.py",
+      "sha256": "f49e6b35307145ffef7315a0ae432326e6221fac1d8de7d875fe689e660d772c"
+    },
+    "known_constant_outputs": {
+      "error": 0
+    },
+    "libraries": [
+      {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_syn/decoded_libraries/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib",
+        "sha256": "b9b7c4f4f64b068b2d4de127788be966b66a0be733d99ff56cf1e9c389557055"
+      },
+      {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_syn/decoded_libraries/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib",
+        "sha256": "4b0329b76632abf4ef77b92b2e3e08ee91987597920533ba3e3594922650e1c8"
+      },
+      {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_syn/decoded_libraries/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib",
+        "sha256": "03927c1df9e1b14ad9f0401472d4cd5679fb4f62f36f9d32b2d2b2dd7d67bc6b"
+      },
+      {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_syn/decoded_libraries/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib",
+        "sha256": "26a5c376ff4393059bcf0f34dc0ad0b55ba3f1ded4b960e83063aa7e8e4ae8d2"
+      },
+      {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_syn/decoded_libraries/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib",
+        "sha256": "df7c34ab724fe36842812ea90580e36a4fa36659c10eee554fc04d5ff3b0b0c6"
+      }
+    ],
+    "netlist": {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_syn/native/final.v",
+      "sha256": "9775b5526df87eae295bb482d3fc0a6f056a5bcfdf94f156411877019dba8233"
+    },
+    "policy": "SHA256_FLAT_FULL_TOP_V1",
+    "role": "production",
+    "schema": "sha256_flat_preservation_binding_v1",
+    "semantics": {
+      "functional_blackboxes": false,
+      "hierarchical_cuts": false,
+      "initial_state_correspondence": "native state mapping; no forced initial state",
+      "input_constraints": [],
+      "proof": "flat sequential state mapping with all compared points",
+      "reset": "source/Liberty active-low asynchronous reset remains a free public input",
+      "reset_case_analysis": false,
+      "seq_constant_x_to": false,
+      "undriven_to_zero": false
+    },
+    "status": "prepared_not_executed",
+    "template": {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PROJECT_R8/operations/r8_cost_aware_s11_confirmation_lec/flow/prove_template.do",
+      "sha256": "6e1629ff76abb177aa920ab21eebecc0b219a63b4192637d5a1cb10c82179a36"
+    },
+    "tool": {
+      "build": "21.20-s200",
+      "executable": "/tools/cadence/CONFRML/21.20/bin/lec"
+    },
+    "top": "sha256"
+  },
+  "schema": "r7_fixed_worker_result_v1",
+  "technology_input_sha256": "d237c84192a0bd45d084ba2b4248a3497d259442703db1bbee011ce509646d33"
+}

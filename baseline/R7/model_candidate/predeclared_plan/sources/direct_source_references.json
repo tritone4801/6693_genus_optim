@@ -1,0 +1,109 @@
+{
+  "schema": "asap7_direct_source_references_v1",
+  "status": "actual_source_bytes_read_no_native_load_yet",
+  "inputs": [
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz",
+      "sha256": "d71c2cbd8778e331c6dc12538648f37a9064781e8d5b339ac2a29e612dcc3a6a",
+      "bytes": 4274330,
+      "technology_role": "liberty_AO",
+      "target": "vendor/tutorial_genus/lib/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz",
+      "sha256": "91af942beed0a3ee641700f8d83c3dddea72df1d8b5b405ab4926d7e39f2f871",
+      "bytes": 69603,
+      "technology_role": "liberty_INVBUF",
+      "target": "vendor/tutorial_genus/lib/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz",
+      "sha256": "fc057a5767eecb9bcf6ad9b2aff8caf3f8653e757a5e3babea38cbff509caee9",
+      "bytes": 3844312,
+      "technology_role": "liberty_OA",
+      "target": "vendor/tutorial_genus/lib/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz",
+      "sha256": "589bdb6a2d30f37695d91197dd51f23f81533791e1d58fcd0e7f9c2fee83b821",
+      "bytes": 249143,
+      "technology_role": "liberty_SEQ",
+      "target": "vendor/tutorial_genus/lib/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz",
+      "sha256": "dbdf280dc229085ece9eb188f4cc6562fcd860ef00601b2a76ff9b007f696708",
+      "bytes": 451970,
+      "technology_role": "liberty_SIMPLE",
+      "target": "vendor/tutorial_genus/lib/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef",
+      "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e",
+      "bytes": 22318,
+      "technology_role": "technology_LEF",
+      "target": "vendor/tutorial_genus/techlef/asap7_tech_4x_201209.lef"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef",
+      "sha256": "345483307799712942ba9c40c856707ab2247ca95ffc9e1321b77db1fcab4af7",
+      "bytes": 388399,
+      "technology_role": "cell_LEF_L",
+      "target": "vendor/tutorial_genus/lef/scaled/asap7sc7p5t_28_L_4x_220121a.lef"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef",
+      "sha256": "2b54ea5b087ee7cbfa003446d8ac7d5761e68511221bb9e2b1b3b4d49137dfe6",
+      "bytes": 388399,
+      "technology_role": "cell_LEF_R",
+      "target": "vendor/tutorial_genus/lef/scaled/asap7sc7p5t_28_R_4x_220121a.lef"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef",
+      "sha256": "fbd51cce79384ea312e047a1fe89edd45f2c26c9db7bbc9361bd1e9e7a5e839b",
+      "bytes": 389035,
+      "technology_role": "cell_LEF_SL",
+      "target": "vendor/tutorial_genus/lef/scaled/asap7sc7p5t_28_SL_4x_220121a.lef"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06",
+      "sha256": "e72a2ae01c97013cb9c385d36e242cd714479d82d8ebb3662692a9d2bc97a9cb",
+      "bytes": 67737346,
+      "technology_role": "QRC",
+      "target": "vendor/tutorial_genus/qrc/qrcTechFile_typ03_scaled4xV06"
+    }
+  ],
+  "technology_load_order": [
+    "liberty_AO",
+    "liberty_INVBUF",
+    "liberty_OA",
+    "liberty_SEQ",
+    "liberty_SIMPLE",
+    "technology_LEF",
+    "cell_LEF_L",
+    "cell_LEF_R",
+    "cell_LEF_SL",
+    "QRC"
+  ],
+  "runtime_status": "all_ten_existing_readonly_course_sources_no_staging_required",
+  "native_EDA_launches": 0,
+  "remote_writes": 0,
+  "source_manifest": {
+    "path": "D:/Cadence_projects/SHA256_ASAP7_MODEL_UNBLOCK_20261026_R6/model_candidate/input_binding/source_manifest.json",
+    "sha256": "5a41d273fdace8aa1b9633e48b50e1e7aa8b7fa94d038ca3d0f573be20caccaf",
+    "bytes": 16104
+  },
+  "gzip_support": {
+    "reference": {
+      "path": "D:/Cadence_projects/SHA256_ASAP7_MODEL_UNBLOCK_20261026_R6/model_candidate/input_binding/genus_gzip_support.json",
+      "sha256": "b804bac5dee1b891d5c29260a4f0aa9f62abc0748b729fa5bb392f4b7010554b",
+      "bytes": 98892
+    },
+    "path": "/tools/cadence/GENUS/21.16/doc/genus_attref/inout.html",
+    "section": "root library attribute",
+    "excerpt": "write root attribute. Sets the target library for technology mapping. You must specify this attribute on root if you have a single voltage design. You can specify a single library or a Tcl list of library lists. Each library list is also a Tcl list. Each library must be found in the library search path (specified through the lib_search_path attribute). The first library in each list is considered the master library to which the content of the other libraries in that list is appended. The library attribute also supports libraries that have been compressed with GNU Zip ( .gz extension). The information in the appended libraries overwrites the corresponding information in the master library. However, Genus fails on loading the libraries if the delay models in the appended libraries differ from the delay models in the master library. Related Information Affected by this attribute: init_lib_search_path Related attribute: support_appending_libs library_setup_lightweight library_setup_lightweight {ignore_socv | ignore_ccs | ignore_all | none} Read-write root attribute. Specify to ignore groups while loading library for lightweight ispatial. opt_multi_ bit_flop_reorde r_bits opt_multi_bit_flop_reorder_bits {timing | power | true | false} Default: false Read-write root attribute. Enable Swap MBFF bits to take advantage of mixed-driving strength cells. Can have one of the following values: False - disable timing and power optimization True - enable for timing and power optimization Timing - enable for timing optimization Power - enable for powe"
+  },
+  "identity_basis": "Actual compressed .gz bytes for the first five library inputs. Decoded Liberty hashes retained in source_manifest for content provenance; do not substitute decoded hashes in this runtime projection.",
+  "target_basis": "Canonical target metadata indicates scientific role; runtime path is the exact existing .lib.gz source.",
+  "prospective_decoded_paths": "Not created or verified; retained only in original source_manifest and not selected here."
+}

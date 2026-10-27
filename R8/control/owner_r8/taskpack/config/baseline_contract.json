@@ -1,0 +1,182 @@
+{
+  "schema": "sha256_baseline_constraints_v3",
+  "design": {
+    "repository": "https://github.com/Centre-for-Hardware-Security/tutorial_genus",
+    "commit": "eb702a74c2745e48b16a402a8c3e8b167a3a307d",
+    "top": "sha256",
+    "modes": [
+      "SHA224",
+      "SHA256"
+    ],
+    "rtl_modified": false,
+    "rtl_files_sha256": {
+      "vendor/tutorial_genus/sources/sha256.v": "0d0117e4138841edecdf646c7e13945f1966adad2f3c4ff4514ea63d2c276dcc",
+      "vendor/tutorial_genus/sources/sha256_core.v": "9ba35b47ab8c367c6a986a8e57390905343465e2992135fcb875e354b019f07e",
+      "vendor/tutorial_genus/sources/sha256_k_constants.v": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4",
+      "vendor/tutorial_genus/sources/sha256_w_mem.v": "bb752173d17a2602cf512ea55ea94dcb967aa1c344521496782876b2c52c93d8"
+    },
+    "clock_port": "clk",
+    "reset_port": "reset_n",
+    "expected_latches": 0,
+    "all_public_outputs_including_constant_error_in_proof": true
+  },
+  "tools": {
+    "genus_build": "21.16-s062_1",
+    "conformal_build": "21.20-s200",
+    "automatic_upgrade": false
+  },
+  "technology": {
+    "PDK": "ASAP7",
+    "cell_library": "7.5t_v28",
+    "VT": "LVT",
+    "corner": "TT",
+    "timing_model": "NLDM",
+    "voltage_V": 0.7,
+    "temperature_C": 25,
+    "physical_collateral": "qualified_matched_4x_LEF_QRC",
+    "new_effective_model_requires_new_model_and_experiment_id": true,
+    "historical_PLE_status": "unresolved_not_yet_requalified"
+  },
+  "constraints": {
+    "clock_duty_cycle": 0.5,
+    "clock_network_latency_s": 0.0,
+    "clock_only_electrical_exclusion": "native_inventory_required_no_data_reset_or_enable_exclusion",
+    "clock_source_latency_s": 0.0,
+    "clock_transition_s": 2e-11,
+    "data_input_transition_s": 5e-11,
+    "effective_transition_rule": "stricter_of_project_and_applicable_library_limit",
+    "extra_global_max_fanout": null,
+    "hold_is_hard_feasibility_gate": false,
+    "hold_uncertainty_s": 2e-11,
+    "input_delay_max_fraction_of_T": 0.2,
+    "input_delay_min_s": 0.0,
+    "max_capacitance": "effective_selected_library_limits",
+    "missing_applicable_capacitance_limit": "explicitly_not_constrained_by_this_limit_no_invented_zero",
+    "native_object_policy": "freeze_semantic_selectors_regenerate_and_audit_inventory_per_trial",
+    "no_violation_evidence": "qualified_native_zero_marker_or_query_plus_applicable_limit_inventory",
+    "obey_explicit_library_or_course_fanout_rules": true,
+    "output_delay_max_fraction_of_T": 0.2,
+    "output_delay_min_s": 0.0,
+    "output_load": {
+      "capacitance_selection": "max_of_present_scalar_rise_fall_capacitance",
+      "course_profile_reference_change": "explicit_before_calibration_only",
+      "effective_output_load_F": 2.573e-15,
+      "multiplier": 4.0,
+      "nominal_output_load_F": 2.5727120000000004e-15,
+      "numerical_representation": {
+        "absolute_residual_F": 2.879999999996e-19,
+        "change_cap_precision": true,
+        "effective_output_load_F": 2.573e-15,
+        "half_quantum_bound_F": 5e-19,
+        "native_qualified": true,
+        "nominal_output_load_F": 2.5727120000000004e-15,
+        "quantum_F": 1e-18,
+        "rule": "nearest_native_0.001fF_grid_before_SHA_PPA",
+        "schema": "native_output_load_policy_v1",
+        "signed_residual_F": 2.879999999996e-19,
+        "status": "qualified"
+      },
+      "reference_capacitance_F": 6.431780000000001e-16,
+      "reference_cell": "INVx1_ASAP7_75t_L",
+      "reference_pin": "A",
+      "resolved_load_per_output_F": 2.5727120000000004e-15
+    },
+    "project_max_transition_s": 2e-10,
+    "reset_data_path_treatment": "inspect_and_constrain_explicit_release_protocol_no_broad_waiver",
+    "reset_input_transition_s": 5e-11,
+    "reset_timing_exception": "narrow_reset_n_to_actual_asynchronous_control_pins_only",
+    "resolved_path_coverage_and_exceptions": {
+      "coverage_required": "all functional endpoints; actual per-trial inventory is mandatory",
+      "policy": {
+        "clock_only_electrical_exclusion": "native_inventory_required_no_data_reset_or_enable_exclusion",
+        "native_object_policy": "freeze_semantic_selectors_regenerate_and_audit_inventory_per_trial",
+        "reset_data_path_treatment": "inspect_and_constrain_explicit_release_protocol_no_broad_waiver",
+        "reset_timing_exception": "narrow_reset_n_to_actual_asynchronous_control_pins_only"
+      }
+    },
+    "scope": "pre_CTS_ideal_clock_post_reset_setup_and_electrical",
+    "setup_uncertainty_fraction_of_T": 0.05,
+    "synthesis_or_LEC_reset_case_constant": false,
+    "unknown_or_rounded_negative_slack_may_pass": false
+  },
+  "clock": {
+    "period_s": 1e-09,
+    "period_ps": 1000,
+    "duty_cycle": 0.5,
+    "ladder_enabled": false,
+    "period_search_enabled": false
+  },
+  "transformations": {
+    "retiming": false,
+    "automatic_clock_gating": false,
+    "scan_insertion": false,
+    "extra_incremental_passes": 0,
+    "auto_ungroup": "both",
+    "dont_use_policy": "preserve_exact_parent_semantics_and_per_trial_readback"
+  },
+  "objective": {
+    "minimize": "mapped_standard_cell_area",
+    "power": "auxiliary_only",
+    "eligible_requires": [
+      "identity",
+      "native_evidence",
+      "timing_coverage",
+      "setup_feasible",
+      "electrical_feasible",
+      "RTL_functional_admission",
+      "full_top_LEC"
+    ],
+    "tie_break": [
+      "complete_trial_wall_s",
+      "canonical_configuration_id"
+    ]
+  },
+  "verification": {
+    "functional_suite_may_reuse_only_exact_inputs_and_oracle_identity": true,
+    "functional_rerun_cap_s": 600,
+    "functional_rerun_charged_inside": "P4_fixed",
+    "full_top_LEC_on_every_complete_trial": true,
+    "force_proof": true,
+    "blackboxes": false,
+    "hierarchical_cuts": false,
+    "reset_case_constant": false,
+    "forced_initial_state": false,
+    "simulation_only_fallback": false,
+    "exact_historical_compare_point_count_is_universal_gate": false
+  },
+  "repeatability": {
+    "MMM_repetitions": 3,
+    "area_spread_fraction_max": 0.001,
+    "area_spread_formula": "(max(area)-min(area))/median(area)",
+    "setup_slack_spread_max_s": 5e-12,
+    "is_confidence_interval": false
+  },
+  "historical_source": {
+    "experiment_semantic_id": "5229f8d8474c45ea91be8ac1772c3e2bee0cc6bac221ac4685f73c0ae8ec625d",
+    "experiment_lock_sha256": "1ff3656b0d32c3ae10e0e85943b497683f32f691c9f061e1f53ec190d8acc831",
+    "constraint_semantics_copied_without_clock_ladder": true,
+    "constraint_source_files": [
+      {
+        "path": "flow/synthesize.tcl",
+        "sha256": "f5da7eea86b256c2d15ee6c1488b52865ffd8a9f2b6810c9b835e6ce368ddea3"
+      }
+    ],
+    "selector_semantic_source": {
+      "path": "flow/synthesize.tcl",
+      "sha256": "f5da7eea86b256c2d15ee6c1488b52865ffd8a9f2b6810c9b835e6ce368ddea3"
+    },
+    "old_implementation_hashes_are_provenance_not_new_code_pass_tokens": true
+  },
+  "new_implementation": {
+    "freeze_actual_new_flow_and_verifier_hashes_before_use": true,
+    "must_preserve_all_frozen_constraint_semantics": true
+  },
+  "claim_limits": [
+    "synthesis_stage",
+    "single_TT_LVT_corner",
+    "no_post_route_signoff",
+    "no_global_optimum_claim",
+    "small_discrete_effort_space",
+    "zero_gain_valid"
+  ]
+}

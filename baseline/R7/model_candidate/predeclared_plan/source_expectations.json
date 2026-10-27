@@ -1,0 +1,794 @@
+{
+  "schema": "r7_source_semantic_expectations_v1",
+  "expectation_mode": "source_semantics_native_rc_v2",
+  "status": "frozen_source_constraints_before_R7_native",
+  "candidate_id": "ASAP7_28_LVT_TT_CCL_IDENTITY_NONE_R7_C1",
+  "input_references": [
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz",
+      "sha256": "d71c2cbd8778e331c6dc12538648f37a9064781e8d5b339ac2a29e612dcc3a6a",
+      "bytes": 4274330,
+      "technology_role": "liberty_AO",
+      "target": "vendor/tutorial_genus/lib/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz",
+      "sha256": "91af942beed0a3ee641700f8d83c3dddea72df1d8b5b405ab4926d7e39f2f871",
+      "bytes": 69603,
+      "technology_role": "liberty_INVBUF",
+      "target": "vendor/tutorial_genus/lib/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz",
+      "sha256": "fc057a5767eecb9bcf6ad9b2aff8caf3f8653e757a5e3babea38cbff509caee9",
+      "bytes": 3844312,
+      "technology_role": "liberty_OA",
+      "target": "vendor/tutorial_genus/lib/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz",
+      "sha256": "589bdb6a2d30f37695d91197dd51f23f81533791e1d58fcd0e7f9c2fee83b821",
+      "bytes": 249143,
+      "technology_role": "liberty_SEQ",
+      "target": "vendor/tutorial_genus/lib/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz",
+      "sha256": "dbdf280dc229085ece9eb188f4cc6562fcd860ef00601b2a76ff9b007f696708",
+      "bytes": 451970,
+      "technology_role": "liberty_SIMPLE",
+      "target": "vendor/tutorial_genus/lib/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef",
+      "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e",
+      "bytes": 22318,
+      "technology_role": "technology_LEF",
+      "target": "vendor/tutorial_genus/techlef/asap7_tech_4x_201209.lef"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef",
+      "sha256": "345483307799712942ba9c40c856707ab2247ca95ffc9e1321b77db1fcab4af7",
+      "bytes": 388399,
+      "technology_role": "cell_LEF_L",
+      "target": "vendor/tutorial_genus/lef/scaled/asap7sc7p5t_28_L_4x_220121a.lef"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef",
+      "sha256": "2b54ea5b087ee7cbfa003446d8ac7d5761e68511221bb9e2b1b3b4d49137dfe6",
+      "bytes": 388399,
+      "technology_role": "cell_LEF_R",
+      "target": "vendor/tutorial_genus/lef/scaled/asap7sc7p5t_28_R_4x_220121a.lef"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef",
+      "sha256": "fbd51cce79384ea312e047a1fe89edd45f2c26c9db7bbc9361bd1e9e7a5e839b",
+      "bytes": 389035,
+      "technology_role": "cell_LEF_SL",
+      "target": "vendor/tutorial_genus/lef/scaled/asap7sc7p5t_28_SL_4x_220121a.lef"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06",
+      "sha256": "e72a2ae01c97013cb9c385d36e242cd714479d82d8ebb3662692a9d2bc97a9cb",
+      "bytes": 67737346,
+      "technology_role": "QRC",
+      "target": "vendor/tutorial_genus/qrc/qrcTechFile_typ03_scaled4xV06"
+    }
+  ],
+  "actual_source_reference": {
+    "path": "model_candidate/predeclared_plan/sources/direct_source_references.json",
+    "sha256": "997238cca7c0f3f0b67f0f1cf015a03321bb4d2f9ca12878cfa9db63a7afc9c5",
+    "bytes": 6758
+  },
+  "load_order": [
+    "liberty_AO",
+    "liberty_INVBUF",
+    "liberty_OA",
+    "liberty_SEQ",
+    "liberty_SIMPLE",
+    "technology_LEF",
+    "cell_LEF_L",
+    "cell_LEF_R",
+    "cell_LEF_SL",
+    "QRC"
+  ],
+  "tool_build": "21.16-s062_1",
+  "setup": {
+    "load_sequence": [
+      "five_Liberty",
+      "technology_LEF_then_L_R_SL_cell_LEFs",
+      "CCL_layer_map",
+      "QRC"
+    ],
+    "required_effective_settings": {
+      "interconnect_mode": "ple",
+      "shrink_factor": "no_value",
+      "scale_of_cap_per_unit_length": "1.0",
+      "scale_of_res_per_unit_length": "1.0"
+    },
+    "grammar": "extraction_setup -technology_layer_map <LEF_name> <technology_name|none>",
+    "grammar_status": "Supported testable hypothesis from Genus parser/order messages + installed Innovus CCL grammar + Quantus none semantics; actual Genus acceptance unproved"
+  },
+  "routing_layers": [
+    {
+      "lef_layer": "M1",
+      "role": "routing",
+      "direction": "vertical",
+      "width_um": "0.072",
+      "pitch_declared_tokens_um": [
+        "0.144"
+      ],
+      "pitch_x_um": "0.144",
+      "pitch_y_um": "0.144",
+      "coordinate_basis": "genus_tool_coordinates",
+      "coordinate_claim": "Expected preservation of raw source LEF coordinates; no physical-coordinate conversion",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      },
+      "source_line": 117,
+      "mapping_directive": "M1",
+      "qrc_layer": "M1",
+      "required_participation": "participates_in_PLE_RC",
+      "exclusion_reason": "",
+      "resistance_raw_unit": "ohm/micron",
+      "resistance_source": "report_ple:resistance_per_length",
+      "capacitance_raw_unit": "pF/micron",
+      "capacitance_source": "report_ple:capacitance_per_length"
+    },
+    {
+      "lef_layer": "M2",
+      "role": "routing",
+      "direction": "horizontal",
+      "width_um": "0.072",
+      "pitch_declared_tokens_um": [
+        "0.180",
+        "0.144"
+      ],
+      "pitch_x_um": "0.180",
+      "pitch_y_um": "0.144",
+      "coordinate_basis": "genus_tool_coordinates",
+      "coordinate_claim": "Expected preservation of raw source LEF coordinates; no physical-coordinate conversion",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      },
+      "source_line": 140,
+      "mapping_directive": "M2",
+      "qrc_layer": "M2",
+      "required_participation": "participates_in_PLE_RC",
+      "exclusion_reason": "",
+      "resistance_raw_unit": "ohm/micron",
+      "resistance_source": "report_ple:resistance_per_length",
+      "capacitance_raw_unit": "pF/micron",
+      "capacitance_source": "report_ple:capacitance_per_length"
+    },
+    {
+      "lef_layer": "M3",
+      "role": "routing",
+      "direction": "vertical",
+      "width_um": "0.072",
+      "pitch_declared_tokens_um": [
+        "0.144"
+      ],
+      "pitch_x_um": "0.144",
+      "pitch_y_um": "0.144",
+      "coordinate_basis": "genus_tool_coordinates",
+      "coordinate_claim": "Expected preservation of raw source LEF coordinates; no physical-coordinate conversion",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      },
+      "source_line": 205,
+      "mapping_directive": "M3",
+      "qrc_layer": "M3",
+      "required_participation": "participates_in_PLE_RC",
+      "exclusion_reason": "",
+      "resistance_raw_unit": "ohm/micron",
+      "resistance_source": "report_ple:resistance_per_length",
+      "capacitance_raw_unit": "pF/micron",
+      "capacitance_source": "report_ple:capacitance_per_length"
+    },
+    {
+      "lef_layer": "M4",
+      "role": "routing",
+      "direction": "horizontal",
+      "width_um": "0.096",
+      "pitch_declared_tokens_um": [
+        "0.192"
+      ],
+      "pitch_x_um": "0.192",
+      "pitch_y_um": "0.192",
+      "coordinate_basis": "genus_tool_coordinates",
+      "coordinate_claim": "Expected preservation of raw source LEF coordinates; no physical-coordinate conversion",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      },
+      "source_line": 286,
+      "mapping_directive": "M4",
+      "qrc_layer": "M4",
+      "required_participation": "participates_in_PLE_RC",
+      "exclusion_reason": "",
+      "resistance_raw_unit": "ohm/micron",
+      "resistance_source": "report_ple:resistance_per_length",
+      "capacitance_raw_unit": "pF/micron",
+      "capacitance_source": "report_ple:capacitance_per_length"
+    },
+    {
+      "lef_layer": "M5",
+      "role": "routing",
+      "direction": "vertical",
+      "width_um": "0.096",
+      "pitch_declared_tokens_um": [
+        "0.192"
+      ],
+      "pitch_x_um": "0.192",
+      "pitch_y_um": "0.192",
+      "coordinate_basis": "genus_tool_coordinates",
+      "coordinate_claim": "Expected preservation of raw source LEF coordinates; no physical-coordinate conversion",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      },
+      "source_line": 369,
+      "mapping_directive": "M5",
+      "qrc_layer": "M5",
+      "required_participation": "participates_in_PLE_RC",
+      "exclusion_reason": "",
+      "resistance_raw_unit": "ohm/micron",
+      "resistance_source": "report_ple:resistance_per_length",
+      "capacitance_raw_unit": "pF/micron",
+      "capacitance_source": "report_ple:capacitance_per_length"
+    },
+    {
+      "lef_layer": "M6",
+      "role": "routing",
+      "direction": "horizontal",
+      "width_um": "0.128",
+      "pitch_declared_tokens_um": [
+        "0.256"
+      ],
+      "pitch_x_um": "0.256",
+      "pitch_y_um": "0.256",
+      "coordinate_basis": "genus_tool_coordinates",
+      "coordinate_claim": "Expected preservation of raw source LEF coordinates; no physical-coordinate conversion",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      },
+      "source_line": 457,
+      "mapping_directive": "M6",
+      "qrc_layer": "M6",
+      "required_participation": "participates_in_PLE_RC",
+      "exclusion_reason": "",
+      "resistance_raw_unit": "ohm/micron",
+      "resistance_source": "report_ple:resistance_per_length",
+      "capacitance_raw_unit": "pF/micron",
+      "capacitance_source": "report_ple:capacitance_per_length"
+    },
+    {
+      "lef_layer": "M7",
+      "role": "routing",
+      "direction": "vertical",
+      "width_um": "0.128",
+      "pitch_declared_tokens_um": [
+        "0.256"
+      ],
+      "pitch_x_um": "0.256",
+      "pitch_y_um": "0.256",
+      "coordinate_basis": "genus_tool_coordinates",
+      "coordinate_claim": "Expected preservation of raw source LEF coordinates; no physical-coordinate conversion",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      },
+      "source_line": 530,
+      "mapping_directive": "M7",
+      "qrc_layer": "M7",
+      "required_participation": "participates_in_PLE_RC",
+      "exclusion_reason": "",
+      "resistance_raw_unit": "ohm/micron",
+      "resistance_source": "report_ple:resistance_per_length",
+      "capacitance_raw_unit": "pF/micron",
+      "capacitance_source": "report_ple:capacitance_per_length"
+    },
+    {
+      "lef_layer": "M8",
+      "role": "routing",
+      "direction": "horizontal",
+      "width_um": "0.16",
+      "pitch_declared_tokens_um": [
+        "0.32",
+        "0.32"
+      ],
+      "pitch_x_um": "0.32",
+      "pitch_y_um": "0.32",
+      "coordinate_basis": "genus_tool_coordinates",
+      "coordinate_claim": "Expected preservation of raw source LEF coordinates; no physical-coordinate conversion",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      },
+      "source_line": 578,
+      "mapping_directive": "M8",
+      "qrc_layer": "M8",
+      "required_participation": "participates_in_PLE_RC",
+      "exclusion_reason": "",
+      "resistance_raw_unit": "ohm/micron",
+      "resistance_source": "report_ple:resistance_per_length",
+      "capacitance_raw_unit": "pF/micron",
+      "capacitance_source": "report_ple:capacitance_per_length"
+    },
+    {
+      "lef_layer": "M9",
+      "role": "routing",
+      "direction": "vertical",
+      "width_um": "0.16",
+      "pitch_declared_tokens_um": [
+        "0.32",
+        "0.32"
+      ],
+      "pitch_x_um": "0.32",
+      "pitch_y_um": "0.32",
+      "coordinate_basis": "genus_tool_coordinates",
+      "coordinate_claim": "Expected preservation of raw source LEF coordinates; no physical-coordinate conversion",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      },
+      "source_line": 607,
+      "mapping_directive": "M9",
+      "qrc_layer": "M9",
+      "required_participation": "participates_in_PLE_RC",
+      "exclusion_reason": "",
+      "resistance_raw_unit": "ohm/micron",
+      "resistance_source": "report_ple:resistance_per_length",
+      "capacitance_raw_unit": "pF/micron",
+      "capacitance_source": "report_ple:capacitance_per_length"
+    },
+    {
+      "lef_layer": "Pad",
+      "role": "routing",
+      "direction": "horizontal",
+      "width_um": "0.16",
+      "pitch_declared_tokens_um": [
+        "0.32",
+        "0.32"
+      ],
+      "pitch_x_um": "0.32",
+      "pitch_y_um": "0.32",
+      "coordinate_basis": "genus_tool_coordinates",
+      "coordinate_claim": "Expected preservation of raw source LEF coordinates; no physical-coordinate conversion",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      },
+      "source_line": 633,
+      "mapping_directive": "none",
+      "qrc_layer": null,
+      "required_participation": "excluded_from_PLE_RC_and_no_loaded_cell_geometry",
+      "exclusion_reason": "Pad is above M9; selected L/R/SL macro sources have no Pad references or VIA statements; no DEF is loaded. This is a conditional Genus none hypothesis, not measured native acceptance.",
+      "resistance_raw_unit": "ohm/micron",
+      "resistance_source": "report_ple:resistance_per_length",
+      "capacitance_raw_unit": "pF/micron",
+      "capacitance_source": "report_ple:capacitance_per_length"
+    }
+  ],
+  "routing_geometry_axes": [
+    {
+      "lef_layer": "M1",
+      "pitch_x_um": "0.144",
+      "pitch_y_um": "0.144",
+      "coordinate_basis": "genus_tool_coordinates",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      }
+    },
+    {
+      "lef_layer": "M2",
+      "pitch_x_um": "0.180",
+      "pitch_y_um": "0.144",
+      "coordinate_basis": "genus_tool_coordinates",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      }
+    },
+    {
+      "lef_layer": "M3",
+      "pitch_x_um": "0.144",
+      "pitch_y_um": "0.144",
+      "coordinate_basis": "genus_tool_coordinates",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      }
+    },
+    {
+      "lef_layer": "M4",
+      "pitch_x_um": "0.192",
+      "pitch_y_um": "0.192",
+      "coordinate_basis": "genus_tool_coordinates",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      }
+    },
+    {
+      "lef_layer": "M5",
+      "pitch_x_um": "0.192",
+      "pitch_y_um": "0.192",
+      "coordinate_basis": "genus_tool_coordinates",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      }
+    },
+    {
+      "lef_layer": "M6",
+      "pitch_x_um": "0.256",
+      "pitch_y_um": "0.256",
+      "coordinate_basis": "genus_tool_coordinates",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      }
+    },
+    {
+      "lef_layer": "M7",
+      "pitch_x_um": "0.256",
+      "pitch_y_um": "0.256",
+      "coordinate_basis": "genus_tool_coordinates",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      }
+    },
+    {
+      "lef_layer": "M8",
+      "pitch_x_um": "0.32",
+      "pitch_y_um": "0.32",
+      "coordinate_basis": "genus_tool_coordinates",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      }
+    },
+    {
+      "lef_layer": "M9",
+      "pitch_x_um": "0.32",
+      "pitch_y_um": "0.32",
+      "coordinate_basis": "genus_tool_coordinates",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      }
+    },
+    {
+      "lef_layer": "Pad",
+      "pitch_x_um": "0.32",
+      "pitch_y_um": "0.32",
+      "coordinate_basis": "genus_tool_coordinates",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/actual_selected_LEF_declarations.json",
+        "sha256": "ce3fdcac67d25b2cac127bab62d4fa4610aa83021743e8136d3e9055249a1373",
+        "bytes": 2388
+      }
+    }
+  ],
+  "cut_mapping_facts": [
+    {
+      "lef_layer": "V0",
+      "role": "cut",
+      "mapping_directive": "V0",
+      "qrc_layer": "V0",
+      "status": "tentative_identity_below_M1",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/hammer_voltus_map.txt",
+        "sha256": "fdb17f3203e2d5653cf674d24a4891c4a3371e0e388a2e1e67188ba0227009e2",
+        "bytes": 658
+      },
+      "limitation": "Public map is Voltus/v27 evidence, not Genus21.16 acceptance; V0 exists in both inventories but is omitted by that consumer; selected macros do not reference V0/V9."
+    },
+    {
+      "lef_layer": "V1",
+      "role": "cut",
+      "mapping_directive": "V1",
+      "qrc_layer": "V1",
+      "status": "identity_candidate",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/hammer_voltus_map.txt",
+        "sha256": "fdb17f3203e2d5653cf674d24a4891c4a3371e0e388a2e1e67188ba0227009e2",
+        "bytes": 658
+      },
+      "limitation": "Public map is Voltus/v27 evidence, not Genus21.16 acceptance; V0 exists in both inventories but is omitted by that consumer; selected macros do not reference V0/V9."
+    },
+    {
+      "lef_layer": "V2",
+      "role": "cut",
+      "mapping_directive": "V2",
+      "qrc_layer": "V2",
+      "status": "identity_candidate",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/hammer_voltus_map.txt",
+        "sha256": "fdb17f3203e2d5653cf674d24a4891c4a3371e0e388a2e1e67188ba0227009e2",
+        "bytes": 658
+      },
+      "limitation": "Public map is Voltus/v27 evidence, not Genus21.16 acceptance; V0 exists in both inventories but is omitted by that consumer; selected macros do not reference V0/V9."
+    },
+    {
+      "lef_layer": "V3",
+      "role": "cut",
+      "mapping_directive": "V3",
+      "qrc_layer": "V3",
+      "status": "identity_candidate",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/hammer_voltus_map.txt",
+        "sha256": "fdb17f3203e2d5653cf674d24a4891c4a3371e0e388a2e1e67188ba0227009e2",
+        "bytes": 658
+      },
+      "limitation": "Public map is Voltus/v27 evidence, not Genus21.16 acceptance; V0 exists in both inventories but is omitted by that consumer; selected macros do not reference V0/V9."
+    },
+    {
+      "lef_layer": "V4",
+      "role": "cut",
+      "mapping_directive": "V4",
+      "qrc_layer": "V4",
+      "status": "identity_candidate",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/hammer_voltus_map.txt",
+        "sha256": "fdb17f3203e2d5653cf674d24a4891c4a3371e0e388a2e1e67188ba0227009e2",
+        "bytes": 658
+      },
+      "limitation": "Public map is Voltus/v27 evidence, not Genus21.16 acceptance; V0 exists in both inventories but is omitted by that consumer; selected macros do not reference V0/V9."
+    },
+    {
+      "lef_layer": "V5",
+      "role": "cut",
+      "mapping_directive": "V5",
+      "qrc_layer": "V5",
+      "status": "identity_candidate",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/hammer_voltus_map.txt",
+        "sha256": "fdb17f3203e2d5653cf674d24a4891c4a3371e0e388a2e1e67188ba0227009e2",
+        "bytes": 658
+      },
+      "limitation": "Public map is Voltus/v27 evidence, not Genus21.16 acceptance; V0 exists in both inventories but is omitted by that consumer; selected macros do not reference V0/V9."
+    },
+    {
+      "lef_layer": "V6",
+      "role": "cut",
+      "mapping_directive": "V6",
+      "qrc_layer": "V6",
+      "status": "identity_candidate",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/hammer_voltus_map.txt",
+        "sha256": "fdb17f3203e2d5653cf674d24a4891c4a3371e0e388a2e1e67188ba0227009e2",
+        "bytes": 658
+      },
+      "limitation": "Public map is Voltus/v27 evidence, not Genus21.16 acceptance; V0 exists in both inventories but is omitted by that consumer; selected macros do not reference V0/V9."
+    },
+    {
+      "lef_layer": "V7",
+      "role": "cut",
+      "mapping_directive": "V7",
+      "qrc_layer": "V7",
+      "status": "identity_candidate",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/hammer_voltus_map.txt",
+        "sha256": "fdb17f3203e2d5653cf674d24a4891c4a3371e0e388a2e1e67188ba0227009e2",
+        "bytes": 658
+      },
+      "limitation": "Public map is Voltus/v27 evidence, not Genus21.16 acceptance; V0 exists in both inventories but is omitted by that consumer; selected macros do not reference V0/V9."
+    },
+    {
+      "lef_layer": "V8",
+      "role": "cut",
+      "mapping_directive": "V8",
+      "qrc_layer": "V8",
+      "status": "identity_candidate",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/hammer_voltus_map.txt",
+        "sha256": "fdb17f3203e2d5653cf674d24a4891c4a3371e0e388a2e1e67188ba0227009e2",
+        "bytes": 658
+      },
+      "limitation": "Public map is Voltus/v27 evidence, not Genus21.16 acceptance; V0 exists in both inventories but is omitted by that consumer; selected macros do not reference V0/V9."
+    },
+    {
+      "lef_layer": "V9",
+      "role": "cut",
+      "mapping_directive": "none",
+      "qrc_layer": null,
+      "status": "conditional_nonuse_none",
+      "source": {
+        "path": "model_candidate/predeclared_plan/sources/hammer_voltus_map.txt",
+        "sha256": "fdb17f3203e2d5653cf674d24a4891c4a3371e0e388a2e1e67188ba0227009e2",
+        "bytes": 658
+      },
+      "limitation": "Public map is Voltus/v27 evidence, not Genus21.16 acceptance; V0 exists in both inventories but is omitted by that consumer; selected macros do not reference V0/V9."
+    }
+  ],
+  "inventory": {
+    "expected_LEF_routing": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "Pad"
+    ],
+    "public_counterpart_all_LEF_layers": [
+      "OVERLAP",
+      "nwell",
+      "pwell",
+      "Gate",
+      "Active",
+      "V0",
+      "M1",
+      "V1",
+      "M2",
+      "V2",
+      "M3",
+      "V3",
+      "M4",
+      "V4",
+      "M5",
+      "V5",
+      "M6",
+      "V6",
+      "M7",
+      "V7",
+      "M8",
+      "V8",
+      "M9",
+      "V9",
+      "Pad"
+    ],
+    "public_counterpart_source": {
+      "path": "model_candidate/predeclared_plan/sources/upstream_techlef.txt",
+      "sha256": "e66530f64c7803fe11d012b40be1892d528bdf72f8f81831718b75a6ac535c6b",
+      "bytes": 22319
+    },
+    "public_counterpart_all_QRC_technology_layers": [
+      "CSUBSTRATE",
+      "GATE",
+      "LISD",
+      "V0",
+      "M1",
+      "V1",
+      "M2",
+      "V2",
+      "M3",
+      "V3",
+      "M4",
+      "V4",
+      "M5",
+      "V5",
+      "M6",
+      "V6",
+      "M7",
+      "V7",
+      "M8",
+      "V8",
+      "M9"
+    ],
+    "QRC_name_source": {
+      "path": "model_candidate/predeclared_plan/sources/hammer_voltus_map.txt",
+      "sha256": "fdb17f3203e2d5653cf674d24a4891c4a3371e0e388a2e1e67188ba0227009e2",
+      "bytes": 658
+    },
+    "QRC_name_limit": "Independent implementation inventory; actual bound binary native readback remains mandatory",
+    "other_LEF_layers": [
+      "OVERLAP",
+      "nwell",
+      "pwell",
+      "Gate",
+      "Active"
+    ],
+    "technology_only_layers": [
+      "CSUBSTRATE",
+      "GATE",
+      "LISD"
+    ],
+    "LISD_disposition": "No LEF alias. Absent from full PLE or retained with explicit native dropped marker. Zero utilization alone is insufficient for exclusion.",
+    "native_coverage_rule": "Save all native layer objects and every PLE R/C row, including extra/excluded layers. Never truncate to nine rows, fabricate Pad QRC assignment, or fill absent RC with zero."
+  },
+  "units": {
+    "Liberty_time_unit_s": "1e-12",
+    "Liberty_capacitance_unit_F": "1e-15",
+    "LEF_database_units_per_micron": "4000",
+    "native_R": "ohm/micron",
+    "native_C": "pF/micron",
+    "canonical_R": "Ohm/um",
+    "canonical_C": "F/um",
+    "capacitance_conversion_factor": "1e-12",
+    "coordinate_basis": "genus_tool_coordinates",
+    "geometry_4x_claim": "Companion named 4x source geometry is preserved; no blanket R/4, R/16, C/4, area/16 or physical conversion is inferred",
+    "independent_numeric_RC_calibration": false,
+    "expected_numeric_RC_fields": "Absent intentionally; cannot be learned from first native output"
+  },
+  "native_validation_criteria": [
+    "Actual terminal operation identity, exact ten input bytes/order and bound map/loader/rendered script; all mandatory getters return code 0.",
+    "Actual map attribute selects the frozen CCL file; LEF then map then QRC; no silent default or scale compensation.",
+    "Every M1-M9 cap_table_name identity and order matches source hypothesis, no shift to LISD and no truncation of M9.",
+    "Pad/V9 none acceptance requires actual nonparticipation consistent with exact selected macro nonuse; no claim of unseen DEF routing nonuse.",
+    "Exact source width, direction and both pitch axes for all ten routing layers including Pad; unknown/failed/missing getters reject.",
+    "Complete independently parsed PLE R/C inventory and headers; actual TSV numerics equal parsed observations and participating R/C are positive finite.",
+    "Explicit physical/model warning disposition; PHYS-602/603/604/605/6189 or unexplained layer/width/RC warnings reject. Raw completion alone is not success.",
+    "Successful fresh-process loads and tiny must preserve canonical observed RC and full geometry for same candidate/input/setup. Agreement is consistency, not independent calibration.",
+    "Complete frozen scientific contract and revised qualification must pass before any B3 full SHA trial."
+  ],
+  "fatal_or_unresolved_diagnostics": [
+    "PHYS-602",
+    "PHYS-603",
+    "PHYS-604",
+    "PHYS-605",
+    "PHYS-6189",
+    "any unexplained PHYS/LBR/RC/PLE warning"
+  ],
+  "warning_dispositions": {
+    "PHYS-106": "Only duplicate asap7sc7p5t SITE in selected cell LEFs whose declarations are identical and actual native site matches source.",
+    "PHYS-15": "Only missing EDGECAPACITANCE/CPERSQDIST/RPERSQ in exact source LEF/layer, with all participating native RC positive and explicitly sourced from qrc_tech_file.",
+    "PHYS-12": "Only actual source OFFSET range for M4/Pad or MINSPACING range for M1/Pad; preserve raw geometry and retain diagnostic.",
+    "PHYS-14": "Only source OFFSET 0.012 on M4; no conversion or correction inferred.",
+    "PHYS-13": "Only source MINSPACING 8 on excluded Pad.",
+    "PHYS-279": "Only exact LEF macro names absent from selected Liberty cell set; every selected Liberty cell must have a LEF macro.",
+    "PHYS-24": "Only 10 LEF routing versus 9 QRC mapped conductors, exact M1-M9 identity and Pad none with full source geometry/native RC inventory.",
+    "otherwise": "Errors, unknown warnings, missing context or clipped PHYS diagnostics reject; these are conditional source dispositions, not ignored warning codes."
+  },
+  "source_index": {
+    "path": "model_candidate/predeclared_plan/source_index.json",
+    "sha256": "611c9c8919a9db8aab5839844d747c7b5d881514f86e217d31a09854882ba74a",
+    "bytes": 7030
+  },
+  "source_warning_facts": {
+    "path": "model_candidate/predeclared_plan/sources/r7_warning_source_facts.json",
+    "sha256": "a30285654d9aef56631145b529a8327e57a27f7ab323f79e127cca60d55a7fb0",
+    "bytes": 52678
+  },
+  "site_attribute_documentation": {
+    "path": "model_candidate/input_binding_r7/site_message_sections.json",
+    "sha256": "e5e4dcad78cf8c6d6db660cc10258224c7a3c1fb81ae75d205dc42bdaeabb74b",
+    "bytes": 13287
+  },
+  "site": {
+    "name": "asap7sc7p5t",
+    "class": "CORE",
+    "width_um": "0.216",
+    "height_um": "1.08",
+    "symmetry": [
+      "Y"
+    ]
+  },
+  "participation_semantics": {
+    "metals": "M1-M9: used=true, same-name cap_table_name, native PLE row not dropped, positive finite R/C. Utilization is retained independently and may be zero.",
+    "Pad": "Retain all source geometry; cap_table_name absent/none and used=false; no PLE RC row; utilization is not used as participation evidence. Never fabricate numeric RC.",
+    "LISD": "No LEF alias. Absent from full PLE or retained with explicit native dropped marker. Zero utilization alone is insufficient for exclusion.",
+    "unknown": "Any additional participating conductor, routing layer, missing row, wrong association or incomplete native table fails."
+  }
+}

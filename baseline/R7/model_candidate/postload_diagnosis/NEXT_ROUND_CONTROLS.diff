@@ -1,0 +1,8 @@
+--- a/tools/r6_owner.py
++++ b/tools/r6_owner.py
+@@
+-                result = budget.finish(pid, 'deadline_exhausted', {'keeper_observed_deadline': True})
++                result = budget.finish(pid, 'budget_exhausted', {'keeper_observed_deadline': True})
+
+Proposal only, not applied to the frozen running R6 keeper. Add a targeted test
+with a pending admitted operation before relying on this branch in another round.

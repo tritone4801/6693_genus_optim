@@ -1,0 +1,77 @@
+{
+  "allowed_cpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "boot_id": "5683b3bc-df47-462c-8ffb-f4831cce731e",
+  "canonical_root": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7",
+  "filesystem": {
+    "available_bytes": 418747715584,
+    "available_inodes": 206941533
+  },
+  "host": "cadpc12.ee.columbia.edu",
+  "managed_roots": [
+    "/user/stud/fall25/sh4801/codex-runs/GENUS_ASAP7_SHA256_RANDOM_V1_20261023_R1",
+    "/user/stud/fall25/sh4801/codex-runs/SHA256_ASAP7_CLOSURE_20261024_R1",
+    "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R6",
+    "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7"
+  ],
+  "mount_identity": {
+    "dev": 66308,
+    "fsroot": "/",
+    "fstype": "xfs",
+    "major_minor": "259:4",
+    "mount_id": 128,
+    "optional_fields": [
+      "shared:69"
+    ],
+    "options": "rw,relatime",
+    "parent_id": 101,
+    "source": "/dev/nvme0n1p4",
+    "super_options": "rw,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+    "target": "/workdir"
+  },
+  "mount_namespace": {
+    "fixed_host_profile": "cadpc12_fixed_user",
+    "namespace_attestation": "not_required"
+  },
+  "observed_utc": 1793037510.0123615,
+  "owner_protocol_id": "SHA256_ASAP7_QUALIFY_FIXED_CADPC_R5",
+  "parent_identity": {
+    "dev": 66308,
+    "gid": 17001,
+    "ino": 805498318,
+    "mode": 16877,
+    "uid": 35234
+  },
+  "parent_writable": true,
+  "quota_domain": "/dev/nvme0n1p4",
+  "real_remote_observation": true,
+  "resource_profile": "cadpc12_fixed_user",
+  "schema": "r7_resource_context_facts_v1",
+  "shared_lock": {
+    "dev": 57,
+    "ino": 75852666,
+    "path": "/user/stud/fall25/sh4801/codex-runs/GENUS_ASAP7_SHA256_RANDOM_V1_20261023_R1/.expensive_job.lock",
+    "uid": 35234
+  },
+  "synthetic": false,
+  "uid": 35234,
+  "user": "sh4801",
+  "workspace_exists": false,
+  "workspace_identity": null
+}

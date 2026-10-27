@@ -1,0 +1,467 @@
+{
+  "schema": "r8_delivery_costs_v1",
+  "source": "D:\\Cadence_projects\\SHA256_ASAP7_PROJECT_R8_20261026\\control\\owner_r8\\ledger.jsonl",
+  "phases": [
+    {
+      "phase_id": "R8_resources",
+      "name": "R8_resources",
+      "role": "resource_deployment",
+      "allowance_s": 1200.0,
+      "status": "complete",
+      "charged_s": 37.05873063442663,
+      "unused_s": 1162.9412693655734,
+      "measured_elapsed_s": 37.014534743999995,
+      "prestart_measured_charge_s": 0.04419589042663574,
+      "conservative_tail_charge_s": 0,
+      "native_elapsed_nested_s": 0,
+      "cpu_user_plus_system_s": 0,
+      "native_pending_count": 0,
+      "started_utc": 1793043322.2206466,
+      "ended_utc": 1793043359.2351816
+    },
+    {
+      "phase_id": "R8_HME",
+      "name": "R8_HME",
+      "role": "fixed_validation",
+      "allowance_s": 3900.0,
+      "status": "complete",
+      "charged_s": 865.9143446803512,
+      "unused_s": 3034.085655319649,
+      "measured_elapsed_s": 597.364236486,
+      "prestart_measured_charge_s": 268.5501081943512,
+      "conservative_tail_charge_s": 0,
+      "native_elapsed_nested_s": 537.3849259668496,
+      "cpu_user_plus_system_s": 288.75587500000006,
+      "native_pending_count": 0,
+      "started_utc": 1793043627.7852898,
+      "ended_utc": 1793044225.1495268
+    },
+    {
+      "phase_id": "R8_random_search",
+      "name": "R8_random_search",
+      "role": "search",
+      "allowance_s": 5700.0,
+      "status": "complete",
+      "charged_s": 4719.369452842766,
+      "unused_s": 980.6305471572341,
+      "measured_elapsed_s": 4719.189098486,
+      "prestart_measured_charge_s": 0.18035435676574707,
+      "conservative_tail_charge_s": 0,
+      "native_elapsed_nested_s": 4223.220253740437,
+      "cpu_user_plus_system_s": 2297.953907,
+      "native_pending_count": 0,
+      "started_utc": 1793044225.3298812,
+      "ended_utc": 1793048944.5189795
+    },
+    {
+      "phase_id": "R8_random_confirm",
+      "name": "R8_random_confirm",
+      "role": "confirmation",
+      "allowance_s": 3900.0,
+      "status": "complete",
+      "charged_s": 596.8491800306147,
+      "unused_s": 3303.1508199693853,
+      "measured_elapsed_s": 596.7793934820002,
+      "prestart_measured_charge_s": 0.06978654861450195,
+      "conservative_tail_charge_s": 0,
+      "native_elapsed_nested_s": 533.1686744529288,
+      "cpu_user_plus_system_s": 287.757986,
+      "native_pending_count": 0,
+      "started_utc": 1793048944.588766,
+      "ended_utc": 1793049541.3681602
+    },
+    {
+      "phase_id": "R8_bo_search",
+      "name": "R8_bo_search",
+      "role": "search",
+      "allowance_s": 5700.0,
+      "status": "complete",
+      "charged_s": 4708.755520451369,
+      "unused_s": 991.2444795486308,
+      "measured_elapsed_s": 4708.685837137999,
+      "prestart_measured_charge_s": 0.06968331336975098,
+      "conservative_tail_charge_s": 0,
+      "native_elapsed_nested_s": 4156.226162307663,
+      "cpu_user_plus_system_s": 2242.0507900000002,
+      "native_pending_count": 0,
+      "started_utc": 1793049541.4378436,
+      "ended_utc": 1793054250.1236813
+    },
+    {
+      "phase_id": "R8_bo_confirm",
+      "name": "R8_bo_confirm",
+      "role": "confirmation",
+      "allowance_s": 3900.0,
+      "status": "complete",
+      "charged_s": 608.8246190267746,
+      "unused_s": 3291.1753809732254,
+      "measured_elapsed_s": 608.7430937009995,
+      "prestart_measured_charge_s": 0.08152532577514648,
+      "conservative_tail_charge_s": 0,
+      "native_elapsed_nested_s": 537.9373869067058,
+      "cpu_user_plus_system_s": 289.435911,
+      "native_pending_count": 0,
+      "started_utc": 1793054250.2052066,
+      "ended_utc": 1793054858.9483006
+    },
+    {
+      "phase_id": "R8_cost_aware_search",
+      "name": "R8_cost_aware_search",
+      "role": "search",
+      "allowance_s": 5700.0,
+      "status": "complete",
+      "charged_s": 4734.849594407835,
+      "unused_s": 965.150405592165,
+      "measured_elapsed_s": 4734.772539191999,
+      "prestart_measured_charge_s": 0.07705521583557129,
+      "conservative_tail_charge_s": 0,
+      "native_elapsed_nested_s": 4151.331654730486,
+      "cpu_user_plus_system_s": 2245.113794,
+      "native_pending_count": 0,
+      "started_utc": 1793054859.0253558,
+      "ended_utc": 1793059593.7978952
+    },
+    {
+      "phase_id": "R8_cost_aware_confirm",
+      "name": "R8_cost_aware_confirm",
+      "role": "confirmation",
+      "allowance_s": 3900.0,
+      "status": "complete",
+      "charged_s": 619.5788957581171,
+      "unused_s": 3280.421104241883,
+      "measured_elapsed_s": 619.493598412002,
+      "prestart_measured_charge_s": 0.0852973461151123,
+      "conservative_tail_charge_s": 0,
+      "native_elapsed_nested_s": 539.4506497301627,
+      "cpu_user_plus_system_s": 289.062184,
+      "native_pending_count": 0,
+      "started_utc": 1793059593.8831925,
+      "ended_utc": 1793060213.3767912
+    },
+    {
+      "phase_id": "R8_publish",
+      "name": "R8_publish",
+      "role": "publication",
+      "allowance_s": 2400.0,
+      "status": "complete",
+      "charged_s": 724.9063316396969,
+      "unused_s": 1675.0936683603031,
+      "measured_elapsed_s": 402.3273097090023,
+      "prestart_measured_charge_s": 22.57902193069458,
+      "conservative_tail_charge_s": 300.0,
+      "native_elapsed_nested_s": 0,
+      "cpu_user_plus_system_s": 0,
+      "native_pending_count": 0,
+      "started_utc": 1793060235.9558132,
+      "ended_utc": 1793060638.2831233
+    }
+  ],
+  "owner_all_phases_terminal": true,
+  "closed_phase_count": 9,
+  "declared_phase_count": 9,
+  "R8_closed_phase_charge_s": 17616.106669471952,
+  "R8_owner_charge_is_final": true,
+  "R8_closed_phase_prestart_charge_s": 291.73702812194824,
+  "R8_closed_phase_conservative_tail_charge_s": 300.0,
+  "native_operations": [
+    {
+      "operation_id": "r8_fixed_HME",
+      "phase_id": "R8_HME",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 537.3849259668496,
+      "native_cpu_s": 288.75587500000006
+    },
+    {
+      "operation_id": "r8_random_s11_MMM",
+      "phase_id": "R8_random_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 532.6602506767958,
+      "native_cpu_s": 286.39461400000005
+    },
+    {
+      "operation_id": "r8_random_s11_HHH",
+      "phase_id": "R8_random_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 543.3745769087691,
+      "native_cpu_s": 295.68243
+    },
+    {
+      "operation_id": "r8_random_s11_random_00",
+      "phase_id": "R8_random_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 475.26023304113187,
+      "native_cpu_s": 254.48481799999996
+    },
+    {
+      "operation_id": "r8_random_s11_random_01",
+      "phase_id": "R8_random_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 524.6792560650501,
+      "native_cpu_s": 294.5626270000001
+    },
+    {
+      "operation_id": "r8_random_s11_random_02",
+      "phase_id": "R8_random_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 543.4876529867761,
+      "native_cpu_s": 296.539378
+    },
+    {
+      "operation_id": "r8_random_s11_random_03",
+      "phase_id": "R8_random_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 525.2914032251574,
+      "native_cpu_s": 286.28699900000004
+    },
+    {
+      "operation_id": "r8_random_s11_random_04",
+      "phase_id": "R8_random_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 539.7557814307511,
+      "native_cpu_s": 295.158195
+    },
+    {
+      "operation_id": "r8_random_s11_random_05",
+      "phase_id": "R8_random_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 538.7110994060058,
+      "native_cpu_s": 288.84484599999996
+    },
+    {
+      "operation_id": "r8_random_s11_confirmation",
+      "phase_id": "R8_random_confirm",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 533.1686744529288,
+      "native_cpu_s": 287.757986
+    },
+    {
+      "operation_id": "r8_bo_s11_MMM",
+      "phase_id": "R8_bo_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 531.9841381020378,
+      "native_cpu_s": 285.669055
+    },
+    {
+      "operation_id": "r8_bo_s11_HHH",
+      "phase_id": "R8_bo_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 539.59840261098,
+      "native_cpu_s": 293.02328300000005
+    },
+    {
+      "operation_id": "r8_bo_s11_random_00",
+      "phase_id": "R8_bo_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 419.58349759387784,
+      "native_cpu_s": 231.08821
+    },
+    {
+      "operation_id": "r8_bo_s11_random_01",
+      "phase_id": "R8_bo_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 536.5075176469982,
+      "native_cpu_s": 288.246241
+    },
+    {
+      "operation_id": "r8_bo_s11_random_02",
+      "phase_id": "R8_bo_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 539.2799682007171,
+      "native_cpu_s": 289.975981
+    },
+    {
+      "operation_id": "r8_bo_s11_random_03",
+      "phase_id": "R8_bo_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 518.7274162410758,
+      "native_cpu_s": 278.73015499999997
+    },
+    {
+      "operation_id": "r8_bo_s11_random_04",
+      "phase_id": "R8_bo_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 537.0082795119379,
+      "native_cpu_s": 288.18671700000004
+    },
+    {
+      "operation_id": "r8_bo_s11_random_05",
+      "phase_id": "R8_bo_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 533.5369424000382,
+      "native_cpu_s": 287.13114800000005
+    },
+    {
+      "operation_id": "r8_bo_s11_confirmation",
+      "phase_id": "R8_bo_confirm",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 537.9373869067058,
+      "native_cpu_s": 289.435911
+    },
+    {
+      "operation_id": "r8_cost_aware_s11_MMM",
+      "phase_id": "R8_cost_aware_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 533.6234940700233,
+      "native_cpu_s": 286.77149
+    },
+    {
+      "operation_id": "r8_cost_aware_s11_HHH",
+      "phase_id": "R8_cost_aware_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 539.7297476378735,
+      "native_cpu_s": 293.218606
+    },
+    {
+      "operation_id": "r8_cost_aware_s11_random_00",
+      "phase_id": "R8_cost_aware_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 418.97241744888015,
+      "native_cpu_s": 231.21080699999996
+    },
+    {
+      "operation_id": "r8_cost_aware_s11_random_01",
+      "phase_id": "R8_cost_aware_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 535.7217012159526,
+      "native_cpu_s": 287.54463699999997
+    },
+    {
+      "operation_id": "r8_cost_aware_s11_random_02",
+      "phase_id": "R8_cost_aware_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 541.1291418799665,
+      "native_cpu_s": 290.155895
+    },
+    {
+      "operation_id": "r8_cost_aware_s11_random_03",
+      "phase_id": "R8_cost_aware_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 516.3977110660635,
+      "native_cpu_s": 278.924043
+    },
+    {
+      "operation_id": "r8_cost_aware_s11_random_04",
+      "phase_id": "R8_cost_aware_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 535.8332082016859,
+      "native_cpu_s": 290.14130599999993
+    },
+    {
+      "operation_id": "r8_cost_aware_s11_random_05",
+      "phase_id": "R8_cost_aware_search",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 529.9242332100403,
+      "native_cpu_s": 287.14701
+    },
+    {
+      "operation_id": "r8_cost_aware_s11_confirmation",
+      "phase_id": "R8_cost_aware_confirm",
+      "status": "pending",
+      "terminal": true,
+      "native_wall_s": 539.4506497301627,
+      "native_cpu_s": 289.062184
+    }
+  ],
+  "native_wall": {
+    "known_sum": 14678.719707835233,
+    "known_count": 28,
+    "record_count": 28,
+    "unknown_count": 0,
+    "total": 14678.719707835233
+  },
+  "native_cpu": {
+    "known_sum": 7940.1304470000005,
+    "known_count": 28,
+    "record_count": 28,
+    "unknown_count": 0,
+    "total": 7940.1304470000005
+  },
+  "trial_full_wall": {
+    "known_sum": 16338.827574725003,
+    "known_count": 28,
+    "record_count": 28,
+    "unknown_count": 0,
+    "total": 16338.827574725003
+  },
+  "failed_or_ineligible_trials": {
+    "count": 0,
+    "run_ids": [],
+    "full_wall": {
+      "known_sum": 0,
+      "known_count": 0,
+      "record_count": 0,
+      "unknown_count": 0,
+      "total": 0
+    },
+    "native_wall": {
+      "known_sum": 0,
+      "known_count": 0,
+      "record_count": 0,
+      "unknown_count": 0,
+      "total": 0
+    },
+    "native_cpu": {
+      "known_sum": 0,
+      "known_count": 0,
+      "record_count": 0,
+      "unknown_count": 0,
+      "total": 0
+    }
+  },
+  "history": {
+    "R7_B": {
+      "charged_s": 4605.025825594519,
+      "native_elapsed_nested_s": 2296.4153904477134,
+      "native_cpu_s": 1239.644937,
+      "source": "R7/repair/native_20261026_r7/owner_costs.json"
+    },
+    "R6_B": {
+      "charged_s": 910.2480656532904,
+      "native_elapsed_nested_s": 32.60731599107385,
+      "native_cpu_s": 15.691663999999998,
+      "source": "D:\\Cadence_projects\\SHA256_ASAP7_PROJECT_R8_20261026\\control\\owner_r8\\parent_R6_costs.json"
+    },
+    "A": {
+      "charged_s": 3136.633381303797,
+      "native_elapsed_nested_s": null,
+      "native_cpu_s": null,
+      "source": "D:\\Cadence_projects\\SHA256_ASAP7_PROJECT_R8_20261026\\control\\owner_r8\\parent_A_return.json"
+    }
+  },
+  "native_costs_nested_not_added_to_owner_wall": true,
+  "controller_cpu_profiled": false,
+  "pre_owner_research_and_software_effort_measured": false,
+  "notes": [
+    "已关闭阶段计费时长包含其已记录 prestart 与保守尾段；阶段之间空档可被下一阶段 prestart 计费。",
+    "首个 owner 开始之前的研究和软件准备未计量；这些计费时长不等于项目总工时。",
+    "native wall、native CPU、full-trial wall 是嵌套或不同维度，不能再加到 owner wall。",
+    "活动/未启动阶段 charged_s=null；缺失 CPU 保留 null，known_sum 仅为已知覆盖。"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "boot_id": "5683b3bc-df47-462c-8ffb-f4831cce731e",
+  "process_view": {
+    "resource_profile": "cadpc12_fixed_user",
+    "host": "cadpc12.ee.columbia.edu",
+    "uid": 35234
+  },
+  "members": [
+    {
+      "pid": 3836659,
+      "birth": "154501373"
+    },
+    {
+      "pid": 3836674,
+      "birth": "154501488"
+    },
+    {
+      "pid": 3836691,
+      "birth": "154501544"
+    },
+    {
+      "pid": 3836742,
+      "birth": "154501585"
+    },
+    {
+      "pid": 3836746,
+      "birth": "154501587"
+    }
+  ],
+  "updated_utc": "2026-10-26T18:04:04.665829+00:00"
+}

@@ -1,0 +1,27 @@
+--- a/model_candidate/probe_load_raw.tcl
++++ b/model_candidate/probe_load_raw.tcl
+@@ -53,6 +53,24 @@
+     puts "CANDIDATE_DECLARED_TECHNOLOGY_ID [dict get $mc_binding technology_input_sha256]"
+     puts "CANDIDATE_DECLARED_SETUP_ID [dict get $mc_binding model_setup_sha256]"
+     source $mc_loader
++    # NEXT-ROUND PROPOSAL ONLY. The fixture must be independently byte-bound
++    # in the new manifest/runtime declaration and verified by the wrapper.
++    mc_read pre_elaboration_layers {get_db layers}
++    mc_read pre_elaboration_layer_attributes {get_db [get_db layers] .*}
++    set mc_fixture [dict get $mc_binding tiny_source]
++    set mc_top [dict get $mc_binding tiny_top]
++    if {$mc_top ne "closure_ple_tiny"} {error "Unexpected bound tiny top"}
++    if {![file isfile $mc_fixture] || ![file readable $mc_fixture]} {
++        error "Bound next-round tiny HDL is unavailable"
++    }
++    # Installed simple_ple_flow and actual historical tiny probe require this
++    # design context before report_ple. Do not copy the old failing get_units.
++    read_hdl $mc_fixture
++    elaborate $mc_top
++    set mc_design [mc_read current_design {get_db current_design}]
++    if {$mc_design eq "" || $mc_design eq "no_value"} {error "Tiny design was not elaborated"}
++    # Existing scalar, full-layer and per-layer reads below now capture the
++    # post-elaboration state, including used and utilization independently.
+     foreach mc_attr {library lef_library qrc_tech_file extract_rc_lef_tech_file_map interconnect_mode shrink_factor scale_of_cap_per_unit_length scale_of_res_per_unit_length} {
+         mc_read $mc_attr [list get_db $mc_attr]
+     }

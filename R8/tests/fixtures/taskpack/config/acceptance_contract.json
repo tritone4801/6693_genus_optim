@@ -1,0 +1,236 @@
+{
+  "schema": "sha256_r3_acceptance_contract_v1",
+  "fixture_tests_are_native_evidence": false,
+  "cases": [
+    {
+      "id": "RES-01",
+      "stimulus": "captured_autofs_nfs_stack",
+      "expected": "identify_opened_anchor_mount_or_deny_ambiguity",
+      "group": "resource"
+    },
+    {
+      "id": "RES-02",
+      "stimulus": "same_device_bind_nested_mount_escaped_path_and_dev_mismatch",
+      "expected": "never_choose_by_first_row_or_max_id",
+      "group": "resource"
+    },
+    {
+      "id": "RES-03",
+      "stimulus": "quota_rc1_valid_over_soft_vs_empty_rpc_error",
+      "expected": "parse_valid_overquota_and_deny_unknown",
+      "group": "resource"
+    },
+    {
+      "id": "RES-04",
+      "stimulus": "group_project_unknown_forged_self_authority_wrong_subject_expired",
+      "expected": "deny_no_unlimited_inference",
+      "group": "resource"
+    },
+    {
+      "id": "RES-05",
+      "stimulus": "approved_parent_missing_child_bootstrap",
+      "expected": "locked_bounded_one_basename_create_then_normal_gate",
+      "group": "resource"
+    },
+    {
+      "id": "RES-06",
+      "stimulus": "parent_swap_symlink_mount_changed_or_stale_sample",
+      "expected": "deny_no_remote_mutation_or_EDA",
+      "group": "resource"
+    },
+    {
+      "id": "RES-07",
+      "stimulus": "transport_sh_deploy_text_and_direct_worker_entry",
+      "expected": "no_ungated_write_or_legacy_supervisor_path",
+      "group": "resource"
+    },
+    {
+      "id": "RES-08",
+      "stimulus": "early_pass_then_locked_final_deny",
+      "expected": "no_run_input_write_or_native_start_report_existing_minimal_control",
+      "group": "resource"
+    },
+    {
+      "id": "RES-09",
+      "stimulus": "only_floor_5GiB_available_but_retained_campaign_growth",
+      "expected": "deny_campaign_plan_until_cumulative_headroom_supported",
+      "group": "resource"
+    },
+    {
+      "id": "RES-10",
+      "stimulus": "NFS_exclusive_lock_readonly_production_vs_readwrite_probe",
+      "expected": "same_verified_O_RDWR_NOFOLLOW_no_create_truncate_write_helper",
+      "group": "resource"
+    },
+    {
+      "id": "SCI-01",
+      "stimulus": "three_duplicate_HHH_receipts_as_MMM",
+      "expected": "admission_and_consumer_reject",
+      "group": "science"
+    },
+    {
+      "id": "SCI-02",
+      "stimulus": "same_actual_run_renamed_or_receipt_reused",
+      "expected": "reject_reused_operation_native_directory_identity",
+      "group": "science"
+    },
+    {
+      "id": "SCI-03",
+      "stimulus": "three_independent_MMM_with_identical_netlist_hash",
+      "expected": "accept_if_raw_evidence_and_repeatability_pass",
+      "group": "science"
+    },
+    {
+      "id": "SCI-04",
+      "stimulus": "HHH_before_third_MMM_or_false_repeatability_boolean",
+      "expected": "reject_before_native_start",
+      "group": "science"
+    },
+    {
+      "id": "SCI-05",
+      "stimulus": "label_only_qualified_passed_with_zero_raw_current_or_valid_equivalent_evidence",
+      "expected": "cannot_claim_scientific_success",
+      "group": "science"
+    },
+    {
+      "id": "SCI-06",
+      "stimulus": "new_RC_model_reuses_old_PPA",
+      "expected": "reject_cross_model_inheritance",
+      "group": "science"
+    },
+    {
+      "id": "SCI-07",
+      "stimulus": "valid_infeasible_HHH_full_proof",
+      "expected": "retain_valid_infeasible_allow_next_fixed_slot",
+      "group": "science"
+    },
+    {
+      "id": "SCI-08",
+      "stimulus": "proof_failure_disguised_as_infeasible_or_missing_coverage_units",
+      "expected": "stop_new_native",
+      "group": "science"
+    },
+    {
+      "id": "SCI-09",
+      "stimulus": "noise_threshold_presented_as_statistical_confidence",
+      "expected": "reject_claim_in_report",
+      "group": "science"
+    },
+    {
+      "id": "RND-01",
+      "stimulus": "proposal_reordered_after_PPA_or_old_HME_injected_free",
+      "expected": "reject",
+      "group": "random"
+    },
+    {
+      "id": "RND-02",
+      "stimulus": "cross_seed_free_cache_or_controls_not_charged",
+      "expected": "reject",
+      "group": "random"
+    },
+    {
+      "id": "RND-03",
+      "stimulus": "remaining_search_1559_or_confirm_1919",
+      "expected": "no_native_operation_admission",
+      "group": "random"
+    },
+    {
+      "id": "RND-04",
+      "stimulus": "zero_eligible_random_but_attempts_and_confirmed_control",
+      "expected": "completed_no_improvement_allowed",
+      "group": "random"
+    },
+    {
+      "id": "RND-05",
+      "stimulus": "zero_random_attempts",
+      "expected": "controls_only_not_complete_random_study",
+      "group": "random"
+    },
+    {
+      "id": "RND-06",
+      "stimulus": "confirmation_failed_then_retry_second_best",
+      "expected": "reject_extra_native_attempt",
+      "group": "random"
+    },
+    {
+      "id": "RND-07",
+      "stimulus": "R3_sealed_but_publisher_tail_not_returned",
+      "expected": "no_child_start",
+      "group": "random"
+    },
+    {
+      "id": "DEL-01",
+      "stimulus": "old_R2_commit_missing_but_exact_payload_valid",
+      "expected": "historical_transport_unverified_R3_can_progress",
+      "group": "delivery"
+    },
+    {
+      "id": "DEL-02",
+      "stimulus": "old_or_new_commit_present_but_mismatched",
+      "expected": "explicit_contradiction_reject_corresponding_claim",
+      "group": "delivery"
+    },
+    {
+      "id": "DEL-03",
+      "stimulus": "new_R3_commit_missing",
+      "expected": "no_RANDOM_admission",
+      "group": "delivery"
+    },
+    {
+      "id": "DEL-04",
+      "stimulus": "persisted_token_or_inprocess_input_or_PDK_mutated",
+      "expected": "fresh_replay_or_cache_invalidation",
+      "group": "delivery"
+    },
+    {
+      "id": "DEL-05",
+      "stimulus": "readiness_required_dependency_missing_omitted_wrong_model",
+      "expected": "deny_including_transitive_dependencies",
+      "group": "delivery"
+    },
+    {
+      "id": "DEL-06",
+      "stimulus": "full_parent_DAG_repeated_R1",
+      "expected": "one_semantic_replay_per_unique_content_per_process",
+      "group": "delivery"
+    },
+    {
+      "id": "DEL-07",
+      "stimulus": "exchange_crc_pointer_or_tail_failure",
+      "expected": "no_false_promotion_keep_candidate_verify_actual_rollback",
+      "group": "delivery"
+    },
+    {
+      "id": "DEL-08",
+      "stimulus": "move_only_exchange_and_explicit_technology_inputs_to_clean_directory",
+      "expected": "portable_consumer_works_without_old_current_path",
+      "group": "delivery"
+    },
+    {
+      "id": "DEL-09",
+      "stimulus": "all_native_skipped_but_blocked_claims_and_integrity_valid",
+      "expected": "valid_blocked_delivery_not_scientific_success",
+      "group": "delivery"
+    },
+    {
+      "id": "DEL-10",
+      "stimulus": "exchange_exists_but_no_actual_parent_publisher_return_observed",
+      "expected": "no_child_native_accept_no_caller_boolean",
+      "group": "delivery"
+    },
+    {
+      "id": "BUD-01",
+      "stimulus": "closed_phase_reopen_new_id_retry_borrow_or_unbudgeted_tail",
+      "expected": "reject",
+      "group": "budget"
+    },
+    {
+      "id": "BUD-02",
+      "stimulus": "unresolved_owned_process_or_namespace_disagreement",
+      "expected": "pending_not_failure_no_next_native",
+      "group": "budget"
+    }
+  ],
+  "positive_native_acceptance_requires_all_declared_raw_evidence": true,
+  "software_test_raw_stdout_stderr_and_command_required": true
+}

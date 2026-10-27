@@ -1,0 +1,10 @@
+{
+  "schema": "r7_keeper_software_test_v1",
+  "passed": true,
+  "checks": 2,
+  "synthetic_fixture": true,
+  "native_EDA_launches": 0,
+  "remote_writes": 0,
+  "started_utc": 1793037464.3075674,
+  "ended_utc": 1793037464.4353201
+}

@@ -1,0 +1,21 @@
+{
+  "experiment_id": "SHA256_ASAP7_QUALIFY_FIXED_CADPC_R5_R7",
+  "model_id": "ASAP7_21_16_identity_none_source_semantics_R7",
+  "prediction": {
+    "basis": "Exact declared new text/control staging plus plan first-native 1GiB/2000-inode conservative allowance; not a measured peak",
+    "bytes": 1074167122,
+    "inodes": 2027
+  },
+  "resource_policy_path": "repair/native_20261026_r7/taskpack/config/resource_policy.json",
+  "retained_growth": {
+    "basis": "At most three B2 probes; historical pair size used only as retention planning plus 128MiB/1000 controls and failure margin, not peak",
+    "bytes": 188002304,
+    "inodes": 1237
+  },
+  "staging": {
+    "basis": "Exact bootstrap/deployment manifests; ten course technology files already resident and read-only; no decoded libraries staged",
+    "bytes": 425298,
+    "complete": true,
+    "inodes": 27
+  }
+}

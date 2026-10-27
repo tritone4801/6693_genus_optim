@@ -1,0 +1,13 @@
+{
+  "schema": "r7_pre_admission_failure_v1",
+  "reported_by": "root actual MMM1 startup",
+  "error": "ValueError: Complete-trial owner binding differs: owner_phase_id",
+  "location": "closure_budget.py:288 / r7_fixed.py execute_slot admission",
+  "native_admitted_recorded": false,
+  "worker_claim_recorded": false,
+  "remote_operation_started": false,
+  "B3_phase_reopened": false,
+  "original_B3_started_utc": 1793038583.0655465,
+  "original_B3_deadline_utc": 1793054780.3403478,
+  "recorded_utc": 1793038674.7626288
+}

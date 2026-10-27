@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "nature": "predeclared_project_cap_not_measured_runtime_or_industry_standard",
+  "total_new_charged_allowance_s": 54000,
+  "admission": {
+    "cumulative_session_allowance_s": 21600,
+    "start_stop_heartbeat_receipts": true,
+    "interrupted_sessions_must_be_reconciled": true
+  },
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "per_seed": {
+    "search_allowance_s": 7200,
+    "finalization_allowance_s": 3600,
+    "search_starts_before_first_control": true,
+    "max_distinct_random_configs": 12,
+    "actual_distinct_random_cap_rule": "min(12, floor((N_legal - 2) / 2))",
+    "fixed_control_count": 2,
+    "max_search_synthesis_launches_including_retries": 16,
+    "max_retry_launches_total": 2,
+    "max_infrastructure_retries_per_configuration": 1,
+    "stop_after_consecutive_environment_errors": 2,
+    "absolute_deadline_persisted": true,
+    "resume_replenishes_budget": false,
+    "finalization_unseen_configurations_allowed": false,
+    "finalization_starts": "immediately_when_own_search_closes_before_confirmation_work"
+  },
+  "stage_caps": {
+    "admission_synthesis_hard_cap_s": 1800,
+    "admission_proof_hard_cap_s": 900,
+    "search_synthesis_cap_formula": "ceil(min(1800, max(600, 4 * reference_syn_max_s)))",
+    "search_proof_cap_formula": "ceil(min(900, max(300, 4 * reference_proof_max_s)))",
+    "reference_statistic": "maximum_of_three_successful_reference_stage_durations",
+    "resolved_synthesis_timeout_s": null,
+    "resolved_proof_timeout_s": null,
+    "RTL_suite_wall_cap_s": 600,
+    "optional_GLS_microprobe_max_s": 300,
+    "single_blocking_diagnosis_cap_s": 600,
+    "cleanup_reserve_inside_each_phase_s": 60,
+    "minimum_new_trial_remaining_rule": "reference_complete_trial_median_s + 60",
+    "effective_deadline": "min(stage_deadline, phase_deadline_minus_cleanup_reserve)",
+    "all_operations_obey_phase_deadline": true
+  },
+  "charged_costs": [
+    "startup",
+    "license_and_scheduler_wait",
+    "synthesis",
+    "required_proof",
+    "metric_extraction",
+    "adapter_and_artifact_handling",
+    "failed_attempts",
+    "allowed_retries",
+    "cleanup",
+    "final_RTL_regression",
+    "reports_and_plots",
+    "reproduction_command_validation"
+  ],
+  "primary_cost_axis": "elapsed_charged_wall_time",
+  "measure_CPU_seconds_if_available": true,
+  "allocated_cores_times_wall_is_not_measured_CPU": true,
+  "max_allocated_cores": 8,
+  "concurrent_native_jobs": 1,
+  "borrow_between_phases_or_seeds": false,
+  "historical_costs_erased": false,
+  "allowed_retry_class": "documented_transient_infrastructure_failure_only",
+  "no_automatic_retry_for": [
+    "deterministic_tool_error",
+    "timeout",
+    "timing_infeasible",
+    "electrical_infeasible",
+    "proof_mismatch",
+    "poor_area"
+  ],
+  "kill_and_reap_process_group_on_timeout": true,
+  "execution_order": [
+    "admission",
+    "search_11",
+    "finalize_11",
+    "search_29",
+    "finalize_29",
+    "search_47",
+    "finalize_47_with_aggregate"
+  ],
+  "aggregate_work_budget_owner": "seed_47_finalization",
+  "aggregate_work": [
+    "once_only_final_RTL_regression",
+    "aggregate_report_and_plots",
+    "final_artifact_assembly",
+    "reproduction_command_validation"
+  ],
+  "expired_phase_may_reopen": false,
+  "project_wide_best_cost_disclosure": "all_seeds_plus_shared_admission"
+}

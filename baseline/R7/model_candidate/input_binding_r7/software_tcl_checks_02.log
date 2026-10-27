@@ -1,0 +1,78 @@
+CANDIDATE_STAGE first_load
+CANDIDATE_REPEAT_PURPOSE repeat_stability_only_after_first_valid
+CANDIDATE_READBACK tool_version code=0 value=21.16-s062_1
+CANDIDATE_READBACK max_cpus code=0 value=8
+CANDIDATE_DECLARED_TECHNOLOGY_ID bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+CANDIDATE_DECLARED_SETUP_ID cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+CANDIDATE_READBACK pre_elaboration_layers code=0 value=layer:M1
+CANDIDATE_READBACK pre_elaboration_layer_attributes code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK fixture_source code=0 value=D:/Cadence_projects/SHA256_ASAP7_UNBLOCK_20261026_R7/model_candidate/probe_order_6z2ff90y/fixture.v
+CANDIDATE_READBACK fixture_top code=0 value=closure_ple_tiny
+CANDIDATE_READBACK current_design code=0 value=design:closure_ple_tiny
+CANDIDATE_READBACK library code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK lef_library code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK qrc_tech_file code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK extract_rc_lef_tech_file_map code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK interconnect_mode code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK shrink_factor code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK scale_of_cap_per_unit_length code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK scale_of_res_per_unit_length code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK layers code=0 value=layer:M1
+CANDIDATE_READBACK layer_attributes code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK layer/layer:M1/name code=0 value=M1
+CANDIDATE_READBACK layer/layer:M1/cap_table_name code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK layer/layer:M1/direction code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK layer/layer:M1/width code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK layer/layer:M1/pitch code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK layer/layer:M1/pitch_x code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK layer/layer:M1/pitch_y code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK layer/layer:M1/type code=0 value=routing
+CANDIDATE_READBACK layer/layer:M1/used code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK layer/layer:M1/utilization code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK report_ple code=0 value=
+CANDIDATE_RAW_COMPLETE_NOT_QUALIFICATION
+test_actual_probe_orders_design_before_ple (__main__.CandidateChecks.test_actual_probe_orders_design_before_ple) ... ok
+test_fixture_must_be_bound_and_have_exact_top (__main__.CandidateChecks.test_fixture_must_be_bound_and_have_exact_top) ... ok
+test_loader_native_order_and_fresh_process (__main__.CandidateChecks.test_loader_native_order_and_fresh_process) ... ok
+test_map_and_context_preserve_source_scope (__main__.CandidateChecks.test_map_and_context_preserve_source_scope) ... ok
+test_missing_reordered_and_duplicate_rejected (__main__.CandidateChecks.test_missing_reordered_and_duplicate_rejected) ... ok
+CANDIDATE_STAGE first_load
+CANDIDATE_REPEAT_PURPOSE repeat_stability_only_after_first_valid
+CANDIDATE_READBACK tool_version code=0 value=21.16-s062_1
+CANDIDATE_READBACK max_cpus code=0 value=8
+CANDIDATE_DECLARED_TECHNOLOGY_ID bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+CANDIDATE_DECLARED_SETUP_ID cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+CANDIDATE_READBACK pre_elaboration_layers code=0 value=layer:M1
+CANDIDATE_READBACK pre_elaboration_layer_attributes code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK fixture_source code=0 value=D:/Cadence_projects/SHA256_ASAP7_UNBLOCK_20261026_R7/model_candidate/probe_order_6w4pjn5_/fixture.v
+CANDIDATE_READBACK fixture_top code=0 value=closure_ple_tiny
+test_read_or_elaboration_failure_never_reaches_report (__main__.CandidateChecks.test_read_or_elaboration_failure_never_reaches_report) ... CANDIDATE_RAW_ERROR MOCK_READ_ERROR
+CANDIDATE_STAGE first_load
+CANDIDATE_REPEAT_PURPOSE repeat_stability_only_after_first_valid
+CANDIDATE_READBACK tool_version code=0 value=21.16-s062_1
+CANDIDATE_READBACK max_cpus code=0 value=8
+CANDIDATE_DECLARED_TECHNOLOGY_ID bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+CANDIDATE_DECLARED_SETUP_ID cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+CANDIDATE_READBACK pre_elaboration_layers code=0 value=layer:M1
+CANDIDATE_READBACK pre_elaboration_layer_attributes code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_READBACK fixture_source code=0 value=D:/Cadence_projects/SHA256_ASAP7_UNBLOCK_20261026_R7/model_candidate/probe_order_8rgjnakv/fixture.v
+CANDIDATE_READBACK fixture_top code=0 value=closure_ple_tiny
+CANDIDATE_RAW_ERROR MOCK_ELAB_ERROR
+CANDIDATE_STAGE first_load
+CANDIDATE_REPEAT_PURPOSE repeat_stability_only_after_first_valid
+CANDIDATE_READBACK tool_version code=0 value=21.16-s062_1
+CANDIDATE_READBACK max_cpus code=0 value=8
+CANDIDATE_DECLARED_TECHNOLOGY_ID bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+CANDIDATE_DECLARED_SETUP_ID cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+CANDIDATE_READBACK pre_elaboration_layers code=0 value=layer:M1
+CANDIDATE_READBACK pre_elaboration_layer_attributes code=0 value=SOFTWARE_MOCK_VALUE
+CANDIDATE_RAW_ERROR Bound tiny HDL is unavailable
+ok
+test_render_roundtrip (__main__.CandidateChecks.test_render_roundtrip) ... ok
+test_repeat_requires_independent_admission_and_same_identity (__main__.CandidateChecks.test_repeat_requires_independent_admission_and_same_identity) ... ok
+test_tcl_scripts_complete (__main__.CandidateChecks.test_tcl_scripts_complete) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.149s
+
+OK

@@ -1,0 +1,17 @@
+{
+  "schema": "r7_followup_preparation_v1",
+  "stage": "tiny_qualification",
+  "operation_id": "r7_model_tiny_001",
+  "native_EDA_launches": 0,
+  "owner_started": false,
+  "runtime_binding_environment": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/operations/r7_model_tiny_001/runtime_binding.tcl",
+  "operation_text_inputs": [
+    "candidate_native_wrapper.py",
+    "native_manifest.json",
+    "preceding_validation.json",
+    "selected_inputs.json",
+    "runtime_binding.tcl"
+  ],
+  "native_manifest_incomplete": true,
+  "semantic_validation_by_this_renderer": false
+}

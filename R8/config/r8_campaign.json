@@ -1,0 +1,103 @@
+{
+  "schema": "r8_three_method_pilot_v1",
+  "protocol_id": "SHA256_ASAP7_THREE_METHOD_PILOT_R8",
+  "status": "prepared_not_launched",
+  "methods": [
+    "random",
+    "bo",
+    "cost_aware"
+  ],
+  "seeds": [
+    11
+  ],
+  "period_s": 1e-09,
+  "max_proposals_per_method": 12,
+  "controls": [
+    "MMM",
+    "HHH"
+  ],
+  "fresh_controls_per_method": true,
+  "shared_historical_measurement_cache": false,
+  "method_order_randomized": false,
+  "host_time_confounding": "Fixed sequential order random, bo, cost_aware; single seed pilot only.",
+  "budget": {
+    "search_work_s": 5400,
+    "search_tail_s": 300,
+    "confirmation_phase_s": 3900,
+    "minimum_search_remaining_s": 1560,
+    "minimum_confirmation_remaining_s": 1920,
+    "complete_trial_cap_s": 3000,
+    "synthesis_cap_s": 1800,
+    "proof_cap_s": 900,
+    "trial_cleanup_reserve_s": 60
+  },
+  "sources": {
+    "proposals": {
+      "path": "D:/Cadence_projects/SHA256_ASAP7_UNBLOCK_20261026_R7/model_candidate/predeclared_plan/sources/random_proposals.lock.json",
+      "sha256": "e87810413a52b2f5a7bcaacddeff707dca1fad65fe0730361c8312ae1fafb022",
+      "bytes": 18041
+    },
+    "baseline": {
+      "path": "D:/Cadence_projects/SHA256_ASAP7_UNBLOCK_20261026_R7/model_candidate/predeclared_plan/sources/baseline_contract.json",
+      "sha256": "cef0d17336e6d4e1e3e43d70abba8214ba6c34ce44f125e95e9f2497ec8720b6",
+      "bytes": 7225
+    },
+    "original_random_budget": {
+      "path": "D:/Cadence_projects/SHA256_ASAP7_PROJECT_R8_20261026/config/cadpc_r5/random_budget.json",
+      "sha256": "58a0a74108b2775da725a315a5d24bae446988221b53a37eb06d566461d85b89",
+      "bytes": 9600
+    }
+  },
+  "history": {
+    "R7_checkpoint": {
+      "path": "D:/Cadence_projects/SHA256_ASAP7_UNBLOCK_20261026_R7/repair/native_20261026_r7/checkpoint_return.json",
+      "sha256": "3092378ad833c2e444ffed2b291f959757351cc51a3d0e06e9091094e781f934",
+      "bytes": 408
+    },
+    "R7_costs": {
+      "path": "D:/Cadence_projects/SHA256_ASAP7_UNBLOCK_20261026_R7/repair/native_20261026_r7/owner_costs.json",
+      "sha256": "fee42c6801a1d19b70fadb9ec48960b8e51d03a8040a69dcc3feaf03a4c9306c",
+      "bytes": 131111
+    }
+  },
+  "selection": {
+    "random": "unchanged seed11 frozen prefix; controls excluded",
+    "bo": "EI(area) * P(worst_setup_slack >= 0)",
+    "cost_aware": "EI(area) * P(worst_setup_slack >= 0) / E[full_trial_wall_seconds]",
+    "kernel": "exp(-0.5 * Hamming_distance)",
+    "fixed_noise_variance": 1e-06,
+    "hyperparameter_fitting": false,
+    "objective_response": "actual mapped_standard_cell_area in library_area",
+    "runtime_response": "log(actual full-trial wall seconds) for valid feasible/infeasible completed full-proof trials only; failed/censored costs remain in owner and reports but not GP training",
+    "response_minimum_scale": {"area": "1 percent of observed mean area", "slack_s": 5e-12, "log_runtime": 0.1},
+    "zero_slack_interpretation": "Exactly reported zero WNS is not positive slack; equal zero observations give uncalibrated acquisition probability 0.5",
+    "feasibility_probability_is_calibrated": false,
+    "final_feasibility": "actual PPA and full-top LEC; acquisition probability cannot establish eligibility",
+    "no_feasible_incumbent": "stop; fresh MMM must be eligible",
+    "failed_objective_imputation": false,
+    "winner_rank": [
+      "eligible_only",
+      "area_ascending",
+      "complete_trial_wall_ascending_on_exact_area_tie",
+      "canonical_configuration_id"
+    ],
+    "confirmation": "one actual rerun of observed winner; area spread <=0.001, slack delta <=5e-12; no rerank/fallback after failure"
+  },
+  "citations": [
+    {
+      "title": "Practical Bayesian Optimization of Machine Learning Algorithms (2012), Eq. 2 and section 3.2",
+      "url": "https://proceedings.neurips.cc/paper/2012/file/05311655a15b75fab86956663e1819cd-Paper.pdf",
+      "use": "EI and cost motivation. Our fixed-GP EI/E[T] is a practical variant; the paper uses EI * E[1/T] and Bayesian hyperparameter integration."
+    },
+    {
+      "title": "Bayesian Optimization with Unknown Constraints (2014), section 3.1",
+      "url": "https://arxiv.org/pdf/1403.5607",
+      "use": "EI times feasibility probability with independent objective/constraint surrogates. Our scalar slack GP is an explicitly simplified heuristic."
+    }
+  ],
+  "claims": {
+    "original_conditional_C_complete": false,
+    "multiseed_statistical_advantage_established": false,
+    "global_optimum_claim": false
+  }
+}

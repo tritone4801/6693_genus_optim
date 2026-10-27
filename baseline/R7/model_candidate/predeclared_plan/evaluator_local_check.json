@@ -1,0 +1,9 @@
+{
+  "schema": "r6_first_raw_evaluator_local_check_v1",
+  "status": "passed",
+  "checks": 8,
+  "scope": "Local parser fixtures only; archived observations remain unqualified; no owner/EDA",
+  "started_utc": "2026-10-26T17:27:43.620527+00:00",
+  "ended_utc": "2026-10-26T17:27:43.676526+00:00",
+  "wall_seconds": 0.045999999972991645
+}

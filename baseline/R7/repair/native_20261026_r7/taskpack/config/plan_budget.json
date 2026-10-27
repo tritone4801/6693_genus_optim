@@ -1,0 +1,194 @@
+{
+  "schema": "sha256_asap7_cadpc_unblock_plan_v1",
+  "artifact_role": "planning_specification_not_execution_receipt",
+  "recommended_protocols": {
+    "repair": "SHA256_ASAP7_UNBLOCK_CADPC_R5",
+    "native": "SHA256_ASAP7_QUALIFY_FIXED_CADPC_R5",
+    "random": "GENUS_ASAP7_SHA256_RANDOM_V2_CADPC_R1"
+  },
+  "authorization_rule": "Use actual session authorization. This plan is not an execution receipt, does not reopen any old owner, and does not authorize messages to third parties.",
+  "fixed_environment": {
+    "host": "cadpc12.ee.columbia.edu",
+    "account": "sh4801",
+    "uid": 35234,
+    "basis": "User explicitly designates cadpc as the known available resource baseline.",
+    "generic_host_attestation_required": false,
+    "root_PID1_namespace_access_required": false,
+    "cross_container_or_alternate_host_support_required": false,
+    "legacy_process_view_field_alone_can_block": false,
+    "process_liveness": "Only owned operation PID/birth/boot/descendant evidence; preserve original state, append reconciliation; scientific incomplete stays incomplete."
+  },
+  "source_evaluation": {
+    "drive_id": "1V8rI2OgeqSG-DO8bot-iGWaYQFAU5_Lo",
+    "file": "SHA256_ASAP7_R4_EVALUATION_20261025_R1.zip",
+    "bytes": 134443213,
+    "sha256": "28dca5a0a5c1aecadcb145f666deb09e7fde0d41e146eace2635e59ef3b31933"
+  },
+  "owners": [
+    {
+      "id": "A",
+      "role": "local_unblock_and_targeted_readonly_discovery",
+      "wall_cap_s": 7200,
+      "native_EDA_allowed": false,
+      "external_idle_wait": "close_blocked_checkpoint; no polling loop",
+      "workstreams": [
+        "cadpc-specific adapter and test repair",
+        "one bounded workspace facts survey",
+        "one bounded supported-model recipe lookup"
+      ],
+      "full_ready_integration_max_attempts": 1,
+      "checkpoint": "patches, frozen source IDs, raw targeted test receipts, unresolved exact dependency; noncanonical; no current-pointer promotion"
+    },
+    {
+      "id": "B",
+      "role": "native_qualification_fixed_and_publication",
+      "wall_cap_s": 21600,
+      "starts_only_after": [
+        "A actual return",
+        "critical software acceptance",
+        "usable write-domain and basis",
+        "supported model expectations and frozen candidate"
+      ],
+      "phases": [
+        {
+          "id": "B1_resources",
+          "wall_cap_s": 1200,
+          "bootstrap_cap_s": 120,
+          "deployment_code_cap_s": 120,
+          "full_input_preparation": "exact manifest/readback in existing budget; reuse verified readonly fixed inputs, do not duplicate full history"
+        },
+        {
+          "id": "B2_model",
+          "wall_cap_s": 1800,
+          "max_candidates": 1,
+          "max_load_probes": 2,
+          "load_cap_s": 300,
+          "max_tiny_probes": 1,
+          "tiny_cap_s": 600,
+          "cleanup_reserve_s": 60,
+          "unused_allowance_s": 540,
+          "second_load_purpose": "predeclare or skip; no failed-candidate replacement"
+        },
+        {
+          "id": "B3_fixed",
+          "wall_cap_s": 16200,
+          "max_full_trials": 5,
+          "sequence": [
+            "MMM_1",
+            "MMM_2",
+            "MMM_3",
+            "HHH",
+            "HME"
+          ],
+          "complete_trial_cap_s": 3000,
+          "owner_final_cleanup_reserve_s": 660,
+          "controller_allowance_s": 540,
+          "progress_checkpoints_s": [
+            5400,
+            7200
+          ],
+          "first_trial_is_first_fixed_slot": true,
+          "extra_full_SHA_profile_run": false,
+          "historical_runtime_anchor_s": 545,
+          "runtime_anchor_is_new_model_guarantee": false
+        },
+        {
+          "id": "B4_publish",
+          "wall_cap_s": 2400,
+          "tail_reserve_s": 300,
+          "maximum_preseal_s": 2100,
+          "full_claims_audit_required": true,
+          "old_R3_R4_tail_s_unchanged": 120
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "role": "conditional_random_v2",
+      "wall_cap_s": 31800,
+      "starts_only_after": [
+        "B canonical publication and actual publisher return",
+        "qualified model and fixed validation",
+        "current session execution authorization"
+      ],
+      "readiness_cap_s": 600,
+      "seeds": [
+        11,
+        29,
+        47
+      ],
+      "per_seed": {
+        "wall_cap_s": 9600,
+        "search_cap_s": 5700,
+        "confirmation_cap_s": 3900,
+        "fresh_controls": [
+          "MMM",
+          "HHH"
+        ],
+        "fresh_controls_charged_to_search": true,
+        "max_random_attempts": 12,
+        "max_confirmation_attempts": 1,
+        "confirmation_complete_trial_cap_s": 3000,
+        "confirmation_owner_reserve_s": 660,
+        "confirmation_controller_allowance_s": 240
+      },
+      "publication_cap_s": 2400,
+      "publication_tail_s": 300,
+      "preserve_full_proposal_bytes": true,
+      "automatic_budget_or_order_adaptation": false,
+      "native_starts_only_after": [
+        "R0 fresh required-claim transitive closure passed"
+      ],
+      "R0_is_charged_inside_C": true
+    }
+  ],
+  "totals": {
+    "repair_plus_native_max_wall_s": 28800,
+    "conditional_random_max_wall_s": 31800,
+    "all_owners_max_sum_s": 60600,
+    "external_calendar_wait_is_reported_separately": true,
+    "waiting_after_owner_closure_is_not_active_compute": true
+  },
+  "native_trial": {
+    "synthesis_cap_s": 1800,
+    "proof_cap_s": 900,
+    "complete_child_cap_s": 3000,
+    "child_cleanup_reserve_s": 60,
+    "minimum_child_execution_allowance_s": 1200,
+    "fixed_confirm_owner_reserve_s": 660,
+    "search_owner_reserve_s": 300,
+    "fixed_confirm_min_remaining_s": 1920,
+    "search_min_remaining_s": 1560,
+    "complete_child_formula": "min(3000, owner_remaining - owner_reserve)",
+    "synthesis_proof_cleanup_nested_not_added_to_parent": true
+  },
+  "versioned_changes": [
+    "Replace generic resource attestation with the explicit fixed-cadpc profile.",
+    "Derive technology input digest from model plan and actual probe requests; compare projected technology inputs from full trials; keep full RTL+technology identity separately.",
+    "Use native R per length and canonical F per length with explicit coordinate basis; sheet resistance optional only with justified conversion.",
+    "New publisher tail 300 seconds inside unchanged 2400 total; old publication rules and bootstrap/deploy120 unchanged.",
+    "Fixed phase hard ceiling16200; firstMMM counted once; early stop on invalid/infeasible MMM or unknown terminal.",
+    "Random per-seed allocation5700/3900 preserves total31800 and frozen proposal orders; future algorithm comparisons use the same allocation."
+  ],
+  "immutable_science": [
+    "SHA RTL bytes/top",
+    "Genus and Conformal builds",
+    "ASAP7 7.5t LVT TT NLDM PVT",
+    "1000ps period and electrical/timing constraints",
+    "full-top functional equivalence",
+    "objective mapped standard cell area under feasibility",
+    "frozen legal effort domain and random proposal bytes"
+  ],
+  "stop_policy": {
+    "external_support_missing": "finish unaffected A work, checkpoint, do not start B",
+    "resource_insufficient": "no new target writes or native; retain bounded diagnostic",
+    "qualification_failure": "stop remaining model native for this candidate/owner",
+    "MMM_valid_infeasible": "stop baseline_infeasible; no clock relaxation",
+    "HHH_HME_valid_infeasible": "retain complete observation and continue declared sequence if all other gates pass",
+    "proof_or_identity_invalid": "stop new native",
+    "unknown_process_terminal": "stop new native; reconcile owned state, no blind retry",
+    "deadline": "terminate only owned process tree, reap/observe, late outputs not eligible",
+    "confirmation_failure": "winner_unconfirmed; no automatic second-candidate confirmation",
+    "no_random_trials": "controls_only; not a completed random campaign"
+  }
+}

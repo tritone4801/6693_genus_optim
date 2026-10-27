@@ -1,0 +1,20 @@
+SHA_FUNC_BEGIN cases=371
+SHA_FUNC_RESET kind=boot
+SHA_FUNC_PROTOCOL name=identity
+SHA_FUNC_PROTOCOL name=reset_registers
+SHA_FUNC_PROTOCOL name=inactive_cs
+SHA_FUNC_PROTOCOL name=unsupported
+SHA_FUNC_PROTOCOL name=block_access
+SHA_FUNC_RESET kind=clean
+SHA_FUNC_CASE_BEGIN index=0 mode=256 blocks=1
+SHA_FUNC_BLOCK case=0 index=0 accepted=1 wait_cycles=68
+SHA_FUNC_CASE index=0 mode=256 blocks=1 digest=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 cycles=150
+SHA_FUNC_CASE_BEGIN index=1 mode=224 blocks=1
+SHA_FUNC_BLOCK case=1 index=0 accepted=1 wait_cycles=68
+SHA_FUNC_CASE index=1 mode=224 blocks=1 digest=d14a028c2a3a2bc9476102bb288234c415a2b01f828ea62ac5b3e42fbdd387cb cycles=150
+SHA_FUNC_CASE_BEGIN index=2 mode=256 blocks=1
+SHA_FUNC_BLOCK case=2 index=0 accepted=1 wait_cycles=68
+SHA_FUNC_FAIL code=digest case=2 word=0 expected=3a7816bf observed=ba7816bf
+[6460000] %Fatal: tb_sha256_public.sv:28: Assertion failed in tb_sha256_public.fail: public-port SHA functional suite failed
+%Error: /mnt/d/Cadence_projects/GENUS_ASAP7_SHA256_RANDOM_V1_20261023_R1/verification/tb_sha256_public.sv:28: Verilog $stop
+Aborting...

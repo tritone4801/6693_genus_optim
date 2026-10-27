@@ -1,0 +1,20 @@
+{
+  "mode": "digital_genus_conformal_cli",
+  "human_entry": "existing MobaXterm SSH session",
+  "observed_mobaxterm_title": "sh4801@cadpc12:~",
+  "structured_transport": "established WSL OpenSSH SSHTransport",
+  "live_read_only_identity": {
+    "host": "cadpc12.ee.columbia.edu",
+    "user": "sh4801",
+    "uid": 35234
+  },
+  "ssh_command_channel": "PASS_observed_this_run",
+  "virtuoso_daemon": "NOT_REQUIRED_NOT_TESTED",
+  "virtuoso_window": "NOT_REQUIRED_NOT_TESTED",
+  "spectre": "NOT_REQUIRED_NOT_TESTED",
+  "genus": "HME_launched_21.16-s062_1_license_check_passed; final_outcome_in_trial_result",
+  "conformal": "final_outcome_in_trial_result",
+  "credentials_automated": false,
+  "default_pointer_host": "cadpc15.ee.columbia.edu",
+  "selected_task_host_authority": "existing fixed-cadpc experiment and explicit R8 continuation declaration"
+}

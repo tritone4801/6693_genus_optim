@@ -1,0 +1,15 @@
+# Preserve the completed engineering snapshots byte-for-byte across platforms.
+R8/** -text
+baseline/** -text
+dependencies/** -text
+PACKAGE_README.json -text
+
+/README.md text eol=lf
+/docs/*.md text eol=lf
+/.gitignore text eol=lf
+/.gitattributes text eol=lf
+
+*.pdf binary
+*.pptx binary
+*.zip binary
+*.png binary

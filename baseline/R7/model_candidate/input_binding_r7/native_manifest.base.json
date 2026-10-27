@@ -1,0 +1,210 @@
+{
+  "schema": "asap7_candidate_native_manifest_v2",
+  "operation_id": null,
+  "deadline_utc": null,
+  "native_argv": [
+    "/tools/cadence/GENUS/21.16/bin/genus",
+    "-no_gui",
+    "-files",
+    "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/probe_load_raw.tcl"
+  ],
+  "input_refs": [
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz",
+      "sha256": "d71c2cbd8778e331c6dc12538648f37a9064781e8d5b339ac2a29e612dcc3a6a",
+      "bytes": 4274330,
+      "technology_role": "liberty_AO",
+      "target": "vendor/tutorial_genus/lib/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz",
+      "sha256": "91af942beed0a3ee641700f8d83c3dddea72df1d8b5b405ab4926d7e39f2f871",
+      "bytes": 69603,
+      "technology_role": "liberty_INVBUF",
+      "target": "vendor/tutorial_genus/lib/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz",
+      "sha256": "fc057a5767eecb9bcf6ad9b2aff8caf3f8653e757a5e3babea38cbff509caee9",
+      "bytes": 3844312,
+      "technology_role": "liberty_OA",
+      "target": "vendor/tutorial_genus/lib/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz",
+      "sha256": "589bdb6a2d30f37695d91197dd51f23f81533791e1d58fcd0e7f9c2fee83b821",
+      "bytes": 249143,
+      "technology_role": "liberty_SEQ",
+      "target": "vendor/tutorial_genus/lib/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz",
+      "sha256": "dbdf280dc229085ece9eb188f4cc6562fcd860ef00601b2a76ff9b007f696708",
+      "bytes": 451970,
+      "technology_role": "liberty_SIMPLE",
+      "target": "vendor/tutorial_genus/lib/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef",
+      "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e",
+      "bytes": 22318,
+      "technology_role": "technology_LEF",
+      "target": "vendor/tutorial_genus/techlef/asap7_tech_4x_201209.lef"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef",
+      "sha256": "345483307799712942ba9c40c856707ab2247ca95ffc9e1321b77db1fcab4af7",
+      "bytes": 388399,
+      "technology_role": "cell_LEF_L",
+      "target": "vendor/tutorial_genus/lef/scaled/asap7sc7p5t_28_L_4x_220121a.lef"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef",
+      "sha256": "2b54ea5b087ee7cbfa003446d8ac7d5761e68511221bb9e2b1b3b4d49137dfe6",
+      "bytes": 388399,
+      "technology_role": "cell_LEF_R",
+      "target": "vendor/tutorial_genus/lef/scaled/asap7sc7p5t_28_R_4x_220121a.lef"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef",
+      "sha256": "fbd51cce79384ea312e047a1fe89edd45f2c26c9db7bbc9361bd1e9e7a5e839b",
+      "bytes": 389035,
+      "technology_role": "cell_LEF_SL",
+      "target": "vendor/tutorial_genus/lef/scaled/asap7sc7p5t_28_SL_4x_220121a.lef"
+    },
+    {
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06",
+      "sha256": "e72a2ae01c97013cb9c385d36e242cd714479d82d8ebb3662692a9d2bc97a9cb",
+      "bytes": 67737346,
+      "technology_role": "QRC",
+      "target": "vendor/tutorial_genus/qrc/qrcTechFile_typ03_scaled4xV06"
+    },
+    {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/asap7_identity_none.ccl",
+      "sha256": "390d910fe99da4786b2efe3a87b96e18986e26d6ea80f24fbe4bfdd39c197512",
+      "bytes": 499
+    },
+    {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/loader.tcl",
+      "sha256": "a3937cbb2ac63eed8279ad8cc9228362749f38c925a1a959bae7af21b8de78ae",
+      "bytes": 2369
+    },
+    {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/probe_load_raw.tcl",
+      "sha256": "d00f8fd71bddf02319f920bb18db059c0ea9b5a0621b054d9c80c507fe8924ad",
+      "bytes": 7470
+    },
+    {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/context.json",
+      "sha256": "4682aae1046c7798d4cfb2b4f881f5e77fd0228fd81e1786c9415205df36dcfe",
+      "bytes": 4353
+    },
+    {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/fixture.v",
+      "sha256": "74b21c68b6847cd547132dda796d96f44aaa1fc4e4e8fe36d4f2f03d5b878d0a",
+      "bytes": 252
+    },
+    {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/candidate_native_wrapper.py",
+      "sha256": "809fc0a2feda9bac046ce78a4e74f9563db24e50b3ee0f36ece74198b0281799",
+      "bytes": 9247
+    },
+    {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/selected_inputs.json",
+      "sha256": "6d6bb0ee3ec749e8167cf58734ec3841a23454b631a06c1a13b480b8612e4041",
+      "bytes": 4356
+    },
+    {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/runtime_binding.tcl",
+      "sha256": "1236c91f3504c4e9a538443c53fad02f35b49d5be93cb2242a626b19f1a0eb9e",
+      "bytes": 2222
+    },
+    {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/src/genus_random/__init__.py",
+      "sha256": "536658f402067d81ccf52b4ee77d4220898f537b1bc46de9a1983465a5652373",
+      "bytes": 71
+    },
+    {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/src/genus_random/ledger.py",
+      "sha256": "63f64b5fd44957874f6d79183c142afa8982f761eb68795ac8ad41601f3708cd",
+      "bytes": 4958
+    },
+    {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/src/genus_random/technology_identity.py",
+      "sha256": "3924d710fc231d0f2283b7afef53052d550d7c7ed742f86673c195e68fd95e9d",
+      "bytes": 10171
+    }
+  ],
+  "technology_load_order": [
+    "liberty_AO",
+    "liberty_INVBUF",
+    "liberty_OA",
+    "liberty_SEQ",
+    "liberty_SIMPLE",
+    "technology_LEF",
+    "cell_LEF_L",
+    "cell_LEF_R",
+    "cell_LEF_SL",
+    "QRC"
+  ],
+  "model_setup": {
+    "schema": "asap7_model_setup_v1",
+    "tool_build": "21.16-s062_1",
+    "interconnect_mode": "ple",
+    "settings": {
+      "interconnect_mode": "ple",
+      "shrink_factor": "no_value",
+      "scale_of_cap_per_unit_length": "1.0",
+      "scale_of_res_per_unit_length": "1.0"
+    },
+    "loading_script": {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/loader.tcl",
+      "sha256": "a3937cbb2ac63eed8279ad8cc9228362749f38c925a1a959bae7af21b8de78ae",
+      "bytes": 2369
+    },
+    "layer_map": {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/asap7_identity_none.ccl",
+      "sha256": "390d910fe99da4786b2efe3a87b96e18986e26d6ea80f24fbe4bfdd39c197512",
+      "bytes": 499
+    }
+  },
+  "technology_input_sha256": "d237c84192a0bd45d084ba2b4248a3497d259442703db1bbee011ce509646d33",
+  "model_setup_sha256": "24c7160431be78267d9988d41422ed372bfc4158b7b9ff131635cc2625b2fb3d",
+  "native_script": {
+    "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/probe_load_raw.tcl",
+    "sha256": "d00f8fd71bddf02319f920bb18db059c0ea9b5a0621b054d9c80c507fe8924ad",
+    "bytes": 7470
+  },
+  "runtime_binding": {
+    "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/runtime_binding.tcl",
+    "sha256": "1236c91f3504c4e9a538443c53fad02f35b49d5be93cb2242a626b19f1a0eb9e",
+    "bytes": 2222
+  },
+  "identity_module_root": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/src",
+  "identity_modules": [
+    {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/src/genus_random/__init__.py",
+      "sha256": "536658f402067d81ccf52b4ee77d4220898f537b1bc46de9a1983465a5652373",
+      "bytes": 71
+    },
+    {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/src/genus_random/ledger.py",
+      "sha256": "63f64b5fd44957874f6d79183c142afa8982f761eb68795ac8ad41601f3708cd",
+      "bytes": 4958
+    },
+    {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/src/genus_random/technology_identity.py",
+      "sha256": "3924d710fc231d0f2283b7afef53052d550d7c7ed742f86673c195e68fd95e9d",
+      "bytes": 10171
+    }
+  ],
+  "fixture": {
+    "source": {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/fixture.v",
+      "sha256": "74b21c68b6847cd547132dda796d96f44aaa1fc4e4e8fe36d4f2f03d5b878d0a",
+      "bytes": 252
+    },
+    "top": "closure_ple_tiny",
+    "role": "bounded_model_probe_only"
+  }
+}
