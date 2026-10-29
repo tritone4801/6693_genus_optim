@@ -1,0 +1,547 @@
+{
+  "schema": "r9_decoded_w_selector_observations_v1",
+  "snapshot": "results\\epoch2\\analysis\\20261028T210816.631961Z",
+  "scope": "Actual bit-0 data network with all 16 stored words and W-new input, excluding shared control decode and downstream arithmetic; not a full selector area partition",
+  "runs": {
+    "baseline": {
+      "run_id": "r9_8e264167d86f_B_02",
+      "sources": [
+        {
+          "binding_verified": true,
+          "kind": "leaf_areas",
+          "path": "runs/remote/r9_8e264167d86f_B_02_trial/leaf_areas.json",
+          "sha256": "0035ed8578ce90f33839dae1bfe3f1e9782ee8149c222c96a296346fca986d0c"
+        },
+        {
+          "binding_verified": true,
+          "kind": "final_netlist",
+          "path": "runs/remote/r9_8e264167d86f_B_02_trial/native/final.v",
+          "sha256": "db23f6184deca8668bef6e710c10d31e68959bfa79f817d9cc866171ef08d9c1"
+        },
+        {
+          "binding_verified": true,
+          "kind": "critical_path",
+          "path": "runs/remote/r9_8e264167d86f_B_02_trial/native/setup_worst.rpt",
+          "sha256": "d4447c2d4549a7c919dea1019b92f5f3f6e76fa5af6e5a55f973095b32c18a43"
+        }
+      ],
+      "cells": {
+        "data": [
+          {
+            "instance": "core/g38840__1705",
+            "cell": "AOI222xp33_ASAP7_75t_L",
+            "ports": {
+              "A1": "n_1431",
+              "A2": "\\w_mem_inst_w_mem[7] [0]",
+              "B1": "n_2083",
+              "B2": "n_1304",
+              "C1": "n_1429",
+              "C2": "\\w_mem_inst_w_mem[14] [0]",
+              "Y": "n_1669"
+            },
+            "line": 2861,
+            "area_library_area": 0.1458
+          },
+          {
+            "instance": "core/g38842__8246",
+            "cell": "AOI22xp5_ASAP7_75t_L",
+            "ports": {
+              "A1": "\\w_mem_inst_w_mem[0] [0]",
+              "A2": "n_1417",
+              "B1": "\\w_mem_inst_w_mem[8] [0]",
+              "B2": "n_1430",
+              "Y": "n_1667"
+            },
+            "line": 2867,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g39068__6131",
+            "cell": "AOI22xp5_ASAP7_75t_L",
+            "ports": {
+              "A1": "\\w_mem_inst_w_mem[6] [0]",
+              "A2": "n_1422",
+              "B1": "\\w_mem_inst_w_mem[15] [0]",
+              "B2": "n_1416",
+              "Y": "n_1441"
+            },
+            "line": 3545,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g39070__5115",
+            "cell": "AOI22xp5_ASAP7_75t_L",
+            "ports": {
+              "A1": "\\w_mem_inst_w_mem[5] [0]",
+              "A2": "n_1425",
+              "B1": "\\w_mem_inst_w_mem[13] [0]",
+              "B2": "n_1423",
+              "Y": "n_1439"
+            },
+            "line": 3551,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g39071__7482",
+            "cell": "AOI22xp5_ASAP7_75t_L",
+            "ports": {
+              "A1": "\\w_mem_inst_w_mem[4] [0]",
+              "A2": "n_1419",
+              "B1": "\\w_mem_inst_w_mem[12] [0]",
+              "B2": "n_1424",
+              "Y": "n_1438"
+            },
+            "line": 3554,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g39073__6161",
+            "cell": "AOI22xp5_ASAP7_75t_L",
+            "ports": {
+              "A1": "\\w_mem_inst_w_mem[3] [0]",
+              "A2": "n_1427",
+              "B1": "\\w_mem_inst_w_mem[11] [0]",
+              "B2": "n_1420",
+              "Y": "n_1436"
+            },
+            "line": 3560,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g39074__9315",
+            "cell": "AOI22xp5_ASAP7_75t_L",
+            "ports": {
+              "A1": "\\w_mem_inst_w_mem[1] [0]",
+              "A2": "n_1428",
+              "B1": "\\w_mem_inst_w_mem[9] [0]",
+              "B2": "n_1418",
+              "Y": "n_1435"
+            },
+            "line": 3563,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g39076__2883",
+            "cell": "AOI22xp5_ASAP7_75t_L",
+            "ports": {
+              "A1": "\\w_mem_inst_w_mem[2] [0]",
+              "A2": "n_1421",
+              "B1": "\\w_mem_inst_w_mem[10] [0]",
+              "B2": "n_1426",
+              "Y": "n_1433"
+            },
+            "line": 3569,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g38754__1617",
+            "cell": "NAND5xp2_ASAP7_75t_L",
+            "ports": {
+              "A": "n_1694",
+              "B": "n_1669",
+              "C": "n_1441",
+              "D": "n_1438",
+              "E": "n_1439",
+              "Y": "n_2051"
+            },
+            "line": 2672,
+            "area_library_area": 0.10206
+          },
+          {
+            "instance": "core/g38815__7098",
+            "cell": "AND4x1_ASAP7_75t_L",
+            "ports": {
+              "A": "n_1436",
+              "B": "n_1435",
+              "C": "n_1667",
+              "D": "n_1433",
+              "Y": "n_1694"
+            },
+            "line": 2800,
+            "area_library_area": 0.10206
+          }
+        ],
+        "decode": [
+          {
+            "instance": "core/g39164__6417",
+            "cell": "AND2x2_ASAP7_75t_L",
+            "ports": {
+              "A": "n_1344",
+              "B": "n_1413",
+              "Y": "n_1417"
+            },
+            "line": 3702,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g39311__5115",
+            "cell": "AND2x2_ASAP7_75t_L",
+            "ports": {
+              "A": "n_36",
+              "B": "n_32",
+              "Y": "n_1344"
+            },
+            "line": 3926,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g39314",
+            "cell": "INVx1_ASAP7_75t_L",
+            "ports": {
+              "A": "w_mem_inst_w_ctr_reg[3]",
+              "Y": "n_36"
+            },
+            "line": 3929,
+            "area_library_area": 0.04374
+          },
+          {
+            "instance": "core/g39327",
+            "cell": "INVx1_ASAP7_75t_L",
+            "ports": {
+              "A": "w_mem_inst_w_ctr_reg[0]",
+              "Y": "n_32"
+            },
+            "line": 3942,
+            "area_library_area": 0.04374
+          },
+          {
+            "instance": "core/g39238__5115",
+            "cell": "NOR3xp33_ASAP7_75t_L",
+            "ports": {
+              "A": "n_1341",
+              "B": "w_mem_inst_w_ctr_reg[1]",
+              "C": "w_mem_inst_w_ctr_reg[2]",
+              "Y": "n_1413"
+            },
+            "line": 3849,
+            "area_library_area": 0.0729
+          },
+          {
+            "instance": "core/g39312__7482",
+            "cell": "OR2x2_ASAP7_75t_L",
+            "ports": {
+              "A": "t_ctr_reg[4]",
+              "B": "t_ctr_reg[5]",
+              "Y": "n_1341"
+            },
+            "line": 3927,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g39151__7098",
+            "cell": "AND2x2_ASAP7_75t_L",
+            "ports": {
+              "A": "n_1347",
+              "B": "n_1413",
+              "Y": "n_1430"
+            },
+            "line": 3676,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g39291__7098",
+            "cell": "AND2x2_ASAP7_75t_L",
+            "ports": {
+              "A": "w_mem_inst_w_ctr_reg[3]",
+              "B": "n_32",
+              "Y": "n_1347"
+            },
+            "line": 3918,
+            "area_library_area": 0.08748
+          }
+        ]
+      },
+      "bit0_stored_words_covered": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "bit0_data_cells": 10,
+      "bit0_data_area": 0.96228,
+      "output": "n_2051",
+      "path_summary": {
+        "startpoint": "(R) core/w_mem_inst_w_ctr_reg_reg[3]/CLK",
+        "endpoint": "(R) core/e_reg_reg[31]/D",
+        "data_path_ps": "935.000000",
+        "slack_ps": "0.000000",
+        "required_time_ps": "935.000000"
+      }
+    },
+    "candidate": {
+      "run_id": "r9_8e264167d86f_E_04",
+      "sources": [
+        {
+          "binding_verified": true,
+          "kind": "leaf_areas",
+          "path": "runs/remote/r9_8e264167d86f_E_04_trial/leaf_areas.json",
+          "sha256": "e75b67f79b82d699593816925b9216e21099b1877874a22dcac99d0208f5932f"
+        },
+        {
+          "binding_verified": true,
+          "kind": "final_netlist",
+          "path": "runs/remote/r9_8e264167d86f_E_04_trial/native/final.v",
+          "sha256": "ef9a36cddbee650f5b5453f6ce2f47556398e9f5f137257f1365d0c3d606e342"
+        },
+        {
+          "binding_verified": true,
+          "kind": "critical_path",
+          "path": "runs/remote/r9_8e264167d86f_E_04_trial/native/setup_worst.rpt",
+          "sha256": "846cca17fb6eb47a1ff9823a1372184c1bf4d24003836a99743ade4a9130db44"
+        }
+      ],
+      "cells": {
+        "data": [
+          {
+            "instance": "core/g43747__5477",
+            "cell": "AOI221xp5_ASAP7_75t_L",
+            "ports": {
+              "A1": "n_1431",
+              "A2": "\\w_mem_inst_w_mem[13] [0]",
+              "B1": "n_1419",
+              "B2": "\\w_mem_inst_w_mem[15] [0]",
+              "C": "n_1438",
+              "Y": "n_1716"
+            },
+            "line": 2768,
+            "area_library_area": 0.10206
+          },
+          {
+            "instance": "core/g43836__8428",
+            "cell": "AOI222xp33_ASAP7_75t_L",
+            "ports": {
+              "A1": "n_1432",
+              "A2": "\\w_mem_inst_w_mem[0] [0]",
+              "B1": "\\w_mem_inst_w_mem[6] [0]",
+              "B2": "n_1423",
+              "C1": "n_1422",
+              "C2": "\\w_mem_inst_w_mem[7] [0]",
+              "Y": "n_1627"
+            },
+            "line": 3010,
+            "area_library_area": 0.1458
+          },
+          {
+            "instance": "core/g43894__6783",
+            "cell": "AOI22xp5_ASAP7_75t_L",
+            "ports": {
+              "A1": "\\w_mem_inst_w_mem[12] [0]",
+              "A2": "n_1428",
+              "B1": "\\w_mem_inst_w_mem[5] [0]",
+              "B2": "n_1429",
+              "Y": "n_1569"
+            },
+            "line": 3185,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g43898__1705",
+            "cell": "AOI22xp5_ASAP7_75t_L",
+            "ports": {
+              "A1": "\\w_mem_inst_w_mem[4] [0]",
+              "A2": "n_1430",
+              "B1": "\\w_mem_inst_w_mem[9] [0]",
+              "B2": "n_1435",
+              "Y": "n_1565"
+            },
+            "line": 3197,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g43899__5122",
+            "cell": "AOI22xp5_ASAP7_75t_L",
+            "ports": {
+              "A1": "\\w_mem_inst_w_mem[8] [0]",
+              "A2": "n_1433",
+              "B1": "\\w_mem_inst_w_mem[1] [0]",
+              "B2": "n_1434",
+              "Y": "n_1564"
+            },
+            "line": 3200,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g43963__6161",
+            "cell": "AOI22xp5_ASAP7_75t_L",
+            "ports": {
+              "A1": "\\w_mem_inst_w_mem[2] [0]",
+              "A2": "n_1424",
+              "B1": "\\w_mem_inst_w_mem[3] [0]",
+              "B2": "n_1418",
+              "Y": "n_1500"
+            },
+            "line": 3392,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g44027__5477",
+            "cell": "AOI22xp5_ASAP7_75t_L",
+            "ports": {
+              "A1": "\\w_mem_inst_w_mem[10] [0]",
+              "A2": "n_1421",
+              "B1": "\\w_mem_inst_w_mem[11] [0]",
+              "B2": "n_1425",
+              "Y": "n_1436"
+            },
+            "line": 3583,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g44025__7410",
+            "cell": "AO22x1_ASAP7_75t_L",
+            "ports": {
+              "A1": "\\w_mem_inst_w_mem[14] [0]",
+              "A2": "n_1420",
+              "B1": "n_1844",
+              "B2": "n_2101",
+              "Y": "n_1438"
+            },
+            "line": 3578,
+            "area_library_area": 0.13122
+          },
+          {
+            "instance": "core/g43722__6260",
+            "cell": "NAND3xp33_ASAP7_75t_L",
+            "ports": {
+              "A": "n_1716",
+              "B": "n_1717",
+              "C": "n_1569",
+              "Y": "n_2069"
+            },
+            "line": 2718,
+            "area_library_area": 0.0729
+          },
+          {
+            "instance": "core/g43746__6417",
+            "cell": "AND5x1_ASAP7_75t_L",
+            "ports": {
+              "A": "n_1627",
+              "B": "n_1564",
+              "C": "n_1565",
+              "D": "n_1436",
+              "E": "n_1500",
+              "Y": "n_1717"
+            },
+            "line": 2766,
+            "area_library_area": 0.11664
+          }
+        ],
+        "decode": [
+          {
+            "instance": "core/g44059__4319",
+            "cell": "AND2x2_ASAP7_75t_L",
+            "ports": {
+              "A": "n_1339",
+              "B": "n_1426",
+              "Y": "n_1432"
+            },
+            "line": 3618,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g44256",
+            "cell": "NOR2xp33_ASAP7_75t_L",
+            "ports": {
+              "A": "w_mem_inst_w_ctr_reg[3]",
+              "B": "w_mem_inst_w_ctr_reg[0]",
+              "Y": "n_1339"
+            },
+            "line": 3946,
+            "area_library_area": 0.05832
+          },
+          {
+            "instance": "core/g44112__2398",
+            "cell": "NOR2x1_ASAP7_75t_L",
+            "ports": {
+              "A": "w_mem_inst_w_ctr_reg[1]",
+              "B": "n_1409",
+              "Y": "n_1426"
+            },
+            "line": 3708,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g44195__1666",
+            "cell": "OR2x2_ASAP7_75t_L",
+            "ports": {
+              "A": "w_mem_inst_w_ctr_reg[2]",
+              "B": "n_1844",
+              "Y": "n_1409"
+            },
+            "line": 3870,
+            "area_library_area": 0.08748
+          },
+          {
+            "instance": "core/g44257",
+            "cell": "OR2x6_ASAP7_75t_L",
+            "ports": {
+              "A": "t_ctr_reg[4]",
+              "B": "t_ctr_reg[5]",
+              "Y": "n_1844"
+            },
+            "line": 3948,
+            "area_library_area": 0.17496
+          }
+        ]
+      },
+      "bit0_stored_words_covered": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "bit0_data_cells": 10,
+      "bit0_data_area": 1.00602,
+      "output": "n_2069",
+      "path_summary": {
+        "startpoint": "(R) core/w_mem_inst_w_ctr_reg_reg[1]/CLK",
+        "endpoint": "(R) core/a_reg_reg[31]/D",
+        "data_path_ps": "935.000000",
+        "slack_ps": "0.200000",
+        "required_time_ps": "935.200000"
+      },
+      "critical_constant_gate": {
+        "instance": "core/k_constants_inst/g7946__6260",
+        "cell": "NAND3xp33_ASAP7_75t_L",
+        "ports": {
+          "A": "n_419",
+          "B": "n_363",
+          "C": "n_294",
+          "Y": "K[5]"
+        }
+      }
+    }
+  },
+  "observations": [
+    "B02 word0 enable n_1417 and E04 word0 enable n_1432 both decode counter bits3:0=0 and t_ctr[5:4]=0 through the retained gate connections.",
+    "B02 combines word0 and word8 in AOI22; E04 combines word0,word6,word7 in AOI222. All 16 stored word bit0 inputs occur exactly once in each saved data subnetwork.",
+    "B02 includes W-new bit0 in an AOI222 with words7/14; E04 uses AO22 for word14/W-new feeding AOI221 with words13/15.",
+    "The saved bit0 data subnetwork is 10 gates in each design and is larger in E04, despite the smaller total design. Shared decoder gates, remaining31bits and arithmetic are outside this subtotal.",
+    "E04 has 0.2ps slack at a_reg31 with935.2ps required and935.0ps data; B02 has0ps slack at e_reg31 with935.0ps required/data. Neither is a clock-frequency sweep or independent confirmation."
+  ],
+  "candidate_minus_baseline_bit0_data_area": 0.04373999999999989
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "r9_1_private_package_index_v1",
+  "snapshot_date": "2026-10-28",
+  "status": "interim_epoch2_screening_complete_confirmation_unresolved",
+  "repository_metadata": "control/development/project_remote_metadata.json",
+  "repository": "tritone4801/6693_genus_optim",
+  "visibility": "private",
+  "commit_performed": false,
+  "push_performed": false,
+  "course_submission_performed": false,
+  "native_launches_by_packaging": 0,
+  "scientific_completion_claim": false,
+  "current_epoch": "r9_1_epoch2",
+  "historical_epoch": "r9_1_epoch1",
+  "current_contract": "control/frozen/r9_1_epoch2/contract.json",
+  "recovery_lineage": "control/recovery_epoch2/recovery_lineage.json",
+  "analysis_snapshot": "results/epoch2/analysis/20261028T230915.835754Z",
+  "report_source": "docs/report_package/report_source.md",
+  "report_generator": "docs/report_package/build_report.py",
+  "report_prepared": "docs/report_package/prepared/20261028T230915Z_screening_r2",
+  "final_report_pdf": null,
+  "presentation": "docs/presentation_package/output/R9_1_Course_Presentation_interim_epoch2_r10b.pptx",
+  "presentation_source": "docs/presentation_package/source/deck_content.json",
+  "presentation_generator": "docs/presentation_package/source/build_deck.mjs",
+  "speaker_notes": "docs/presentation_package/source/speaker_notes.md",
+  "actual_receipts": "results/epoch2/trials",
+  "actual_lifecycle": "results/epoch2/lifecycle.jsonl",
+  "raw_operations": [
+    "runs/remote",
+    "runs/remote_control"
+  ],
+  "retained_history": [
+    "control/frozen/r9_1_epoch1",
+    "control/owner_r9_1",
+    "results/trials"
+  ],
+  "pending": [
+    "independent confirmation",
+    "physical native results",
+    "final report and delivery publication"
+  ],
+  "cost_rule": "Historical Q wall is already included in the inherited owner interval; do not add nested and component rows to the total.",
+  "excluded_rebuildable_paths": [
+    "work/tooling",
+    "work/test_tmp",
+    "physical/course_flow_source",
+    "physical/course_design_source",
+    "docs/presentation_package/.build"
+  ],
+  "physical_prepared": "physical/prepared/baseline_20261028_v1/preparation_receipt.json",
+  "baseline_summary": {
+    "accepted_trials": 5,
+    "selected_recipe": "MME",
+    "selected_recipe_repeats": 3,
+    "area_library_area": 1304.2539
+  },
+  "presentation_analysis_snapshot": "results/epoch2/analysis/20261028T230915.835754Z",
+  "candidate_summary": {
+    "accepted_feasible_PPA_trials": 17,
+    "failed_prechecks": 1,
+    "confirmed_gain": null,
+    "best_screening_variant": "combo_t1_w0_b1_d1",
+    "best_screening_recipe": "MME",
+    "best_screening_area_library_area": 1303.56864,
+    "observed_screening_gain_fraction": 0.000525403834330088,
+    "active_variant": null,
+    "winner_locked": true
+  },
+  "report_analysis_snapshot": "results/epoch2/analysis/20261028T230915.835754Z",
+  "snapshot_utc": "2026-10-28T23:09:15.835754Z"
+}

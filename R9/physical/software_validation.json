@@ -1,0 +1,63 @@
+{
+  "schema": "r9_physical_software_validation_v1",
+  "recorded_utc": "2026-10-28T20:20:07.568024+00:00",
+  "scope": "Local software and fake-native integration only; no physical owner, license checkout, Innovus, Conformal or remote native launch.",
+  "native_qualification": false,
+  "physical_owner_started": false,
+  "suites": [
+    {
+      "command": "wsl.exe -e python3 -m unittest physical.control_runtime.test_control physical.control_runtime.test_roundtrip physical.tests.test_execution physical.tests.test_payload physical.tests.test_admission physical.tests.test_settings",
+      "tests": 72,
+      "passed": 71,
+      "skipped": 1,
+      "seconds": 15.811,
+      "skip_reason": "WSL has no Tcl interpreter; same Tcl setting-rejection test passed with Windows Tcl8.6.15."
+    },
+    {
+      "command": "Windows Python -m unittest discover -s physical/adapter -p test_prepare.py",
+      "tests": 9,
+      "passed": 9,
+      "seconds": 0.152
+    },
+    {
+      "command": "Windows Python -m unittest discover -s physical/tests -p test_settings.py",
+      "tests": 4,
+      "passed": 4,
+      "seconds": 0.015
+    }
+  ],
+  "important_cases": [
+    "Exact closed-main handoff; missing/pending main operations denied",
+    "One immutable6h clock,600s reserve,3attemptcap,CPU0-7 unchanged resource policy",
+    "Frozen bundle exactset,sourcecopies,environment,main-authority/golden/source-derivation identities",
+    "Native-free subprocess timeout/ownership cleanup",
+    "Fullfake transport->actual worker->raw reports->fresh fulltop33output proof->independent replay",
+    "Source-backed fanout N/A remains null; actual primary clock and original reset exception mapping",
+    "Raw settings readbacks, physical geometry/layer/via/area/timing/electrical checks",
+    "Interruption retains original handle; late terminal cannot reopen owner or launch again"
+  ],
+  "development_failures_retained": [
+    {
+      "stage": "adapter test during integration",
+      "failure": "One old assertion expected runner_integrated false after the fresh final-proof runner was added. Assertion updated to test implemented runner separately from execution_admitted false; final9tests pass."
+    },
+    {
+      "stage": "Windows Linux-runtime tests",
+      "failure": "ImportError: No module named grp. Linux runtime tested in WSL; no platform bypass or runtime substitution."
+    },
+    {
+      "stage": "first fullfake roundtrip",
+      "failure": "Route geometry-check result overwrote fixed-geometry measurement dictionary; gate key separated to geometry_check. Final8roundtrip cases pass."
+    }
+  ],
+  "prior_records": [
+    "adapter/local_validation.json",
+    "control_runtime/ROUNDTRIP_FINDINGS.md"
+  ],
+  "next_native_prerequisites": [
+    "Fresh five main baselines and exact selected main input",
+    "Fully confirmed main winner for a comparison, otherwise baseline-only scope",
+    "Main owner truly closed, every native handle reconciled, explicit root quiescent handoff",
+    "Freeze final physical bundle/producer/environment, then one new physical owner and fresh resource admission"
+  ]
+}

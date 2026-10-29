@@ -1,0 +1,157 @@
+{
+  "schema": "auto_vlsi_r9_reference_registry_v1",
+  "review_date": "2026-10-28",
+  "purpose": "Evidence and provenance for a feasible, formally checked RTL and synthesis-flow redesign targeting 1%–3% area improvement.",
+  "claim_policy": {
+    "target_is_not_guaranteed": true,
+    "no_new_native_eda_result_claimed_by_this_registry": true,
+    "public_upstream_is_not_the_frozen_experiment_input": true,
+    "course_examples_are_not_automatically_mandatory": true,
+    "user_authorized_project_scope_change_is_not_teacher_approval": true
+  },
+  "references": [
+    {
+      "id": "R01",
+      "title": "EECS E6693 L03-project-ideas.pdf and course provenance",
+      "source_type": "primary_course_material",
+      "url": "https://drive.google.com/file/d/1eUntwwQMWp8-z9qhHFsdCCLwpvcsGYgx/view",
+      "library_url": "https://chatgpt.com/library?file_id=libfile_485e58c564c48191bdf2d3e639e53e19&account_id=personal",
+      "anchors": ["L03 pp. 4–8: reference tools, process and project directions", "L03 pp. 25–26: proposal length and commit/stretch", "L03 pp. 25–28: proposal organization"],
+      "verification": "The parent task directly read all 28 pages of L03 during this turn. Supplementary L02 provenance was read from the archived course index.",
+      "supports": ["Genus, Innovus and ASAP7 are presented as a reference flow", "Flow tuning and compute-resource awareness are suitable project directions", "Proposal scope distinguishes committed and stretch work"],
+      "adopted": ["Retain the toolchain and process under the user's explicit redesign boundary", "Separate committed work from optional work"],
+      "not_adopted": ["Do not infer that every project must run every tool or use a particular search algorithm", "Do not invent a final deadline from old example schedules"],
+      "supplementary_sources": [
+        {"title": "L02 logistics", "url": "https://drive.google.com/file/d/1pvgucBo1j-SwoZp54YEJKrp-RPrUAUQf/view", "anchors": ["p. 14: final report and presentation", "pp. 5, 7: course logistics/private repository"], "verification": "Archived course-index provenance; not independently reread for this reference entry"}
+      ]
+    },
+    {
+      "id": "R02",
+      "title": "Compute-Budget-Aware Bayesian Optimization for Timing-Constrained Logic Synthesis — original project proposals",
+      "source_type": "primary_user_project_material_with_archived_content_index",
+      "url": "https://drive.google.com/file/d/12Y_3OGounL9MwyDi3YuvMZV7KhY8Esss/view",
+      "related_url": "https://drive.google.com/file/d/1r0aQABkIYVcmjYT_86Ao1VLc5Fx8rma6/view",
+      "versions": ["E6693_Project_Proposal.pdf, Drive modification date recorded as 2026-10-15", "Project_Proposal.pdf, Drive modification date recorded as 2026-10-17"],
+      "verification": "Promises and file provenance read from R8/research/COURSE_AND_PROPOSAL_REQUIREMENTS_ZH.md in R12; original PDFs not newly reread by this subtask.",
+      "supports": ["Historical fixed-RTL scope", "Historical Random/BO/runtime-aware-BO comparison", "Equal cumulative budget and complete failure/time records", "Second benchmark and selective Innovus validation were stretch work"],
+      "adopted": ["Retain equal-budget fairness and complete accounting where comparing search methods"],
+      "superseded_by_user_authorization_on": "2026-10-28",
+      "superseded_scope": ["Fixed RTL as the exclusive research scope", "Three BO-family methods as the central deliverable"],
+      "limitations": ["Project execution revision does not establish instructor approval", "Preserve the historical proposals and results"]
+    },
+    {
+      "id": "R03",
+      "title": "secworks SHA256 reference RTL",
+      "source_type": "primary_open_source_implementation",
+      "url": "https://github.com/secworks/sha256",
+      "related_urls": ["https://github.com/secworks/sha256/blob/master/src/rtl/sha256_core.v", "https://github.com/secworks/sha256/blob/master/src/rtl/sha256_w_mem.v"],
+      "anchors": ["Compression-function arithmetic and Ch/Maj logic", "16-word message window and expansion logic"],
+      "supports": ["Concrete locations for same-state combinational implementation alternatives"],
+      "adopted": ["Arithmetic grouping candidates", "Boolean factorization candidates", "Explicit decoded-selection candidates"],
+      "not_adopted": ["Replacing frozen local RTL with a rolling upstream revision", "Changing interface, reset semantics or transaction latency"],
+      "limitations": ["Native mapping may normalize alternatives to the same netlist", "Actual experiment identity is the archived source hash, not master"]
+    },
+    {
+      "id": "R04",
+      "title": "OpenTitan HMAC/SHA-2 theory of operation and SHA-2 primitive",
+      "source_type": "primary_open_source_design_documentation_and_implementation",
+      "url": "https://opentitan.org/book/hw/ip/hmac/doc/theory_of_operation.html",
+      "related_url": "https://github.com/lowRISC/opentitan/blob/master/hw/ip/prim/rtl/prim_sha2.sv",
+      "observed_primitive_blob_sha": "9324a2e6dadca46814efee2c08b31d296be24d25",
+      "anchors": ["SHA-2 block diagram and message scheduling FIFO", "SHA256-only primitive window updates"],
+      "supports": ["A queue/window-based message scheduler is used in a substantial open-source implementation"],
+      "adopted": ["Structural reference for an optional queue/window candidate"],
+      "not_adopted": ["Drop-in replacement of the project interface", "Unproven sequential state transformation"],
+      "limitations": ["Different surrounding architecture and interface", "Does not predict ASAP7 area savings", "Requires complete sequential equivalence to the project golden before promotion"]
+    },
+    {
+      "id": "R05",
+      "title": "Cadence Genus Synthesis Solution Product Brief",
+      "source_type": "official_vendor_documentation",
+      "url": "https://www.cadence.com/en_US/home/resources/product-briefs/genus-synthesis-solution-pb.html",
+      "anchors": ["Global Analytical Architecture Optimization", "Tight Correlation to P&R", "Closing the Design Productivity Gap"],
+      "supports": ["Datapath architecture optimization is an existing synthesis capability", "Genus and Innovus share physical optimization infrastructure", "Four to eight CPUs are a stated practical range for smaller designs"],
+      "adopted": ["Explore a limited set of circuit-relevant representations and recipes", "Retain the existing eight-core allocation", "Use a fixed physical confirmation flow for selected finalists when available"],
+      "not_adopted": ["Treat vendor maximum improvements as a project forecast", "Assume all advertised features are licensed or configured in the installed release"]
+    },
+    {
+      "id": "R06",
+      "title": "Cadence Conformal Equivalence Checker Datasheet",
+      "source_type": "official_vendor_documentation",
+      "url": "https://www.cadence.com/en_US/home/resources/datasheets/conformal-equivalence-checker-ds.html",
+      "anchors": ["Conformal EC L", "Conformal EC XL — Datapath synthesis verification"],
+      "supports": ["Formal equivalence protects initial design intent across implementation changes", "Product configurations differ in complex datapath and implementation verification capabilities"],
+      "adopted": ["Prioritize changes preserving register-state boundaries", "Require proof against the original full-top golden", "Keep timeout and unsupported distinct from demonstrated inequivalence"],
+      "not_adopted": ["Assume that an installed executable establishes all licenses and proof capabilities", "Replace full equivalence with sampled hash-vector tests"]
+    },
+    {
+      "id": "R07",
+      "title": "Centre for Hardware Security — Genus tutorial",
+      "source_type": "primary_open_source_teaching_flow",
+      "url": "https://github.com/Centre-for-Hardware-Security/tutorial_genus",
+      "version_scope": "The tutorial identifies Genus version 21, SHA256 and ASAP7.",
+      "anchors": ["Task 3: clock gating", "Task 5: high/high/extreme synthesis effort"],
+      "supports": ["HHE is a practical strong static recipe in a closely related flow", "Automatic clock-gating insertion has an established flow entry point"],
+      "adopted": ["Include HHE in newly measured original-RTL baseline recipes"],
+      "deferred": ["Clock gating until timing, model, proof and physical-flow qualification is complete"],
+      "limitations": ["Tutorial metrics and simplified explanations do not replace the project's qualified unit and timing contract", "Turning on a standard option is not evidence of an optimizer's independent algorithmic advantage"]
+    },
+    {
+      "id": "R08",
+      "title": "FIST: A Feature-Importance Sampling and Tree-Based Method for Automatic Design Flow Parameter Tuning",
+      "source_type": "primary_research_paper",
+      "venue": "ASPDAC 2020",
+      "url": "https://research.nvidia.com/sites/default/files/publications/ASPDAC20_FIST_Final.pdf",
+      "anchors": ["Section VI: application in industry", "Table IV: physical design parameters"],
+      "supports": ["Approximately 1.83% and 1.43% industrial area improvements were reported over experienced manual tuning", "The industrial experiment used around 200 trials and a broad physical parameter space"],
+      "adopted": ["Screen impactful actions before refinement", "Evaluate small gains against a credible engineering baseline"],
+      "not_adopted": ["Replicate the paper's training-data and compute scale", "Copy uncertainty tuning into the fixed-SDC main experiment"],
+      "limitations": ["Different designs, process, budget and constraints", "Reported gains are not a guarantee or an industry-average distribution"]
+    },
+    {
+      "id": "R09",
+      "title": "Attention-Based EDA Tool Parameter Explorer: From Hybrid Parameters to Multi-QoR Metrics",
+      "source_type": "primary_research_paper",
+      "venue": "IEEE TCAD 45(2), 691–704, 2026",
+      "doi": "10.1109/TCAD.2025.3590661",
+      "url": "https://www.cse.cuhk.edu.hk/~byu/papers/J159-TCAD2026-HyBO.pdf",
+      "anchors": ["Section VI-A: Genus/Innovus 20.1 and 27 parameters", "Table II: parameter examples", "Section VII: parameter interactions and design dependence"],
+      "supports": ["Parameter interactions matter across synthesis and physical implementation", "The study uses multiobjective evaluation rather than the project's single constrained area objective"],
+      "adopted": ["A bounded number of pairwise interaction candidates", "Separate final quality from search-policy contribution"],
+      "not_adopted": ["Immediate 27-dimensional exploration", "Attention model development for a small pilot", "Treat Pareto maximum-area improvement as a fixed-timing result"]
+    },
+    {
+      "id": "R10",
+      "title": "OpenROAD-flow-scripts — Instructions for AutoTuner with Ray",
+      "source_type": "official_open_source_project_documentation",
+      "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/user/InstructionsForAutoTuner.html",
+      "anchors": ["Input JSON structure", "Sweep and tune modes", "Metrics and supported search algorithms"],
+      "supports": ["Declarative parameter spaces and comparable evaluator interfaces", "Uniform metrics with multiple interchangeable search methods"],
+      "adopted": ["Separate action registry, evaluator, search policy and trial ledger", "Preserve elapsed time, failures and configuration identity"],
+      "not_adopted": ["Replace the Cadence toolchain", "Copy tunable clock, uncertainty or I/O delays into the main experiment", "Install a distributed scheduler for a serial eight-core workload"]
+    },
+    {
+      "id": "R11",
+      "title": "UC Berkeley Hammer — ASAP7 Technology Library",
+      "source_type": "primary_open_source_technology_integration_documentation",
+      "url": "https://github.com/ucb-bar/hammer/blob/master/hammer/technology/asap7/README.md",
+      "anchors": ["Setup and Environment", "Known Issues"],
+      "supports": ["ASAP7 technology integration requires explicit view and scaling care", "The documented flow excludes ICG*DC* cells due to LEF width issues"],
+      "adopted": ["Validate the actual selected technology views and cell restrictions", "Require physical checks before promoting clock-gated candidates"],
+      "not_adopted": ["Blindly transfer restrictions from a different PDK release", "Remove existing dont-use rules to improve reported synthesis area", "Treat dummy memories as qualified macros"]
+    },
+    {
+      "id": "R12",
+      "title": "SHA256_GENUS_IMPLEMENTATION_EVAL_20261027_R1.zip",
+      "source_type": "user_project_execution_archive",
+      "archive_sha256": "ea60589cab081a4da450b46b65a78787c32a52d1c35291a24422be3bd989820c",
+      "declared_commit": "ec6725e39dbabb1a3001ed3b541b8bfd24ee6950",
+      "declared_commit_is_verified_current_github_head": false,
+      "anchors": ["project/R8/research/COURSE_AND_PROPOSAL_REQUIREMENTS_ZH.md", "project/R8/src/genus_random/metrics.py: strict generated-clock, clock-count and clock-endpoint checks", "Archived runner and implementation inventory"],
+      "verification": "Read from the user-provided materialized archive; relevant parser condition inspected directly. The source audit found no ready validated Innovus execution flow in this archive.",
+      "supports": ["Historical experiment and proposal provenance", "The existing parser requires generated_clock=false and clock_count=1", "New clock/gating endpoints require diagnosis rather than silent acceptance", "Physical implementation remains additional work"],
+      "adopted": ["Preserve old results and audit trail", "Require fresh native baseline measurements for the new protocol", "Defer ICG until independent qualification"],
+      "limitations": ["An archive is not proof of the current remote checkout or live resource status", "This registry contains no newly measured R9 area or proof result"]
+    }
+  ]
+}

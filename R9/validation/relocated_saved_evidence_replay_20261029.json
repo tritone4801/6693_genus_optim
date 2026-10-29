@@ -1,0 +1,63 @@
+{
+  "schema": "r9_1_relocated_saved_evidence_replay_v1",
+  "status": "passed",
+  "observed_at_utc": "2026-10-29T00:35:46.945623+00:00",
+  "copy_root": "D:\\Cadence_projects\\SHA256_R9_1_REPLAY_WORKSPACE_20261029_R2\\project\\R9",
+  "analysis_snapshot": "D:\\Cadence_projects\\SHA256_R9_1_REPLAY_WORKSPACE_20261029_R2\\project\\R9\\results\\epoch2\\analysis\\LOCAL_REPLAY_01",
+  "report_output": "D:\\Cadence_projects\\SHA256_R9_1_REPLAY_WORKSPACE_20261029_R2\\project\\R9\\docs\\report_package\\prepared\\LOCAL_REPLAY_01",
+  "original_snapshot": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261029T001143.079879Z",
+  "analysis_exit_code": 0,
+  "report_exit_code": 0,
+  "attempts": 31,
+  "accepted_receipts": 29,
+  "warnings": [],
+  "owner_ledger_valid": true,
+  "tables": {
+    "trial_results.csv": {
+      "original_rows": 31,
+      "replay_rows": 31,
+      "identical_values": true
+    },
+    "baseline_and_confirmations.csv": {
+      "original_rows": 9,
+      "replay_rows": 9,
+      "identical_values": true
+    },
+    "mapping_classes.csv": {
+      "original_rows": 31,
+      "replay_rows": 31,
+      "identical_values": true
+    },
+    "cost_breakdown.csv": {
+      "original_rows": 8,
+      "replay_rows": 8,
+      "identical_values": true
+    }
+  },
+  "source_bindings_valid": true,
+  "physical_status": "physical_unqualified",
+  "physical_comparison_qualified": false,
+  "native_failure_diagnostic": "TCLCMD-981",
+  "regenerated_pngs": [
+    "area_setup.png",
+    "area_elapsed.png",
+    "figure_2_coverage.png",
+    "figure_3_cell_area_delta.png"
+  ],
+  "png_render_identities_match": true,
+  "native_launches": 0,
+  "owners_restarted": 0,
+  "original_records_rewritten": false,
+  "lookup_rule": {
+    "original_roots": [
+      "/mnt/d/Cadence_projects/6693_genus_optim/R9"
+    ],
+    "receipt_paths_rewritten": false,
+    "relocated_inputs_require_original_byte_binding": true
+  },
+  "focused_tests": {
+    "passed": 24,
+    "log": "validation/analysis_relocation_tests_20261029.log"
+  },
+  "claim_boundary": "Saved-evidence analysis, cost tables, physical failure and report/figures reproduced from a separate copy. This is not new EDA, fresh PPA, physical qualification or production sign-off. External compatible Python/plotting packages remain required."
+}

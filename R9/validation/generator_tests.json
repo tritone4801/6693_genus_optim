@@ -1,0 +1,10 @@
+{
+  "schema": "auto_vlsi.r9.generator_guard_tests.v1",
+  "status": "pass",
+  "returncode": 0,
+  "generator_sha256": "524c7a7d73837fa19f81e1eb852567834557aef52af1eff106fbcce578e18f90",
+  "test_sha256": "141eb39496c32105f6a90b718939ce15449f33f7b0aefa6c8777bae671e5d1be",
+  "output": "test_altered_golden_refused_before_output (__main__.GeneratorGuardTests.test_altered_golden_refused_before_output) ... ok\ntest_candidate_tamper_rejected (__main__.GeneratorGuardTests.test_candidate_tamper_rejected) ... ok\ntest_existing_directory_is_never_overwritten (__main__.GeneratorGuardTests.test_existing_directory_is_never_overwritten) ... ok\ntest_identity_preserves_all_source_bytes (__main__.GeneratorGuardTests.test_identity_preserves_all_source_bytes) ... ok\ntest_manifest_cannot_substitute_core_for_complete_top (__main__.GeneratorGuardTests.test_manifest_cannot_substitute_core_for_complete_top) ... ok\ntest_persisted_spec_cannot_disagree_with_manifest (__main__.GeneratorGuardTests.test_persisted_spec_cannot_disagree_with_manifest) ... ok\ntest_queue_has_strict_full_top_proof_requirement (__main__.GeneratorGuardTests.test_queue_has_strict_full_top_proof_requirement) ... ok\ntest_unknown_fields_and_inconsistent_queue_refused (__main__.GeneratorGuardTests.test_unknown_fields_and_inconsistent_queue_refused) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.014s\n\nOK\n",
+  "formal_status": "not_run",
+  "native_ppa_status": "not_run"
+}

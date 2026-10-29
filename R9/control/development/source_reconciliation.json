@@ -1,0 +1,37 @@
+{
+  "schema": "r9_1_source_reconciliation_v1",
+  "observed_utc": "2026-10-28T19:23:30.1951940Z",
+  "original_commit": "ec6725e39dbabb1a3001ed3b541b8bfd24ee6950",
+  "original_tracked_worktree_unchanged": true,
+  "rows": [
+    {
+      "name": "sha256_k_constants.v",
+      "pinned_sha256": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4",
+      "original_sha256": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4",
+      "golden_sha256": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4",
+      "match": true
+    },
+    {
+      "name": "sha256_w_mem.v",
+      "pinned_sha256": "bb752173d17a2602cf512ea55ea94dcb967aa1c344521496782876b2c52c93d8",
+      "original_sha256": "bb752173d17a2602cf512ea55ea94dcb967aa1c344521496782876b2c52c93d8",
+      "golden_sha256": "bb752173d17a2602cf512ea55ea94dcb967aa1c344521496782876b2c52c93d8",
+      "match": true
+    },
+    {
+      "name": "sha256_core.v",
+      "pinned_sha256": "9ba35b47ab8c367c6a986a8e57390905343465e2992135fcb875e354b019f07e",
+      "original_sha256": "9ba35b47ab8c367c6a986a8e57390905343465e2992135fcb875e354b019f07e",
+      "golden_sha256": "9ba35b47ab8c367c6a986a8e57390905343465e2992135fcb875e354b019f07e",
+      "match": true
+    },
+    {
+      "name": "sha256.v",
+      "pinned_sha256": "0d0117e4138841edecdf646c7e13945f1966adad2f3c4ff4514ea63d2c276dcc",
+      "original_sha256": "0d0117e4138841edecdf646c7e13945f1966adad2f3c4ff4514ea63d2c276dcc",
+      "golden_sha256": "0d0117e4138841edecdf646c7e13945f1966adad2f3c4ff4514ea63d2c276dcc",
+      "match": true
+    }
+  ],
+  "scope": "Exact four golden bytes compared with actual unchanged R8 checkout and guidance pins; not a native validation result"
+}

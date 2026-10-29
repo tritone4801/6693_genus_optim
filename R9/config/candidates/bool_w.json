@@ -1,0 +1,7 @@
+{
+  "candidate_id": "bool_w",
+  "transforms": {
+    "boolean": "factored",
+    "w_add": "balanced"
+  }
+}

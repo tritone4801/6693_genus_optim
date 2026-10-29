@@ -1,0 +1,6 @@
+﻿run_id,operation_id,epoch_id,historical,variant_id,recipe_id,classification,raw_netlist_sha256,comment_stripped_text_sha256,text_class,histogram_sha256,histogram_class,leaf_count,cell_histogram_json,cell_area_json,critical_path_source,critical_path_excerpt,diagnostic_only_not_equivalence,evidence_error
+r9_705aa47d1cd2_Q_proof_01,r9_705aa47d1cd2_Q_proof_01_fixture,r9_1_epoch1,true,original,MMM,qualification,,,,,,,,,,,true,No validated retained artifacts
+r9_705aa47d1cd2_Q_proof_02,r9_705aa47d1cd2_Q_proof_02_fixture,r9_1_epoch1,true,qualification_negative,MMM,qualification,,,,,,,,,,,true,No validated retained artifacts
+r9_8e264167d86f_Q_proof_01,r9_8e264167d86f_Q_proof_01_fixture,r9_1_epoch2,false,original,MMM,diagnostic_expected_result,,,,,,,,,,,true,
+r9_8e264167d86f_Q_proof_02,r9_8e264167d86f_Q_proof_02_fixture,r9_1_epoch2,false,qualification_negative,MMM,diagnostic_expected_result,,,,,,,,,,,true,
+r9_8e264167d86f_B_01,r9_8e264167d86f_B_01_trial,r9_1_epoch2,false,original,MMM,observation_pending,,,,,,,,,,,true,No validated retained artifacts

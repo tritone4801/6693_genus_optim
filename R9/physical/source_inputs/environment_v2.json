@@ -1,0 +1,25 @@
+{
+  "schema": "r9_physical_environment_sources_v1",
+  "startup_files": [
+    {
+      "exists": false,
+      "path": "/tools/cadence/INNOVUS/21.16/etc/innovus/enc.tcl"
+    },
+    {
+      "exists": false,
+      "path": "/user/stud/fall25/sh4801/enc.tcl"
+    }
+  ],
+  "tools": [
+    {
+      "bytes": 8738,
+      "path": "/tools/cadence/INNOVUS/21.16/bin/innovus",
+      "sha256": "bfb486c27122b924d839ea8eab8c350618040ae1d12ca6532695089e676dd409"
+    },
+    {
+      "bytes": 8738,
+      "path": "/tools/cadence/CONFRML/21.20/bin/lec",
+      "sha256": "6f3538a16924fe3aad21f9a7d92ccddf2c078526716809a2ffa16eed54984e2e"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "experiment_id": "SHA256_ASAP7_R9_1_PHYSICAL_20261028",
+  "model_id": "ASAP7_LVT_TT_PHYSICAL_R9_1",
+  "prediction": {
+    "basis": "Exact runtime/control staging plus conservative 2GiB/12000-inode physical work allowance; no observed peak claimed",
+    "bytes": 2147844281,
+    "inodes": 12018
+  },
+  "resource_policy_path": "physical/config/resource_policy.json",
+  "retained_growth": {
+    "basis": "At most three physical operations, 2GiB retained bound each plus 512MiB controls/failures; no automatic output deletion",
+    "bytes": 6979321856,
+    "inodes": 40000
+  },
+  "staging": {
+    "basis": "Exact bounded bootstrap/deployment text; read-only course PDK remains in place",
+    "bytes": 360633,
+    "complete": true,
+    "inodes": 18
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "schema": "r9_t1_low_bit_named_port_observations_v1",
+  "snapshot": "results\\epoch2\\analysis\\20261028T204957.999579Z",
+  "scope": "Actual named-port low-bit examples only; not a proof that complete 32-bit adder trees are identical or structurally normalized",
+  "runs": {
+    "B_02": {
+      "cells": [
+        {
+          "instance": "core/g39330",
+          "cell": "INVx1_ASAP7_75t_L",
+          "ports": {
+            "A": "e_reg[6]",
+            "Y": "n_1323"
+          },
+          "line": 3945,
+          "area_library_area": 0.04374
+        },
+        {
+          "instance": "core/g39341",
+          "cell": "INVx1_ASAP7_75t_L",
+          "ports": {
+            "A": "e_reg[11]",
+            "Y": "n_1312"
+          },
+          "line": 3956,
+          "area_library_area": 0.04374
+        },
+        {
+          "instance": "core/g39275__7410",
+          "cell": "AOI22xp5_ASAP7_75t_L",
+          "ports": {
+            "A1": "e_reg[11]",
+            "A2": "n_1323",
+            "B1": "e_reg[6]",
+            "B2": "n_1312",
+            "Y": "n_1362"
+          },
+          "line": 3902,
+          "area_library_area": 0.08748
+        },
+        {
+          "instance": "core/g39113__4319",
+          "cell": "XNOR2xp5_ASAP7_75t_L",
+          "ports": {
+            "A": "e_reg[25]",
+            "B": "n_1362",
+            "Y": "n_1987"
+          },
+          "line": 3610,
+          "area_library_area": 0.13122
+        },
+        {
+          "instance": "core/g39344",
+          "cell": "INVx1_ASAP7_75t_L",
+          "ports": {
+            "A": "e_reg[0]",
+            "Y": "n_1309"
+          },
+          "line": 3959,
+          "area_library_area": 0.04374
+        },
+        {
+          "instance": "core/g39193__5477",
+          "cell": "AO22x1_ASAP7_75t_L",
+          "ports": {
+            "A1": "g_reg[0]",
+            "A2": "n_1309",
+            "B1": "f_reg[0]",
+            "B2": "e_reg[0]",
+            "Y": "n_2019"
+          },
+          "line": 3760,
+          "area_library_area": 0.13122
+        },
+        {
+          "instance": "core/WALLACE_CSA_DUMMY_OP_groupi_g6917",
+          "cell": "XNOR2xp5_ASAP7_75t_L",
+          "ports": {
+            "A": "h_reg[0]",
+            "B": "n_1987",
+            "Y": "WALLACE_CSA_DUMMY_OP_groupi_n_59"
+          },
+          "line": 13086,
+          "area_library_area": 0.13122
+        },
+        {
+          "instance": "core/WALLACE_CSA_DUMMY_OP_groupi_g6938",
+          "cell": "NAND2xp5_ASAP7_75t_L",
+          "ports": {
+            "A": "h_reg[0]",
+            "B": "n_1987",
+            "Y": "WALLACE_CSA_DUMMY_OP_groupi_n_24"
+          },
+          "line": 13114,
+          "area_library_area": 0.05832
+        },
+        {
+          "instance": "core/WALLACE_CSA_DUMMY_OP_groupi_g6824",
+          "cell": "XNOR2xp5_ASAP7_75t_L",
+          "ports": {
+            "A": "n_2019",
+            "B": "WALLACE_CSA_DUMMY_OP_groupi_n_59",
+            "Y": "WALLACE_CSA_DUMMY_OP_groupi_n_123"
+          },
+          "line": 12919,
+          "area_library_area": 0.13122
+        }
+      ],
+      "counter_bit2_mapped_instance": {
+        "cell": "DFFASRHQNx1_ASAP7_75t_L",
+        "ports": {
+          "SETN": "reset_n",
+          "RESETN": "1'b1",
+          "CLK": "clk",
+          "D": "n_583",
+          "QN": "w_mem_inst_w_ctr_reg[2]"
+        }
+      },
+      "constants_input_ports": {
+        "addr": "{t_ctr_reg[5:4], w_mem_inst_w_ctr_reg[3:0]}",
+        "K": "k_data"
+      },
+      "synthesis_log": {
+        "binding_verified": true,
+        "kind": "synthesis_log",
+        "path": "runs/remote/r9_8e264167d86f_B_02_trial/synthesis.stdout.log",
+        "sha256": "bb1762ec160e14c5e2228fffcc991b9802386481538e697ca21ef13a91560833"
+      },
+      "selected_core_config_lines": [
+        {
+          "line": 806,
+          "text": "Committed config: CDN_DP_region_1_0_c5"
+        },
+        {
+          "line": 807,
+          "text": "Info    : Done implementing datapath configurations. [DPOPT-4]"
+        },
+        {
+          "line": 808,
+          "text": "        : Selected 'very_fast' configuration 5 for module 'CDN_DP_region_1_0_c5'."
+        },
+        {
+          "line": 809,
+          "text": "          Optimizations applied to 'very_fast' configuration:"
+        },
+        {
+          "line": 810,
+          "text": "            rewriting(3), factoring(0), sharing(0), cmultcse(0), downsizing(0), speculation(0)"
+        }
+      ]
+    },
+    "E_02": {
+      "cells": [
+        {
+          "instance": "core/g39324",
+          "cell": "INVx1_ASAP7_75t_L",
+          "ports": {
+            "A": "e_reg[0]",
+            "Y": "n_1304"
+          },
+          "line": 3984,
+          "area_library_area": 0.04374
+        },
+        {
+          "instance": "core/g39189__7410",
+          "cell": "AO22x1_ASAP7_75t_L",
+          "ports": {
+            "A1": "g_reg[0]",
+            "A2": "n_1304",
+            "B1": "f_reg[0]",
+            "B2": "e_reg[0]",
+            "Y": "n_2056"
+          },
+          "line": 3784,
+          "area_library_area": 0.13122
+        },
+        {
+          "instance": "core/WALLACE_CSA_DUMMY_OP_groupi_g6989",
+          "cell": "XNOR2xp5_ASAP7_75t_L",
+          "ports": {
+            "A": "h_reg[0]",
+            "B": "n_2056",
+            "Y": "WALLACE_CSA_DUMMY_OP_groupi_n_53"
+          },
+          "line": 13148,
+          "area_library_area": 0.13122
+        },
+        {
+          "instance": "core/WALLACE_CSA_DUMMY_OP_groupi_g7009",
+          "cell": "AND2x2_ASAP7_75t_L",
+          "ports": {
+            "A": "h_reg[0]",
+            "B": "n_2056",
+            "Y": "WALLACE_CSA_DUMMY_OP_groupi_n_20"
+          },
+          "line": 13172,
+          "area_library_area": 0.08748
+        },
+        {
+          "instance": "core/WALLACE_CSA_DUMMY_OP_groupi_g6899",
+          "cell": "XOR2xp5_ASAP7_75t_L",
+          "ports": {
+            "A": "WALLACE_CSA_DUMMY_OP_groupi_n_53",
+            "B": "n_3580",
+            "Y": "WALLACE_CSA_DUMMY_OP_groupi_n_115"
+          },
+          "line": 13001,
+          "area_library_area": 0.13122
+        },
+        {
+          "instance": "core/g39321",
+          "cell": "INVx1_ASAP7_75t_L",
+          "ports": {
+            "A": "e_reg[11]",
+            "Y": "n_1307"
+          },
+          "line": 3981,
+          "area_library_area": 0.04374
+        },
+        {
+          "instance": "core/g60862",
+          "cell": "FAx1_ASAP7_75t_L",
+          "ports": {
+            "A": "e_reg[25]",
+            "B": "e_reg[6]",
+            "CI": "n_1307",
+            "CON": "UNCONNECTED15",
+            "SN": "n_3580"
+          },
+          "line": 16292,
+          "area_library_area": 0.20412
+        }
+      ],
+      "counter_bit2_mapped_instance": {
+        "cell": "DFFASRHQNx1_ASAP7_75t_L",
+        "ports": {
+          "SETN": "reset_n",
+          "RESETN": "1'b1",
+          "CLK": "clk",
+          "D": "n_581",
+          "QN": "w_mem_inst_w_ctr_reg[2]"
+        }
+      },
+      "constants_input_ports": {
+        "addr": "{t_ctr_reg[5:4], w_mem_inst_w_ctr_reg[3:0]}",
+        "K": "k_data"
+      },
+      "synthesis_log": {
+        "binding_verified": true,
+        "kind": "synthesis_log",
+        "path": "runs/remote/r9_8e264167d86f_E_02_trial/synthesis.stdout.log",
+        "sha256": "1fd579914cca156effb5c459725b6a70a15c7801769362a83804d0ba873db5e6"
+      },
+      "selected_core_config_lines": [
+        {
+          "line": 802,
+          "text": "Committed config: CDN_DP_region_1_0_c4"
+        },
+        {
+          "line": 803,
+          "text": "Info    : Done implementing datapath configurations. [DPOPT-4]"
+        },
+        {
+          "line": 804,
+          "text": "        : Selected 'very_fast' configuration 4 for module 'CDN_DP_region_1_0_c4'."
+        },
+        {
+          "line": 805,
+          "text": "          Optimizations applied to 'very_fast' configuration:"
+        },
+        {
+          "line": 806,
+          "text": "            rewriting(3), factoring(0), sharing(0), cmultcse(0), downsizing(0), speculation(0)"
+        }
+      ]
+    }
+  },
+  "source_edits": {
+    "sha256.v": "identical_bytes",
+    "sha256_core.v": "changed",
+    "sha256_k_constants.v": "identical_bytes",
+    "sha256_w_mem.v": "identical_bytes"
+  }
+}

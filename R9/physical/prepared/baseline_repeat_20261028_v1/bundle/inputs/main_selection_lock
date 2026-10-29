@@ -1,0 +1,1 @@
+{"contract_sha256":"ad51e7aa78e198330968eddb37041e45ecccbee9311a783df4fd99c0c61b1c00","created_at":1793218456.266753,"kind":"baseline_lock","owner_id":"R9_1_epoch2","schema":"r9_1_selection_sidecar_v1","value":{"locked_at":1793218455.077878,"recipe_id":"MME","selection_run_ids":["r9_8e264167d86f_B_01","r9_8e264167d86f_B_02","r9_8e264167d86f_B_03"]}}

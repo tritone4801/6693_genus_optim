@@ -1,0 +1,29 @@
+{
+  "schema": "r9_1_relocation_attempt_v1",
+  "status": "incomplete_source_bindings",
+  "source_root": "D:\\Cadence_projects\\SHA256_R9_1_REPLAY_WORKSPACE_20261029_R1\\project\\R9",
+  "analysis_output": "results/epoch2/analysis/LOCAL_REPLAY_01",
+  "report_output": "docs/report_package/prepared/LOCAL_REPLAY_01",
+  "attempts": 31,
+  "warnings": [
+    "Evidence path escapes project: /mnt/d/Cadence_projects/6693_genus_optim/R9/control/owner_r9_1/ledger.jsonl",
+    "Evidence path escapes project: /mnt/d/Cadence_projects/6693_genus_optim/R9/physical/control/frozen_contract.json",
+    "Evidence path escapes project: /mnt/d/Cadence_projects/6693_genus_optim/R9/physical/results/trials/physical_01_baseline_pilot.json",
+    "Evidence path escapes project: /mnt/d/Cadence_projects/6693_genus_optim/R9/physical/control/owner/keeper_return.json",
+    "Evidence path escapes project: /mnt/d/Cadence_projects/6693_genus_optim/R9/physical/final_disposition.json",
+    "physical reporting: physical projection lacks its bound nonsynthetic frozen contract",
+    "physical reporting: physical attempt source could not be bound",
+    "physical reporting: physical projection omits or adds an attempt",
+    "physical reporting: physical projection has an unbound run: physical_01_baseline_pilot",
+    "physical reporting: physical keeper_return source could not be bound",
+    "physical reporting: physical final_disposition source could not be bound",
+    "physical reporting: physical keeper closure is unresolved",
+    "physical reporting: physical disposition is unresolved"
+  ],
+  "native_launches": 0,
+  "cause": "Only absolute historical ledger and physical references escaped the copied root. Initial successful process exit did not establish valid relocation.",
+  "resolution": "Reporting lookup now maps the owner-bound contract original R9 root into the copy, still requiring original bytes/hash; receipts and frozen producers unchanged.",
+  "resolution_tests": "validation/analysis_relocation_tests_20261029.log",
+  "verified_tests": 24,
+  "new_independent_replay_pending": true
+}

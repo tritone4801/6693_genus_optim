@@ -1,0 +1,1911 @@
+{
+  "schema": "r9_1_course_presentation_source_v2",
+  "language": "en",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "SHA-256 RTL and\nsynthesis co-optimization",
+      "subtitle": "A controlled study of logic representation and mapped area",
+      "course": "EECS E6693 course project",
+      "notes": "This presentation records the named closed research snapshot. Published main outcome: complete_below_target. Physical: physical unqualified. A closed presentation does not upgrade a partial or failed scientific outcome. Immutable snapshot: R9/results/epoch2/analysis/20261029T001143.079879Z. 5/5 baselines; 18/18 screen attempts; 4/4 confirmations. Recipe: MME. 2 new Q diagnostic fixtures are accepted. 2 historical Q attempts and their original classifications remain in the inherited owner accounting. Candidate attempts: 18. Confirmation attempts: 4. The saved decision governs the scientific claim. The 1% and 3% figures are predeclared targets.\nSnapshot UTC: 29 October 2026, 00:11 UTC. Values and pending states freeze at this instant.",
+      "sources": [
+        "R9/docs/COURSE_REQUIREMENTS.md",
+        "R9/config/r9_1_policy_epoch2.json",
+        "R9/CODEX_EXECUTION_GUIDE_ZH.md",
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/evidence_index.json"
+      ]
+    },
+    {
+      "kind": "contract",
+      "title": "The fixed design and measurement contract",
+      "lead": "33 public output bits define the observable wrapper behavior",
+      "table": [
+        [
+          "Contract",
+          "Preserved behavior or setting"
+        ],
+        [
+          "Function and interface",
+          "SHA224 / SHA256, read_data[31:0], error"
+        ],
+        [
+          "Sequential behavior",
+          "Active-low asynchronous reset, latency and throughput"
+        ],
+        [
+          "Synthesis target",
+          "Genus 21.16, ASAP7 7.5t v28, LVT / TT / NLDM"
+        ],
+        [
+          "Timing policy",
+          "1 ns clock, existing I/O constraints, no retiming or clock gating"
+        ],
+        [
+          "Primary objective",
+          "Source-Liberty leaf-cell area, subject to proof and feasibility"
+        ]
+      ],
+      "closing": "Area target: 1% reduction. Stretch target: 3%. Confirmation remains separate.",
+      "notes": "The top module exposes a 32-bit read_data bus and one error bit. Proof must cover all 33 public output bits, including native evidence for any constant output. Wrapper behavior includes busy/preload handling and digest snapshot timing. The actual fixed constraints include a 1000 ps period, 50 ps setup uncertainty, 20 ps hold uncertainty, and 200 ps maximum and 0 ps minimum I/O delay. Preserve the effective load and all existing constraints. Area is the sum of individual mapped leaf-cell areas in source-Liberty units. It is not a geometric postroute area claim. Model status remains qualified_revised, with independent numerical RC calibration unresolved.\nSnapshot UTC: 29 October 2026, 00:11 UTC. Values and pending states freeze at this instant.",
+      "sources": [
+        "R9/golden/sha256.v",
+        "R9/config/r9_1_policy_epoch2.json",
+        "R9/native/adapter.py",
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/evidence_index.json"
+      ]
+    },
+    {
+      "kind": "history",
+      "title": "R8 history and the new R9 experiment",
+      "left_heading": "Archived evidence",
+      "left_items": [
+        "R8 supplies retained logs, mapped netlists and parser regressions.",
+        "Historical HME and MME netlists match after complete comment removal.",
+        "The source-derived technology model retains its RC-calibration limitation."
+      ],
+      "right_heading": "Fresh R9 evidence",
+      "right_items": [
+        "5 accepted fresh original-RTL observations establish the reference.",
+        "The saved selection lock chooses MME.",
+        "Every measured trial has a fresh original-to-final-netlist proof."
+      ],
+      "closing": "Historical measurements do not count as new baselines or confirmation repeats.",
+      "notes": "Keep historical observations separate from current claims. The guidance documents an archived text-identity result for HME and MME. It motivates the selected baseline recipe set, but it does not guarantee that fresh runs will map identically. Raw hashes identify exact files. Comment-stripped text and cell histograms help diagnose mapping diversity and do not replace LEC. The prior Random/BO comparison is outside the current R9.1 experiment and remains disabled. Epoch1 Q history remains separate from epoch2 qualification and never counts as a new baseline. The original negative result remains tool_error in historical records, while the corrected epoch2 negative has the expected non-equivalence with normal completion.\nSnapshot UTC: 29 October 2026, 00:11 UTC. Values and pending states freeze at this instant.",
+      "sources": [
+        "R9/CODEX_EXECUTION_GUIDE_ZH.md sections 6 and 11",
+        "R9/native/README.md",
+        "R9/tests/test_native_adapter.py",
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/evidence_index.json"
+      ]
+    },
+    {
+      "kind": "transforms",
+      "title": "RTL representations under test",
+      "table": [
+        [
+          "Same-state factor",
+          "Change in the expression or read network"
+        ],
+        [
+          "Boolean factoring",
+          "Equivalent Choice and Majority expressions"
+        ],
+        [
+          "T1 balancing",
+          "Reassociate unsigned 32-bit modular additions"
+        ],
+        [
+          "W addition balancing",
+          "Pair the four schedule-adder terms"
+        ],
+        [
+          "Decoded W read",
+          "Replace indexed selection with a complete binary decode"
+        ]
+      ],
+      "closing": "Six-point pilot: four single factors, rotate16 and all same-state factors.",
+      "notes": "The four binary same-state choices define 16 combinations including original. The separate R9.1 catalog contains 19 named RTL variants and three recipes, giving 57 nominal actions. Nominal actions are not necessarily distinct mapped circuits. Generator anchors operate on exact source bytes. Addition reassociation remains modulo 2^32. The decoded read has a complete binary decode rather than a don't-care assumption. Local differential simulation checks binary inputs after reset. It does not establish four-state X equivalence or replace native full-top sequential proof. The qualification registry records local checks separately from native proof and admission. The six-point pilot consumes the first six of at most eighteen screen attempts. Actual mapping/proof results choose factor-table completion, structural follow-up or bounded closure. Candidate evidence in this snapshot: 17 accepted measured trials.\nSnapshot UTC: 29 October 2026, 00:11 UTC. Values and pending states freeze at this instant.",
+      "sources": [
+        "R9/rtl_tools/generate.py",
+        "R9/config/action_catalog_r9_1.json",
+        "R9/config/candidate_qualifications_r9_1.json",
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/evidence_index.json"
+      ]
+    },
+    {
+      "kind": "rotate",
+      "title": "rotate16 changes the W-state correspondence",
+      "lead": "The first sixteen rounds read the queue head and rotate the stored words",
+      "equations": [
+        "Q_i(t) = O_((i + t) mod 16)(t)     for 0 <= t < 16",
+        "Q_i(t) = O_i(t)                          for t >= 16"
+      ],
+      "table": [
+        [
+          "Round t",
+          "Candidate head",
+          "State relation"
+        ],
+        [
+          "0",
+          "O_0",
+          "Aligned at block start"
+        ],
+        [
+          "1 to 15",
+          "O_t",
+          "Cyclic correspondence"
+        ],
+        [
+          "16",
+          "O_0",
+          "Aligned at the transition"
+        ]
+      ],
+      "closing": "RTL precheck: 576 non-equivalent DFF points. No synthesis result.",
+      "notes": "O denotes the original schedule register array and Q the rotate16 candidate at the sampled round boundary. The relation monitor checks all sixteen words, counter correspondence, W output correspondence and the round-16 boundary. During the first sixteen rounds, the candidate sends Q[0] to the core and rotates the consumed word to the tail. From round sixteen, the state arrays align and the candidate appends the newly generated schedule word. Core protocol mutual exclusion of init and next matters. The candidate does not claim equivalence for arbitrary standalone W-memory inputs. Finite local regression supports implementation testing, while native full-top sequential proof remains the admission requirement. The actual saved rotate16 attempt is r9_8e264167d86f_E_05, classified tool_error. Complete wall cost: 59.098 s. The state relation shown here is the intended relation, not a native proof success. Equivalent public output comparison points cannot override failed internal obligations, and an internal mismatch alone does not establish an external behavioral counterexample. No retry or weakened proof policy follows. The rotate16 candidate failed the frozen RTL precheck: Conformal reported 576 non-equivalent internal state bits (512 W-memory, 32 a, and 32 e). Although all 33 primary outputs compared equivalent, these conditional results do not establish full-top sequential equivalence while internal obligations fail. This evidence does not establish an external behavioral counterexample. Synthesis was not run; the failed attempt retained its 59.098-second cost.\nSnapshot UTC: 29 October 2026, 00:11 UTC. Values and pending states freeze at this instant.",
+      "sources": [
+        "R9/tests/rotate16_relation_monitor.vh",
+        "R9/rtl_tools/generate.py",
+        "R9/validation/rotate16_production_20261028/production_report.json",
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/trial_results.csv",
+        "R9/validation/rotate16_native_precheck_failure_20261028.md",
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/evidence_index.json"
+      ]
+    },
+    {
+      "kind": "proof",
+      "title": "Independent source binding and proof",
+      "table": [
+        [
+          "Step",
+          "Original / candidate binding",
+          "Required evidence"
+        ],
+        [
+          "RTL precheck",
+          "Original golden versus candidate RTL",
+          "Exact identity for original, full proof otherwise"
+        ],
+        [
+          "Synthesis",
+          "Candidate sources only",
+          "Actual Genus netlist, settings and leaf-cell reports"
+        ],
+        [
+          "Final LEC",
+          "Original golden versus this final netlist",
+          "Fresh proof process and all public outputs"
+        ],
+        [
+          "Result replay",
+          "Sources, technology, SDC and producer",
+          "Raw artifacts, process birth and final cost"
+        ]
+      ],
+      "closing": "Qualification: 2 accepted new diagnostics. 2 historical Q attempts retained.",
+      "notes": "Both source roles travel independently in each native payload. The source order, byte identities, technology inputs, producer code, SDC policy and proof policy form the content binding. Non-original candidates require an RTL precheck. A previously successful precheck can only be reused with the full exact identity, but the present worker performs a fresh precheck for non-original candidates. Final LEC always reruns from the original golden to the current mapped netlist. No user cuts, blackboxes or asymmetric reset assumptions are permitted. The negative qualification fixture flips the error output. Its expected mismatch only qualifies the flow if the real proof process terminates normally. Any timeout, unknown state or failed evidence replay remains recorded. In epoch2 the two fresh replacement fixtures passed diagnostic qualification. The observable negative fixture still has proof status fail with normal completion, native exit16, and the exact reviewed completion basis. This is evidence that the checker rejected the intended mismatch, never evidence of equivalent negative RTL.\nSnapshot UTC: 29 October 2026, 00:11 UTC. Values and pending states freeze at this instant.",
+      "sources": [
+        "R9/native/adapter.py",
+        "R9/native/worker.py",
+        "R9/protocol/completion.py",
+        "R9/tools/r9_freeze.py",
+        "R9/results/epoch2/trials/r9_8e264167d86f_Q_proof_01.json",
+        "R9/results/epoch2/trials/r9_8e264167d86f_Q_proof_02.json",
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/evidence_index.json"
+      ]
+    },
+    {
+      "kind": "baseline_results",
+      "title": "Fresh original-RTL baseline observations",
+      "table": [
+        [
+          "Run / recipe",
+          "library_area",
+          "Leaves",
+          "WNS (ps)",
+          "Full trial (s)"
+        ],
+        [
+          "B01 / MMM",
+          "1305.08496",
+          "8307",
+          "0.0",
+          "513.827"
+        ],
+        [
+          "B02 / MME",
+          "1304.25390",
+          "8296",
+          "0.0",
+          "516.367"
+        ],
+        [
+          "B03 / HHE",
+          "1311.15024",
+          "8468",
+          "0.0",
+          "518.747"
+        ],
+        [
+          "B04 / MME",
+          "1304.25390",
+          "8296",
+          "0.0",
+          "518.240"
+        ],
+        [
+          "B05 / MME",
+          "1304.25390",
+          "8296",
+          "0.0",
+          "518.136"
+        ]
+      ],
+      "steps": [
+        "MMM = medium / medium / medium. MME changes final optimization to extreme.",
+        "HHE = high / high / extreme. All retain the same sources and constraints."
+      ],
+      "closing": "All five B trials qualified. C adds one fresh original/MME repeat. Fanout: N/A.",
+      "notes": "The table is generated directly from the named snapshot trial_results.csv and mapping_classes.csv. Missing values remain unknown. Full trial wall includes transport, parsing and proof and is not Genus-only runtime. A zero setup WNS is feasible without positive measured margin. The selection lock uses B01/B02/B03 and then two fresh MME repeats. The fresh baseline phase has 5 accepted trials at this snapshot. No candidate gain follows from control selection.\nSnapshot UTC: 29 October 2026, 00:11 UTC. Values and pending states freeze at this instant.",
+      "sources": [
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/trial_results.csv",
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/mapping_classes.csv",
+        "R9/config/recipes.json",
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/evidence_index.json"
+      ],
+      "lead": "Selected recipe: MME. 5/5 accepted baselines."
+    },
+    {
+      "kind": "factorial_results",
+      "title": "Same-state RTL combinations under MME",
+      "lead": "16/16 cells have only qualified feasible observations in this snapshot.",
+      "table": [
+        [
+          "T W / B D",
+          "0 0",
+          "0 1",
+          "1 0",
+          "1 1"
+        ],
+        [
+          "0 0",
+          "1304.25390\n4F 0I 0X 0P",
+          "1303.67070\n1F 0I 0X 0P",
+          "1305.02664\n1F 0I 0X 0P",
+          "1304.03520\n1F 0I 0X 0P"
+        ],
+        [
+          "0 1",
+          "1304.66214\n1F 0I 0X 0P",
+          "1304.98290\n1F 0I 0X 0P",
+          "1303.83108\n1F 0I 0X 0P",
+          "1305.09954\n1F 0I 0X 0P"
+        ],
+        [
+          "1 0",
+          "1304.44344\n1F 0I 0X 0P",
+          "1305.56610\n1F 0I 0X 0P",
+          "1316.92392\n1F 0I 0X 0P",
+          "1303.56864\n4F 0I 0X 0P"
+        ],
+        [
+          "1 1",
+          "1305.28908\n1F 0I 0X 0P",
+          "1303.83108\n1F 0I 0X 0P",
+          "1304.99748\n1F 0I 0X 0P",
+          "1304.91000\n1F 0I 0X 0P"
+        ]
+      ],
+      "definitions": "T/W: addition reassociation. B: Boolean factoring. D: decoded W read.\n0 = original form. 1 = transformed form.",
+      "closing": "Median library_area; F/I/X/P = feasible / infeasible / nonqualified / pending.",
+      "notes": "Every cell includes all attempted current-epoch observations at its exact RTL and recipe identity, across B/E/C. A pending or nonfeasible attempt makes the numeric cell N/A. The adaptive repeats are unequal and do not establish statistical significance. This table covers the sixteen same-state combinations only. Rotate16 remains separate, and queue variants may remain unmeasured. A smaller screening area is not an independently confirmed result.\nSnapshot UTC: 29 October 2026, 00:11 UTC. Values and pending states freeze at this instant.",
+      "sources": [
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/trial_results.csv",
+        "R9/config/action_catalog_r9_1.json",
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/evidence_index.json"
+      ]
+    },
+    {
+      "kind": "mechanism",
+      "title": "MME changes a small part of the mapped logic",
+      "lead": "MME minus MMM: -0.83106 library_area (-0.06368%).",
+      "table": [
+        [
+          "Observed scope",
+          "MMM",
+          "MME"
+        ],
+        [
+          "DFF cells",
+          "1806",
+          "1806"
+        ],
+        [
+          "Constants cells",
+          "399",
+          "398"
+        ],
+        [
+          "Constants area",
+          "29.48076",
+          "29.40786"
+        ]
+      ],
+      "left_heading": "K[5] connectivity",
+      "left_text": "AND2 + NAND4 becomes NAND5\nArea reduction: 0.07290\n397 shared instances remain identical",
+      "right_heading": "Saved limiting path",
+      "right_text": "Launch: W-memory bit / counter cone\nEndpoint: e_reg[31] in both runs\nSetup slack: 0 ps in both runs",
+      "closing": "Local gate combination explains the constants delta. The other core changes remain descriptive.",
+      "notes": "Sources bind exactly to accepted B01/B02 in this snapshot. Generic/map effort stays medium; only final optimization changes. The fixed mechanism memo and its observation record show exactly two removed cells (AND2x2 and NAND4xp25) and one added NAND5xp2, with all 397 shared instances preserving type and named ports. Removed area 0.08748 + 0.08748 and added area 0.10206 explain the 0.07290 constants reduction. The remaining 0.75816 core reduction is not individually traced. DFF count is unchanged. Both worst paths end at core/e_reg_reg[31]/D and report 935 ps required/data path with zero slack. MMM launches at W-memory bit [14][19]; MME launches at mapped counter [3] through constant selection. This is a changed limiting launch cone, not a causal timing improvement or a proven one-to-one resize trace. Synthesis state sharing means mapped counter names do not imply an original RTL cross-wire. This single control comparison does not establish candidate gain or repeat variation.\nSnapshot UTC: 29 October 2026, 00:11 UTC. Values and pending states freeze at this instant.",
+      "sources": [
+        "R9/docs/OBSERVED_MECHANISMS_R9_1.md",
+        "R9/docs/mechanism_data/B01_B02_observations.json",
+        "R9/runs/remote/r9_8e264167d86f_B_01_trial/leaf_areas.json",
+        "R9/runs/remote/r9_8e264167d86f_B_01_trial/native/final.v",
+        "R9/runs/remote/r9_8e264167d86f_B_01_trial/native/setup_worst.rpt",
+        "R9/runs/remote/r9_8e264167d86f_B_02_trial/leaf_areas.json",
+        "R9/runs/remote/r9_8e264167d86f_B_02_trial/native/final.v",
+        "R9/runs/remote/r9_8e264167d86f_B_02_trial/native/setup_worst.rpt",
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/evidence_index.json"
+      ]
+    },
+    {
+      "kind": "recipe_results",
+      "title": "Observed RTL and recipe sensitivity",
+      "lead": "Candidate: combo_t1_w0_b1_d1. Winner lock saved before C.",
+      "table": [
+        [
+          "Recipe",
+          "Original area",
+          "Candidate area",
+          "Candidate − original",
+          "F/I/X/P (orig.; cand.)"
+        ],
+        [
+          "MMM",
+          "1305.08496",
+          "1303.80192",
+          "-1.28304",
+          "1/0/0/0; 1/0/0/0"
+        ],
+        [
+          "MME",
+          "1304.25390",
+          "1303.56864",
+          "-0.68526",
+          "4/0/0/0; 4/0/0/0"
+        ],
+        [
+          "HHE",
+          "1311.15024",
+          "1313.43930",
+          "+2.28906",
+          "1/0/0/0; 1/0/0/0"
+        ]
+      ],
+      "details": "Each row compares the same recipe. The headline uses the selected original baseline.\nAll attempted repeats enter each cell; missing or nonfeasible cells remain N/A.",
+      "closing": "Recipe changes alter mapping. These unequal adaptive samples support descriptive comparisons.",
+      "notes": "Areas are median source-Liberty leaf-cell sums. Counts include every comparable B/E/C attempt. The strongest selected fresh original recipe remains the headline denominator, rather than a weaker recipe chosen after seeing results. A candidate recipe cross is a screening observation, and final confirmation is a separate gate. A pending confirmation temporarily makes that exact cell N/A. Four-cell interaction is N/A when the locked reference and selected recipes coincide. Mapped hierarchy may differ between recipes, so module-name area buckets do not automatically correspond.\nSnapshot UTC: 29 October 2026, 00:11 UTC. Values and pending states freeze at this instant.",
+      "sources": [
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/trial_results.csv",
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/evidence_index.json"
+      ]
+    },
+    {
+      "kind": "confirmation",
+      "title": "Confirmation and the conservative gain rule",
+      "lead": "Accepted candidate trials: 17, pending: 0. Final confirmations: 4.",
+      "large": "min baseline 1304.25390    max winner 1303.56864",
+      "equation": "Gain = (min baseline area - max winner area) / min baseline area",
+      "items": [
+        "Use every comparable fresh repeat in the same content epoch.",
+        "Require original-to-final proof, setup feasibility and applicable electrical checks.",
+        "Keep earlier comparable failures in the confirmation decision."
+      ],
+      "closing": "Published conservative gain: 0.0525%. Target not met.",
+      "notes": "The minimum baseline and maximum winner areas deliberately use the conservative ends of the observed comparable repeat set. This min-max rule is not a statistical confidence interval. The set includes earlier comparable fresh trials and the required final confirmation trials. The completion gate checks lifecycle, artifacts, costs, identity, timing and proof before computing the gain. A no-gain outcome can close a predeclared bounded study without inventing a winner, but it cannot claim confirmed improvement. The targets remain 1% and 3%, and missing confirmation stays partial or unconfirmed. Published completion binds {\"recipe_id\": \"MME\", \"recipe_sha256\": \"09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362\", \"sources_sha256\": \"686238797e142285f8ed3f3398a7f904fd337020eb40d69ab3a9be680c9b0cd9\", \"variant_id\": \"combo_t1_w0_b1_d1\"}. The min/max statistic includes all comparable repeats and is not a confidence interval.\nSnapshot UTC: 29 October 2026, 00:11 UTC. Values and pending states freeze at this instant.",
+      "sources": [
+        "R9/protocol/completion.py",
+        "R9/config/r9_1_policy_epoch2.json",
+        "R9/CODEX_EXECUTION_GUIDE_ZH.md section 9",
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/evidence_index.json"
+      ]
+    },
+    {
+      "kind": "physical_failure",
+      "title": "Physical baseline qualification stopped at import",
+      "lead": "One baseline pilot ran. The frozen failure-stop rule closed the comparison.",
+      "table": [
+        [
+          "Observed item",
+          "Native result"
+        ],
+        [
+          "Stage",
+          "Import; placement, CTS and route not reached"
+        ],
+        [
+          "Fatal diagnostic",
+          "TCLCMD-981 on write_sdc"
+        ],
+        [
+          "Later planned runs",
+          "Winner and baseline repeat not started"
+        ],
+        [
+          "Physical owner wall",
+          "278.558 s; costs final"
+        ]
+      ],
+      "details": "No qualified routed area, timing, DRC, connectivity or final LEC result.\nThe synthesis improvement remains separately confirmed.",
+      "closing": "H4 remains unassessed. LVT / TT; independent RC calibration is unresolved.",
+      "notes": "H4 saved status is `physical_unqualified`; retention is not qualified by the saved comparison gate. The 1 actual physical attempt(s) produced no qualified postroute measurement. Area, timing, DRC and connectivity values remain unknown.\n\nCoordinate areas use the bound 4× LEF coordinate space; they are separate from library_area. Unknown remains unknown. The baseline pilot stopped during import: the installed Stylus interface rejected the positional SDC output argument to `write_sdc` (TCLCMD-981, exit 1). Placement, CTS, routing and final LEC were not reached. The frozen failure-stop rule closed the physical study after this attempt; H4 remains unassessed. No qualified baseline/winner postroute pair is available, so Figure 4 is omitted.\n\nThe physical scope is LVT/TT with no independent numerical RC calibration or production sign-off. This scope does not establish a cross-seed statistical distribution; fixed core/die geometry supports no die-shrink claim. All displayed physical rows come from the exact bound physical snapshot. Unknown, failed or synthetic observations never become zero. The saved physical comparison gate, terminal disposition, costs and exact synthesis-input references govern retention; synthesis screening alone does not qualify it. Fixed die geometry supports no die-shrink claim.\nSnapshot UTC: 29 October 2026, 00:11 UTC. Values and pending states freeze at this instant.",
+      "sources": [
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/evidence_index.json",
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/physical_results.json"
+      ]
+    },
+    {
+      "kind": "cost",
+      "title": "Observed cost and remaining scope",
+      "table": [
+        [
+          "Scope",
+          "Observed wall (s)",
+          "State / attempts"
+        ],
+        [
+          "Q, inherited window",
+          "1241.433",
+          "terminal / 2 new + 2 old"
+        ],
+        [
+          "Baseline",
+          "2594.897",
+          "terminal / 5"
+        ],
+        [
+          "Screen and refine",
+          "9455.159",
+          "terminal / 18"
+        ],
+        [
+          "Confirmation",
+          "2340.797",
+          "terminal / 4"
+        ],
+        [
+          "Owner, total interval",
+          "15632.557",
+          "closed / 31"
+        ]
+      ],
+      "limits": "Caps: owner 8 h. B/E/C 5 / 18 / 4 attempts. Each full trial ≤ 3000 s.\nDevelopment total: unknown; only the pre-native subtotal was timed.",
+      "closing": "Physical: physical unqualified. Published gain: 0.0525%.\nHistorical Q costs remain inside the inherited owner interval.",
+      "notes": "All displayed costs come from this snapshot cost_breakdown.csv. Running intervals are labelled elapsed, and missing values remain unknown. Complete-trial, native and CPU costs are nested; they must not be added to owner wall. The prior Q epoch is a nested disclosure within the inherited original start, not an added owner interval. Limits: Q 1 h, B 1.5 h, E 4 h, C 1.5 h; B/E/C 5/18/4 attempts. Two old plus two replacement Q attempts are preserved. Genus cap1800 s, combined proof900 s, complete trial3000 s including cleanup60 s, owner reserve600 s. Physical work has its separate bounded owner; synthesis measurements do not establish routed area, timing or sign-off. Development cost remains unknown if no elapsed record exists. Technology remains LVT/TT with no independent numerical RC calibration.\nSnapshot UTC: 29 October 2026, 00:11 UTC. Values and pending states freeze at this instant.",
+      "sources": [
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/cost_breakdown.csv",
+        "R9/results/epoch2/analysis/20261029T001143.079879Z/evidence_index.json",
+        "R9/config/r9_budget_epoch2.json",
+        "R9/control/recovery_epoch2/recovery_lineage.json"
+      ]
+    }
+  ],
+  "snapshot_date": "29 October 2026, 00:11 UTC",
+  "status_label": "CLOSED RESEARCH SNAPSHOT",
+  "status_text": "Published main outcome: complete_below_target. Physical: physical unqualified.",
+  "snapshot": {
+    "directory": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261029T001143.079879Z",
+    "evidence_index": {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261029T001143.079879Z\\evidence_index.json",
+      "bytes": 136268,
+      "sha256": "fa088fe07a4d6fea2f09761c9987e827d1749eefae1660925813d5e2f89adb67"
+    },
+    "snapshot_at": 1793232703.0872073,
+    "epoch_id": "r9_1_epoch2"
+  },
+  "input_files": [
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261029T001143.079879Z\\evidence_index.json",
+      "bytes": 136268,
+      "sha256": "fa088fe07a4d6fea2f09761c9987e827d1749eefae1660925813d5e2f89adb67"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261029T001143.079879Z\\trial_results.csv",
+      "bytes": 242494,
+      "sha256": "e3f2d30feb364075304ffc3380fdc24062b719193fcc1996e3a84f3aea5f5792"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261029T001143.079879Z\\mapping_classes.csv",
+      "bytes": 346256,
+      "sha256": "5ebe094559acb8d44656281f1703258b289964f4d381bde7840bda985beb3a1d"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261029T001143.079879Z\\cost_breakdown.csv",
+      "bytes": 3768,
+      "sha256": "5ab12053e4ec7d867ddb7252bb5088e20af8b7660e7ff3478cccccddc2eb044c"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B01_B02_observations.json",
+      "sha256": "987867faeabbee192e63b03a4e220381541e43f4550016fe553165b70c648f3f",
+      "bytes": 3126
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B02_E01\\observations.json",
+      "sha256": "7dce13ff2629ef6ef23ed09a5f254d99baa0a854105e85dacb5b0794e3bb2de6",
+      "bytes": 2916063
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B02_E01\\boolean_bit_examples.json",
+      "sha256": "53f717316e69bee5144dfafd09f87cc43f8735b9bc2b2df48141d119d6f3d735",
+      "bytes": 34093
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B02_E02\\observations.json",
+      "sha256": "2e1a2f2f314cfed00a1a1a9ed27b0a3b6620724f105c9a7b36bbab1dc9bbb506",
+      "bytes": 3041971
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B02_E02\\arithmetic_examples.json",
+      "sha256": "db12d83d74665e2d468204faf7b718a2c35e5c429e215816f1f66cce9a150e6f",
+      "bytes": 8529
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B02_E03\\observations.json",
+      "sha256": "7bed62ed561cf52b6e6597a782e61275d1d7536af2638da91538dbbae8e07085",
+      "bytes": 2992789
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B02_E03\\arithmetic_examples.json",
+      "sha256": "7943e616841d3a889286fad2d07ab3c0b3fd0da0f494ce210833ea7dd5119fb4",
+      "bytes": 11455
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B02_E13\\observations.json",
+      "sha256": "0b72b3a2d5c2293c23a926c88ec616cc5509bfd7ca76048244eae81215614bbe",
+      "bytes": 2883175
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B02_E13\\path_examples.json",
+      "sha256": "5a9eb65c93eac8a37cadbb32436d320bbb9403a0336b793cf6a4aaf8c8411518",
+      "bytes": 2702
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\E13_E17\\observations.json",
+      "sha256": "bb215201c2ddbcd8c7f757f3577e9733a4cb8d4c4ca623bb225db3d44ef3bf60",
+      "bytes": 363956
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B02_E18\\observations.json",
+      "sha256": "17835a4b3f431da2bd75265b7527ce655ba21a8a5c23e7bf0b1c385f6fc9d23b",
+      "bytes": 4229583
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\validation\\rotate16_native_precheck_failure_20261028.refs.json",
+      "sha256": "dc97a6fcbc9619852af12f9d77d2b20c47ac9438399fc7708185d45237ce4c94",
+      "bytes": 1778
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B01_B02_observations.json",
+      "bytes": 3126,
+      "sha256": "987867faeabbee192e63b03a4e220381541e43f4550016fe553165b70c648f3f"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\OBSERVED_MECHANISMS_R9_1.md",
+      "bytes": 53464,
+      "sha256": "882f3c559d5f8658927fd9f014bf3dfecd58178bab21b31de54a8fcf25997ae4"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\presentation_package\\source\\result_slides.py",
+      "bytes": 10382,
+      "sha256": "1c24dc10f3f833b6bdfc4b962ab4876a1d5bf7d59fa730032edf648b31873049"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\report_package\\physical_results.py",
+      "bytes": 13398,
+      "sha256": "6a48ede2b792b45c478bde2dd5bc0d37cc57baa044f949bf2910462e5ad9c563"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\config\\action_catalog_r9_1.json",
+      "sha256": "2f67b635104dc7c4fdacf298f3c1b31c404deea2d0e06195941b504aada0f7f1"
+    }
+  ],
+  "current_results": {
+    "selected_recipe": "MME",
+    "baseline_status": "5/5 accepted baselines",
+    "baseline_observations": [
+      {
+        "run_id": "r9_8e264167d86f_B_01",
+        "operation_id": "r9_8e264167d86f_B_01_trial",
+        "phase": "baseline",
+        "role": "baseline",
+        "variant_id": "original",
+        "recipe_id": "MMM",
+        "sources_sha256": "a6dd7d5b6b87187625cf725fdba27e29b556317fca56fb4752e9a8fd4ac7d135",
+        "recipe_sha256": "31b9f3cca72fd97e687cd4bdf66b002d988bb4c789064185bab5637c3541f012",
+        "campaign_id": "SHA256_ASAP7_R9_1_EPOCH2_20261028",
+        "epoch_id": "r9_1_epoch2",
+        "owner_id": "R9_1_epoch2",
+        "record_sources": "[\"control\", \"lifecycle\", \"owner_admission\", \"receipt\"]",
+        "admitted": "true",
+        "native_executed": "true",
+        "terminal": "true",
+        "pending": "false",
+        "lifecycle_state": "classified",
+        "execution_status": "completed",
+        "classification": "valid_feasible",
+        "accepted_receipt": "true",
+        "validation_error": "",
+        "precheck_status": "identity",
+        "proof_status": "pass",
+        "proof_scope": "original_rtl_to_final_netlist",
+        "area_library_area": "1305.08496",
+        "setup_wns_s": "0.0",
+        "setup_tns_s": "0.0",
+        "setup_violations": "0",
+        "transition_applicable": "true",
+        "transition_violations": "0",
+        "capacitance_applicable": "true",
+        "capacitance_violations": "0",
+        "fanout_applicable": "false",
+        "fanout_violations": "",
+        "started_at": "1793216903.5199828",
+        "ended_at": "1793217417.3470967",
+        "deadline": "1793219903.5199828",
+        "cost_final": "true",
+        "complete_wall_s": "513.827113866806",
+        "observed_partial_wall_s": "",
+        "native_wall_s": "485.00414214399643",
+        "genus_wall_s": "410.4291821880033",
+        "proof_wall_s": "30.854593483993085",
+        "measured_cpu_s": "260.102883",
+        "owner_elapsed_start_s": "1241.893434047699",
+        "owner_elapsed_end_s": "1755.720547914505",
+        "receipt_path": "results/epoch2/trials/r9_8e264167d86f_B_01.json",
+        "failure_path": "",
+        "plan_path": "control/epoch2/trials/r9_8e264167d86f_B_01/plan.json",
+        "critical_path_excerpt": "============================================================\n  Generated by:           Genus(TM) Synthesis Solution 21.16-s062_1\n  Generated on:           Oct 28 2026  03:55:40 pm\n  Module:                 sha256\n  Operating conditions:   PVT_0P7V_25C \n  Interconnect mode:      global\n  Area mode:              physical library\n============================================================\n\n\nPath 1: MET (0.000000 ps) Setup Check with Pin core/e_reg_reg[31]/CLK->D\n          Group: primary\n     Startpoint: (R) core/w_mem_inst_w_mem_reg[14][19]/CLK\n          Clock: (R) primary\n       Endpoint: (R) core/e_reg_reg[31]/D\n          Clock: (R) primary\n\n                        Capture          Launch     \n        Clock Edge:+  1000.000000      0.000000     \n       Src Latency:+     0.000000      0.000000     \n       Net Latency:+     0.000000 (I)  0.000000 (I) \n           Arrival:=  1000.000000      0.000000     \n                                                    \n             Setup:-    15.000000                   \n       Uncertainty:-    50.000000                   \n     Required Time:=   935.000000                   \n      Launch Clock:-     0.000000                   \n         Data Path:-   935.000000                   \n             Slack:=     0.000000                   \n\n#-------------------------------------------------------------------------------------------------------------------------------------------------\n#               Timing Point                Flags    Arc    Edge          Cell            Fanout   Load     Trans     Delay     Arrival  Instance \n#                                                                                                  (fF)      (ps)      (ps)      (ps)    Location \n#-------------------------------------------------------------------------------------------------------------------------------------------------\n  core/w_mem_inst_w_mem_reg[14][19]/CLK     -       -       R     (arrival)                 1806        - 20.000000  0.000000   0.000000    (-,-) \n  core/w_mem_inst_w_mem_reg[14][19]/QN      -       CLK->QN F     DFFASRHQNx1_ASAP7_75t_L      5 4.627000 41.900000 61.700000  61.700000    (-,-) \n  core/g31717/Y                             -       A->Y    R     INVx2_ASAP7_75t_L            2 3.576000 23.500000 17.600000  79.300000    (-,-) \n  core/g60862/SN                            -       CI->SN  R     FAx1_ASAP7_75t_L             2 2.635000 75.300000 59.000000 138.300000    (-,-) \n  core/g60921/SN                            -       CI->SN  F     FAx1_ASAP7_75t_L             2 1.350000 44.300000 54.500000 192.800000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP3_groupi_g5157/Y -       A->Y    R     NOR2xp33_ASAP7_75t_L         2 1.407000 39.400000 25.200000 218.000000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP3_groupi_g5122/Y -       B->Y    F     NOR2xp33_ASAP7_75t_L         1 1.227000 30.900000 23.500000 241.500000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP3_groupi_g5006/Y -       B->Y    F     XOR2xp5_ASAP7_75t_L          2 1.510000 28.900000 22.900000 264.400000    (-,-) \n  core/g38765__6161/Y                       -       A2->Y   F     AO21x1_ASAP7_75t_L           2 2.077000 19.300000 24.700000 289.100000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6717/Y  -       B->Y    F     XNOR2xp5_ASAP7_75t_L         2 2.077000 30.700000 26.100000 315.200000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6650/Y  -       B->Y    R     XNOR2xp5_ASAP7_75t_L         2 2.050000 41.100000 26.800000 342.000000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6631/Y  -       B->Y    F     NOR2x1_ASAP7_75t_L           2 1.693000 24.200000 15.900000 357.900000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6627/Y  -       A->Y    R     INVx1_ASAP7_75t_L            1 0.851000 13.400000 10.400000 368.300000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6600/Y  -       B->Y    F     NAND2xp5_ASAP7_75t_L         1 1.170000 18.900000 11.500000 379.800000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6476/Y  -       B->Y    R     XNOR2x2_ASAP7_75t_L          4 2.566000 15.600000 27.900000 407.700000    (-,-) \n  core/add_426_26_g1327/Y                   -       B->Y    F     NOR2xp33_ASAP7_75t_L         2 1.449000 36.700000 19.600000 427.300000    (-,-) \n  core/add_426_26_g1304/Y                   -       A->Y    R     INVx1_ASAP7_75t_L            1 0.859000 16.100000 12.300000 439.600000    (-,-) \n  core/add_426_26_g1201/Y                   -       A1->Y   F     AOI21xp5_ASAP7_75t_L         2 2.061000 30.700000 17.400000 457.000000    (-,-) \n  core/add_426_26_g1198/Y                   -       A1->Y   F     OA21x2_ASAP7_75t_L           2 2.060000 12.500000 24.200000 481.200000    (-,-) \n  core/add_426_26_g1194/Y                   -       A1->Y   R     OAI21xp5_ASAP7_75t_L         2 2.632000 47.400000 23.500000 504.700000    (-,-) \n  core/add_426_26_g1192/Y                   -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.631000 27.900000 19.200000 523.900000    (-,-) \n  core/add_426_26_g1190/Y                   -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.632000 32.200000 20.600000 544.500000    (-,-) \n  core/add_426_26_g1187/Y                   -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.631000 24.400000 17.100000 561.600000    (-,-) \n  core/add_426_26_g1185/Y                   -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.078000 27.700000 17.900000 579.500000    (-,-) \n  core/add_426_26_g1182/Y                   -       A2->Y   R     AO21x2_ASAP7_75t_L           2 2.514000 14.600000 23.400000 602.900000    (-,-) \n  core/add_426_26_g1180/Y                   -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 1.984000 17.200000 12.000000 614.900000    (-,-) \n  core/add_426_26_g1178/Y                   -       A2->Y   F     OA21x2_ASAP7_75t_L           2 2.525000 13.800000 23.900000 638.800000    (-,-) \n  core/add_426_26_g1176/Y                   -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 1.959000 27.000000 14.800000 653.600000    (-,-) \n  core/add_426_26_g1174/Y                   -       A2->Y   R     AO21x1_ASAP7_75t_L           2 1.960000 18.700000 22.000000 675.600000    (-,-) \n  core/add_426_26_g1172/Y                   -       A2->Y   R     AO21x2_ASAP7_75t_L           1 1.867000 12.000000 20.500000 696.100000    (-,-) \n  core/g61121/CON                           -       CI->CON F     FAx1_ASAP7_75t_L             3 2.460000 41.800000 22.000000 718.100000    (-,-) \n  core/add_426_26_g1166/Y                   -       A2->Y   R     OAI21xp5_ASAP7_75t_L         2 2.025000 40.400000 27.800000 745.900000    (-,-) \n  core/add_426_26_g1164/Y                   -       B->Y    R     AND2x2_ASAP7_75t_L           3 2.168000 13.800000 23.500000 769.400000    (-,-) \n  core/add_426_26_g1157/Y                   -       A1->Y   F     AOI21xp5_ASAP7_75t_L         3 2.710000 35.400000 19.600000 789.000000    (-,-) \n  core/add_426_26_g1151/Y                   -       A1->Y   F     OA21x2_ASAP7_75t_L           2 2.037000 12.200000 24.800000 813.800000    (-,-) \n  core/add_426_26_g1144/Y                   -       A1->Y   R     OAI21xp5_ASAP7_75t_L         2 2.629000 46.700000 23.500000 837.300000    (-,-) \n  core/add_426_26_g1141/Y                   -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.608000 27.600000 19.000000 856.300000    (-,-) \n  core/add_426_26_g1138/Y                   -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.621000 31.100000 20.500000 876.800000    (-,-) \n  core/add_426_26_g1135/Y                   -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.088000 21.500000 15.200000 892.000000    (-,-) \n  core/add_426_26_g1132/Y                   -       A2->Y   R     OAI21xp5_ASAP7_75t_L         1 1.216000 28.900000 17.600000 909.600000    (-,-) \n  core/add_426_26_g1131/Y                   -       B->Y    F     XNOR2xp5_ASAP7_75t_L         1 0.863000 19.100000 11.700000 921.300000    (-,-) \n  core/g58285/Y                             -       A1->Y   R     AOI21xp5_ASAP7_75t_L         1 0.900000 43.300000 13.600000 934.900000    (-,-) \n  core/e_reg_reg[31]/D                      <<<     -       R     DFFASRHQNx1_ASAP7_75t_L      1        -         -  0.100000 935.000000    (-,-) \n#-------------------------------------------------------------------------------------------------------------------------------------------------\n",
+        "raw_netlist_sha256": "585438222bab67da2e7de30912f72b2ecaa87018cd10cf232386922f301d4e5f",
+        "historical": "false",
+        "eligible_current_epoch": "true",
+        "original_classification": "valid_feasible",
+        "lineage_verified": "",
+        "proof_normal_completion": "true",
+        "native_exit_code": "",
+        "historical_disposition": ""
+      },
+      {
+        "run_id": "r9_8e264167d86f_B_02",
+        "operation_id": "r9_8e264167d86f_B_02_trial",
+        "phase": "baseline",
+        "role": "baseline",
+        "variant_id": "original",
+        "recipe_id": "MME",
+        "sources_sha256": "a6dd7d5b6b87187625cf725fdba27e29b556317fca56fb4752e9a8fd4ac7d135",
+        "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+        "campaign_id": "SHA256_ASAP7_R9_1_EPOCH2_20261028",
+        "epoch_id": "r9_1_epoch2",
+        "owner_id": "R9_1_epoch2",
+        "record_sources": "[\"control\", \"lifecycle\", \"owner_admission\", \"receipt\"]",
+        "admitted": "true",
+        "native_executed": "true",
+        "terminal": "true",
+        "pending": "false",
+        "lifecycle_state": "classified",
+        "execution_status": "completed",
+        "classification": "valid_feasible",
+        "accepted_receipt": "true",
+        "validation_error": "",
+        "precheck_status": "identity",
+        "proof_status": "pass",
+        "proof_scope": "original_rtl_to_final_netlist",
+        "area_library_area": "1304.2539",
+        "setup_wns_s": "0.0",
+        "setup_tns_s": "0.0",
+        "setup_violations": "0",
+        "transition_applicable": "true",
+        "transition_violations": "0",
+        "capacitance_applicable": "true",
+        "capacitance_violations": "0",
+        "fanout_applicable": "false",
+        "fanout_violations": "",
+        "started_at": "1793217418.3141634",
+        "ended_at": "1793217934.681274",
+        "deadline": "1793220418.3141634",
+        "cost_final": "true",
+        "complete_wall_s": "516.367110490799",
+        "observed_partial_wall_s": "",
+        "native_wall_s": "487.69058554699586",
+        "genus_wall_s": "411.68159700800607",
+        "proof_wall_s": "31.619196867002756",
+        "measured_cpu_s": "262.73519899999997",
+        "owner_elapsed_start_s": "1756.6876146793365",
+        "owner_elapsed_end_s": "2273.0547251701355",
+        "receipt_path": "results/epoch2/trials/r9_8e264167d86f_B_02.json",
+        "failure_path": "",
+        "plan_path": "control/epoch2/trials/r9_8e264167d86f_B_02/plan.json",
+        "critical_path_excerpt": "============================================================\n  Generated by:           Genus(TM) Synthesis Solution 21.16-s062_1\n  Generated on:           Oct 28 2026  04:04:18 pm\n  Module:                 sha256\n  Operating conditions:   PVT_0P7V_25C \n  Interconnect mode:      global\n  Area mode:              physical library\n============================================================\n\n\nPath 1: MET (0.000000 ps) Setup Check with Pin core/e_reg_reg[31]/CLK->D\n          Group: primary\n     Startpoint: (R) core/w_mem_inst_w_ctr_reg_reg[3]/CLK\n          Clock: (R) primary\n       Endpoint: (R) core/e_reg_reg[31]/D\n          Clock: (R) primary\n\n                        Capture          Launch     \n        Clock Edge:+  1000.000000      0.000000     \n       Src Latency:+     0.000000      0.000000     \n       Net Latency:+     0.000000 (I)  0.000000 (I) \n           Arrival:=  1000.000000      0.000000     \n                                                    \n             Setup:-    15.000000                   \n       Uncertainty:-    50.000000                   \n     Required Time:=   935.000000                   \n      Launch Clock:-     0.000000                   \n         Data Path:-   935.000000                   \n             Slack:=     0.000000                   \n\n#------------------------------------------------------------------------------------------------------------------------------------------------\n#              Timing Point                Flags    Arc    Edge          Cell            Fanout   Load     Trans     Delay     Arrival  Instance \n#                                                                                                 (fF)      (ps)      (ps)      (ps)    Location \n#------------------------------------------------------------------------------------------------------------------------------------------------\n  core/w_mem_inst_w_ctr_reg_reg[3]/CLK     -       -       R     (arrival)                 1806        - 20.000000  0.000000   0.000000    (-,-) \n  core/w_mem_inst_w_ctr_reg_reg[3]/QN      -       CLK->QN R     DFFASRHQNx1_ASAP7_75t_L     14 9.594000 80.700000 80.100000  80.100000    (-,-) \n  core/k_constants_inst/g8243__6417/Y      -       B->Y    F     NOR2xp33_ASAP7_75t_L         2 1.546000 46.100000 33.900000 114.000000    (-,-) \n  core/k_constants_inst/g8226__5115/Y      -       B->Y    R     NAND2xp5_ASAP7_75t_L         4 2.557000 39.200000 28.900000 142.900000    (-,-) \n  core/k_constants_inst/g8153__7482/Y      -       B->Y    F     NOR2xp33_ASAP7_75t_L         5 3.067000 59.700000 39.800000 182.700000    (-,-) \n  core/k_constants_inst/g8027__6131/Y      -       B->Y    R     NOR3xp33_ASAP7_75t_L         3 2.197000 65.200000 37.900000 220.600000    (-,-) \n  core/k_constants_inst/g7908__6161/Y      -       B->Y    R     AND4x1_ASAP7_75t_L           1 0.840000 14.500000 30.000000 250.600000    (-,-) \n  core/k_constants_inst/g7869__1617/Y      -       A->Y    R     AND5x1_ASAP7_75t_L           2 2.496000 27.700000 34.700000 285.300000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6758/Y -       B->Y    R     XOR2xp5_ASAP7_75t_L          1 1.323000 28.000000 24.800000 310.100000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6650/Y -       A->Y    R     XNOR2xp5_ASAP7_75t_L         2 1.361000 32.200000 18.600000 328.700000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6631/Y -       B->Y    F     NOR2xp33_ASAP7_75t_L         2 1.693000 39.600000 26.100000 354.800000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6627/Y -       A->Y    R     INVx1_ASAP7_75t_L            1 0.851000 16.600000 12.700000 367.500000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6600/Y -       B->Y    F     NAND2xp5_ASAP7_75t_L         1 1.170000 18.600000 12.200000 379.700000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6476/Y -       B->Y    R     XNOR2x2_ASAP7_75t_L          4 2.566000 15.600000 27.900000 407.600000    (-,-) \n  core/add_426_26_g1327/Y                  -       B->Y    F     NOR2xp33_ASAP7_75t_L         2 1.449000 36.700000 19.600000 427.200000    (-,-) \n  core/add_426_26_g1304/Y                  -       A->Y    R     INVx1_ASAP7_75t_L            1 0.859000 16.100000 12.300000 439.500000    (-,-) \n  core/add_426_26_g1201/Y                  -       A1->Y   F     AOI21xp5_ASAP7_75t_L         2 2.061000 30.700000 17.400000 456.900000    (-,-) \n  core/add_426_26_g1198/Y                  -       A1->Y   F     OA21x2_ASAP7_75t_L           2 2.631000 14.100000 25.300000 482.200000    (-,-) \n  core/add_426_26_g1194/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.632000 31.800000 17.000000 499.200000    (-,-) \n  core/add_426_26_g1192/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.631000 24.300000 17.000000 516.200000    (-,-) \n  core/add_426_26_g1190/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.632000 32.200000 19.800000 536.000000    (-,-) \n  core/add_426_26_g1187/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.631000 24.400000 17.100000 553.100000    (-,-) \n  core/add_426_26_g1185/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.078000 28.600000 17.900000 571.000000    (-,-) \n  core/add_426_26_g1182/Y                  -       A2->Y   R     AO21x2_ASAP7_75t_L           2 2.514000 14.600000 23.500000 594.500000    (-,-) \n  core/add_426_26_g1180/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 1.984000 17.200000 12.000000 606.500000    (-,-) \n  core/add_426_26_g1178/Y                  -       A2->Y   F     OA21x2_ASAP7_75t_L           2 2.525000 13.800000 23.900000 630.400000    (-,-) \n  core/add_426_26_g1176/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          1 1.867000 27.500000 14.500000 644.900000    (-,-) \n  core/g61135/CON                          -       CI->CON F     FAx1_ASAP7_75t_L             1 0.950000 28.100000 18.200000 663.100000    (-,-) \n  core/g61136/Y                            -       A->Y    R     INVx1_ASAP7_75t_L            2 1.960000 21.700000 16.100000 679.200000    (-,-) \n  core/add_426_26_g1172/Y                  -       A2->Y   R     AO21x2_ASAP7_75t_L           2 2.514000 14.400000 22.400000 701.600000    (-,-) \n  core/add_426_26_g1170/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          3 2.460000 19.400000 13.200000 714.800000    (-,-) \n  core/add_426_26_g1166/Y                  -       A2->Y   R     OAI21xp5_ASAP7_75t_L         2 2.025000 35.400000 22.200000 737.000000    (-,-) \n  core/add_426_26_g1164/Y                  -       B->Y    R     AND2x2_ASAP7_75t_L           3 2.168000 13.700000 22.700000 759.700000    (-,-) \n  core/add_426_26_g1157/Y                  -       A1->Y   F     AOI21xp5_ASAP7_75t_L         3 2.710000 35.500000 19.600000 779.300000    (-,-) \n  core/add_426_26_g1151/Y                  -       A1->Y   F     OA21x2_ASAP7_75t_L           2 2.037000 12.200000 24.900000 804.200000    (-,-) \n  core/add_426_26_g1144/Y                  -       A1->Y   R     OAI21xp5_ASAP7_75t_L         1 1.867000 37.500000 18.700000 822.900000    (-,-) \n  core/g61133/CON                          -       CI->CON F     FAx1_ASAP7_75t_L             2 2.608000 43.700000 29.300000 852.200000    (-,-) \n  core/add_426_26_g1138/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.621000 33.400000 24.200000 876.400000    (-,-) \n  core/add_426_26_g1135/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.088000 22.000000 15.500000 891.900000    (-,-) \n  core/add_426_26_g1132/Y                  -       A2->Y   R     OAI21xp5_ASAP7_75t_L         1 1.216000 28.000000 17.700000 909.600000    (-,-) \n  core/add_426_26_g1131/Y                  -       B->Y    F     XNOR2xp5_ASAP7_75t_L         1 0.863000 19.100000 11.700000 921.300000    (-,-) \n  core/g58285/Y                            -       A1->Y   R     AOI21xp5_ASAP7_75t_L         1 0.900000 43.300000 13.600000 934.900000    (-,-) \n  core/e_reg_reg[31]/D                     <<<     -       R     DFFASRHQNx1_ASAP7_75t_L      1        -         -  0.100000 935.000000    (-,-) \n#------------------------------------------------------------------------------------------------------------------------------------------------\n",
+        "raw_netlist_sha256": "db23f6184deca8668bef6e710c10d31e68959bfa79f817d9cc866171ef08d9c1",
+        "historical": "false",
+        "eligible_current_epoch": "true",
+        "original_classification": "valid_feasible",
+        "lineage_verified": "",
+        "proof_normal_completion": "true",
+        "native_exit_code": "",
+        "historical_disposition": ""
+      },
+      {
+        "run_id": "r9_8e264167d86f_B_03",
+        "operation_id": "r9_8e264167d86f_B_03_trial",
+        "phase": "baseline",
+        "role": "baseline",
+        "variant_id": "original",
+        "recipe_id": "HHE",
+        "sources_sha256": "a6dd7d5b6b87187625cf725fdba27e29b556317fca56fb4752e9a8fd4ac7d135",
+        "recipe_sha256": "28a8493000ad592c09702d15e9ebd91ab281f23c8d95c24fb0505bf0d7d04dd9",
+        "campaign_id": "SHA256_ASAP7_R9_1_EPOCH2_20261028",
+        "epoch_id": "r9_1_epoch2",
+        "owner_id": "R9_1_epoch2",
+        "record_sources": "[\"control\", \"lifecycle\", \"owner_admission\", \"receipt\"]",
+        "admitted": "true",
+        "native_executed": "true",
+        "terminal": "true",
+        "pending": "false",
+        "lifecycle_state": "classified",
+        "execution_status": "completed",
+        "classification": "valid_feasible",
+        "accepted_receipt": "true",
+        "validation_error": "",
+        "precheck_status": "identity",
+        "proof_status": "pass",
+        "proof_scope": "original_rtl_to_final_netlist",
+        "area_library_area": "1311.15024",
+        "setup_wns_s": "0.0",
+        "setup_tns_s": "0.0",
+        "setup_violations": "0",
+        "transition_applicable": "true",
+        "transition_violations": "0",
+        "capacitance_applicable": "true",
+        "capacitance_violations": "0",
+        "fanout_applicable": "false",
+        "fanout_violations": "",
+        "started_at": "1793217935.9830544",
+        "ended_at": "1793218454.7300994",
+        "deadline": "1793220935.9830544",
+        "cost_final": "true",
+        "complete_wall_s": "518.7470450401306",
+        "observed_partial_wall_s": "",
+        "native_wall_s": "491.1334128430026",
+        "genus_wall_s": "415.75873871899967",
+        "proof_wall_s": "31.352755398998852",
+        "measured_cpu_s": "268.729144",
+        "owner_elapsed_start_s": "2274.3565056324005",
+        "owner_elapsed_end_s": "2793.103550672531",
+        "receipt_path": "results/epoch2/trials/r9_8e264167d86f_B_03.json",
+        "failure_path": "",
+        "plan_path": "control/epoch2/trials/r9_8e264167d86f_B_03/plan.json",
+        "critical_path_excerpt": "============================================================\n  Generated by:           Genus(TM) Synthesis Solution 21.16-s062_1\n  Generated on:           Oct 28 2026  04:12:59 pm\n  Module:                 sha256\n  Operating conditions:   PVT_0P7V_25C \n  Interconnect mode:      global\n  Area mode:              physical library\n============================================================\n\n\nPath 1: MET (0.000000 ps) Setup Check with Pin core_e_reg_reg[31]/CLK->D\n          Group: primary\n     Startpoint: (R) core_w_mem_inst_w_ctr_reg_reg[0]/CLK\n          Clock: (R) primary\n       Endpoint: (R) core_e_reg_reg[31]/D\n          Clock: (R) primary\n\n                        Capture          Launch     \n        Clock Edge:+  1000.000000      0.000000     \n       Src Latency:+     0.000000      0.000000     \n       Net Latency:+     0.000000 (I)  0.000000 (I) \n           Arrival:=  1000.000000      0.000000     \n                                                    \n             Setup:-    14.100000                   \n       Uncertainty:-    50.000000                   \n     Required Time:=   935.900000                   \n      Launch Clock:-     0.000000                   \n         Data Path:-   935.900000                   \n             Slack:=     0.000000                   \n\n#------------------------------------------------------------------------------------------------------------------------------------------------\n#              Timing Point                Flags    Arc    Edge          Cell            Fanout   Load     Trans     Delay     Arrival  Instance \n#                                                                                                 (fF)      (ps)      (ps)      (ps)    Location \n#------------------------------------------------------------------------------------------------------------------------------------------------\n  core_w_mem_inst_w_ctr_reg_reg[0]/CLK     -       -       R     (arrival)                 1806        - 20.000000  0.000000   0.000000    (-,-) \n  core_w_mem_inst_w_ctr_reg_reg[0]/QN      -       CLK->QN F     DFFASRHQNx1_ASAP7_75t_L      8 6.164000 50.500000 67.400000  67.400000    (-,-) \n  core_k_constants_inst_g8348/Y            -       A->Y    R     INVx1_ASAP7_75t_L            5 3.652000 38.600000 27.900000  95.300000    (-,-) \n  core_k_constants_inst_g8322/Y            -       B->Y    R     OR2x2_ASAP7_75t_L            7 5.437000 25.100000 29.100000 124.400000    (-,-) \n  core_k_constants_inst_g8316/Y            -       A->Y    F     INVx2_ASAP7_75t_L           11 7.341000 26.200000 18.300000 142.700000    (-,-) \n  core_k_constants_inst_g8272/Y            -       A->Y    R     NAND2xp5_ASAP7_75t_L         3 2.249000 32.900000 22.500000 165.200000    (-,-) \n  core_k_constants_inst_g8243/Y            -       A->Y    F     INVx1_ASAP7_75t_L            3 2.147000 20.400000 14.700000 179.900000    (-,-) \n  core_k_constants_inst_g8163/Y            -       B->Y    R     NOR2xp33_ASAP7_75t_L         3 2.125000 50.300000 28.800000 208.700000    (-,-) \n  core_k_constants_inst_g8050/Y            -       B->Y    R     AND2x2_ASAP7_75t_L           3 2.160000 14.100000 24.400000 233.100000    (-,-) \n  core_k_constants_inst_g7963/Y            -       B->Y    F     NAND5xp2_ASAP7_75t_L         1 0.795000 43.000000 19.300000 252.400000    (-,-) \n  core_k_constants_inst_g7922/Y            -       B->Y    F     OR5x1_ASAP7_75t_L            2 2.102000 22.900000 43.200000 295.600000    (-,-) \n  core_WALLACE_CSA_DUMMY_OP_groupi_g4146/Y -       B->Y    R     XNOR2xp5_ASAP7_75t_L         2 3.395000 58.300000 33.000000 328.600000    (-,-) \n  g60974/SN                                -       A->SN   R     FAx1_ASAP7_75t_L             2 1.361000 49.100000 43.500000 372.100000    (-,-) \n  core_WALLACE_CSA_DUMMY_OP_groupi_g4062/Y -       B->Y    F     NOR2xp33_ASAP7_75t_L         2 1.693000 40.500000 29.800000 401.900000    (-,-) \n  core_WALLACE_CSA_DUMMY_OP_groupi_g4059/Y -       A->Y    R     INVx1_ASAP7_75t_L            1 0.823000 16.600000 12.700000 414.600000    (-,-) \n  core_WALLACE_CSA_DUMMY_OP_groupi_g4026/Y -       A->Y    F     NAND2xp5_ASAP7_75t_L         1 1.310000 21.700000 11.800000 426.400000    (-,-) \n  core_WALLACE_CSA_DUMMY_OP_groupi_g3899/Y -       B->Y    R     XNOR2xp5_ASAP7_75t_L         4 3.188000 54.200000 31.400000 457.800000    (-,-) \n  core_add_426_26_g1296/Y                  -       B->Y    F     NOR2xp33_ASAP7_75t_L         2 1.494000 38.700000 28.900000 486.700000    (-,-) \n  core_add_426_26_g1178/Y                  -       A1->Y   F     OA21x2_ASAP7_75t_L           2 2.090000 12.500000 25.500000 512.200000    (-,-) \n  core_add_426_26_g1176/Y                  -       A2->Y   F     OA21x2_ASAP7_75t_L           2 2.090000 12.500000 21.800000 534.000000    (-,-) \n  core_add_426_26_g1174/Y                  -       A2->Y   F     OA21x2_ASAP7_75t_L           2 2.090000 12.500000 21.800000 555.800000    (-,-) \n  core_add_426_26_g1172/Y                  -       A2->Y   F     OA21x2_ASAP7_75t_L           2 2.521000 13.800000 22.700000 578.500000    (-,-) \n  core_add_426_26_g1170/Y                  -       B->Y    R     NOR2x1_ASAP7_75t_L           2 1.453000 20.700000 11.300000 589.800000    (-,-) \n  core_add_426_26_g1167/Y                  -       A2->Y   R     AO221x1_ASAP7_75t_L          2 2.032000 21.200000 28.700000 618.500000    (-,-) \n  core_add_426_26_g1321/Y                  -       A1->Y   F     AOI21xp5_ASAP7_75t_L         2 2.525000 32.900000 20.700000 639.200000    (-,-) \n  core_add_426_26_g1161/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          3 2.708000 32.700000 22.200000 661.400000    (-,-) \n  core_add_426_26_g1156/Y                  -       A->Y    F     NAND3xp33_ASAP7_75t_L        2 1.558000 34.600000 21.700000 683.100000    (-,-) \n  core_add_426_26_g1152/Y                  -       A1->Y   R     AOI21xp5_ASAP7_75t_L         1 1.205000 32.600000 17.900000 701.000000    (-,-) \n  core_add_426_26_g1148/Y                  -       A1->Y   F     O2A1O1Ixp5_ASAP7_75t_L       4 4.009000 50.600000 30.900000 731.900000    (-,-) \n  core_add_426_26_g1144/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 1.910000 30.400000 22.400000 754.300000    (-,-) \n  core_add_426_26_g1141/Y                  -       B->Y    R     AND2x2_ASAP7_75t_L           3 2.765000 15.600000 23.300000 777.600000    (-,-) \n  core_add_426_26_g1133/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.425000 22.800000 13.400000 791.000000    (-,-) \n  core_add_426_26_g1130/Y                  -       B->Y    R     NOR2x1_ASAP7_75t_L           2 2.064000 24.600000 15.400000 806.400000    (-,-) \n  core_add_426_26_g1124/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.525000 22.000000 15.500000 821.900000    (-,-) \n  core_add_426_26_g1120/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.629000 31.200000 19.200000 841.100000    (-,-) \n  core_add_426_26_g1117/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.631000 24.200000 16.900000 858.000000    (-,-) \n  core_add_426_26_g1114/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.621000 31.200000 19.700000 877.700000    (-,-) \n  core_add_426_26_g1111/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.060000 21.400000 15.100000 892.800000    (-,-) \n  core_add_426_26_g1108/Y                  -       A1->Y   R     OAI21xp5_ASAP7_75t_L         1 1.323000 31.400000 17.000000 909.800000    (-,-) \n  core_add_426_26_g1107/Y                  -       A->Y    F     XNOR2xp5_ASAP7_75t_L         1 0.863000 19.000000 12.400000 922.200000    (-,-) \n  core_g58284/Y                            -       A1->Y   R     AOI21xp5_ASAP7_75t_L         1 0.900000 31.400000 13.600000 935.800000    (-,-) \n  core_e_reg_reg[31]/D                     <<<     -       R     DFFASRHQNx1_ASAP7_75t_L      1        -         -  0.100000 935.900000    (-,-) \n#------------------------------------------------------------------------------------------------------------------------------------------------\n",
+        "raw_netlist_sha256": "437f525a1179e9255be2516c00ee571a63760426af4874e7b40f4c00bcc98e90",
+        "historical": "false",
+        "eligible_current_epoch": "true",
+        "original_classification": "valid_feasible",
+        "lineage_verified": "",
+        "proof_normal_completion": "true",
+        "native_exit_code": "",
+        "historical_disposition": ""
+      },
+      {
+        "run_id": "r9_8e264167d86f_B_04",
+        "operation_id": "r9_8e264167d86f_B_04_trial",
+        "phase": "baseline",
+        "role": "baseline",
+        "variant_id": "original",
+        "recipe_id": "MME",
+        "sources_sha256": "a6dd7d5b6b87187625cf725fdba27e29b556317fca56fb4752e9a8fd4ac7d135",
+        "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+        "campaign_id": "SHA256_ASAP7_R9_1_EPOCH2_20261028",
+        "epoch_id": "r9_1_epoch2",
+        "owner_id": "R9_1_epoch2",
+        "record_sources": "[\"control\", \"lifecycle\", \"owner_admission\", \"receipt\"]",
+        "admitted": "true",
+        "native_executed": "true",
+        "terminal": "true",
+        "pending": "false",
+        "lifecycle_state": "classified",
+        "execution_status": "completed",
+        "classification": "valid_feasible",
+        "accepted_receipt": "true",
+        "validation_error": "",
+        "precheck_status": "identity",
+        "proof_status": "pass",
+        "proof_scope": "original_rtl_to_final_netlist",
+        "area_library_area": "1304.2539",
+        "setup_wns_s": "0.0",
+        "setup_tns_s": "0.0",
+        "setup_violations": "0",
+        "transition_applicable": "true",
+        "transition_violations": "0",
+        "capacitance_applicable": "true",
+        "capacitance_violations": "0",
+        "fanout_applicable": "false",
+        "fanout_violations": "",
+        "started_at": "1793218457.659228",
+        "ended_at": "1793218975.899203",
+        "deadline": "1793221457.659228",
+        "cost_final": "true",
+        "complete_wall_s": "518.2399749755859",
+        "observed_partial_wall_s": "",
+        "native_wall_s": "488.05706422799267",
+        "genus_wall_s": "412.7063408369868",
+        "proof_wall_s": "31.356615733995568",
+        "measured_cpu_s": "262.83103600000004",
+        "owner_elapsed_start_s": "2796.0326793193817",
+        "owner_elapsed_end_s": "3314.2726542949677",
+        "receipt_path": "results/epoch2/trials/r9_8e264167d86f_B_04.json",
+        "failure_path": "",
+        "plan_path": "control/epoch2/trials/r9_8e264167d86f_B_04/plan.json",
+        "critical_path_excerpt": "============================================================\n  Generated by:           Genus(TM) Synthesis Solution 21.16-s062_1\n  Generated on:           Oct 28 2026  04:21:38 pm\n  Module:                 sha256\n  Operating conditions:   PVT_0P7V_25C \n  Interconnect mode:      global\n  Area mode:              physical library\n============================================================\n\n\nPath 1: MET (0.000000 ps) Setup Check with Pin core/e_reg_reg[31]/CLK->D\n          Group: primary\n     Startpoint: (R) core/w_mem_inst_w_ctr_reg_reg[3]/CLK\n          Clock: (R) primary\n       Endpoint: (R) core/e_reg_reg[31]/D\n          Clock: (R) primary\n\n                        Capture          Launch     \n        Clock Edge:+  1000.000000      0.000000     \n       Src Latency:+     0.000000      0.000000     \n       Net Latency:+     0.000000 (I)  0.000000 (I) \n           Arrival:=  1000.000000      0.000000     \n                                                    \n             Setup:-    15.000000                   \n       Uncertainty:-    50.000000                   \n     Required Time:=   935.000000                   \n      Launch Clock:-     0.000000                   \n         Data Path:-   935.000000                   \n             Slack:=     0.000000                   \n\n#------------------------------------------------------------------------------------------------------------------------------------------------\n#              Timing Point                Flags    Arc    Edge          Cell            Fanout   Load     Trans     Delay     Arrival  Instance \n#                                                                                                 (fF)      (ps)      (ps)      (ps)    Location \n#------------------------------------------------------------------------------------------------------------------------------------------------\n  core/w_mem_inst_w_ctr_reg_reg[3]/CLK     -       -       R     (arrival)                 1806        - 20.000000  0.000000   0.000000    (-,-) \n  core/w_mem_inst_w_ctr_reg_reg[3]/QN      -       CLK->QN R     DFFASRHQNx1_ASAP7_75t_L     14 9.594000 80.700000 80.100000  80.100000    (-,-) \n  core/k_constants_inst/g8243__6417/Y      -       B->Y    F     NOR2xp33_ASAP7_75t_L         2 1.546000 46.100000 33.900000 114.000000    (-,-) \n  core/k_constants_inst/g8226__5115/Y      -       B->Y    R     NAND2xp5_ASAP7_75t_L         4 2.557000 39.200000 28.900000 142.900000    (-,-) \n  core/k_constants_inst/g8153__7482/Y      -       B->Y    F     NOR2xp33_ASAP7_75t_L         5 3.067000 59.700000 39.800000 182.700000    (-,-) \n  core/k_constants_inst/g8027__6131/Y      -       B->Y    R     NOR3xp33_ASAP7_75t_L         3 2.197000 65.200000 37.900000 220.600000    (-,-) \n  core/k_constants_inst/g7908__6161/Y      -       B->Y    R     AND4x1_ASAP7_75t_L           1 0.840000 14.500000 30.000000 250.600000    (-,-) \n  core/k_constants_inst/g7869__1617/Y      -       A->Y    R     AND5x1_ASAP7_75t_L           2 2.496000 27.700000 34.700000 285.300000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6758/Y -       B->Y    R     XOR2xp5_ASAP7_75t_L          1 1.323000 28.000000 24.800000 310.100000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6650/Y -       A->Y    R     XNOR2xp5_ASAP7_75t_L         2 1.361000 32.200000 18.600000 328.700000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6631/Y -       B->Y    F     NOR2xp33_ASAP7_75t_L         2 1.693000 39.600000 26.100000 354.800000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6627/Y -       A->Y    R     INVx1_ASAP7_75t_L            1 0.851000 16.600000 12.700000 367.500000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6600/Y -       B->Y    F     NAND2xp5_ASAP7_75t_L         1 1.170000 18.600000 12.200000 379.700000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6476/Y -       B->Y    R     XNOR2x2_ASAP7_75t_L          4 2.566000 15.600000 27.900000 407.600000    (-,-) \n  core/add_426_26_g1327/Y                  -       B->Y    F     NOR2xp33_ASAP7_75t_L         2 1.449000 36.700000 19.600000 427.200000    (-,-) \n  core/add_426_26_g1304/Y                  -       A->Y    R     INVx1_ASAP7_75t_L            1 0.859000 16.100000 12.300000 439.500000    (-,-) \n  core/add_426_26_g1201/Y                  -       A1->Y   F     AOI21xp5_ASAP7_75t_L         2 2.061000 30.700000 17.400000 456.900000    (-,-) \n  core/add_426_26_g1198/Y                  -       A1->Y   F     OA21x2_ASAP7_75t_L           2 2.631000 14.100000 25.300000 482.200000    (-,-) \n  core/add_426_26_g1194/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.632000 31.800000 17.000000 499.200000    (-,-) \n  core/add_426_26_g1192/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.631000 24.300000 17.000000 516.200000    (-,-) \n  core/add_426_26_g1190/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.632000 32.200000 19.800000 536.000000    (-,-) \n  core/add_426_26_g1187/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.631000 24.400000 17.100000 553.100000    (-,-) \n  core/add_426_26_g1185/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.078000 28.600000 17.900000 571.000000    (-,-) \n  core/add_426_26_g1182/Y                  -       A2->Y   R     AO21x2_ASAP7_75t_L           2 2.514000 14.600000 23.500000 594.500000    (-,-) \n  core/add_426_26_g1180/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 1.984000 17.200000 12.000000 606.500000    (-,-) \n  core/add_426_26_g1178/Y                  -       A2->Y   F     OA21x2_ASAP7_75t_L           2 2.525000 13.800000 23.900000 630.400000    (-,-) \n  core/add_426_26_g1176/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          1 1.867000 27.500000 14.500000 644.900000    (-,-) \n  core/g61135/CON                          -       CI->CON F     FAx1_ASAP7_75t_L             1 0.950000 28.100000 18.200000 663.100000    (-,-) \n  core/g61136/Y                            -       A->Y    R     INVx1_ASAP7_75t_L            2 1.960000 21.700000 16.100000 679.200000    (-,-) \n  core/add_426_26_g1172/Y                  -       A2->Y   R     AO21x2_ASAP7_75t_L           2 2.514000 14.400000 22.400000 701.600000    (-,-) \n  core/add_426_26_g1170/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          3 2.460000 19.400000 13.200000 714.800000    (-,-) \n  core/add_426_26_g1166/Y                  -       A2->Y   R     OAI21xp5_ASAP7_75t_L         2 2.025000 35.400000 22.200000 737.000000    (-,-) \n  core/add_426_26_g1164/Y                  -       B->Y    R     AND2x2_ASAP7_75t_L           3 2.168000 13.700000 22.700000 759.700000    (-,-) \n  core/add_426_26_g1157/Y                  -       A1->Y   F     AOI21xp5_ASAP7_75t_L         3 2.710000 35.500000 19.600000 779.300000    (-,-) \n  core/add_426_26_g1151/Y                  -       A1->Y   F     OA21x2_ASAP7_75t_L           2 2.037000 12.200000 24.900000 804.200000    (-,-) \n  core/add_426_26_g1144/Y                  -       A1->Y   R     OAI21xp5_ASAP7_75t_L         1 1.867000 37.500000 18.700000 822.900000    (-,-) \n  core/g61133/CON                          -       CI->CON F     FAx1_ASAP7_75t_L             2 2.608000 43.700000 29.300000 852.200000    (-,-) \n  core/add_426_26_g1138/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.621000 33.400000 24.200000 876.400000    (-,-) \n  core/add_426_26_g1135/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.088000 22.000000 15.500000 891.900000    (-,-) \n  core/add_426_26_g1132/Y                  -       A2->Y   R     OAI21xp5_ASAP7_75t_L         1 1.216000 28.000000 17.700000 909.600000    (-,-) \n  core/add_426_26_g1131/Y                  -       B->Y    F     XNOR2xp5_ASAP7_75t_L         1 0.863000 19.100000 11.700000 921.300000    (-,-) \n  core/g58285/Y                            -       A1->Y   R     AOI21xp5_ASAP7_75t_L         1 0.900000 43.300000 13.600000 934.900000    (-,-) \n  core/e_reg_reg[31]/D                     <<<     -       R     DFFASRHQNx1_ASAP7_75t_L      1        -         -  0.100000 935.000000    (-,-) \n#------------------------------------------------------------------------------------------------------------------------------------------------\n",
+        "raw_netlist_sha256": "b2ab3c9099840ab0c7f9c2d9fbcf7c67b3edb21f4df4be8e9d37000bb2ec2e1f",
+        "historical": "false",
+        "eligible_current_epoch": "true",
+        "original_classification": "valid_feasible",
+        "lineage_verified": "",
+        "proof_normal_completion": "true",
+        "native_exit_code": "",
+        "historical_disposition": ""
+      },
+      {
+        "run_id": "r9_8e264167d86f_B_05",
+        "operation_id": "r9_8e264167d86f_B_05_trial",
+        "phase": "baseline",
+        "role": "baseline",
+        "variant_id": "original",
+        "recipe_id": "MME",
+        "sources_sha256": "a6dd7d5b6b87187625cf725fdba27e29b556317fca56fb4752e9a8fd4ac7d135",
+        "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+        "campaign_id": "SHA256_ASAP7_R9_1_EPOCH2_20261028",
+        "epoch_id": "r9_1_epoch2",
+        "owner_id": "R9_1_epoch2",
+        "record_sources": "[\"control\", \"lifecycle\", \"owner_admission\", \"receipt\"]",
+        "admitted": "true",
+        "native_executed": "true",
+        "terminal": "true",
+        "pending": "false",
+        "lifecycle_state": "classified",
+        "execution_status": "completed",
+        "classification": "valid_feasible",
+        "accepted_receipt": "true",
+        "validation_error": "",
+        "precheck_status": "identity",
+        "proof_status": "pass",
+        "proof_scope": "original_rtl_to_final_netlist",
+        "area_library_area": "1304.2539",
+        "setup_wns_s": "0.0",
+        "setup_tns_s": "0.0",
+        "setup_violations": "0",
+        "transition_applicable": "true",
+        "transition_violations": "0",
+        "capacitance_applicable": "true",
+        "capacitance_violations": "0",
+        "fanout_applicable": "false",
+        "fanout_violations": "",
+        "started_at": "1793218977.8133225",
+        "ended_at": "1793219495.9496658",
+        "deadline": "1793221977.8133225",
+        "cost_final": "true",
+        "complete_wall_s": "518.1363432407379",
+        "observed_partial_wall_s": "",
+        "native_wall_s": "487.3821146739938",
+        "genus_wall_s": "412.75131211699045",
+        "proof_wall_s": "30.613970220991177",
+        "measured_cpu_s": "261.566168",
+        "owner_elapsed_start_s": "3316.186773777008",
+        "owner_elapsed_end_s": "3834.323117017746",
+        "receipt_path": "results/epoch2/trials/r9_8e264167d86f_B_05.json",
+        "failure_path": "",
+        "plan_path": "control/epoch2/trials/r9_8e264167d86f_B_05/plan.json",
+        "critical_path_excerpt": "============================================================\n  Generated by:           Genus(TM) Synthesis Solution 21.16-s062_1\n  Generated on:           Oct 28 2026  04:30:18 pm\n  Module:                 sha256\n  Operating conditions:   PVT_0P7V_25C \n  Interconnect mode:      global\n  Area mode:              physical library\n============================================================\n\n\nPath 1: MET (0.000000 ps) Setup Check with Pin core/e_reg_reg[31]/CLK->D\n          Group: primary\n     Startpoint: (R) core/w_mem_inst_w_ctr_reg_reg[3]/CLK\n          Clock: (R) primary\n       Endpoint: (R) core/e_reg_reg[31]/D\n          Clock: (R) primary\n\n                        Capture          Launch     \n        Clock Edge:+  1000.000000      0.000000     \n       Src Latency:+     0.000000      0.000000     \n       Net Latency:+     0.000000 (I)  0.000000 (I) \n           Arrival:=  1000.000000      0.000000     \n                                                    \n             Setup:-    15.000000                   \n       Uncertainty:-    50.000000                   \n     Required Time:=   935.000000                   \n      Launch Clock:-     0.000000                   \n         Data Path:-   935.000000                   \n             Slack:=     0.000000                   \n\n#------------------------------------------------------------------------------------------------------------------------------------------------\n#              Timing Point                Flags    Arc    Edge          Cell            Fanout   Load     Trans     Delay     Arrival  Instance \n#                                                                                                 (fF)      (ps)      (ps)      (ps)    Location \n#------------------------------------------------------------------------------------------------------------------------------------------------\n  core/w_mem_inst_w_ctr_reg_reg[3]/CLK     -       -       R     (arrival)                 1806        - 20.000000  0.000000   0.000000    (-,-) \n  core/w_mem_inst_w_ctr_reg_reg[3]/QN      -       CLK->QN R     DFFASRHQNx1_ASAP7_75t_L     14 9.594000 80.700000 80.100000  80.100000    (-,-) \n  core/k_constants_inst/g8243__6417/Y      -       B->Y    F     NOR2xp33_ASAP7_75t_L         2 1.546000 46.100000 33.900000 114.000000    (-,-) \n  core/k_constants_inst/g8226__5115/Y      -       B->Y    R     NAND2xp5_ASAP7_75t_L         4 2.557000 39.200000 28.900000 142.900000    (-,-) \n  core/k_constants_inst/g8153__7482/Y      -       B->Y    F     NOR2xp33_ASAP7_75t_L         5 3.067000 59.700000 39.800000 182.700000    (-,-) \n  core/k_constants_inst/g8027__6131/Y      -       B->Y    R     NOR3xp33_ASAP7_75t_L         3 2.197000 65.200000 37.900000 220.600000    (-,-) \n  core/k_constants_inst/g7908__6161/Y      -       B->Y    R     AND4x1_ASAP7_75t_L           1 0.840000 14.500000 30.000000 250.600000    (-,-) \n  core/k_constants_inst/g7869__1617/Y      -       A->Y    R     AND5x1_ASAP7_75t_L           2 2.496000 27.700000 34.700000 285.300000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6758/Y -       B->Y    R     XOR2xp5_ASAP7_75t_L          1 1.323000 28.000000 24.800000 310.100000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6650/Y -       A->Y    R     XNOR2xp5_ASAP7_75t_L         2 1.361000 32.200000 18.600000 328.700000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6631/Y -       B->Y    F     NOR2xp33_ASAP7_75t_L         2 1.693000 39.600000 26.100000 354.800000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6627/Y -       A->Y    R     INVx1_ASAP7_75t_L            1 0.851000 16.600000 12.700000 367.500000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6600/Y -       B->Y    F     NAND2xp5_ASAP7_75t_L         1 1.170000 18.600000 12.200000 379.700000    (-,-) \n  core/WALLACE_CSA_DUMMY_OP_groupi_g6476/Y -       B->Y    R     XNOR2x2_ASAP7_75t_L          4 2.566000 15.600000 27.900000 407.600000    (-,-) \n  core/add_426_26_g1327/Y                  -       B->Y    F     NOR2xp33_ASAP7_75t_L         2 1.449000 36.700000 19.600000 427.200000    (-,-) \n  core/add_426_26_g1304/Y                  -       A->Y    R     INVx1_ASAP7_75t_L            1 0.859000 16.100000 12.300000 439.500000    (-,-) \n  core/add_426_26_g1201/Y                  -       A1->Y   F     AOI21xp5_ASAP7_75t_L         2 2.061000 30.700000 17.400000 456.900000    (-,-) \n  core/add_426_26_g1198/Y                  -       A1->Y   F     OA21x2_ASAP7_75t_L           2 2.631000 14.100000 25.300000 482.200000    (-,-) \n  core/add_426_26_g1194/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.632000 31.800000 17.000000 499.200000    (-,-) \n  core/add_426_26_g1192/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.631000 24.300000 17.000000 516.200000    (-,-) \n  core/add_426_26_g1190/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.632000 32.200000 19.800000 536.000000    (-,-) \n  core/add_426_26_g1187/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.631000 24.400000 17.100000 553.100000    (-,-) \n  core/add_426_26_g1185/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.078000 28.600000 17.900000 571.000000    (-,-) \n  core/add_426_26_g1182/Y                  -       A2->Y   R     AO21x2_ASAP7_75t_L           2 2.514000 14.600000 23.500000 594.500000    (-,-) \n  core/add_426_26_g1180/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 1.984000 17.200000 12.000000 606.500000    (-,-) \n  core/add_426_26_g1178/Y                  -       A2->Y   F     OA21x2_ASAP7_75t_L           2 2.525000 13.800000 23.900000 630.400000    (-,-) \n  core/add_426_26_g1176/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          1 1.867000 27.500000 14.500000 644.900000    (-,-) \n  core/g61135/CON                          -       CI->CON F     FAx1_ASAP7_75t_L             1 0.950000 28.100000 18.200000 663.100000    (-,-) \n  core/g61136/Y                            -       A->Y    R     INVx1_ASAP7_75t_L            2 1.960000 21.700000 16.100000 679.200000    (-,-) \n  core/add_426_26_g1172/Y                  -       A2->Y   R     AO21x2_ASAP7_75t_L           2 2.514000 14.400000 22.400000 701.600000    (-,-) \n  core/add_426_26_g1170/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          3 2.460000 19.400000 13.200000 714.800000    (-,-) \n  core/add_426_26_g1166/Y                  -       A2->Y   R     OAI21xp5_ASAP7_75t_L         2 2.025000 35.400000 22.200000 737.000000    (-,-) \n  core/add_426_26_g1164/Y                  -       B->Y    R     AND2x2_ASAP7_75t_L           3 2.168000 13.700000 22.700000 759.700000    (-,-) \n  core/add_426_26_g1157/Y                  -       A1->Y   F     AOI21xp5_ASAP7_75t_L         3 2.710000 35.500000 19.600000 779.300000    (-,-) \n  core/add_426_26_g1151/Y                  -       A1->Y   F     OA21x2_ASAP7_75t_L           2 2.037000 12.200000 24.900000 804.200000    (-,-) \n  core/add_426_26_g1144/Y                  -       A1->Y   R     OAI21xp5_ASAP7_75t_L         1 1.867000 37.500000 18.700000 822.900000    (-,-) \n  core/g61133/CON                          -       CI->CON F     FAx1_ASAP7_75t_L             2 2.608000 43.700000 29.300000 852.200000    (-,-) \n  core/add_426_26_g1138/Y                  -       A1->Y   R     OAI21x1_ASAP7_75t_L          2 2.621000 33.400000 24.200000 876.400000    (-,-) \n  core/add_426_26_g1135/Y                  -       A1->Y   F     AOI21x1_ASAP7_75t_L          2 2.088000 22.000000 15.500000 891.900000    (-,-) \n  core/add_426_26_g1132/Y                  -       A2->Y   R     OAI21xp5_ASAP7_75t_L         1 1.216000 28.000000 17.700000 909.600000    (-,-) \n  core/add_426_26_g1131/Y                  -       B->Y    F     XNOR2xp5_ASAP7_75t_L         1 0.863000 19.100000 11.700000 921.300000    (-,-) \n  core/g58285/Y                            -       A1->Y   R     AOI21xp5_ASAP7_75t_L         1 0.900000 43.300000 13.600000 934.900000    (-,-) \n  core/e_reg_reg[31]/D                     <<<     -       R     DFFASRHQNx1_ASAP7_75t_L      1        -         -  0.100000 935.000000    (-,-) \n#------------------------------------------------------------------------------------------------------------------------------------------------\n",
+        "raw_netlist_sha256": "02da587faffd55ddd123772e20ae74f0bea23fbb56d55ec4d82623e218fc0aa0",
+        "historical": "false",
+        "eligible_current_epoch": "true",
+        "original_classification": "valid_feasible",
+        "lineage_verified": "",
+        "proof_normal_completion": "true",
+        "native_exit_code": "",
+        "historical_disposition": ""
+      }
+    ],
+    "candidate_attempts": 18,
+    "accepted_candidates": 17,
+    "confirmation_attempts": 4,
+    "accepted_confirmations": 4,
+    "qualification_accepted": 2,
+    "historical_qualification_attempts": 2,
+    "qualified_baseline_area": 1304.2539,
+    "confirmed_winner_area": 1303.56864,
+    "confirmed_gain_fraction": 0.000525403834330088,
+    "completion_status": "complete_below_target",
+    "physical_results": {
+      "attempts": 1,
+      "bytes": 23411,
+      "comparison_qualified": false,
+      "path": "physical_results.json",
+      "sha256": "7ea13b75205d2563e644d85e8770c3cfebda2b87b44d51772844b12179a612d9",
+      "source_bindings_valid": true,
+      "status": "physical_unqualified"
+    },
+    "published_completion": {
+      "all_costs_final": true,
+      "attempt_counts": {
+        "baseline": 5,
+        "confirmation": 4,
+        "qualification": 2,
+        "screen_and_refine": 18
+      },
+      "baseline": {
+        "minimum_area": 1304.2539,
+        "recipe_id": "MME",
+        "run_ids": [
+          "r9_8e264167d86f_B_02",
+          "r9_8e264167d86f_B_04",
+          "r9_8e264167d86f_B_05",
+          "r9_8e264167d86f_C_04"
+        ]
+      },
+      "checked_artifact_bytes": true,
+      "complete_trial_wall_sum_including_lineage_s": 14457.785306453705,
+      "complete_trial_wall_sum_s": 14339.900546312332,
+      "confirmed_gain_fraction": 0.000525403834330088,
+      "owner_elapsed_includes_lineage_and_recovery": true,
+      "owner_elapsed_s": 15632.557123661041,
+      "postroute_claim": false,
+      "qualification_attempts_including_lineage": 4,
+      "reasons": [],
+      "recovery_lineage": {
+        "old_epoch_status": "blocked_qualification",
+        "old_evidence_reclassified": false,
+        "original_ended_at": 1793216375.826073,
+        "original_epoch_id": "r9_1_epoch1",
+        "original_operation_ids": [
+          "r9_705aa47d1cd2_Q_proof_01_fixture",
+          "r9_705aa47d1cd2_Q_proof_02_fixture"
+        ],
+        "original_owner_id": "R9_1",
+        "original_process_identities": [
+          [
+            "cadpc12.ee.columbia.edu",
+            "339a6482-7868-4e57-a006-95019d155dd4",
+            210177,
+            9126001
+          ],
+          [
+            "cadpc12.ee.columbia.edu",
+            "339a6482-7868-4e57-a006-95019d155dd4",
+            211696,
+            9132229
+          ]
+        ],
+        "original_run_ids": [
+          "r9_705aa47d1cd2_Q_proof_01",
+          "r9_705aa47d1cd2_Q_proof_02"
+        ],
+        "original_stage_process_identities": [
+          [
+            "cadpc12.ee.columbia.edu",
+            "339a6482-7868-4e57-a006-95019d155dd4",
+            210386,
+            9127607
+          ],
+          [
+            "cadpc12.ee.columbia.edu",
+            "339a6482-7868-4e57-a006-95019d155dd4",
+            211962,
+            9133690
+          ]
+        ],
+        "original_started_at": 1793215661.6265488,
+        "owner_deadline": 1793244461.6265488,
+        "prior_owner_elapsed_s": 714.1995241641998,
+        "prior_qualification_attempts": 2,
+        "prior_qualification_trial_wall_sum_s": 117.88476014137268,
+        "qualification_deadline": 1793219261.6265488,
+        "replacement_qualification_attempt_cap": 2,
+        "total_qualification_attempt_cap": 4
+      },
+      "rows": [
+        {
+          "candidate": {
+            "recipe_id": "MMM",
+            "recipe_sha256": "31b9f3cca72fd97e687cd4bdf66b002d988bb4c789064185bab5637c3541f012",
+            "sources_sha256": "a6dd7d5b6b87187625cf725fdba27e29b556317fca56fb4752e9a8fd4ac7d135",
+            "variant_id": "original"
+          },
+          "complete_wall_s": 52.04123401641846,
+          "cost_final": true,
+          "eligible": false,
+          "fresh_execution": true,
+          "measured_cpu_s": 12.410544,
+          "native_wall_s": 12.312802829997963,
+          "other_trial_wall_s": 39.728431186420494,
+          "owner_interval_s": null,
+          "phase": "qualification",
+          "role": "diagnostic",
+          "run_id": "r9_8e264167d86f_Q_proof_01",
+          "status": "diagnostic_expected_result",
+          "synthetic": false
+        },
+        {
+          "candidate": {
+            "recipe_id": "MMM",
+            "recipe_sha256": "31b9f3cca72fd97e687cd4bdf66b002d988bb4c789064185bab5637c3541f012",
+            "sources_sha256": "7eff04ebba19d5539541ebb89572ff9f49226a388bbbc5aea06ade1504bdb414",
+            "variant_id": "qualification_negative"
+          },
+          "complete_wall_s": 51.85867643356323,
+          "cost_final": true,
+          "eligible": false,
+          "fresh_execution": true,
+          "measured_cpu_s": 12.652446999999999,
+          "native_wall_s": 12.054662775990437,
+          "other_trial_wall_s": 39.804013657572796,
+          "owner_interval_s": null,
+          "phase": "qualification",
+          "role": "diagnostic",
+          "run_id": "r9_8e264167d86f_Q_proof_02",
+          "status": "diagnostic_expected_result",
+          "synthetic": false
+        },
+        {
+          "area_library_area": 1305.08496,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MMM",
+            "recipe_sha256": "31b9f3cca72fd97e687cd4bdf66b002d988bb4c789064185bab5637c3541f012",
+            "sources_sha256": "a6dd7d5b6b87187625cf725fdba27e29b556317fca56fb4752e9a8fd4ac7d135",
+            "variant_id": "original"
+          },
+          "complete_wall_s": 513.827113866806,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 260.102883,
+          "native_wall_s": 441.2837756719964,
+          "other_trial_wall_s": 72.54333819480962,
+          "owner_interval_s": null,
+          "phase": "baseline",
+          "positive_setup_margin": false,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "6aa70e32decb4a69faa28a32fffa2b72a281b98313675f8c9acd4039b563c60a",
+          "role": "baseline",
+          "run_id": "r9_8e264167d86f_B_01",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 0.0,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1304.2539,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "a6dd7d5b6b87187625cf725fdba27e29b556317fca56fb4752e9a8fd4ac7d135",
+            "variant_id": "original"
+          },
+          "complete_wall_s": 516.367110490799,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 262.73519899999997,
+          "native_wall_s": 443.3007938750088,
+          "other_trial_wall_s": 73.06631661579013,
+          "owner_interval_s": null,
+          "phase": "baseline",
+          "positive_setup_margin": false,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "5774d5c68b38549922cc6ea223ab65f7cc0c64436b395a84602b86bb1a4504d6",
+          "role": "baseline",
+          "run_id": "r9_8e264167d86f_B_02",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 0.0,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1311.15024,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "HHE",
+            "recipe_sha256": "28a8493000ad592c09702d15e9ebd91ab281f23c8d95c24fb0505bf0d7d04dd9",
+            "sources_sha256": "a6dd7d5b6b87187625cf725fdba27e29b556317fca56fb4752e9a8fd4ac7d135",
+            "variant_id": "original"
+          },
+          "complete_wall_s": 518.7470450401306,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 268.729144,
+          "native_wall_s": 447.1114941179985,
+          "other_trial_wall_s": 71.6355509221321,
+          "owner_interval_s": null,
+          "phase": "baseline",
+          "positive_setup_margin": false,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "a4fcb742ad77f277d730016a1cefae60a6486e442d1c5b34e176ab0b3a4648d5",
+          "role": "baseline",
+          "run_id": "r9_8e264167d86f_B_03",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 0.0,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1304.2539,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "a6dd7d5b6b87187625cf725fdba27e29b556317fca56fb4752e9a8fd4ac7d135",
+            "variant_id": "original"
+          },
+          "complete_wall_s": 518.2399749755859,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 262.83103600000004,
+          "native_wall_s": 444.06295657098235,
+          "other_trial_wall_s": 74.17701840460359,
+          "owner_interval_s": null,
+          "phase": "baseline",
+          "positive_setup_margin": false,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "c59b9003f479f299e89874b01291278060e3cb2facfb8ca1acfb210e6debe683",
+          "role": "baseline",
+          "run_id": "r9_8e264167d86f_B_04",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 0.0,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1304.2539,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "a6dd7d5b6b87187625cf725fdba27e29b556317fca56fb4752e9a8fd4ac7d135",
+            "variant_id": "original"
+          },
+          "complete_wall_s": 518.1363432407379,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 261.566168,
+          "native_wall_s": 443.3652823379816,
+          "other_trial_wall_s": 74.77106090275629,
+          "owner_interval_s": null,
+          "phase": "baseline",
+          "positive_setup_margin": false,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "31cab64e04244b9307c639b5a7ab001a1186dcea35b1dbd329237bb25ffe6459",
+          "role": "baseline",
+          "run_id": "r9_8e264167d86f_B_05",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 0.0,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1305.02664,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "571dc4e98bb3f624d0840cebec322ceb0fec07afd85919228d2ba0bfeff199b0",
+            "variant_id": "bool_factored"
+          },
+          "complete_wall_s": 540.2497847080231,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 275.120925,
+          "native_wall_s": 466.8817804749997,
+          "other_trial_wall_s": 73.36800423302338,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": false,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "ec3aecbda37d1631fbeacc2a6332d88d98668ffefe8c36c9943c0a951bac05ef",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_01",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 0.0,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1304.44344,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "64efc65c1a9b914f60e108960d7a71c3ea69232788657046d3a9e7d88863e79d",
+            "variant_id": "t1_balanced"
+          },
+          "complete_wall_s": 536.8078396320343,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 270.86367399999995,
+          "native_wall_s": 457.8674300769926,
+          "other_trial_wall_s": 78.9404095550417,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": false,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "accc8e8130d69b61f16679771084916e783ac1dfc6ad4b2d821fbfb3b6b997a7",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_02",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 0.0,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1304.66214,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "12ce79dd9649c12a60c9175a55320a7bc684c6f0ba40f34a5eef2db33aac5219",
+            "variant_id": "w_balanced"
+          },
+          "complete_wall_s": 533.3375866413116,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 269.50096199999996,
+          "native_wall_s": 456.9200667289988,
+          "other_trial_wall_s": 76.41751991231286,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": false,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "9ccb5c4f2b19676e11e81b72b1f0f9a653c467a61d554271efe3f9ce06bffab1",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_03",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 0.0,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1303.6707,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "901bf24ac11064c8794103fa2af22f5ef86c0fcfa94075f164e9dcc80ace9893",
+            "variant_id": "w_decoded"
+          },
+          "complete_wall_s": 547.9265334606171,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 277.323894,
+          "native_wall_s": 471.4194805460138,
+          "other_trial_wall_s": 76.50705291460326,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": true,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "9779b90908301260ccd1628663e86838e1adb49cd34fb26c6e5817e8aaf00bf5",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_04",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 2e-13,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "67208692670a761cc387dcea0ac9de9da3f3a154c84f0583503ebf3c149f0f1e",
+            "variant_id": "rotate16"
+          },
+          "complete_wall_s": 59.09753632545471,
+          "cost_final": true,
+          "eligible": false,
+          "fresh_execution": true,
+          "measured_cpu_s": 13.562816999999999,
+          "native_wall_s": 14.80996519899054,
+          "other_trial_wall_s": 44.28757112646417,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_05",
+          "status": "tool_error",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1304.91,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "7b0026ee20331492cd5dcedf612059f19dbcd059c54b688ccbf1d33eee46815c",
+            "variant_id": "all_same_state"
+          },
+          "complete_wall_s": 548.1913273334503,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 279.888661,
+          "native_wall_s": 474.7218589980039,
+          "other_trial_wall_s": 73.46946833544644,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": false,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "eefaefe64c5db24d616404d0862a148fcb88989a746129f8a50086ed29e36189",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_06",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 0.0,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1305.28908,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "10b6a71ce1db3b2c1d21f059f0c7b409a9810c369e242a2741cb58608bd5f1fd",
+            "variant_id": "adds_balanced"
+          },
+          "complete_wall_s": 538.5526654720306,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 274.995963,
+          "native_wall_s": 461.92685632102075,
+          "other_trial_wall_s": 76.62580915100989,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": true,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "c52887093971de42876078fdb4d10f96a17e1a893d9d50e6dc4270c776d6e327",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_07",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 3e-13,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1304.0352,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "44826065ba1f008d49bc1e15734bd13b15380d691ff6f5be864b4d711e1f32a7",
+            "variant_id": "bool_decoded"
+          },
+          "complete_wall_s": 540.2949831485748,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 275.218601,
+          "native_wall_s": 465.3811106909852,
+          "other_trial_wall_s": 74.9138724575896,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": false,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "0a7246d3c34de4f217776a63ce10d50a944ccd8b0dcde339efe3ecf5536d7111",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_08",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 0.0,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1316.92392,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "63adc44b2f5a79700ca0b635d49844ca3ffaa03db0b82d960c4e2fc1c18b7da9",
+            "variant_id": "bool_t1"
+          },
+          "complete_wall_s": 543.781004190445,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 274.980206,
+          "native_wall_s": 467.70802719099447,
+          "other_trial_wall_s": 76.07297699945047,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": true,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "8294e34ad3ac59598252e016b79acf0849d843bcbaff9d3ed9e677d10b820b00",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_09",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 4e-13,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1303.83108,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "b7170f04b911e4a3c88afda22bed89241b1fcb9ab23f9235bab20d70588f46b2",
+            "variant_id": "bool_w"
+          },
+          "complete_wall_s": 540.6782341003418,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 274.902189,
+          "native_wall_s": 464.6880031039909,
+          "other_trial_wall_s": 75.99023099635087,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": true,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "0f7234adbaa62b8d0ccb6f47e0191aa3368f4451580483f11c48805719561cd9",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_10",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 1e-13,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1304.9829,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "812c891f364c54121debe4db884b47ffed81518d2d27f428fc1921fe45d07de2",
+            "variant_id": "combo_t0_w1_b0_d1"
+          },
+          "complete_wall_s": 547.1044542789459,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 278.448525,
+          "native_wall_s": 469.9034373059985,
+          "other_trial_wall_s": 77.2010169729474,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": false,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "ac10a648875027d9ad895d2a42a01fe195958ba1d0b4281e5b2b8ff238a38e1a",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_11",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 0.0,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1305.09954,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "60183f6d035539e011677524de5dc0af2f8d15d2b01a59bd0fad00256447199a",
+            "variant_id": "combo_t0_w1_b1_d1"
+          },
+          "complete_wall_s": 544.9008238315582,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 278.735795,
+          "native_wall_s": 466.8859648089856,
+          "other_trial_wall_s": 78.01485902257264,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": false,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "fb532a8678f7aa0205e5185e52d3884ab07a464f6c67afde345e8c78184159d1",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_12",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 0.0,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1303.56864,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "686238797e142285f8ed3f3398a7f904fd337020eb40d69ab3a9be680c9b0cd9",
+            "variant_id": "combo_t1_w0_b1_d1"
+          },
+          "complete_wall_s": 559.3404891490936,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 281.44525500000003,
+          "native_wall_s": 483.4139975300059,
+          "other_trial_wall_s": 75.92649161908776,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": true,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "85fb35795e342e1a7ded730201238f4d8ccbfb378df05eb21de52ff9f78cc7ea",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_13",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 3e-13,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1303.83108,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "1374bca5c1a21cc80a288f5c5e6d75ce58f24b55f0475d37a5b4f6b3a3b992b1",
+            "variant_id": "combo_t1_w1_b0_d1"
+          },
+          "complete_wall_s": 552.9734325408936,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 280.102245,
+          "native_wall_s": 474.93553785199765,
+          "other_trial_wall_s": 78.0378946888959,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": true,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "51d9c4bcc92ced8694883429f5c269f568959b341eebe278b5df3cf4ac811a11",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_14",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 1e-13,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1304.99748,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "fcbd8ac80e1f6c583e11e832470155c14bd3e7f21a434ff897f490d55a0d5255",
+            "variant_id": "combo_t1_w1_b1_d0"
+          },
+          "complete_wall_s": 534.3954660892487,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 272.432364,
+          "native_wall_s": 456.1436574070103,
+          "other_trial_wall_s": 78.25180868223833,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": false,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "505cf6faaa0f6ab013fb4602e7a478439ea5300fbb2e84b06b24686836cd442a",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_15",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 0.0,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1305.5661,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "ea2cfe3c19f01dab5246418c8c2121d6de1e6669dd8ff1543ef80e2f8854f556",
+            "variant_id": "decoded_t1"
+          },
+          "complete_wall_s": 550.1833698749542,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 279.360945,
+          "native_wall_s": 472.64383525600715,
+          "other_trial_wall_s": 77.53953461894707,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": false,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "acc951f8e4969a28ccc03e6a4cab6190642d2831cb3b909a472bcdaab78068c4",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_16",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 0.0,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1303.80192,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MMM",
+            "recipe_sha256": "31b9f3cca72fd97e687cd4bdf66b002d988bb4c789064185bab5637c3541f012",
+            "sources_sha256": "686238797e142285f8ed3f3398a7f904fd337020eb40d69ab3a9be680c9b0cd9",
+            "variant_id": "combo_t1_w0_b1_d1"
+          },
+          "complete_wall_s": 576.1199173927307,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 293.078052,
+          "native_wall_s": 495.8402076459897,
+          "other_trial_wall_s": 80.27970974674099,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": false,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "c2493dc32c40559484df5d74206602933260bb624fa414134a19f2718dc7db23",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_17",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 0.0,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1313.4393,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "HHE",
+            "recipe_sha256": "28a8493000ad592c09702d15e9ebd91ab281f23c8d95c24fb0505bf0d7d04dd9",
+            "sources_sha256": "686238797e142285f8ed3f3398a7f904fd337020eb40d69ab3a9be680c9b0cd9",
+            "variant_id": "combo_t1_w0_b1_d1"
+          },
+          "complete_wall_s": 557.0429000854492,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 282.33516199999997,
+          "native_wall_s": 475.45979768301186,
+          "other_trial_wall_s": 81.58310240243736,
+          "owner_interval_s": null,
+          "phase": "screen_and_refine",
+          "positive_setup_margin": true,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "2f2d5bc560723c7e6195d0e03069093c94b20846cabc6ee2bb9cafe15e800a63",
+          "role": "search",
+          "run_id": "r9_8e264167d86f_E_18",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 3e-13,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1303.56864,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "686238797e142285f8ed3f3398a7f904fd337020eb40d69ab3a9be680c9b0cd9",
+            "variant_id": "combo_t1_w0_b1_d1"
+          },
+          "complete_wall_s": 556.2693839073181,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 280.663515,
+          "native_wall_s": 476.97733931499533,
+          "other_trial_wall_s": 79.29204459232278,
+          "owner_interval_s": null,
+          "phase": "confirmation",
+          "positive_setup_margin": true,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "21476c40937899712f4485ce1ad67d0d5288aa24bdcdb6b911578887b29f8769",
+          "role": "confirmation",
+          "run_id": "r9_8e264167d86f_C_01",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 3e-13,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1303.56864,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "686238797e142285f8ed3f3398a7f904fd337020eb40d69ab3a9be680c9b0cd9",
+            "variant_id": "combo_t1_w0_b1_d1"
+          },
+          "complete_wall_s": 565.5329711437225,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 285.153318,
+          "native_wall_s": 483.99836356598826,
+          "other_trial_wall_s": 81.53460757773428,
+          "owner_interval_s": null,
+          "phase": "confirmation",
+          "positive_setup_margin": true,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "b7ae5ab8bcf44aa808a1d7668ba54470e94cabb2b9f78494816862d85315ba16",
+          "role": "confirmation",
+          "run_id": "r9_8e264167d86f_C_02",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 3e-13,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1303.56864,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "686238797e142285f8ed3f3398a7f904fd337020eb40d69ab3a9be680c9b0cd9",
+            "variant_id": "combo_t1_w0_b1_d1"
+          },
+          "complete_wall_s": 623.8423719406128,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 323.501702,
+          "native_wall_s": 540.3277102700085,
+          "other_trial_wall_s": 83.51466167060426,
+          "owner_interval_s": null,
+          "phase": "confirmation",
+          "positive_setup_margin": true,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "1a65492ac781eb79374f6aa1f8b9b722e52752abaabcdd3ec481f6cdec596e5b",
+          "role": "confirmation",
+          "run_id": "r9_8e264167d86f_C_03",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 3e-13,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        },
+        {
+          "area_library_area": 1304.2539,
+          "audit_id": "r9_raw_replay_v1",
+          "candidate": {
+            "recipe_id": "MME",
+            "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+            "sources_sha256": "a6dd7d5b6b87187625cf725fdba27e29b556317fca56fb4752e9a8fd4ac7d135",
+            "variant_id": "original"
+          },
+          "complete_wall_s": 554.0599730014801,
+          "cost_final": true,
+          "electrical_feasible": true,
+          "eligible": true,
+          "fresh_execution": true,
+          "measured_cpu_s": 275.28789,
+          "native_wall_s": 467.0182320009917,
+          "other_trial_wall_s": 87.0417410004884,
+          "owner_interval_s": null,
+          "phase": "confirmation",
+          "positive_setup_margin": false,
+          "proof_status": "pass",
+          "raw_evidence_sha256": "28b441877a7e6a264ddad018b47fe5ec60075456b2e5ea589e328ab77c159b79",
+          "role": "baseline",
+          "run_id": "r9_8e264167d86f_C_04",
+          "setup_feasible": true,
+          "setup_tns_s": 0.0,
+          "setup_wns_s": 0.0,
+          "status": "valid_feasible",
+          "synthetic": false,
+          "validation_scope": "audited_receipt_policy_only"
+        }
+      ],
+      "schema": "auto_vlsi_r9_1_completion_result_v1",
+      "scope": "native_synthesis_campaign_completion",
+      "status": "complete_below_target",
+      "stretch_met": false,
+      "target_met": false,
+      "winner": {
+        "candidate": {
+          "recipe_id": "MME",
+          "recipe_sha256": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+          "sources_sha256": "686238797e142285f8ed3f3398a7f904fd337020eb40d69ab3a9be680c9b0cd9",
+          "variant_id": "combo_t1_w0_b1_d1"
+        },
+        "maximum_area": 1303.56864,
+        "run_ids": [
+          "r9_8e264167d86f_E_13",
+          "r9_8e264167d86f_C_01",
+          "r9_8e264167d86f_C_02",
+          "r9_8e264167d86f_C_03"
+        ]
+      },
+      "winner_confirmed": true
+    }
+  }
+}

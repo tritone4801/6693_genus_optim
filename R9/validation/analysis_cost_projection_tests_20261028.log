@@ -1,0 +1,23 @@
+test_changed_lineage_bytes_never_become_historical_data (test_build_results.ReportTests.test_changed_lineage_bytes_never_become_historical_data) ... ok
+test_current_routes_exclude_unlinked_old_results_and_capture_control_sources (test_build_results.ReportTests.test_current_routes_exclude_unlinked_old_results_and_capture_control_sources) ... ok
+test_independent_physical_costs_keep_unknown_native_values (test_build_results.ReportTests.test_independent_physical_costs_keep_unknown_native_values) ... ok
+test_mapping_preserves_strings_and_uses_actual_bound_artifacts (test_build_results.ReportTests.test_mapping_preserves_strings_and_uses_actual_bound_artifacts) ... ok
+test_old_q_retained_separately_and_owner_wall_not_double_added (test_build_results.ReportTests.test_old_q_retained_separately_and_owner_wall_not_double_added) ... ok
+test_owner_admission_and_lifecycle_without_receipt_still_get_rows (test_build_results.ReportTests.test_owner_admission_and_lifecycle_without_receipt_still_get_rows) ... ok
+test_pending_no_launch_and_rejected_rows_survive_with_unknown_costs (test_build_results.ReportTests.test_pending_no_launch_and_rejected_rows_survive_with_unknown_costs) ... ok
+test_pre_native_development_subtotal_is_not_a_final_total (test_build_results.ReportTests.test_pre_native_development_subtotal_is_not_a_final_total) ... ok
+test_snapshot_refuses_overwrite_and_does_not_modify_inputs (test_build_results.ReportTests.test_snapshot_refuses_overwrite_and_does_not_modify_inputs) ... ok
+test_synthetic_receipt_cannot_become_accepted_result (test_build_results.ReportTests.test_synthetic_receipt_cannot_become_accepted_result) ... ok
+test_torn_lifecycle_tail_preserves_prior_operation_and_reports_warning (test_build_results.ReportTests.test_torn_lifecycle_tail_preserves_prior_operation_and_reports_warning) ... ok
+test_absent_physical_work_creates_no_synthetic_result (test_physical_snapshot.PhysicalSnapshotTests.test_absent_physical_work_creates_no_synthetic_result) ... ok
+test_active_projection_never_qualifies_comparison (test_physical_snapshot.PhysicalSnapshotTests.test_active_projection_never_qualifies_comparison) ... ok
+test_changed_receipt_bytes_are_rejected (test_physical_snapshot.PhysicalSnapshotTests.test_changed_receipt_bytes_are_rejected) ... ok
+test_changed_reported_area_is_rejected (test_physical_snapshot.PhysicalSnapshotTests.test_changed_reported_area_is_rejected) ... ok
+test_copy_preserves_bound_terminal_cohort (test_physical_snapshot.PhysicalSnapshotTests.test_copy_preserves_bound_terminal_cohort) ... ok
+test_explicit_synthetic_contract_is_not_native_evidence (test_physical_snapshot.PhysicalSnapshotTests.test_explicit_synthetic_contract_is_not_native_evidence) ... ok
+test_final_without_actual_keeper_return_is_rejected (test_physical_snapshot.PhysicalSnapshotTests.test_final_without_actual_keeper_return_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.102s
+
+OK

@@ -1,0 +1,14 @@
+stage	scope	attribute	status	value
+syn_generic	root	lp_insert_clock_gating	0	false
+syn_generic	design	retime	0	false
+syn_generic	root	auto_ungroup	0	both
+syn_generic	root	change_cap_precision	0	true
+syn_map	root	lp_insert_clock_gating	0	false
+syn_map	design	retime	0	false
+syn_map	root	auto_ungroup	0	both
+syn_map	root	change_cap_precision	0	true
+syn_opt	root	lp_insert_clock_gating	0	false
+syn_opt	design	retime	0	false
+syn_opt	root	auto_ungroup	0	both
+syn_opt	root	change_cap_precision	0	true
+END_NATIVE_TABLE

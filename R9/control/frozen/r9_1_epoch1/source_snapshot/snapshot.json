@@ -1,0 +1,8 @@
+{
+  "schema": "r9_epoch1_source_snapshot_v1",
+  "created_at": 1793216340.8219128,
+  "producer_sha256": "766e44e30dd3190ea23eb6ec734189173c4521d4a5e3219e89942b2bf6fd7b60",
+  "producer_files": 77,
+  "original_files_unchanged": true,
+  "native_launches": 0
+}

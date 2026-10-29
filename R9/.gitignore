@@ -1,0 +1,14 @@
+# Reconstructible development tool binaries; instructions and validation stay tracked.
+/work/tooling/
+/work/test_tmp/
+# Private upstream course checkouts are restored from pinned source references.
+# Avoid accidental embedded repositories or public redistribution.
+/physical/course_flow_source/
+/physical/course_design_source/
+# Rebuildable presentation drafts, previews and prior intermediate exports.
+# Editable sources and the selected final PPTX stay included.
+/docs/presentation_package/.build/
+
+# Rebuildable PDF page renders; final PDFs, sources and figures stay included.
+/docs/proposal_package/tmp/
+/docs/report_package/tmp/

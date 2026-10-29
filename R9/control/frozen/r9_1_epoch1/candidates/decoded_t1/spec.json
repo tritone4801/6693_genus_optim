@@ -1,0 +1,1 @@
+{"candidate_id":"decoded_t1","transforms":{"boolean":"native","t1_add":"balanced","w_add":"native","w_read":"decoded","w_schedule":"original"}}

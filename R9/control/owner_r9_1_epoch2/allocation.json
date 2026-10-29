@@ -1,0 +1,21 @@
+{
+  "experiment_id": "SHA256_ASAP7_R9_1_EPOCH2_20261028",
+  "model_id": "ASAP7_28_LVT_TT_CCL_IDENTITY_NONE_R7_C1",
+  "prediction": {
+    "basis": "Exact declared new text/control staging plus plan first-native 1GiB/2000-inode conservative allowance; not a measured peak",
+    "bytes": 1074099511,
+    "inodes": 2018
+  },
+  "resource_policy_path": "control/owner_r9_1/taskpack/config/resource_policy.json",
+  "retained_growth": {
+    "basis": "At most 27 complete trials and two proof fixtures, each retaining the declared decoded Liberty bytes plus 64MiB outputs, and 2GiB control/failure margin; checked before every admission",
+    "bytes": 5429902994,
+    "inodes": 60000
+  },
+  "staging": {
+    "basis": "Exact bootstrap/deployment manifests; ten course technology files already resident and read-only; no decoded libraries staged",
+    "bytes": 357687,
+    "complete": true,
+    "inodes": 18
+  }
+}

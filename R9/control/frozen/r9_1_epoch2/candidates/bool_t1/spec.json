@@ -1,0 +1,1 @@
+{"candidate_id":"bool_t1","transforms":{"boolean":"factored","t1_add":"balanced","w_add":"native","w_read":"indexed","w_schedule":"original"}}

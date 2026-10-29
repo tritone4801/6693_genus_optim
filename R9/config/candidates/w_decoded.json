@@ -1,0 +1,6 @@
+{
+  "candidate_id": "w_decoded",
+  "transforms": {
+    "w_read": "decoded"
+  }
+}

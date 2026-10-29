@@ -1,0 +1,81 @@
+{
+  "active_phase_concurrency": 1,
+  "attempt_roles": [
+    "baseline_pilot",
+    "confirmed_winner",
+    "baseline_repeat"
+  ],
+  "automatic_retry": false,
+  "baseline_failure_stops_comparison": true,
+  "closed_phase_reopen": false,
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "cross_phase_borrowing": false,
+  "groups": [
+    {
+      "group_id": "physical",
+      "phase_ids": [
+        "setup",
+        "P"
+      ],
+      "wall_cap_s": 21600
+    }
+  ],
+  "native_trial": {
+    "child_cleanup_reserve_s": 60,
+    "minimum_child_execution_allowance_s": 1200
+  },
+  "owner_final_reserve_s": 600,
+  "owner_id": "R9_1_PHYSICAL",
+  "phases": [
+    {
+      "budget_group": "physical",
+      "depends_on": [],
+      "max_open_instances": 1,
+      "native_operations": [],
+      "phase_id": "setup",
+      "remote_mutation_operations": [
+        "workspace_bootstrap",
+        "bounded_deployment"
+      ],
+      "reserve_keys": [],
+      "role": "resource_deployment",
+      "wall_cap_s": 600
+    },
+    {
+      "budget_group": "physical",
+      "depends_on": [
+        "setup"
+      ],
+      "max_open_instances": 1,
+      "native_operations": [
+        {
+          "max_attempts": 3,
+          "operation_class": "physical_sha_trial",
+          "wall_cap_s": 7200
+        }
+      ],
+      "phase_id": "P",
+      "remote_mutation_operations": [],
+      "reserve_keys": [],
+      "role": "fixed_validation",
+      "wall_cap_s": 21600
+    }
+  ],
+  "physical_pilot_is_attempt_one": true,
+  "protocol_id": "SHA256_ASAP7_R9_1_PHYSICAL_20261028",
+  "reserve_by_role_s": {},
+  "resource_profile": "cadpc12_fixed_user",
+  "schema": "sha256_execution_budget_v3",
+  "single_native_job": true,
+  "tool_threads": 8,
+  "total_wall_cap_s": 21600
+}

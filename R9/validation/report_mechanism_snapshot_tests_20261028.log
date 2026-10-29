@@ -1,0 +1,13 @@
+test_accepted_pilot_adds_measured_note (test_mechanism_notes.SnapshotScope.test_accepted_pilot_adds_measured_note) ... ok
+test_best_screening_trace_and_actual_recipe_crosses_are_snapshot_bound (test_mechanism_notes.SnapshotScope.test_best_screening_trace_and_actual_recipe_crosses_are_snapshot_bound) ... ok
+test_both_arithmetic_notes_are_compact_and_bound (test_mechanism_notes.SnapshotScope.test_both_arithmetic_notes_are_compact_and_bound) ... ok
+test_earlier_snapshot_omits_later_pilot (test_mechanism_notes.SnapshotScope.test_earlier_snapshot_omits_later_pilot) ... ok
+test_intermediate_arithmetic_snapshot_omits_future_pilot (test_mechanism_notes.SnapshotScope.test_intermediate_arithmetic_snapshot_omits_future_pilot) ... ok
+test_no_accepted_pair_reads_no_derived_data (test_mechanism_notes.SnapshotScope.test_no_accepted_pair_reads_no_derived_data) ... ok
+test_nonaccepted_pilot_or_changed_binding_cannot_supply_note (test_mechanism_notes.SnapshotScope.test_nonaccepted_pilot_or_changed_binding_cannot_supply_note) ... ok
+test_settled_structural_failure_is_explained_without_claiming_equivalence (test_mechanism_notes.SnapshotScope.test_settled_structural_failure_is_explained_without_claiming_equivalence) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.394s
+
+OK

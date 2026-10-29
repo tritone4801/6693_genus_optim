@@ -1,0 +1,78 @@
+{
+  "schema": "auto_vlsi.r9.rtl_variant.v1",
+  "candidate_id": "queue_balanced",
+  "spec": {
+    "candidate_id": "queue_balanced",
+    "transforms": {
+      "t1_add": "balanced",
+      "w_add": "balanced",
+      "boolean": "native",
+      "w_read": "head",
+      "w_schedule": "queue"
+    }
+  },
+  "spec_sha256": "3f364ef9e6d43090130d68288cb57f5bac47f9e83e6e5ef450121724b97c1289",
+  "generator_sha256": "b6343ac079d50da59d55260aae30aa88651eb907c7a1e0ca41756f990e3b7cf0",
+  "identity_producer_sha256": "8294de62f72ae9e059afbf4635c168c4667be24ffa62a958213ef8c73873ef07",
+  "golden": {
+    "role": "immutable_original",
+    "top": "sha256",
+    "source_dir": "/mnt/d/Cadence_projects/6693_genus_optim/R9/golden",
+    "files": [
+      {
+        "file": "sha256.v",
+        "sha256": "0d0117e4138841edecdf646c7e13945f1966adad2f3c4ff4514ea63d2c276dcc"
+      },
+      {
+        "file": "sha256_core.v",
+        "sha256": "9ba35b47ab8c367c6a986a8e57390905343465e2992135fcb875e354b019f07e"
+      },
+      {
+        "file": "sha256_k_constants.v",
+        "sha256": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4"
+      },
+      {
+        "file": "sha256_w_mem.v",
+        "sha256": "bb752173d17a2602cf512ea55ea94dcb967aa1c344521496782876b2c52c93d8"
+      }
+    ],
+    "native_sources_sha256": "a6dd7d5b6b87187625cf725fdba27e29b556317fca56fb4752e9a8fd4ac7d135"
+  },
+  "candidate": {
+    "role": "synthesis_input",
+    "top": "sha256",
+    "files": [
+      {
+        "file": "sources/sha256.v",
+        "sha256": "0d0117e4138841edecdf646c7e13945f1966adad2f3c4ff4514ea63d2c276dcc"
+      },
+      {
+        "file": "sources/sha256_core.v",
+        "sha256": "b299a0bba23101ff1e2226051e163d99879e6ef69237e0146855529b4eb0429c"
+      },
+      {
+        "file": "sources/sha256_k_constants.v",
+        "sha256": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4"
+      },
+      {
+        "file": "sources/sha256_w_mem.v",
+        "sha256": "1151d2f812f34c15303142305349aec0c751a3fe8999555175c757ff7ee931ce"
+      }
+    ],
+    "native_sources_sha256": "26fb7a15490e443705b04457bce5d98d35b388cb1baa4a49d610681a68cbcbc1"
+  },
+  "changed_files": [
+    "sha256_core.v",
+    "sha256_w_mem.v"
+  ],
+  "proof_scope": "full_top_sequential",
+  "required_formal_checks": [
+    "immutable_original_to_candidate_rtl",
+    "immutable_original_to_final_netlist"
+  ],
+  "standalone_w_equivalence_claimed": false,
+  "formal_status": "not_run",
+  "native_ppa_status": "not_run",
+  "simulation_semantics": "binary inputs after reset; four-state X equivalence not claimed",
+  "warning": "Candidate-to-its-own-netlist LEC alone does not validate an RTL transformation."
+}

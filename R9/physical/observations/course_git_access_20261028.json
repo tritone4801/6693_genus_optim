@@ -1,0 +1,18 @@
+{
+  "observed_utc": 1793215756.231063,
+  "host": "cadpc12.ee.columbia.edu",
+  "remote_writes": 0,
+  "native_eda_started": false,
+  "command": [
+    "git",
+    "-c",
+    "core.sshCommand=ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=10",
+    "ls-remote",
+    "git@github.com:cu-adam/cu-adam-flow.git",
+    "HEAD",
+    "refs/heads/main"
+  ],
+  "exit_code": 0,
+  "stdout": "0f246fb1a391e1b4be8bd802c1d1b4ed377b3bc3\tHEAD\n0f246fb1a391e1b4be8bd802c1d1b4ed377b3bc3\trefs/heads/main\n",
+  "stderr": "Warning: Permanently added the ECDSA host key for IP address '140.82.112.3' to the list of known hosts.\r\n"
+}

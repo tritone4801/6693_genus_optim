@@ -1,0 +1,211 @@
+{
+  "schema": "r9_1_report_build_v1",
+  "epoch_id": "r9_1_epoch2",
+  "snapshot": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261028T204957.999579Z",
+  "snapshot_at": 1793220598.0075781,
+  "owner_closed": false,
+  "status": "in_progress",
+  "pending_attempts": 1,
+  "current_attempts": 10,
+  "historical_attempts": 2,
+  "qualified_ppa": 7,
+  "feasible_ppa": 7,
+  "winner_confirmed": false,
+  "physical_status": "unrun",
+  "physical_comparison_qualified": false,
+  "mechanism_evidence": {
+    "markdown": "In original-RTL controls B01/MMM and B02/MME, only final optimization effort changes. MME reduces area by 0.83106 library_area. A traced K[5] cone combines AND2x2 plus NAND4xp25 into one NAND5xp2 with the same five inputs, saving 0.07290; all 397 other constant-module instances retain identical types and port connections. Wrapper area and the 1,806 flip-flop count are unchanged. This local connectivity evidence explains part of the total change, not the remaining core redistribution or a confirmed gain.\n\nPilot E01/bool_factored under MME is larger than B02: 1305.02664 versus 1304.25390 (+0.77274, +0.05925%). Both use 32 directly connected AO22 Ch cells and 32 MAJx2 majority cells; traced bit 9 retains the same Boolean cell forms with a different inverter drive variant of equal area. Most net area increase lies in the remapped constant decoder, whose RTL is unchanged. The reported worst endpoint moves from e_reg[31] to a_reg[31], with zero slack in both; 935.0/935.2 ps required times reflect different setup arcs. This single feasible pilot supplies no area benefit, causal attribution, or final confirmation.",
+    "paragraphs": [
+      "In original-RTL controls B01/MMM and B02/MME, only final optimization effort changes. MME reduces area by 0.83106 library_area. A traced K[5] cone combines AND2x2 plus NAND4xp25 into one NAND5xp2 with the same five inputs, saving 0.07290; all 397 other constant-module instances retain identical types and port connections. Wrapper area and the 1,806 flip-flop count are unchanged. This local connectivity evidence explains part of the total change, not the remaining core redistribution or a confirmed gain.",
+      "Pilot E01/bool_factored under MME is larger than B02: 1305.02664 versus 1304.25390 (+0.77274, +0.05925%). Both use 32 directly connected AO22 Ch cells and 32 MAJx2 majority cells; traced bit 9 retains the same Boolean cell forms with a different inverter drive variant of equal area. Most net area increase lies in the remapped constant decoder, whose RTL is unchanged. The reported worst endpoint moves from e_reg[31] to a_reg[31], with zero slack in both; 935.0/935.2 ps required times reflect different setup arcs. This single feasible pilot supplies no area benefit, causal attribution, or final confirmation."
+    ],
+    "input_files": [
+      {
+        "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B01_B02_observations.json",
+        "sha256": "987867faeabbee192e63b03a4e220381541e43f4550016fe553165b70c648f3f",
+        "bytes": 3126
+      },
+      {
+        "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B02_E01\\observations.json",
+        "sha256": "7dce13ff2629ef6ef23ed09a5f254d99baa0a854105e85dacb5b0794e3bb2de6",
+        "bytes": 2916063
+      },
+      {
+        "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B02_E01\\boolean_bit_examples.json",
+        "sha256": "53f717316e69bee5144dfafd09f87cc43f8735b9bc2b2df48141d119d6f3d735",
+        "bytes": 34093
+      }
+    ],
+    "native_sources": [
+      {
+        "binding_verified": true,
+        "kind": "leaf_areas",
+        "path": "runs/remote/r9_8e264167d86f_B_01_trial/leaf_areas.json",
+        "sha256": "1700e6f3ced9df741b2176f3bbbe0e17ceac31248a3b99b16a932837f6731f8a"
+      },
+      {
+        "binding_verified": true,
+        "kind": "final_netlist",
+        "path": "runs/remote/r9_8e264167d86f_B_01_trial/native/final.v",
+        "sha256": "585438222bab67da2e7de30912f72b2ecaa87018cd10cf232386922f301d4e5f"
+      },
+      {
+        "binding_verified": true,
+        "kind": "critical_path",
+        "path": "runs/remote/r9_8e264167d86f_B_01_trial/native/setup_worst.rpt",
+        "sha256": "3cfda8472e13a4a5fcd9c667fae4c5293d1c143c634d2e3e0adc1861c14cab59"
+      },
+      {
+        "binding_verified": true,
+        "kind": "leaf_areas",
+        "path": "runs/remote/r9_8e264167d86f_B_02_trial/leaf_areas.json",
+        "sha256": "0035ed8578ce90f33839dae1bfe3f1e9782ee8149c222c96a296346fca986d0c"
+      },
+      {
+        "binding_verified": true,
+        "kind": "final_netlist",
+        "path": "runs/remote/r9_8e264167d86f_B_02_trial/native/final.v",
+        "sha256": "db23f6184deca8668bef6e710c10d31e68959bfa79f817d9cc866171ef08d9c1"
+      },
+      {
+        "binding_verified": true,
+        "kind": "critical_path",
+        "path": "runs/remote/r9_8e264167d86f_B_02_trial/native/setup_worst.rpt",
+        "sha256": "d4447c2d4549a7c919dea1019b92f5f3f6e76fa5af6e5a55f973095b32c18a43"
+      },
+      {
+        "binding_verified": true,
+        "kind": "leaf_areas",
+        "path": "runs/remote/r9_8e264167d86f_E_01_trial/leaf_areas.json",
+        "sha256": "24686c6d542a06e896afbb5edac7c7097b0ac237461b58d93dbc885c038ad4ce"
+      },
+      {
+        "binding_verified": true,
+        "kind": "final_netlist",
+        "path": "runs/remote/r9_8e264167d86f_E_01_trial/native/final.v",
+        "sha256": "93a6be5f3a8b05b59c07205cbe6930c57628652cfc869446dbb43acd25e7bd4c"
+      },
+      {
+        "binding_verified": true,
+        "kind": "critical_path",
+        "path": "runs/remote/r9_8e264167d86f_E_01_trial/native/setup_worst.rpt",
+        "sha256": "8efa8f4e578390ee41a7dedb5595edabefa2252dd845bad0135ff5113d268fb0"
+      }
+    ],
+    "covered_run_ids": [
+      "r9_8e264167d86f_B_01",
+      "r9_8e264167d86f_B_02",
+      "r9_8e264167d86f_E_01"
+    ],
+    "snapshot_at": 1793220598.0075781,
+    "completion_claim": false
+  },
+  "report_is_completion_authority": false,
+  "published_completion": null,
+  "input_files": [
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261028T204957.999579Z\\evidence_index.json",
+      "sha256": "979b40fdeb0e9b96d543f979f9fa4ed3554bcdf1d17a772e115c5d5eec2e30e7",
+      "bytes": 41093
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\control\\frozen\\r9_1_epoch2\\contract.json",
+      "sha256": "ad51e7aa78e198330968eddb37041e45ecccbee9311a783df4fd99c0c61b1c00",
+      "bytes": 11390
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\report_package\\report_source.md",
+      "sha256": "badc5659290f41a6b272990cf37337f86042007c5ff720eb26c7d0901f6a2f31",
+      "bytes": 14780
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261028T204957.999579Z\\trial_results.csv",
+      "sha256": "cfdfece119c3b7af852f2dbd281af3050ab22d7e0a8cabbadb0ec7b58ea8b717",
+      "bytes": 68551
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261028T204957.999579Z\\baseline_and_confirmations.csv",
+      "sha256": "a188af9311712efd3187932419da423d5159e85640d97ab69db8a55ae0aeb459",
+      "bytes": 46609
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261028T204957.999579Z\\mapping_classes.csv",
+      "sha256": "b7dfe0ea3855d95712fa31c0671aa3f8d467b1d4aa0f32ae63b4a58a43067d45",
+      "bytes": 94337
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261028T204957.999579Z\\cost_breakdown.csv",
+      "sha256": "6cb9f9636f21dd968cb9283c91c5d453d00cff9af7ebd43013586e59d140b3de",
+      "bytes": 3466
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\report_package\\mechanism_notes.py",
+      "sha256": "1969b6fd461e54556beeda6a87cfa6f48bc80a19c087d54e7a29795d26d45767",
+      "bytes": 6463
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B01_B02_observations.json",
+      "sha256": "987867faeabbee192e63b03a4e220381541e43f4550016fe553165b70c648f3f",
+      "bytes": 3126
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B02_E01\\observations.json",
+      "sha256": "7dce13ff2629ef6ef23ed09a5f254d99baa0a854105e85dacb5b0794e3bb2de6",
+      "bytes": 2916063
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\mechanism_data\\B02_E01\\boolean_bit_examples.json",
+      "sha256": "53f717316e69bee5144dfafd09f87cc43f8735b9bc2b2df48141d119d6f3d735",
+      "bytes": 34093
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\report_package\\research_figures.py",
+      "sha256": "5a4baa28a1ae58f2c5cc3b2db2ce805f96c5757afaef933d214588f6652aad47",
+      "bytes": 18326
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\report_package\\physical_results.py",
+      "sha256": "850e99a3ef5e25e21b1d5f4ac061a4ec1034c88c570c5d0c83cf39f28dd278e8",
+      "bytes": 12265
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R8\\results\\r8_campaign\\summary.json",
+      "sha256": "aa0658e45689bc9f698e33771c07ba85a37a3ebced4f7a6a056649999e4c4643",
+      "bytes": 31794
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\validation\\rotate16_production_20261028\\production_report.json",
+      "sha256": "69b12feba98d84d0f1b793fde183bc626b05f1ec1631cd8b5710f708e85b647c",
+      "bytes": 4428
+    }
+  ],
+  "figures": [
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\report_package\\prepared\\20261028T204957Z\\figures\\area_setup.png",
+      "sha256": "b90dc5a7cae3d1058ff193f1a0396e0b81586962e16e49e58ac70e4d1d89db7d",
+      "bytes": 34308
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\report_package\\prepared\\20261028T204957Z\\figures\\area_elapsed.png",
+      "sha256": "04f4ba0f5104c41ca5733a4bc4e7ad467dce21ff39b195b12266bc93ace4a580",
+      "bytes": 41856
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\report_package\\prepared\\20261028T204957Z\\figures\\research\\figure_2_coverage.png",
+      "sha256": "f1591e8226f8ce0ba2d8ae9edc79ccb012cec137c5884cf19d27c37b2e46e464",
+      "bytes": 109376
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\report_package\\prepared\\20261028T204957Z\\figures\\research\\figure_2_coverage.svg",
+      "sha256": "33bfab583400e31ced6d95bc1747c776e57585c2e1c5e171e3f14a41e285acdd",
+      "bytes": 78181
+    }
+  ],
+  "generator": {
+    "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\report_package\\build_report.py",
+    "sha256": "7ec92187cc5500d1f37c94d3eff972248effa8a36ac3dd56d0fadcedbb3f902d",
+    "bytes": 38264
+  },
+  "source_template": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\report_package\\report_source.md",
+  "final_render_allowed": false
+}

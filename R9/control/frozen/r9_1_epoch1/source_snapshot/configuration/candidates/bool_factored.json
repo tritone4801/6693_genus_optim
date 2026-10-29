@@ -1,0 +1,6 @@
+{
+  "candidate_id": "bool_factored",
+  "transforms": {
+    "boolean": "factored"
+  }
+}

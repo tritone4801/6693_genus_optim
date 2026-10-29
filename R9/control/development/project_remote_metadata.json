@@ -1,0 +1,16 @@
+{
+  "full_name": "tritone4801/6693_genus_optim",
+  "html_url": "https://github.com/tritone4801/6693_genus_optim",
+  "private": true,
+  "visibility": "private",
+  "default_branch": "main",
+  "permissions": {
+    "admin": true,
+    "maintain": true,
+    "push": true,
+    "triage": true,
+    "pull": true
+  },
+  "observed_at": 1793217044.011243,
+  "method": "existing Git helper; fixed repository read-only API"
+}

@@ -1,0 +1,7 @@
+{
+  "candidate_id": "queue",
+  "transforms": {
+    "w_schedule": "queue",
+    "w_read": "head"
+  }
+}

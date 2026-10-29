@@ -1,0 +1,115 @@
+{
+  "schema": "r9_observed_two_control_mechanisms_v1",
+  "native_launches": 0,
+  "runs": {
+    "01": {
+      "run_id": "r9_8e264167d86f_B_01",
+      "area": 1305.08496,
+      "leaf_count": 8307,
+      "buckets": {
+        "wrapper": {
+          "cells": 2145,
+          "area": 415.20923999999997
+        },
+        "core_excluding_constants": {
+          "cells": 5763,
+          "area": 860.39496
+        },
+        "constants": {
+          "cells": 399,
+          "area": 29.48076
+        }
+      },
+      "dff_count": 1806,
+      "dff_area": 684.61848,
+      "sources": [
+        {
+          "path": "runs/remote/r9_8e264167d86f_B_01_trial/leaf_areas.json",
+          "sha256": "1700e6f3ced9df741b2176f3bbbe0e17ceac31248a3b99b16a932837f6731f8a"
+        },
+        {
+          "path": "runs/remote/r9_8e264167d86f_B_01_trial/native/final.v",
+          "sha256": "585438222bab67da2e7de30912f72b2ecaa87018cd10cf232386922f301d4e5f"
+        },
+        {
+          "path": "runs/remote/r9_8e264167d86f_B_01_trial/native/setup_worst.rpt",
+          "sha256": "3cfda8472e13a4a5fcd9c667fae4c5293d1c143c634d2e3e0adc1861c14cab59"
+        }
+      ]
+    },
+    "02": {
+      "run_id": "r9_8e264167d86f_B_02",
+      "area": 1304.2539,
+      "leaf_count": 8296,
+      "buckets": {
+        "wrapper": {
+          "cells": 2145,
+          "area": 415.20923999999997
+        },
+        "core_excluding_constants": {
+          "cells": 5753,
+          "area": 859.6368
+        },
+        "constants": {
+          "cells": 398,
+          "area": 29.40786
+        }
+      },
+      "dff_count": 1806,
+      "dff_area": 684.61848,
+      "sources": [
+        {
+          "path": "runs/remote/r9_8e264167d86f_B_02_trial/leaf_areas.json",
+          "sha256": "0035ed8578ce90f33839dae1bfe3f1e9782ee8149c222c96a296346fca986d0c"
+        },
+        {
+          "path": "runs/remote/r9_8e264167d86f_B_02_trial/native/final.v",
+          "sha256": "db23f6184deca8668bef6e710c10d31e68959bfa79f817d9cc866171ef08d9c1"
+        },
+        {
+          "path": "runs/remote/r9_8e264167d86f_B_02_trial/native/setup_worst.rpt",
+          "sha256": "d4447c2d4549a7c919dea1019b92f5f3f6e76fa5af6e5a55f973095b32c18a43"
+        }
+      ]
+    }
+  },
+  "total_area_delta": -0.8310599999999795,
+  "constant_module_connections": {
+    "removed": {
+      "g7868__3680": [
+        "NAND4xp25_ASAP7_75t_L",
+        {
+          "A": "n_362",
+          "B": "n_300",
+          "C": "n_269",
+          "D": "n_288",
+          "Y": "K[5]"
+        }
+      ],
+      "g7960__8246": [
+        "AND2x2_ASAP7_75t_L",
+        {
+          "A": "n_243",
+          "B": "n_262",
+          "Y": "n_300"
+        }
+      ]
+    },
+    "added": {
+      "g2": [
+        "NAND5xp2_ASAP7_75t_L",
+        {
+          "A": "n_362",
+          "B": "n_243",
+          "C": "n_262",
+          "D": "n_269",
+          "E": "n_288",
+          "Y": "K[5]"
+        }
+      ]
+    },
+    "shared_instances": 397,
+    "shared_instance_cell_or_port_changes": []
+  },
+  "confirmed_gain": false
+}

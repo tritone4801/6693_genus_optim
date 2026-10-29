@@ -1,0 +1,105 @@
+{
+  "schema": "auto_vlsi_r9_1_rotate16_production_simulation_v1",
+  "status": "pass",
+  "invocation": [
+    "tests/run_rotate16_regression.py",
+    "--source-dir",
+    "golden",
+    "--output-dir",
+    "validation/rotate16_production_20261028",
+    "--iverilog-bin",
+    "work/tooling/iverilog/extracted/usr/bin/iverilog",
+    "--iverilog-base",
+    "work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+    "--vvp-bin",
+    "work/tooling/iverilog/extracted/usr/bin/vvp"
+  ],
+  "simulator": "Icarus Verilog",
+  "simulator_version": [
+    "Icarus Verilog version 12.0 (stable) ()",
+    "",
+    "Copyright (c) 2000-2021 Stephen Williams (steve@icarus.com)"
+  ],
+  "golden_sources_sha256": {
+    "sha256.v": "0d0117e4138841edecdf646c7e13945f1966adad2f3c4ff4514ea63d2c276dcc",
+    "sha256_core.v": "9ba35b47ab8c367c6a986a8e57390905343465e2992135fcb875e354b019f07e",
+    "sha256_k_constants.v": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4",
+    "sha256_w_mem.v": "bb752173d17a2602cf512ea55ea94dcb967aa1c344521496782876b2c52c93d8"
+  },
+  "candidate_id": "rotate16",
+  "spec": {
+    "candidate_id": "rotate16",
+    "transforms": {
+      "t1_add": "native",
+      "w_add": "native",
+      "boolean": "native",
+      "w_read": "head",
+      "w_schedule": "rotate16"
+    }
+  },
+  "spec_sha256": "c78ae3d08a49f8dbe11a926fedd00f55ac9e5b3a3f995cb9915149b2e913c7f9",
+  "generator_sha256": "b6343ac079d50da59d55260aae30aa88651eb907c7a1e0ca41756f990e3b7cf0",
+  "identity_producer_sha256": "8294de62f72ae9e059afbf4635c168c4667be24ffa62a958213ef8c73873ef07",
+  "candidate_sha256": {
+    "sources/sha256.v": "0d0117e4138841edecdf646c7e13945f1966adad2f3c4ff4514ea63d2c276dcc",
+    "sources/sha256_core.v": "9ba35b47ab8c367c6a986a8e57390905343465e2992135fcb875e354b019f07e",
+    "sources/sha256_k_constants.v": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4",
+    "sources/sha256_w_mem.v": "475b7db931087adceac94d84d945625caece3fe0719f30382cd162597e37010a"
+  },
+  "runner_sha256": "e666e86a4475f75a56da7b2c733a6b45a62d7457c896e729a49afc2a0fe4b607",
+  "base_testbench_sha256": "d849d3713c2dddd1312ed5926195318ee1d621222cf50aaec507569a56a2336c",
+  "base_regression_runner_sha256": "0976fe91736428a3f327355b6f51badb1c7a0ae29557a4a284d4336125025c38",
+  "relation_monitor_sha256": "e16ca77ffc1bfcdc498503d2c70310468e0beae5021498ce65e6519e2df68d23",
+  "standard_regression": {
+    "status": "pass",
+    "compile": {
+      "returncode": 0,
+      "elapsed_s": 0.06242552400000534,
+      "output": ""
+    },
+    "simulation": {
+      "returncode": 0,
+      "elapsed_s": 0.22805075700000543,
+      "output": "REGRESSION_PASS cycles=6742 known_answers=13 reads=1261 writes=644\n/mnt/d/Cadence_projects/6693_genus_optim/R9/tests/tb_sha256_differential.v:217: $finish called at 67421000 (1ps)\n"
+    }
+  },
+  "relation_regression": {
+    "status": "pass",
+    "compile": {
+      "returncode": 0,
+      "elapsed_s": 0.060502498999994714,
+      "output": ""
+    },
+    "simulation": {
+      "returncode": 0,
+      "elapsed_s": 0.2720436950000078,
+      "output": "REGRESSION_PASS cycles=6742 known_answers=13 reads=1261 writes=644\n/mnt/d/Cadence_projects/6693_genus_optim/R9/validation/rotate16_production_20261028/tb_sha256_rotate16_monitored.v:217: $finish called at 67421000 (1ps)\nRELATION_CHECKS rotation=3742 aligned=2999 boundary16=65\n"
+    }
+  },
+  "boundary_negative_control": {
+    "status": "simulation_failed",
+    "compile": {
+      "returncode": 0,
+      "elapsed_s": 0.06427422900000579,
+      "output": ""
+    },
+    "simulation": {
+      "returncode": 1,
+      "elapsed_s": 0.04145429700000136,
+      "output": "FATAL: /mnt/d/Cadence_projects/6693_genus_optim/R9/validation/rotate16_production_20261028/tb_sha256_rotate16_monitored.v:244: STATE_REL_FAIL cycle=568 t=16 Q_index=15 O_index=15\n       Time: 5676000  Scope: tb_sha256_differential\nRELATION_CHECKS rotation=566 aligned=0 boundary16=0\n"
+    }
+  },
+  "boundary_negative_detected": true,
+  "proof_scope": "full_top_sequential",
+  "formal_status": "not_run",
+  "native_ppa_status": "not_run",
+  "native_tools_launched": 0,
+  "qualification": {
+    "described": true,
+    "locally_checked": true,
+    "native_proof_qualified": false,
+    "admitted": false
+  },
+  "semantics": "finite binary simulation after reset; four-state equivalence not claimed",
+  "claim_scope": "finite full-top regression and sampled relational checks only"
+}

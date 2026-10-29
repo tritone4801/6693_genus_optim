@@ -1,0 +1,818 @@
+{
+  "schema": "r9_1_research_figures_v1",
+  "snapshot": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261028T204957.999579Z",
+  "epoch_id": "r9_1_epoch2",
+  "snapshot_at": 1793220598.0075781,
+  "figures": [
+    {
+      "number": 2,
+      "png": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\report_package\\prepared\\20261028T204957Z\\figures\\research\\figure_2_coverage.png",
+      "svg": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\report_package\\prepared\\20261028T204957Z\\figures\\research\\figure_2_coverage.svg",
+      "caption": "**Figure 2. Measured RTL/recipe coverage.** Shaded cells report the median area of accepted feasible runs (when any), then F/I/X/P counts including every current-epoch non-diagnostic attempt. A dash is unmeasured, not zero. Pending/nonqualified/infeasible status takes visual precedence over feasible observations in a mixed cell. The 19 × 3 catalog is nominal coverage, not 57 completed circuits.",
+      "cells": [
+        {
+          "variant_id": "original",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 1,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [
+            "r9_8e264167d86f_B_01"
+          ],
+          "feasible_median_area": 1305.08496
+        },
+        {
+          "variant_id": "original",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 3,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [
+            "r9_8e264167d86f_B_02",
+            "r9_8e264167d86f_B_04",
+            "r9_8e264167d86f_B_05"
+          ],
+          "feasible_median_area": 1304.2539
+        },
+        {
+          "variant_id": "original",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 1,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [
+            "r9_8e264167d86f_B_03"
+          ],
+          "feasible_median_area": 1311.15024
+        },
+        {
+          "variant_id": "w_decoded",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "w_decoded",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "w_decoded",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "bool_factored",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "bool_factored",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 1,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [
+            "r9_8e264167d86f_E_01"
+          ],
+          "feasible_median_area": 1305.02664
+        },
+        {
+          "variant_id": "bool_factored",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "bool_decoded",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "bool_decoded",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "bool_decoded",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "w_balanced",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "w_balanced",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 1
+          },
+          "run_ids": [
+            "r9_8e264167d86f_E_03"
+          ],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "w_balanced",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "combo_t0_w1_b0_d1",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "combo_t0_w1_b0_d1",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "combo_t0_w1_b0_d1",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "bool_w",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "bool_w",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "bool_w",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "combo_t0_w1_b1_d1",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "combo_t0_w1_b1_d1",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "combo_t0_w1_b1_d1",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "t1_balanced",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "t1_balanced",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 1,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [
+            "r9_8e264167d86f_E_02"
+          ],
+          "feasible_median_area": 1304.44344
+        },
+        {
+          "variant_id": "t1_balanced",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "decoded_t1",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "decoded_t1",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "decoded_t1",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "bool_t1",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "bool_t1",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "bool_t1",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "combo_t1_w0_b1_d1",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "combo_t1_w0_b1_d1",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "combo_t1_w0_b1_d1",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "adds_balanced",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "adds_balanced",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "adds_balanced",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "combo_t1_w1_b0_d1",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "combo_t1_w1_b0_d1",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "combo_t1_w1_b0_d1",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "combo_t1_w1_b1_d0",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "combo_t1_w1_b1_d0",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "combo_t1_w1_b1_d0",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "all_same_state",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "all_same_state",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "all_same_state",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "rotate16",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "rotate16",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "rotate16",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "queue",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "queue",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "queue",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "queue_balanced",
+          "recipe_id": "MMM",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "queue_balanced",
+          "recipe_id": "MME",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        },
+        {
+          "variant_id": "queue_balanced",
+          "recipe_id": "HHE",
+          "counts": {
+            "F": 0,
+            "I": 0,
+            "X": 0,
+            "P": 0
+          },
+          "run_ids": [],
+          "feasible_median_area": null
+        }
+      ]
+    }
+  ],
+  "attribution": {
+    "baseline_recipe": "MME",
+    "variant_id": null,
+    "selected_recipe": null,
+    "cells": {
+      "original_reference": {
+        "counts": {
+          "F": 3,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "attempt_count": 3,
+        "valid": true,
+        "median": 1304.2539,
+        "minimum": 1304.2539,
+        "maximum": 1304.2539,
+        "run_ids": [
+          "r9_8e264167d86f_B_02",
+          "r9_8e264167d86f_B_04",
+          "r9_8e264167d86f_B_05"
+        ],
+        "source_identity": "a6dd7d5b6b87187625cf725fdba27e29b556317fca56fb4752e9a8fd4ac7d135",
+        "recipe_identity": "09f97831b8b3aa4e369c935df00894018bafebb762cae688f32e40032b265362",
+        "basis": "all current-epoch non-diagnostic attempts for this exact RTL/recipe cell; missing or any nonqualified/pending attempt gives N/A"
+      },
+      "original_selected": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "attempt_count": 0,
+        "valid": false,
+        "median": null,
+        "minimum": null,
+        "maximum": null,
+        "run_ids": [],
+        "source_identity": null,
+        "recipe_identity": null,
+        "basis": "all current-epoch non-diagnostic attempts for this exact RTL/recipe cell; missing or any nonqualified/pending attempt gives N/A"
+      },
+      "variant_reference": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "attempt_count": 0,
+        "valid": false,
+        "median": null,
+        "minimum": null,
+        "maximum": null,
+        "run_ids": [],
+        "source_identity": null,
+        "recipe_identity": null,
+        "basis": "all current-epoch non-diagnostic attempts for this exact RTL/recipe cell; missing or any nonqualified/pending attempt gives N/A"
+      },
+      "variant_selected": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "attempt_count": 0,
+        "valid": false,
+        "median": null,
+        "minimum": null,
+        "maximum": null,
+        "run_ids": [],
+        "source_identity": null,
+        "recipe_identity": null,
+        "basis": "all current-epoch non-diagnostic attempts for this exact RTL/recipe cell; missing or any nonqualified/pending attempt gives N/A"
+      }
+    },
+    "interaction_library_area": null,
+    "markdown": "**Descriptive RTL × recipe attribution.** Each cell is median library_area [min, max]; F/I/X/P counts all feasible/infeasible/nonqualified-terminal/pending attempts. Use every non-diagnostic current-epoch attempt at the exact RTL/recipe identity, across B/E/C; a missing cell, mixed identity, or any nonfeasible attempt makes its numerical summary N/A. These adaptive, unequal repeats are not a confidence interval or a causal factorial experiment.\n\n| RTL | Reference: MME | Selected: N/A (unlocked) |\n|---|---|---|\n| Original | 1304.25390 [1304.25390, 1304.25390]; 3/0/0/0 | N/A; 0/0/0/0 |\n| N/A (no locked variant) | N/A; 0/0/0/0 | N/A; 0/0/0/0 |\n\nInteraction I: N/A. It requires distinct reference and selected recipes, all four cells valid, and matching source/recipe identities across the corresponding rows/columns.",
+    "causal_claim": false,
+    "confidence_interval": false
+  },
+  "markdown": "![Figure 2](figure_2_coverage.png)\n\n**Figure 2. Measured RTL/recipe coverage.** Shaded cells report the median area of accepted feasible runs (when any), then F/I/X/P counts including every current-epoch non-diagnostic attempt. A dash is unmeasured, not zero. Pending/nonqualified/infeasible status takes visual precedence over feasible observations in a mixed cell. The 19 × 3 catalog is nominal coverage, not 57 completed circuits.\n\n**Descriptive RTL × recipe attribution.** Each cell is median library_area [min, max]; F/I/X/P counts all feasible/infeasible/nonqualified-terminal/pending attempts. Use every non-diagnostic current-epoch attempt at the exact RTL/recipe identity, across B/E/C; a missing cell, mixed identity, or any nonfeasible attempt makes its numerical summary N/A. These adaptive, unequal repeats are not a confidence interval or a causal factorial experiment.\n\n| RTL | Reference: MME | Selected: N/A (unlocked) |\n|---|---|---|\n| Original | 1304.25390 [1304.25390, 1304.25390]; 3/0/0/0 | N/A; 0/0/0/0 |\n| N/A (no locked variant) | N/A; 0/0/0/0 | N/A; 0/0/0/0 |\n\nInteraction I: N/A. It requires distinct reference and selected recipes, all four cells valid, and matching source/recipe identities across the corresponding rows/columns.",
+  "native_launches": 0,
+  "report_is_completion_authority": false,
+  "catalog": {
+    "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\config\\action_catalog_r9_1.json",
+    "sha256": "2f67b635104dc7c4fdacf298f3c1b31c404deea2d0e06195941b504aada0f7f1"
+  },
+  "inputs": [
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261028T204957.999579Z\\evidence_index.json",
+      "sha256": "979b40fdeb0e9b96d543f979f9fa4ed3554bcdf1d17a772e115c5d5eec2e30e7"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261028T204957.999579Z\\trial_results.csv",
+      "sha256": "cfdfece119c3b7af852f2dbd281af3050ab22d7e0a8cabbadb0ec7b58ea8b717"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261028T204957.999579Z\\mapping_classes.csv",
+      "sha256": "b7dfe0ea3855d95712fa31c0671aa3f8d467b1d4aa0f32ae63b4a58a43067d45"
+    }
+  ]
+}

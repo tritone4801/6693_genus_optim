@@ -1,0 +1,71 @@
+{
+  "schema": "r9_1_report_build_v1",
+  "epoch_id": "r9_1_epoch2",
+  "snapshot": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261028T194835.582451Z",
+  "snapshot_at": 1793216915.5834515,
+  "owner_closed": false,
+  "status": "in_progress",
+  "pending_attempts": 1,
+  "current_attempts": 3,
+  "historical_attempts": 2,
+  "qualified_ppa": 0,
+  "feasible_ppa": 0,
+  "winner_confirmed": false,
+  "report_is_completion_authority": false,
+  "published_completion": null,
+  "input_files": [
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261028T194835.582451Z\\evidence_index.json",
+      "sha256": "bf4f87a2f57c2c0c2544618f66a01db8d83365a5c43dc939a7b858db631cde33",
+      "bytes": 17720
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\control\\frozen\\r9_1_epoch2\\contract.json",
+      "sha256": "ad51e7aa78e198330968eddb37041e45ecccbee9311a783df4fd99c0c61b1c00",
+      "bytes": 11390
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\report_package\\report_source.md",
+      "sha256": "e41f855a89e6ab156bb6221327c78c5f600b9af01f234b3a0eade3b01e380c11",
+      "bytes": 14673
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261028T194835.582451Z\\trial_results.csv",
+      "sha256": "5b7e4df17987c61f282cab9ad4a746fd90843b9c43ef00750a678de717951fe5",
+      "bytes": 4429
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261028T194835.582451Z\\baseline_and_confirmations.csv",
+      "sha256": "402b2cfc2337f1241d3b3101e77499c86c97e1489643667d44f4b03db19018bd",
+      "bytes": 1393
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261028T194835.582451Z\\mapping_classes.csv",
+      "sha256": "09812f4262976b25fcc9da6f039a93c93bfe468f37a1d4d20d81bbe07d31d39a",
+      "bytes": 1065
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261028T194835.582451Z\\cost_breakdown.csv",
+      "sha256": "3634b88eeff23a796443c5ad338b87b52594ad11e5114be6aed0cf7b38971ffc",
+      "bytes": 3104
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R8\\results\\r8_campaign\\summary.json",
+      "sha256": "aa0658e45689bc9f698e33771c07ba85a37a3ebced4f7a6a056649999e4c4643",
+      "bytes": 31794
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\validation\\rotate16_production_20261028\\production_report.json",
+      "sha256": "69b12feba98d84d0f1b793fde183bc626b05f1ec1631cd8b5710f708e85b647c",
+      "bytes": 4428
+    }
+  ],
+  "figures": [],
+  "generator": {
+    "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\report_package\\build_report.py",
+    "sha256": "49ade53a2f4dc7a1c21f962f620326c5ece4805d7c153f936f9623daa821feea",
+    "bytes": 33267
+  },
+  "source_template": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\report_package\\report_source.md",
+  "final_render_allowed": false
+}

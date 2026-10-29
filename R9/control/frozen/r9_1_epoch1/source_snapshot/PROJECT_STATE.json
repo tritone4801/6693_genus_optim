@@ -1,0 +1,65 @@
+{
+  "schema": "r9_1_project_state_v1",
+  "phase": "Q_native_qualification_reconciliation",
+  "status": "in_progress",
+  "guidance_root": "D:/Cadence_projects/6693_PROJECT/AUTO_VLSI_R9_1_CODEX_GUIDANCE_20261028/AUTO_VLSI_R9_1_CODEX_GUIDANCE",
+  "source_head": "ec6725e39dbabb1a3001ed3b541b8bfd24ee6950",
+  "branch": "work/r9-1-20261028",
+  "development_started_utc": "2026-10-28T15:07:01-04:00",
+  "native_owner": {
+    "birth": "15393",
+    "boot_id": "c490aabf-3046-4fed-b463-eb2cb9f95fcf",
+    "deadline_monotonic": 28954.064862094,
+    "deadline_utc": 1793244461.6265488,
+    "envelope_sha256": "be7e8c14a813d606558b651345da29f5f9b55a4a900647685af3bd93372b82e0",
+    "pid": 500,
+    "schema": "r9_1_keeper_identity_v1",
+    "started_monotonic": 154.064862094,
+    "started_utc": 1793215661.6265488
+  },
+  "native_attempts": 2,
+  "unresolved_native_operations": [],
+  "native_host": "cadpc12.ee.columbia.edu",
+  "native_host_authorization": "explicit user reply in current chat",
+  "ssh_identity_observed": {
+    "host": "cadpc12.ee.columbia.edu",
+    "user": "sh4801",
+    "uid": 35234
+  },
+  "completed": [
+    "guidance and source reconciliation",
+    "MobaXterm cadpc12 SSH entry",
+    "production RTL regression",
+    "native adapter and machine completion gate",
+    "163 local integrated tests passed",
+    "producer and contract frozen",
+    "pre-native read-only resource observation"
+  ],
+  "in_progress": [
+    "same-handle negative-control exit-code and completion reconciliation",
+    "physical course-flow qualification",
+    "course artifact preparation"
+  ],
+  "pending": [
+    "local validation",
+    "producer and contract freeze",
+    "fresh native resource qualification",
+    "new baseline",
+    "bounded pilot and refinement",
+    "independent confirmation if winner",
+    "conditional physical flow",
+    "course report and presentation"
+  ],
+  "confirmed_gain": null,
+  "target_met": false,
+  "physical_status": "not_started",
+  "updated_utc": "2026-10-28T19:32:07.6236986Z",
+  "contract_path": "control/frozen/r9_1_epoch1/contract.json",
+  "development_wall_before_native_s": 1240.6265487670898,
+  "qualification_status": {
+    "controller": "stopped;originalkeeperrunning",
+    "negative": "expectedNON_EQ,erroroutput,exit16;frozengaterejectednormalcompletion",
+    "full_trials_started": 0,
+    "positive": "pass,33publicoutputs"
+  }
+}

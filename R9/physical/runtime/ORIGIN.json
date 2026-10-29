@@ -1,0 +1,74 @@
+{
+  "schema": "physical_versioned_runtime_origin_v1",
+  "sources": [
+    {
+      "source": "../runtime/src/genus_random/__init__.py",
+      "sha256": "536658f402067d81ccf52b4ee77d4220898f537b1bc46de9a1983465a5652373",
+      "bytes": 71
+    },
+    {
+      "source": "../runtime/src/genus_random/remote.py",
+      "sha256": "2e76c1678de0fe479ac7731c3844ad01ec265b4bed4aa977e755fa6d808c25cf",
+      "bytes": 38212
+    },
+    {
+      "source": "../runtime/src/genus_random/ledger.py",
+      "sha256": "63f64b5fd44957874f6d79183c142afa8982f761eb68795ac8ad41601f3708cd",
+      "bytes": 4958
+    },
+    {
+      "source": "../runtime/src/genus_random/native_admission.py",
+      "sha256": "6a533de7824c0ae59b7bae9935fa7a6cd3f95aff909078fb85e5f184203674c7",
+      "bytes": 31363
+    },
+    {
+      "source": "../runtime/src/genus_random/resource_gate.py",
+      "sha256": "08a46c0c58167f7a4c21976e5f95030ff7c7dbe5f8221868564be6239ff74d79",
+      "bytes": 26323
+    },
+    {
+      "source": "../runtime/src/genus_random/resource_sampler.py",
+      "sha256": "951ed6486df41611578534dd1d39d906f4ce13e0298d1c3bcb29edb1a730e69a",
+      "bytes": 37131
+    },
+    {
+      "source": "../runtime/src/genus_random/bounded_workspace.py",
+      "sha256": "f300e71b006a391ce4db598e330873469ed0b958c2b6aa0b9584ddefd524f6c8",
+      "bytes": 15014
+    },
+    {
+      "source": "../runtime/src/genus_random/closure_budget.py",
+      "sha256": "07d4efa27f86e3aaa51bda7678bd0a0ccf6ce35864537c68332c2a0c6ae67bd0",
+      "bytes": 41385
+    },
+    {
+      "source": "../runtime/src/genus_random/cadpc_protocol.py",
+      "sha256": "c21450bc66ce5fc5adfcec26f32ebd6269ea2bc7b80706f4da25de253a703502",
+      "bytes": 15311
+    },
+    {
+      "source": "../runtime/src/genus_random/legacy_budget_records.py",
+      "sha256": "5202f2f8dd5af20bd24e225cfbeb0e90e5ce024a8a905f08b97094b44cafa57c",
+      "bytes": 8783
+    },
+    {
+      "source": "../runtime/src/genus_random/technology_identity.py",
+      "sha256": "3924d710fc231d0f2283b7afef53052d550d7c7ed742f86673c195e68fd95e9d",
+      "bytes": 10171
+    },
+    {
+      "source": "../runtime/tools/remote_operation.py",
+      "sha256": "b21d6e1454ca14fd3ecb5fbe10d71008a324c73482c551be55204e037315f91d",
+      "bytes": 23760
+    }
+  ],
+  "changes": [
+    "new exact physical envelope/protocol",
+    "physical trial class and7200-second cap",
+    "physical artifacts and explicit transfer bounds",
+    "physical owner absolute six-hour clock propagated from original keeper across setup and P",
+    "600-second final reserve enforced by physical trial admission and request context",
+    "same-handle actual terminal reconciliation after closure preserves original pending-at-close event"
+  ],
+  "unchanged_rules": "same CPU0-7, host, UID, resource policy, shared existing lock, fresh checks, terminal reconciliation"
+}

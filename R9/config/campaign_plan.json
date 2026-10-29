@@ -1,0 +1,118 @@
+{
+  "schema": "auto_vlsi_r9_campaign_design_v1",
+  "prepared_date": "2026-10-28",
+  "state": "offline_prepared_native_not_admitted",
+  "purpose": "engineering_redesign_not_algorithm_benchmark",
+  "primary_design": "sha256_complete_top",
+  "objective": {
+    "metric": "source_liberty_leaf_cell_area",
+    "reference": "best_confirmed_original_rtl_of_MMM_MME_HHE",
+    "target_reduction_fraction": 0.01,
+    "stretch_reduction_fraction": 0.03,
+    "hard_constraints": [
+      "original_full_top_behavior",
+      "same_external_latency_and_throughput",
+      "same_1ns_SDC",
+      "setup_and_electrical_coverage",
+      "original_golden_to_final_netlist_equivalence"
+    ],
+    "physical_confirmation": "fixed_Innovus_baseline_and_promoted_candidates; no postroute claim without actual evidence"
+  },
+  "immutable": {
+    "tools": [
+      "Cadence_Genus_21.16-s062_1",
+      "Cadence_Conformal_21.20-s200",
+      "course_Cadence_Innovus_version_to_observe"
+    ],
+    "process": "ASAP7_7p5t_28_LVT_TT_NLDM",
+    "model_id": "ASAP7_28_LVT_TT_CCL_IDENTITY_NONE_R7_C1",
+    "model_status": "qualified_revised_not_independent_RC_calibrated",
+    "top": "sha256",
+    "clock_period_ps": 1000,
+    "setup_uncertainty_ps": 50,
+    "hold_uncertainty_ps": 20,
+    "io_max_delay_ps": 200,
+    "io_min_delay_ps": 0,
+    "load_F": 2.573e-15,
+    "golden_source_manifest": "source_provenance.json",
+    "reset": "asynchronous_active_low",
+    "modes": [
+      "SHA224",
+      "SHA256"
+    ],
+    "wrapper_and_bus_behavior_preserved": true
+  },
+  "baseline": {
+    "recipes": [
+      "MMM",
+      "MME",
+      "HHE"
+    ],
+    "initial_runs_per_recipe": 1,
+    "selected_recipe_additional_repeats": 2,
+    "fresh_baseline_confirmation_in_final_phase": 1,
+    "select_by": "minimum_valid_feasible_area_then_fresh_repeat_check",
+    "historical_MMM_library_area": 1305.08496,
+    "historical_best_library_area": 1304.2539,
+    "historical_results_are_training_data": false,
+    "do_not_select_weaker_denominator": true
+  },
+  "screening": {
+    "recipe": "new_measured_strong_baseline_recipe",
+    "ordered_candidates": [
+      "bool_factored",
+      "t1_balanced",
+      "w_balanced",
+      "w_decoded",
+      "adds_balanced",
+      "bool_decoded",
+      "bool_t1",
+      "bool_w",
+      "decoded_t1",
+      "all_same_state"
+    ],
+    "max_initial_full_trials": 10,
+    "max_adaptive_or_queue_full_trials": 8,
+    "optional_queue_candidates": [
+      "queue",
+      "queue_balanced"
+    ],
+    "queue_admission": "independent_full_top_sequential_proof_capability_and_interface_regression_pass",
+    "hard_stop": "native_owner_or_phase_deadline; unresolved_remote_operation; invalid_shared_model"
+  },
+  "decision_rules": {
+    "gain_ge_0_005": "prioritize_interactions_and_recipe_crosses_within_remaining_8_slots",
+    "gain_lt_0_003_after_10": "do_not_repeat_effort_exhaustion; attempt_bounded_queue_capability_or_report_plateau",
+    "gain_between_thresholds": "use_remaining_slots_for_best_local_neighbors_and_predeclared_pairs",
+    "queue_proof_debug_max_s": 3600,
+    "queue_budget_is_inside_8h_owner": true,
+    "winner_validation": "3_fresh_winner_runs_and_1_fresh_baseline; conservative_min_baseline_vs_max_winner_gain"
+  },
+  "excluded_from_primary": [
+    "clock_or_uncertainty_relaxation",
+    "wrapper_removal",
+    "SHA224_removal",
+    "reset_removal",
+    "retiming",
+    "latency_changes",
+    "dummy_SRAM",
+    "new_Vt_or_PDK",
+    "unverified_Genus_attributes",
+    "ICG_until_separate_clock_and_LEF_qualification"
+  ],
+  "required_before_native": [
+    "current_checkout_and_dirty_work_reconciliation",
+    "new_R9_owner_and_one_shot_admission",
+    "separate_original_golden_and_candidate_bindings",
+    "fresh_host_resource_license_and_tool_fingerprints",
+    "Genus_CUI_effective_settings_readback",
+    "raw_report_parser_and_proof_adaptor_qualification"
+  ],
+  "claims": {
+    "area_target_achieved": false,
+    "R9_native_PPA_observed": false,
+    "R9_Conformal_pass": false,
+    "R9_Innovus_pass": false,
+    "statistical_algorithm_superiority": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "auto_vlsi_r9_evidence_contract_v1",
+  "description": "SYNTHETIC TEST FIXTURE; not project hashes or native evidence",
+  "identity": {
+    "golden_sources_sha256": "c386957564c4583cdad0c5ab8834c6085f31bdf5413cf3c55f06e8692a88990b",
+    "constraints_sha256": "f8cfc1d8427f472032a01505b794d3eda006976b4a4a2c3b5c8a79e844bab195",
+    "model_id": "SYNTHETIC_MODEL",
+    "toolchain_id": "SYNTHETIC_TOOLCHAIN"
+  },
+  "recipes": {
+    "MMM": "5f14245fb719e602f466e4dc79fbb79dde575961d1162d38a51b35f3531004ac",
+    "MME": "92832df9aa4fadf79f638c0833145d1706973b5b9d892a2e0998833e685aab07",
+    "HHE": "cb279d6e13dd6e22b688784a488a4638413ebb0e3349dc10d43824dd0dae7194",
+    "NEW": "1efd944f506e55747cbb754d3baf3a18065d1bb43a49aa2d0dcaf9c9c95c91eb"
+  },
+  "variants": {
+    "original": "c386957564c4583cdad0c5ab8834c6085f31bdf5413cf3c55f06e8692a88990b",
+    "candidate1": "6c734a18f55206c03efc687e60433e10dc4efab9254677eb32da2c0e155ee4ed"
+  },
+  "original_variant_id": "original",
+  "baseline_recipes": [
+    "MMM",
+    "MME",
+    "HHE"
+  ],
+  "expected_output_bits": 33,
+  "required_repeat_count": 2,
+  "target_gain_min": 0.01,
+  "target_gain_stretch": 0.03,
+  "proof_assumptions_sha256": "9395c950453bc755563c55ddfb98966c23ce598d5f993b80a5551742e53a2724"
+}

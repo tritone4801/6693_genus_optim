@@ -1,0 +1,15 @@
+{
+  "revision": "final_epoch2_r1",
+  "finalPath": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\presentation_package\\output\\R9_1_Course_Presentation_final_epoch2_r1.pptx",
+  "versionDir": "D:\\Cadence_projects\\6693_genus_optim\\R9\\docs\\presentation_package\\source\\versions\\final_epoch2_r1",
+  "snapshot": {
+    "directory": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261029T001143.079879Z",
+    "evidence_index": {
+      "path": "D:\\Cadence_projects\\6693_genus_optim\\R9\\results\\epoch2\\analysis\\20261029T001143.079879Z\\evidence_index.json",
+      "bytes": 136268,
+      "sha256": "fa088fe07a4d6fea2f09761c9987e827d1749eefae1660925813d5e2f89adb67"
+    },
+    "snapshot_at": 1793232703.0872073,
+    "epoch_id": "r9_1_epoch2"
+  }
+}

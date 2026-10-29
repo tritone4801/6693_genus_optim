@@ -1,0 +1,18 @@
+{"step": "bootstrap", "status": "complete", "terminal": true, "remote_writes": 9}
+{"step": "deploy", "status": "complete", "terminal": true, "remote_writes": 9}
+{"setup_phase_terminal": true, "charged_s": 42.86244344439601}
+{"at": 1793215704.543337, "action": "enter_phase", "reason": "open_new_phase_with_fixed_cap", "phase": "qualification", "candidate": null}
+{"at": 1793215704.6475897, "action": "run_qualification", "reason": "predeclared_proof_only_fixture", "phase": "qualification", "candidate": null}
+{"at": 1793215766.2106385, "action": "run_qualification", "reason": "predeclared_proof_only_fixture", "phase": "qualification", "candidate": null}
+{
+  "schema": "r9_1_offline_campaign_intent_v1",
+  "action": "reconcile",
+  "reason": "controller_stopped_without_restarting_any_operation",
+  "native_launches": 0,
+  "native_authorization": false,
+  "winner_confirmed": false,
+  "target_met": false,
+  "error_type": "GateError",
+  "error": "qualification tool did not complete with a conclusive proof",
+  "observed_at": 1793215823.470307
+}

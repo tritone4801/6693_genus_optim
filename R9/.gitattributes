@@ -1,0 +1,2 @@
+# Preserve the byte bindings of frozen inputs and retained native evidence.
+* -text

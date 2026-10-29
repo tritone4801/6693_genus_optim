@@ -1,0 +1,49 @@
+{
+  "schema": "auto_vlsi_r9_delivery_v1",
+  "date": "2026-10-28",
+  "scope": "offline_prepared_R9_overlay_on_verified_R8_archive",
+  "source_archive_sha256": "ea60589cab081a4da450b46b65a78787c32a52d1c35291a24422be3bd989820c",
+  "native_launches": 0,
+  "new_native_area_observations": 0,
+  "new_native_formal_passes": 0,
+  "new_innovus_runs": 0,
+  "area_target_achieved": false,
+  "github_written": false,
+  "native_adapter_implemented": false,
+  "software_tests": {
+    "passed": 47,
+    "evidence": "validation/software_tests.log"
+  },
+  "rtl_regression": {
+    "passed_variants": 24,
+    "same_state_variants": 16,
+    "optional_queue_variants": 8,
+    "cycles_per_variant": 6742,
+    "known_answer_checks_per_variant": 13,
+    "random_bus_cycles_per_variant": 2500,
+    "negative_control_detected": true,
+    "evidence": "validation/rtl_full_regression.json",
+    "is_formal_proof": false
+  },
+  "main_action_domain": {
+    "same_state_RTL_variants": 16,
+    "recipes": 3,
+    "total_actions": 48
+  },
+  "reports": {
+    "chinese_pages": 5,
+    "english_proposal_pages": 2
+  },
+  "external_blocks": [
+    "GitHub metadata and README access returned 404",
+    "No configured cadpc SSH profile or known-hosts in this environment"
+  ],
+  "remaining_native_work": [
+    "Reconcile current checkout and user changes",
+    "Implement and qualify the R9 adapter/owner using existing R8 foundations",
+    "Resolve native identities and run strong original-RTL baseline",
+    "Execute bounded candidate campaign and independent confirmation",
+    "Qualify and conditionally run Innovus follow-up"
+  ],
+  "claim_boundary": "Local software and sampled functional regression only. No new Cadence PPA or formal-equivalence result."
+}

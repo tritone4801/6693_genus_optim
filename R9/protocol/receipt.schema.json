@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R9 normalized audited receipt shape",
+  "description": "NOT a native log parser or evidence attestation. See evidence.py and README.md for conditional and cross-field policy. The bundled example is synthetic.",
+  "type": "object",
+  "required": [
+    "schema",
+    "run_id",
+    "synthetic",
+    "fresh_execution",
+    "role",
+    "execution_status",
+    "identity",
+    "candidate",
+    "timing"
+  ],
+  "properties": {
+    "schema": {
+      "const": "auto_vlsi_r9_receipt_v1"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "fresh_execution": {
+      "type": "boolean"
+    },
+    "role": {
+      "enum": [
+        "baseline",
+        "search",
+        "confirmation",
+        "diagnostic"
+      ]
+    },
+    "execution_status": {
+      "enum": [
+        "completed",
+        "tool_error",
+        "timeout",
+        "incomplete"
+      ]
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "golden_sources_sha256",
+        "constraints_sha256",
+        "model_id",
+        "toolchain_id"
+      ],
+      "properties": {
+        "golden_sources_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "constraints_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "toolchain_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "required": [
+        "variant_id",
+        "sources_sha256",
+        "recipe_id",
+        "recipe_sha256"
+      ],
+      "properties": {
+        "variant_id": {
+          "type": "string"
+        },
+        "recipe_id": {
+          "type": "string"
+        },
+        "sources_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "recipe_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "required": [
+        "complete_wall_s",
+        "cost_final"
+      ],
+      "properties": {
+        "complete_wall_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cost_final": {
+          "type": "boolean"
+        },
+        "native_stage_wall_s": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "owner_start_elapsed_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "owner_end_elapsed_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "measured_cpu_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "netlist_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "audit": {
+      "type": "object",
+      "required": [
+        "audited",
+        "audit_id",
+        "raw_evidence_sha256"
+      ],
+      "properties": {
+        "audited": {
+          "type": "boolean"
+        },
+        "audit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw_evidence_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "required": [
+        "area_library_area",
+        "area_basis",
+        "setup_wns_s",
+        "setup_tns_s",
+        "setup_violations",
+        "setup_coverage_complete",
+        "electrical_coverage_complete",
+        "sdc_audit_pass",
+        "area_consistency_pass",
+        "electrical_applicability",
+        "electrical_violations"
+      ],
+      "properties": {
+        "area_library_area": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "area_basis": {
+          "const": "source_liberty_leaf_sum"
+        },
+        "setup_wns_s": {
+          "type": "number"
+        },
+        "setup_tns_s": {
+          "type": "number",
+          "maximum": 0
+        },
+        "setup_violations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "setup_coverage_complete": {
+          "type": "boolean"
+        },
+        "electrical_coverage_complete": {
+          "type": "boolean"
+        },
+        "sdc_audit_pass": {
+          "type": "boolean"
+        },
+        "area_consistency_pass": {
+          "type": "boolean"
+        },
+        "electrical_applicability": {
+          "type": "object",
+          "required": [
+            "transition",
+            "capacitance",
+            "fanout"
+          ],
+          "properties": {
+            "transition": {
+              "type": "boolean"
+            },
+            "capacitance": {
+              "type": "boolean"
+            },
+            "fanout": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "electrical_violations": {
+          "type": "object",
+          "required": [
+            "transition",
+            "capacitance",
+            "fanout"
+          ],
+          "properties": {
+            "transition": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "capacitance": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "fanout": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "proof": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown",
+            "not_run"
+          ]
+        },
+        "scope": {
+          "const": "original_rtl_to_final_netlist"
+        },
+        "golden_sources_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "candidate_sources_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "revised_netlist_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "assumptions_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "full_top": {
+          "type": "boolean"
+        },
+        "reset_contract_preserved": {
+          "type": "boolean"
+        },
+        "normal_completion": {
+          "type": "boolean"
+        },
+        "blackboxes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cutpoints": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unmapped_points": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "covered_public_output_bits": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "execution_status": {
+            "const": "completed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "audit",
+          "netlist_sha256"
+        ]
+      }
+    }
+  ]
+}
