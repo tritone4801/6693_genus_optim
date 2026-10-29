@@ -170,6 +170,56 @@ class CourseReportTests(unittest.TestCase):
                       'do not reconstruct CSA connectivity'):
             self.assertIn(value,text)
 
+    def test_pilot_composition_selects_current_strong_recipe_and_first_qualified_E_only(self):
+        rows=[fixtures.row('base_high',recipe='MMM',area=110),fixtures.row('base_reference',recipe='MME',area=100),
+              fixtures.row('base_third',recipe='HHE',area=120),
+              fixtures.row('failed','round_csa_t1',recipe='MME',phase='candidate',area=70,
+                  accepted_receipt=False,eligible_current_epoch=False,classification='invalid_receipt'),
+              fixtures.row('other_recipe','round_csa_t1',recipe='MMM',phase='candidate',area=80),
+              fixtures.row('first_pilot','round_csa_t1',recipe='MME',phase='screen_and_refine',area=99),
+              fixtures.row('later_better','round_csa_t1',recipe='MME',phase='candidate',area=90),
+              fixtures.row('old','wrapper_flat',recipe='MME',phase='candidate',historical=True,area=60),
+              fixtures.row('confirmation','wrapper_flat',recipe='MME',phase='confirmation',area=85),
+              fixtures.row('first_flat','wrapper_flat',recipe='MME',phase='candidate',area=101)]
+        f=self.fixture(rows);data=f.data();model=course.saved.make_model(data)
+        def mapped(run,variant,area,dff,fa):
+            return {'run_id':run,'epoch_id':model['epoch_id'],'historical':False,'variant_id':variant,
+                'recipe_id':'MME','raw_netlist_sha256':'fixture','leaf_count':dff+fa,
+                'cell_histogram_json':fixtures.json.dumps({'DFF_fixture':dff,'FAx_fixture':fa}),
+                'cell_area_json':fixtures.json.dumps({'DFF_fixture':area/2,'FAx_fixture':area/2})}
+        model['mapping_classes']=[mapped('base_reference','original',100,4,2),
+            mapped('first_pilot','round_csa_t1',99,4,3),mapped('first_flat','wrapper_flat',101,4,2)]
+        text=course.pilot_cell_composition(model)
+        self.assertIn('base_reference',text);self.assertIn('original/MME',text)
+        self.assertIn('| V0 | +0.00000 | 6 | 4 | 2 |',text)
+        self.assertIn('| V2 | -1.00000 | 7 | 4 | 3 |',text)
+        self.assertIn('| V4 | +1.00000 | 6 | 4 | 2 |',text)
+        self.assertNotIn('-10.00000',text);self.assertNotIn('V1 |',text)
+        self.assertIn('screening comparison, not min-B/max-W confirmation',text)
+        self.assertTrue(any(r['run_id']=='failed' for r in model['trials']))
+        data['contract_path']=f.contract_path
+        narrative=course.compose(data,model,(HERE/'course_narrative_source.md').read_text(encoding='utf-8'))
+        self.assertIn('Pilot cell composition',narrative);self.assertIn('cannot prove CSA connections',narrative)
+        self.assertNotIn('{{PILOT_CELL_COMPOSITION}}',narrative)
+
+    def test_pilot_composition_preserves_unknowns_and_rejects_inconsistent_complete_inventory(self):
+        model=self.mapping_model()
+        model['trials'].append(fixtures.row('pilot','round_csa_t1',phase='candidate',area=99))
+        model['mapping_classes'].append({'run_id':'pilot','epoch_id':model['epoch_id'],'historical':False,
+            'variant_id':'round_csa_t1','recipe_id':'MMM','raw_netlist_sha256':'fixture',
+            'leaf_count':'','cell_histogram_json':'','cell_area_json':''})
+        self.assertIn('| V2 | -1.00000 | unknown | unknown | unknown |',course.pilot_cell_composition(model))
+        complete=deepcopy(model)
+        complete['mapping_classes'][-1].update(leaf_count=3,cell_histogram_json='{"DFF_fixture":2,"FAx_fixture":1}',
+            cell_area_json='{"DFF_fixture":70,"FAx_fixture":29}')
+        self.assertIn('| V2 | -1.00000 | 3 | 2 | 1 |',course.pilot_cell_composition(complete))
+        for change in ({'leaf_count':4},{'cell_area_json':'{"DFF_fixture":70,"FAx_fixture":30}'},
+                       {'epoch_id':'r9_1_epoch2'},{'recipe_id':'MME'}):
+            bad=deepcopy(complete);bad['mapping_classes'][-1].update(change)
+            with self.assertRaises(ValueError):course.pilot_cell_composition(bad)
+        model['trials'][0]['area_library_area']=''
+        self.assertIn('unassessed',course.pilot_cell_composition(model))
+
     def test_bad_mapping_counts_area_identity_and_foreign_epoch_fail_closed(self):
         original=self.mapping_model()
         for key,value in (('leaf_count',3),('cell_area_json','{"DFF_fixture":80,"FAx_fixture":30}'),

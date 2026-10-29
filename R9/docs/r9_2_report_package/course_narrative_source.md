@@ -76,6 +76,16 @@ in the companion CSV/model.
 
 {{COVERAGE}}
 
+**Table 2. Pilot cell composition.** Counts use complete saved cell-type
+inventories; missing evidence stays unknown. This qualified subset supplements
+the coverage table. All failed, infeasible and pending attempts remain in the
+full CSV/model and their costs remain included.
+
+{{PILOT_CELL_COMPOSITION}}
+
+Named cell counts and hierarchy parent names cannot prove CSA connections,
+shared arithmetic, removal of constants/state, or confirmed area benefit.
+
 {{MAPPING_EVIDENCE}}
 
 {{FIGURES}}
@@ -85,7 +95,7 @@ in the companion CSV/model.
 
 ## 5. Costs
 
-**Table 2. Actual cost scopes (seconds).** Wall/partial reports a complete wall
+**Table 3. Actual cost scopes (seconds).** Wall/partial reports a complete wall
 interval or an observed partial interval, never their sum. Native and CPU
 columns show complete totals when known, otherwise labeled known subtotals.
 Owner totals contain phase components; nested native/CPU times are not added

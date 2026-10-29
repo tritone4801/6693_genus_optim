@@ -1,0 +1,12 @@
+{
+  "schema": "r9_2_pilot_cell_composition_source_tests_v1",
+  "tests_run": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "status": "pass",
+  "native_launches": 0,
+  "pdf_generated": false,
+  "prepared_outputs_modified": false,
+  "claim_boundary": "Source/model selection, complete inventory consistency and unknown preservation; no native or renderer invocation."
+}

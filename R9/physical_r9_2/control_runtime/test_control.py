@@ -193,10 +193,12 @@ class ControlTests(unittest.TestCase):
             def __init__(inner,ctx):context.validate_context(ctx);inner.ctx=ctx
             def bootstrap_workspace(inner,manifest):
                 self.assertEqual(manifest['canonical_root'],cfg.NATIVE_ROOT)
-                calls.append('bootstrap');return {'terminal':True,'status':'complete','remote_writes':1}
+                calls.append('bootstrap');return {'terminal':True,'status':'complete','remote_writes':1,
+                    **{k:manifest[k] for k in ('operation_id','canonical_root','bundle_sha256')}}
             def deploy_bundle(inner,manifest,contents):
                 self.assertEqual(len(contents),len(stage_package.CORE))
-                calls.append('deploy');return {'terminal':True,'status':'complete','remote_writes':len(contents)}
+                calls.append('deploy');return {'terminal':True,'status':'complete','remote_writes':len(contents),
+                    **{k:manifest[k] for k in ('operation_id','canonical_root','bundle_sha256')}}
         with patch.object(mutation,'observe',side_effect=[self.facts(False),self.facts(True)]),patch.object(mutation.remote,'SSHTransport',Transport):
             result=mutation.setup()
         self.assertEqual(result['status'],'complete');self.assertEqual(calls,['bootstrap','deploy'])

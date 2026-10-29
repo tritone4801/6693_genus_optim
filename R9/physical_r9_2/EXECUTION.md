@@ -69,3 +69,13 @@ Local evidence is under `validation/`; helper-only Tcl mocks are under
 replay and an explicitly synthetic active-main handoff rejection. Neither that
 record nor any synthetic roundtrip is physical qualification. Real gate results,
 retained raw errors and actual final owner costs determine the eventual outcome.
+
+For unknown setup mutations use `python3 -m control_runtime.mutation --reconcile bootstrap`
+or `--reconcile deploy`, which remotely observes the saved original
+request only, even after its deadline; local observations/terminal reconciliation
+are retained. Missing intent/completion evidence stays pending. A separate
+`--resume-setup` skips settled original operations and permits only the first
+unconsumed predeclared deploy while the original setup/owner/deadlines remain
+valid and no orphan SDK/receipt/active record exists. It never reapplies a
+consumed mutation or reopens a closed phase. Concrete commands are in
+`POST_MAIN_COMMANDS.md`.

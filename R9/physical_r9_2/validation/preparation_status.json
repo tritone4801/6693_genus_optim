@@ -47,6 +47,26 @@
   ],
   "schema": "r9_2_physical_local_preparation_status_v1",
   "scope": "Isolated software preparation only; no physical admission or scientific qualification",
+  "setup_reconciliation_validation": {
+    "active_symlink_rejected_before_observation_admission": true,
+    "errors": 0,
+    "existing_targeted_checks": 3,
+    "failures": 0,
+    "independent_review": "Validation agent independently ran 9 initial new cases plus 2 additional negative mocks; root-reviewed active-symlink case then passed in final13",
+    "new_cases": 10,
+    "original_budget_sha256_unchanged": true,
+    "prior_records_retained": [
+      "setup_reconcile_01.log",
+      "setup_reconcile_02.log"
+    ],
+    "real_owner_started": false,
+    "real_remote_calls": 0,
+    "record": "setup_reconcile_03.log",
+    "remote_read_only_local_evidence_writes": true,
+    "scope": "Original saved mutation request/deadline, no second apply, no missing-intent inference, first predeclared deploy only, late same-clock terminal settlement",
+    "skipped": 0,
+    "tests": 13
+  },
   "test_runs": [
     {
       "errors": 0,

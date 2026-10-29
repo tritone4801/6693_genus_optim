@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 import hashlib
 import importlib.util
 import json
+import math
 from pathlib import Path
 import re
 
@@ -20,7 +21,91 @@ spec.loader.exec_module(report)
 
 
 def short_run(value):
-    return value.removeprefix('r9_8e380e435937_')
+    return re.sub(r'^r9_[0-9a-f]+_', '', value)
+
+
+def mapped_comparison(model, catalog):
+    """Select observations by measured evidence, never by mapping-row position.
+
+    Scientific qualification comes from the existing strict report model. Cell
+    names remain descriptive diagnostics, without topology/state inference.
+    """
+    current = [r for r in model['trials'] if report.current(r, model['epoch_id'])
+               and report.ppa(r) and r.get('variant_id') in report.CANDIDATES]
+    def qualified(row):
+        area = report.number(row.get('area_library_area'))
+        return report.feasible(row) and row.get('proof_status') == 'pass' and area is not None and area > 0
+    def chronological(row):
+        start = report.number(row.get('started_at'))
+        return (start if start is not None else float('inf'), row['run_id'])
+    def strongest(row):
+        return (float(row['area_library_area']), *chronological(row))
+    originals = [r for r in current if r['variant_id'] == 'original' and qualified(r)]
+    baseline = min(originals, key=strongest) if originals else None
+    screen = sorted((r for r in current if r['variant_id'] != 'original'
+                     and r.get('phase') in {'candidate', 'screen_and_refine'}), key=chronological)
+    selected = [('baseline', baseline)] if baseline else []
+    confirmation = model['confirmation']
+    if confirmation['winner_confirmed']:
+        cohort = [r for r in current if r['run_id'] in confirmation['winner_runs']
+                  and r['variant_id'] == confirmation['winner_variant']
+                  and r['recipe_id'] == confirmation['winner_recipe'] and qualified(r)]
+        if not cohort:
+            raise ValueError('Confirmed winner has no qualified comparable mapping observation')
+        selected.append(('confirmed_worst', max(cohort, key=strongest)))
+    else:
+        feasible = [r for r in screen if qualified(r)]
+        if feasible:
+            selected.append(('screening_minimum_unconfirmed', min(feasible, key=strongest)))
+    if baseline:
+        # Failed/pending pilots consume their chronological slot. Filtering
+        # first could incorrectly move a later extension into the pilot set.
+        pilots = screen[:len(catalog['screen_order'])]
+        adverse = [r for r in pilots if qualified(r) and r['recipe_id'] == baseline['recipe_id']
+                   and float(r['area_library_area']) > float(baseline['area_library_area'])
+                   and r['run_id'] not in {item['run_id'] for _, item in selected}]
+        if adverse:
+            selected.append(('adverse_same_recipe_pilot', max(adverse, key=strongest)))
+
+    samples = []
+    for role, trial in selected:
+        matches = [r for r in model['mapping_classes'] if r.get('run_id') == trial['run_id']
+                   and report.current(r, model['epoch_id'])]
+        if len(matches) > 1:
+            raise ValueError('Ambiguous mapping rows for selected observation: '+trial['run_id'])
+        mapping = matches[0] if matches else None
+        facts = {'area_library_area': None, 'leaves': None, 'DFF_named': None, 'FAx_named': None}
+        if mapping:
+            if any(mapping.get(k) != trial.get(k) for k in ('variant_id', 'recipe_id', 'classification')):
+                raise ValueError('Selected mapping identity differs from trial: '+trial['run_id'])
+            if mapping.get('cell_histogram_json') and mapping.get('cell_area_json'):
+                def decoded(value):
+                    return json.loads(value) if isinstance(value, str) else value
+                histogram = decoded(mapping['cell_histogram_json'])
+                areas = decoded(mapping['cell_area_json'])
+                if (not isinstance(histogram, dict) or not isinstance(areas, dict)
+                    or not histogram or set(histogram) != set(areas)
+                    or any(type(n) is not int or n < 0 for n in histogram.values())
+                    or any(report.number(n) is None or float(n) < 0 for n in areas.values())):
+                    raise ValueError('Invalid selected mapping histogram/area JSON')
+                area = math.fsum(float(n) for n in areas.values())
+                leaves = sum(histogram.values())
+                if (report.number(mapping.get('leaf_count')) != leaves
+                    or not math.isclose(area, float(trial['area_library_area']), rel_tol=1e-10, abs_tol=1e-8)):
+                    raise ValueError('Selected mapping totals differ from qualified trial')
+                facts.update(area_library_area=area, leaves=leaves,
+                             DFF_named=sum(n for cell, n in histogram.items() if cell.startswith('DFF')),
+                             FAx_named=sum(n for cell, n in histogram.items() if cell.startswith('FAx')))
+        samples.append(dict(role=role, trial=trial, mapping=mapping, **facts))
+    reference = next((r['area_library_area'] for r in samples if r['role'] == 'baseline'), None)
+    for sample in samples:
+        sample['delta_baseline_area'] = (sample['area_library_area']-reference
+            if sample['area_library_area'] is not None and reference is not None else None)
+    joint = bool(baseline and any(r['trial']['recipe_id'] != baseline['recipe_id'] for r in samples))
+    return dict(samples=samples, joint_RTL_recipe_observation=joint,
+                selection='Minimum qualified original; strict confirmed worst comparable winner, otherwise minimum qualified nonoriginal E; optional maximum adverse same-recipe first-pilot observation.',
+                named_count_scope='DFF/FAx name prefixes only; these counts do not prove CSA topology, state deletion or equivalence.',
+                all_mapping_rows=model['mapping_classes'])
 
 
 def require_final_snapshot(data, model):
@@ -163,19 +248,24 @@ def derive(snapshot, contract, *, final=False):
         closing=('Baseline minimum '+report.fmt(c['baseline_minimum'], 5)+', winner maximum '+report.fmt(c['winner_maximum'], 5)
                  if c['winner_confirmed'] else 'A screening minimum cannot establish a confirmed gain.'),
         notes=json.dumps(c, sort_keys=True))
-    mappings = [m for m in model['mapping_classes'] if m.get('leaf_count')]
-    if mappings:
-        groups = {}
-        for m in mappings:
-            key = (m['variant_id'], m['recipe_id'])
-            groups.setdefault(key, m)
+    diagnostics = mapped_comparison(model, data['catalog'])
+    if diagnostics['samples']:
+        sample_labels = {'baseline':'Baseline', 'confirmed_worst':'Worst confirmed',
+                         'screening_minimum_unconfirmed':'Screening only',
+                         'adverse_same_recipe_pilot':'Adverse pilot'}
+        values = [['Selected sample / recipe', 'Area', '\u0394 baseline', 'Leaves', 'DFF', 'FAx']]
+        for sample in diagnostics['samples']:
+            trial = sample['trial']
+            delta = sample['delta_baseline_area']
+            values.append([sample_labels[sample['role']]+' '+short_run(trial['run_id'])+' / '+trial['recipe_id']+'\n'+labels[trial['variant_id']],
+                           report.fmt(sample['area_library_area'], 5),
+                           f'{delta:+.5f}' if delta is not None else 'unknown',
+                           *[str(sample[k]) if sample[k] is not None else 'unknown' for k in ('leaves', 'DFF_named', 'FAx_named')]])
         add('table', 'Mapped circuit diagnostics',
-            table=[['Candidate', 'Recipe', 'Leaf cells', 'Text / histogram class']]+[
-                [labels.get(v, v), recipe, m['leaf_count'], (m.get('text_class') or '?')+' / '+(m.get('histogram_class') or '?')]
-                for (v, recipe), m in list(groups.items())[:7]],
-            widths=[350, 130, 170, 502], size=22,
-            closing='Identity and cell-count changes describe implementation. Equivalence comes from the fresh proof.',
-            notes='All mapping rows, including rows beyond the main slide: '+json.dumps(mappings))
+            table=values, widths=[392, 170, 170, 110, 170, 140], size=22, height=78*len(values),
+            closing=('Joint RTL/recipe observation. ' if diagnostics['joint_RTL_recipe_observation'] else 'Same-recipe comparison. ')
+                    +'Named counts do not prove CSA topology or state removal.',
+            notes='Screening only is unconfirmed. Area and counts derive from each selected full histogram/area JSON. Delta = sample area minus strongest baseline area. Different recipes preclude attribution to RTL alone. Missing exact mapping stays unknown; another run never substitutes for it. Full selection and all mapping rows follow.\n'+json.dumps(diagnostics, sort_keys=True))
     costs = []
     for row in model['costs']:
         if report.truth(row.get('historical')): continue
@@ -247,6 +337,7 @@ def derive(snapshot, contract, *, final=False):
     return dict(schema='r9_2_course_deck_content_v1', epoch_id=model['epoch_id'],
                 status=model['status'], final_requested=final, snapshot=str(Path(snapshot).resolve()),
                 contract=str(Path(contract).resolve()), snapshot_at=model['snapshot_at'],
+                mapped_diagnostics=diagnostics,
                 inputs=data['inputs']+[report.ref(REPORT), report.ref(Path(__file__)), report.ref(HERE/'build_deck.mjs')],
                 slides=slides, native_launches=0, report_is_completion_authority=False)
 

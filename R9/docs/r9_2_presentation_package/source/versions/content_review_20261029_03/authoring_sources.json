@@ -1,0 +1,18 @@
+{
+  "schema": "r9_2_deck_authoring_sources_v1",
+  "revision": "content_review_20261029_03",
+  "sources": [
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_presentation_package\\source\\build_deck.mjs",
+      "saved_copy": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_presentation_package\\source\\versions\\content_review_20261029_03\\build_deck.mjs",
+      "bytes": 10163,
+      "sha256": "38e799bd53f2ad2ba366d61f6a8aa5fa6b884a2fbf4921dd1251de3a3b87d804"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_presentation_package\\source\\derive_content.py",
+      "saved_copy": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_presentation_package\\source\\versions\\content_review_20261029_03\\derive_content.py",
+      "bytes": 25701,
+      "sha256": "ceaafd0232aa73ee13833f74f33210d6937d105bc2073547ca2a191d1204dca6"
+    }
+  ]
+}

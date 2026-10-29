@@ -194,8 +194,10 @@ class RoundTripTests(unittest.TestCase):
         self.budget.start('setup')
         class SetupTransport:
             def __init__(inner,ctx):context.validate_context(ctx)
-            def bootstrap_workspace(inner,manifest):return {'terminal':True,'status':'complete','remote_writes':1,'test_fixture_only':True}
-            def deploy_bundle(inner,manifest,contents):return {'terminal':True,'status':'complete','remote_writes':len(contents),'test_fixture_only':True}
+            def bootstrap_workspace(inner,manifest):return {'terminal':True,'status':'complete','remote_writes':1,'test_fixture_only':True,
+                **{k:manifest[k] for k in ('operation_id','canonical_root','bundle_sha256')}}
+            def deploy_bundle(inner,manifest,contents):return {'terminal':True,'status':'complete','remote_writes':len(contents),'test_fixture_only':True,
+                **{k:manifest[k] for k in ('operation_id','canonical_root','bundle_sha256')}}
         with patch.object(mutation,'observe',side_effect=[self.facts(False),self.facts(True)]),patch.object(mutation.remote,'SSHTransport',SetupTransport):
             self.assertEqual(mutation.setup()['status'],'complete')
         self.budget.start('P')

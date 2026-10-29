@@ -26,7 +26,7 @@ import tarfile
 import time
 from .ledger import FileLock, Ledger, PROTOCOL, atomic_json, canonical_json, digest
 from .native_admission import (AdmissionDenied, bind_request, evaluate_facts,
-    validate_context, validate_request)
+    validate_context, validate_request, request_sha256)
 
 NATIVE_ROOT = "/user/stud/fall25/sh4801/codex-runs/GENUS_ASAP7_SHA256_RANDOM_V1_20261023_R1"
 NATIVE_PYTHON = "/courses/ee6693/code/python/miniconda3/envs/adam_env/bin/python"
@@ -50,6 +50,14 @@ def _operation_id(value):
     if not isinstance(value,str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,100}",value):
         raise ValueError("Use one safe, unique operation ID")
     return value
+
+
+def workspace_mutation_control_paths(operation_id,operation_class,*,control_root=None):
+    operation=_operation_id(operation_id)
+    if operation_class not in {'workspace_bootstrap','bounded_deployment','input_deployment'}:
+        raise ValueError('Unknown workspace mutation class')
+    folder=Path(control_root) if control_root is not None else Path(__file__).resolve().parents[2]/'runs/mutations'
+    return folder/(operation_class+'_'+operation+'.json'),folder/'active.json'
 
 
 class SSHTransport:
@@ -220,10 +228,11 @@ print(json.dumps((reconcile if packet['action']=='reconcile' else execute)(packe
 
     def _mutate(self,request):
         operation=_operation_id(request['operation_id'])
-        folder=getattr(self,'mutation_control_root',Path(__file__).resolve().parents[2]/'runs/mutations')
+        control,active=workspace_mutation_control_paths(operation,request['resource_admission']['context']['operation_class'],
+            control_root=getattr(self,'mutation_control_root',None))
+        folder=control.parent
         folder.mkdir(parents=True,exist_ok=True)
         key=request['resource_admission']['context']['operation_class']+'_'+operation
-        control=folder/(key+'.json');active=folder/'active.json'
         with FileLock(folder/'.mutation.lock'):
             if active.exists():
                 previous=json.loads(active.read_text())
@@ -263,6 +272,70 @@ print(json.dumps((reconcile if packet['action']=='reconcile' else execute)(packe
         context['bootstrap_manifest']={k:copy.deepcopy(manifest[k]) for k in ('parent','parent_identity','basename','directories')}
         context['operation_class']='workspace_bootstrap';self.admission_context=context
         return self._mutate(self._workspace_request(manifest,{},'workspace_bootstrap'))
+
+    def reconcile_workspace(self,operation_id,operation_class,*,manifest,admission_deadline_utc):
+        """Remote read only; retain local observations, never admit or execute.
+
+        Original expired requests remain readable. Missing controller intent is
+        unknown, not evidence that an operation did not apply remotely.
+        """
+        operation=_operation_id(operation_id)
+        if operation_class not in {'workspace_bootstrap','bounded_deployment'}:
+            raise AdmissionDenied('Only an original setup mutation can be reconciled')
+        control,active=workspace_mutation_control_paths(operation,operation_class,
+            control_root=getattr(self,'mutation_control_root',None))
+        folder=control.parent;key=operation_class+'_'+operation
+        pending={'schema':'workspace_reconciliation_v3','operation_id':operation,'status':'pending',
+            'terminal':False,'remote_writes':0,'native_EDA_launches':0,'retry_allowed':False}
+        if not control.is_file():
+            return dict(pending,reason='Original SDK intent missing; cannot reconstruct or apply a mutation')
+        with FileLock(folder/'.mutation.lock'):
+            record=json.loads(control.read_bytes());old=record['request']
+            ctx=old['resource_admission']['context'];expected=self.admission_context
+            if (record.get('schema')!='workspace_mutation_intent_v3'
+                or old.get('operation_id')!=operation or ctx.get('operation_class')!=operation_class
+                or old.get('workspace_manifest')!=manifest or ctx.get('request_sha256')!=request_sha256(old)):
+                raise AdmissionDenied('Original mutation request/manifest identity changed')
+            for field in ('canonical_root','host','user','uid','boot_id','owner_protocol_id',
+                          'owner_envelope_sha256','owner_phase_id','owner_phase_start','owner_binding_reference'):
+                if ctx.get(field)!=expected.get(field):
+                    raise AdmissionDenied('Original mutation owner identity differs: '+field)
+            deadline=old.get('deadline_utc')
+            if (isinstance(deadline,bool) or not isinstance(deadline,(int,float)) or not math.isfinite(deadline)
+                or isinstance(admission_deadline_utc,bool) or not isinstance(admission_deadline_utc,(int,float))
+                or not math.isfinite(admission_deadline_utc) or deadline>admission_deadline_utc
+                or old.get('timeout_seconds')!=120):
+                raise AdmissionDenied('Original mutation exceeds its consumed admission/deadline')
+            if record.get('terminal') is True:
+                original=record['receipt']
+                if original.get('terminal') is not True:raise AdmissionDenied('SDK terminal receipt contradicts its intent')
+                result=(copy.deepcopy(original) if original.get('schema')=='workspace_reconciliation_v3'
+                    else dict(pending,status=original['status'],terminal=True,original_receipt=original))
+            else:
+                source,data=self._mutation_packet(old,'reconcile')
+                try:result=self._json_response(self._python(source,data=data,timeout=30))
+                except TransportError as error:result=dict(pending,reason=str(error))
+            if (not isinstance(result,dict) or result.get('operation_id')!=operation
+                or type(result.get('terminal')) is not bool):
+                raise TransportError('Reconciliation did not return an exact mutation observation')
+            if result['terminal'] is False and result.get('status') in {'complete','completed'}:
+                raise TransportError('Nonterminal mutation cannot claim completed reconciliation')
+            if result['terminal']:
+                proof=result.get('original_receipt',result)
+                if (proof.get('request_sha256')!=ctx['request_sha256']
+                    or proof.get('canonical_root')!=ctx['canonical_root']
+                    or proof.get('bundle_sha256')!=manifest['bundle_sha256']):
+                    raise AdmissionDenied('Completed mutation receipt differs from original request')
+            result.update(original_request_sha256=ctx['request_sha256'],original_deadline_utc=deadline,
+                read_only_reconciliation=True,retry_allowed=False,remote_writes=0,native_EDA_launches=0)
+            updated=dict(record);updated.setdefault('initial_receipt',record.get('receipt'))
+            updated['reconciliation_observations']=record.get('reconciliation_observations',[])+[
+                {'observed_utc':time.time(),'receipt':copy.deepcopy(result)}]
+            updated.update(terminal=result['terminal'],receipt=result)
+            atomic_json(control,updated)
+            if active.is_file() and json.loads(active.read_bytes()).get('key')==key:
+                atomic_json(active,{'key':key,'operation_id':operation,'terminal':result['terminal'],'status':result.get('status')})
+            return result
 
     def _workspace_request(self,manifest,files,kind):
         now=time.time();ctx=self.admission_context

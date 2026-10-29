@@ -118,6 +118,66 @@ def mapping_notes(model):
     return text+' Cell names and endpoint changes do not reconstruct CSA connectivity or prove causal area savings.'
 
 
+def pilot_cell_composition(model):
+    """Current saved baseline and first qualified E observations; never confirmation."""
+    current = [r for r in model['trials'] if saved.current(r, model['epoch_id']) and saved.feasible(r)]
+    baselines = [r for r in current if r.get('phase') == 'baseline' and r.get('variant_id') == 'original'
+                 and saved.number(r.get('area_library_area')) is not None]
+    if not baselines:
+        return 'Pilot cell composition is unassessed: no qualified feasible current baseline area is available.'
+    baseline = min(baselines, key=lambda r: saved.number(r['area_library_area']))
+    recipe = baseline['recipe_id']; base_area = saved.number(baseline['area_library_area'])
+    pilots = {}
+    for trial in current:
+        if (trial.get('phase') in {'candidate', 'screen_and_refine'} and trial.get('recipe_id') == recipe
+                and trial.get('variant_id') != 'original'):
+            if trial.get('variant_id') not in LABELS:
+                raise ValueError('Pilot is outside the frozen variant domain')
+            pilots.setdefault(trial['variant_id'], trial)
+
+    def counts(trial):
+        rows = [r for r in model['mapping_classes'] if r.get('run_id') == trial['run_id']]
+        if len(rows) > 1:
+            raise ValueError('Duplicate pilot mapped diagnostics')
+        if not rows or rows[0].get('evidence_error') or not rows[0].get('raw_netlist_sha256'):
+            return ['unknown'] * 3
+        row = rows[0]
+        if (not saved.current(row, model['epoch_id']) or row.get('variant_id') != trial.get('variant_id')
+                or row.get('recipe_id') != trial.get('recipe_id')):
+            raise ValueError('Pilot mapped identities differ from the measured trial')
+        leaves = saved.number(row.get('leaf_count'))
+        if leaves is not None and (leaves < 0 or not leaves.is_integer()):
+            raise ValueError('Invalid pilot leaf count')
+        shown_leaves = int(leaves) if leaves is not None else 'unknown'
+        histogram = json.loads(row.get('cell_histogram_json') or '{}')
+        areas = json.loads(row.get('cell_area_json') or '{}')
+        if not histogram or not areas:
+            return [shown_leaves, 'unknown', 'unknown']
+        if (not isinstance(histogram, dict) or not isinstance(areas, dict) or set(histogram) != set(areas)
+                or any(saved.number(v) is None or float(v) < 0 or not float(v).is_integer() for v in histogram.values())
+                or any(saved.number(v) is None or float(v) < 0 for v in areas.values())):
+            raise ValueError('Invalid complete pilot cell inventory')
+        if leaves is not None and sum(int(v) for v in histogram.values()) != int(leaves):
+            raise ValueError('Pilot histogram differs from recorded leaves')
+        area = saved.number(trial.get('area_library_area'))
+        if area is not None and not math.isclose(math.fsum(float(v) for v in areas.values()), area,
+                                                rel_tol=1e-12, abs_tol=1e-8):
+            raise ValueError('Pilot cell areas differ from measured area')
+        return [shown_leaves, sum(int(v) for k,v in histogram.items() if k.startswith('DFF')),
+                sum(int(v) for k,v in histogram.items() if k.startswith('FAx'))]
+
+    rows = []
+    for trial in [baseline] + [pilots[v] for v in saved.CANDIDATES if v in pilots]:
+        area = saved.number(trial.get('area_library_area'))
+        delta = 'unknown' if area is None else f'{area-base_area:+.5f}'
+        rows.append([LABELS[trial['variant_id']], delta] + counts(trial))
+    return (f'Reference: `{baseline["run_id"]}`, original/{recipe}, area {base_area:.5f}; '
+            'the smallest observed qualified baseline selects the recipe. Each other row is the first accepted '
+            'feasible E/pilot for that variant under this recipe in saved trial order. Area delta is pilot minus '
+            'this single reference (negative is smaller), a screening comparison, not min-B/max-W confirmation.\n\n'+
+            saved.markdown_table(['ID', 'Area delta', 'Leaves', 'DFF', 'FAx'], rows))
+
+
 def cost_table(model):
     rows = []
     for row in model['costs']:
@@ -214,6 +274,7 @@ def compose(data, model, template, figure_paths=()):
       'COVERAGE': saved.markdown_table(['ID', 'MMM: area; F/I/X/P', 'MME: area; F/I/X/P', 'HHE: area; F/I/X/P'],
           [[LABELS[v]]+[compact_cell(model['coverage'][v][r]) for r in saved.RECIPES] for v in saved.CANDIDATES]),
       'MAPPING_EVIDENCE': mapping_notes(model),
+      'PILOT_CELL_COMPOSITION': pilot_cell_composition(model),
       'FIGURES': '\n\n'.join('!['+caption+']('+str(path)+')' for caption,path in figure_paths),
       'FAILURES': ', '.join(f'{k} ({v})' for k,v in sorted(failures.items()))+'. All rows remain in the companion ledger.' if failures
           else 'No current PPA nonqualified-terminal or pending record is present; infeasible observations remain in Table 1 and the companion ledger.',
@@ -418,7 +479,8 @@ def render(source, output, model, font_dir):
             image=Image(str(path),width=column,height=column*px/pw)
             story.append(KeepTogether([image,Paragraph(inline(caption),styles['caption'])]))
         elif kind=='table':
-            n=len(value[0]);fractions={3:[.36,.27,.37],4:[.13,.29,.29,.29]}.get(n,[1/n]*n)
+            n=len(value[0]);fractions={3:[.36,.27,.37],4:[.13,.29,.29,.29],
+                                     5:[.10,.28,.20,.21,.21]}.get(n,[1/n]*n)
             rows=[[Paragraph(inline(c),styles['table_head' if i==0 else 'table']) for c in row] for i,row in enumerate(value)]
             table=Table(rows,colWidths=[column*f for f in fractions],repeatRows=1,hAlign='LEFT')
             table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#E8EEF2')),

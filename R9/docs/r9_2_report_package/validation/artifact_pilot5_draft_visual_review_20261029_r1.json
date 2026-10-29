@@ -1,0 +1,45 @@
+{
+  "schema": "r9_2_pilot5_artifact_draft_review_v1",
+  "at_utc": "2026-10-29T18:22:12.549641+00:00",
+  "snapshot": "results/r9_2_epoch1/analysis/20261029T181602.982923Z",
+  "report": {
+    "file": {
+      "path": "docs\\r9_2_report_package\\prepared\\20261029T181602Z_course_pilot5_draft_r1\\course_report_draft_r1.pdf",
+      "bytes": 269741,
+      "sha256": "b5e4f9f271e7ad0941d3a9edf5127277259df42dfb575da515883abbeb3d4289"
+    },
+    "pages_seen": [
+      1,
+      2,
+      3
+    ],
+    "body_pt": 10,
+    "layout": "Letter two columns",
+    "issues": [
+      "DFF-named and FAx-named narrow headers wrap final letter; source shortened to DFF and FAx; final render still required"
+    ],
+    "scope": "Saved draft, main active"
+  },
+  "presentation": {
+    "file": {
+      "path": "docs\\r9_2_presentation_package\\output\\R9_2_Course_Presentation_interim_pilot5_r1.pptx",
+      "bytes": 127102,
+      "sha256": "89b5b3aa61e4391d868f31aaab2e3514373265414490527b9a22509949150510"
+    },
+    "selected_slides_seen": [
+      7,
+      8,
+      10,
+      11,
+      12,
+      14,
+      15,
+      18
+    ],
+    "issue": "Slide14 FAx-named header wraps final letter; source shortened to FAx for final revision",
+    "full_final_visual_review_pending": true
+  },
+  "native_launches": 0,
+  "scientific_status_changed": false,
+  "final_publication": false
+}

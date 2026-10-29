@@ -339,7 +339,42 @@ PY
 
 这只附着 `resume_spec.json` 保存的原 operation/deadline，不分配新尝试。若仍未知，保留 pending 并继续观察同一身份；不删除 marker、不改 run ID、不重启 owner。若报“already terminal”，停下来核对真实 receipt/账本和 marker 的断点，不把该错误当成重跑许可。
 
-setup 未知属于 mutation，不适用 `execute.reconcile`。现有 `mutation.py` 没有 `--resume`/`--reconcile` CLI；不能重跑已消费 setup。此时 root 必须处理原 `physical_r9_2_bootstrap_001` / `physical_r9_2_deploy_001` 的实际状态与原 admission，保持 blocked，不能用本模板假定已完成。
+setup 未知属于 mutation，不适用 `execute.reconcile`，也不能重新执行默认 setup。新版的专用入口按原 manifest/admission 选择固定 operation，远端只读，使用保存的原 SDK request 和绝对 deadline；本地会追加观察与实际终态账本。bootstrap 未知时：
+
+```bash
+set -euo pipefail
+cd /mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9
+export R9_EXECUTION_PROFILE=r9_2
+export PYTHONPATH="$PWD/physical_r9_2:$PWD"
+
+python3 -m control_runtime.mutation --reconcile bootstrap
+```
+
+若未知的是已经 admitted 的 deploy，使用同样前缀下的 `python3 -m control_runtime.mutation --reconcile deploy`。不调用第二次 apply，不创建新 ID/admission，不刷新原 request/deadline。缺 SDK intent、缺完成 receipt、部分写入、身份或 payload 不匹配时，继续 pending；不得把缺失证据推断为“尚未执行”。原 deadline 已过或 phase 已关闭仍允许只读观察，真实终态通过原有 late-reconciliation 规则结清；不重开 phase、不修改原失败/未知成本。
+
+原 bootstrap 真实结清后，只有原 setup/owner/deadline 仍有效时，才能恢复剩余设置。`--resume-setup` 会跳过已终结成功的原操作；对早已预声明、从未 admitted 的 deploy，只有完全没有 SDK intent/receipt、owner receipt 或冲突 active 记录时，才做唯一首次正常 admission/apply。已 admitted 但 intent 缺失仍保持 pending，绝不按未启动重做。此行为与只读 `--reconcile` 明确分开：
+
+```bash
+set -euo pipefail
+cd /mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9
+export R9_EXECUTION_PROFILE=r9_2
+export PYTHONPATH="$PWD/physical_r9_2:$PWD"
+
+(
+  set -o noclobber
+  python3 -m control_runtime.mutation --resume-setup > physical_r9_2/control/resume_setup_result.json
+)
+python3 - <<'PY'
+from pathlib import Path
+import json
+value=json.loads(Path('physical_r9_2/control/resume_setup_result.json').read_bytes())
+print(json.dumps(value,indent=2))
+if value.get('status')!='complete':raise SystemExit('Original setup is not complete; no native campaign may start')
+PY
+exec python3 physical_r9_2/campaign.py --contract physical_r9_2/control/frozen_contract.json
+```
+
+若 deploy 也曾未知，先只读 reconcile deploy，再 resume 使 setup 在原有效阶段内正式闭合；`--reconcile` 单个 mutation 的 complete 不等于整个 setup complete。过期/已关闭的 setup 不允许 resume 或开启 P。原 admission 前已留下不完整 facts/context 的断点也保持拒绝，不能覆盖它们或借此重置预算。
 
 native pending 真实结算后，keeper 仍活动且预算可用时，可再次运行同一个 campaign 命令；它读取已终结收据，仅推进下一预声明角色：
 

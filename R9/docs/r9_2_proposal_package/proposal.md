@@ -2,7 +2,7 @@
 
 **Shangqi Han · EECS E6693 · R9.2 independent follow-on proposal · October 29, 2026**
 
-**Scope and status.** R9.2 independently investigates round arithmetic and wrapper logic following R9.1, retaining the course toolchain and functional/timing contract. Its native campaign has started; this proposal makes no final confirmed-gain or new physical-success claim. Earlier work remains preserved. Instructor approval of the revised topic has not been established.
+**Scope and status.** R9.2 independently investigates round arithmetic and wrapper logic following R9.1, retaining the course toolchain and functional/timing contract. At this dated proposal checkpoint, its native campaign has started; this proposal makes no final confirmed-gain or new physical-success claim. Earlier work remains preserved. Instructor approval of the revised topic has not been established.
 
 ## Problem and prior work
 
@@ -47,7 +47,7 @@ All comparable fresh baseline/winner areas enter the respective ranges; this is 
 
 **Commit:** deliver the reproducible generator/evaluator, real qualification and fresh baselines, the bounded circuit-level investigation, retained evidence, and a candid account of achieved or limited results. The sequence is local verification and freeze, qualification/baselines, pilots/refinement, independent confirmation, then final interpretation and packaging. Access, proof, resource or budget limits yield explicit partial/blocked outcomes. No course deadline is inferred from an old example schedule.
 
-**Stretch:** attain 3% confirmed area improvement and test retention in a fixed Innovus flow. Physical work requires actual main completion/quiescence and independently qualified prerequisites. Its separate allowance remains **6 hours, at most 3 runs, 2 hours/run**, baseline first without retry. Geometry/pins derive once from the fresh original baseline and stay fixed across roles. New SDC-export support remains native-unqualified; the earlier import failure is retained. Physical claims require routed setup/hold, route/connectivity/electrical checks, inserted-cell area and original-to-final-implementation proof. A fixed-flow observation is not production sign-off or cross-seed evidence.
+**Stretch:** attain 3% confirmed area improvement and test retention in a fixed Innovus flow. Physical work requires actual main completion/quiescence and independently qualified prerequisites. Its separate allowance remains **6 hours, at most 3 runs, 2 hours/run**, baseline first without retry. Geometry/pins derive once from the fresh original baseline and stay fixed across roles. At this proposal checkpoint, SDC-export support is native-unqualified; the earlier import failure is retained. Physical claims require routed setup/hold, route/connectivity/electrical checks, inserted-cell area and original-to-final-implementation proof. A fixed-flow observation is not production sign-off or cross-seed evidence.
 
 Deliverables are private source/configuration and saved evidence, reproduction instructions, figures, a conference-style final report of at most six pages, and an in-class presentation. The repository remains private. Proposal preparation, final delivery and teacher approval are separate facts; no submission or instructor approval is implied.
 
