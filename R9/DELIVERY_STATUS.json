@@ -1,13 +1,13 @@
 {
   "schema": "auto_vlsi_r9_delivery_v1",
   "date": "2026-10-29",
-  "scope": "executed_R9_1_closed_research_private_delivery_in_progress",
+  "scope": "completed_R9_1_bounded_research_private_delivery",
   "source_archive_sha256": "ea60589cab081a4da450b46b65a78787c32a52d1c35291a24422be3bd989820c",
   "native_launches": null,
   "new_native_area_observations": 26,
   "new_innovus_runs": 1,
   "area_target_achieved": false,
-  "github_written": false,
+  "github_written": true,
   "native_adapter_implemented": true,
   "software_tests": {
     "passed": 187,
@@ -46,10 +46,7 @@
   "confirmed_gain_fraction": 0.000525403834330088,
   "main_status": "complete_below_target",
   "physical_status": "physical_unqualified",
-  "remaining_delivery_work": [
-    "private commit and push verification",
-    "standalone package/ZIP readback"
-  ],
+  "remaining_delivery_work": [],
   "analysis_snapshot": "results/epoch2/analysis/20261029T001143.079879Z",
   "final_report": "docs/report_package/prepared/20261029T001143Z_final_r4/R9_1_Research_Report.pdf",
   "final_presentation": "docs/presentation_package/output/R9_1_Course_Presentation_final_epoch2_r1.pptx",
@@ -66,5 +63,19 @@
     "tables_identical": true,
     "regenerated_pngs": 4,
     "native_launches": 0
+  },
+  "private_publication_receipt": "docs/publication/private_content_publication_20261029.json",
+  "content_commit": "be0b501fbbffe30ad1cca9c8b8b2f1b7dbe5b9b5",
+  "delivery_status": "complete",
+  "standalone_delivery": {
+    "verified_package": "D:/Cadence_projects/SHA256_R9_1_PROJECT_20261029_R1",
+    "verified_archive": "D:/Cadence_projects/SHA256_R9_1_PROJECT_20261029_R1.zip",
+    "archive_bytes": 209438950,
+    "archive_entries": 8249,
+    "archive_readback_receipt": "docs/publication/package_readback_R1_20261029.json",
+    "packaged_replay_receipt": "validation/package_relocated_replay_R1_20261029.json",
+    "saved_evidence_replay": "passed",
+    "scientific_promotion_by_packaging": false,
+    "note": "Current container identity is in its outer PACKAGE_CONTENTS.json; this records the successfully verified delivery used before the metadata-refresh export."
   }
 }

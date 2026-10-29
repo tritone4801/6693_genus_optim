@@ -202,3 +202,10 @@ Final snapshot 20261029T001143.079879Z includes the terminal physical failure an
 
 
 The first relocated copy exposed absolute historical-ledger/physical-source paths and produced 13 reporting warnings; its incomplete result remains retained. A reporting-only resolver now accepts the original R9 root only from the owner-bound contract golden directory and still checks every original byte/hash binding. Undeclared roots, prefix collisions, traversal, changed copied files and an unbound contract are rejected; 24 focused analysis checks passed. A new independent full copy replay reproduced all four CSVs and four PNGs, including the terminal physical failure, with zero warnings. See validation/relocated_saved_evidence_replay_20261029.json. Frozen native producers, contracts, receipt identities and all native outcomes are unchanged.
+
+
+## Actual private publication and independent delivery
+
+Content commit be0b501fbbffe30ad1cca9c8b8b2f1b7dbe5b9b5 was normally pushed to the verified private work/r9-1-20261028 branch and confirmed by the actual remote ref. Only R9 was staged; all 4148 allowed files were present, with no protected or outside-scope path. Explicit negative ignored pathspecs caused git-add exit 1, but the permitted set was fully staged; no force-add was used. Actual logs and sanitized metadata are retained.
+
+R1 independent package and ZIP completed: 8247 copied files, 8249 archive entries, 209438950 archive bytes. Key PDFs/PPTX, result tables, retained native fatal log and R8/R7 layout were read back. Replay from the actual packaged copy reproduced all four tables and four PNGs with zero warnings, valid owner ledger and physical source associations. Records: docs/publication/package_readback_R1_20261029.json and validation/package_relocated_replay_R1_20261029.json. Research remains complete_below_target / physical_unqualified; packaging adds no native result. A new sibling metadata-refresh export will include these actual delivery records without overwriting R1 or altering frozen sources.

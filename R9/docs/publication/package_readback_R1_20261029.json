@@ -1,0 +1,26 @@
+{
+  "schema": "r9_1_archive_entry_readback_v1",
+  "status": "passed",
+  "observed_at_utc": "2026-10-29T00:41:01.116085+00:00",
+  "archive": "D:\\Cadence_projects\\SHA256_R9_1_PROJECT_20261029_R1.zip",
+  "archive_bytes": 209438950,
+  "archive_entries": 8249,
+  "copied_payload_files": 8247,
+  "report_pages": 6,
+  "proposal_pages": 2,
+  "presentation_slides": 13,
+  "speaker_notes": 13,
+  "table_rows": {
+    "trial_results.csv": 31,
+    "baseline_and_confirmations.csv": 9,
+    "mapping_classes.csv": 31,
+    "cost_breakdown.csv": 8
+  },
+  "main_status": "complete_below_target",
+  "physical_status": "physical_unqualified",
+  "native_failure_readback": "TCLCMD-981",
+  "R8_R7_shape_present": true,
+  "native_launches": 0,
+  "full_archive_checksum_audit": false,
+  "claim_boundary": "Archive entry and key artifact readback only; does not validate or promote scientific results."
+}

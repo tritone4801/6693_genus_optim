@@ -2,7 +2,7 @@
 
 最终科学快照为 **2026-10-29 00:11:43 UTC**。主实验已关闭，状态 `complete_below_target`；确认收益 **0.0525404%**，未达 1% 目标。物理 owner 已关闭，baseline pilot 导入失败，状态 `physical_unqualified`；winner/repeat 未运行，H4 未评估。研究结论与文件交付成功分开记录。
 
-私有提交、推送和独立包的实际进度以同目录 `PRIVATE_PACKAGE_INDEX.json`、`../DELIVERY_STATUS.json` 及发布收据为准。此版本正在完成交付，不提前声称上传或课程提交。
+私有提交、推送和独立包的实际进度以同目录 `PRIVATE_PACKAGE_INDEX.json`、`../DELIVERY_STATUS.json` 及发布收据为准。R9 内容已实际提交并推送至 private 工作分支，独立包与 ZIP 已生成、回读并从包内副本重放。没有课程提交。
 
 | 内容 | R9 相对入口 |
 |---|---|
@@ -34,3 +34,7 @@
 `qualified_revised` / LVT_TT 的 RC 校准限制、物理未合格及教师批准未建立均保留。没有邮件、教师联系或课程提交。课程与工艺材料保持私有；PDK、许可、凭据、课程 checkout、工具安装与可重建缓存不进入交付。中期报告、原 epoch 和失败版本继续作为历史材料保留，不能用它们覆盖最终快照。
 
 独立副本已完成只读重放：四张 CSV 的 31/9/31/8 行全部数值一致，4 张 PNG 图的生成身份一致，主账本有效，物理来源接纳且保留 TCLCMD-981，提示为 0。记录为 `validation/relocated_saved_evidence_replay_20261029.json`。这不新增原生试验或物理资格。实时私有属性与 push 权限记录在 `control/development/project_remote_metadata_20261029T003300Z.json`。
+
+内容提交 `be0b501fbbffe30ad1cca9c8b8b2f1b7dbe5b9b5` 已成功推送，并由实际远端 ref 确认位于 private 仓库的 `work/r9-1-20261028` 分支。事实回执为 `docs/publication/private_content_publication_20261029.json`；完整提交/推送输出保留。独立包/ZIP 回读仍在进行，没有创建 PR 或课程提交。
+
+最终交付依据：R1 ZIP 为 209,438,950 bytes、8,249 个归档入口（8,247 个复制输入，另加包说明/目录）。六页报告、两页 proposal、13 页展示及全部讲稿已从 ZIP 回读；R8/R7 相对布局存在，原生失败日志与四张表保留。实际包内副本重放的四张表和四张 PNG 均与原结果一致，主账本与物理失败来源有效、提示为 0。回执为 `docs/publication/package_readback_R1_20261029.json` 与 `validation/package_relocated_replay_R1_20261029.json`。后续仅以新兄弟版本导出包含交付记录的元数据刷新包；当前容器身份由外层 `PACKAGE_CONTENTS.json` 给出，不覆盖旧包。

@@ -1,12 +1,12 @@
 {
   "schema": "r9_1_private_package_index_v1",
   "snapshot_date": "2026-10-29",
-  "status": "closed_research_final_artifacts_ready_delivery_in_progress",
+  "status": "final_closed_research_delivered",
   "repository_metadata": "control/development/project_remote_metadata_20261029T003300Z.json",
   "repository": "tritone4801/6693_genus_optim",
   "visibility": "private",
-  "commit_performed": false,
-  "push_performed": false,
+  "commit_performed": true,
+  "push_performed": true,
   "course_submission_performed": false,
   "native_launches_by_packaging": 0,
   "scientific_completion_claim": false,
@@ -34,10 +34,7 @@
     "control/owner_r9_1",
     "results/trials"
   ],
-  "pending": [
-    "private commit and push verification",
-    "standalone package/ZIP readback"
-  ],
+  "pending": [],
   "cost_rule": "Historical Q wall is already included in the inherited owner interval; do not add nested and component rows to the total.",
   "excluded_rebuildable_paths": [
     "work/tooling",
@@ -94,5 +91,20 @@
     "regenerated_pngs": 4,
     "native_launches": 0
   },
-  "presentation_validation_receipt": "docs/presentation_package/validation/final_epoch2_r1.validation.json"
+  "presentation_validation_receipt": "docs/presentation_package/validation/final_epoch2_r1.validation.json",
+  "content_commit": "be0b501fbbffe30ad1cca9c8b8b2f1b7dbe5b9b5",
+  "publication_receipt": "docs/publication/private_content_publication_20261029.json",
+  "standalone_delivery": {
+    "verified_package": "D:/Cadence_projects/SHA256_R9_1_PROJECT_20261029_R1",
+    "verified_archive": "D:/Cadence_projects/SHA256_R9_1_PROJECT_20261029_R1.zip",
+    "archive_bytes": 209438950,
+    "archive_entries": 8249,
+    "archive_readback_receipt": "docs/publication/package_readback_R1_20261029.json",
+    "packaged_replay_receipt": "validation/package_relocated_replay_R1_20261029.json",
+    "saved_evidence_replay": "passed",
+    "scientific_promotion_by_packaging": false,
+    "note": "Current container identity is in its outer PACKAGE_CONTENTS.json; this records the successfully verified delivery used before the metadata-refresh export."
+  },
+  "main_bounded_study_complete": true,
+  "index_is_completion_authority": false
 }

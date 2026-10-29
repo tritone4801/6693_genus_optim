@@ -1,5 +1,7 @@
 # R9 私有 Git 交付操作说明
 
+实际执行更新：R9 内容提交 `be0b501fbbffe30ad1cca9c8b8b2f1b7dbe5b9b5` 已成功推送并由远端 ref 确认。仓库 private 属性和 push 权限已实时读取。实际日志及非秘密回执见 `private_content_publication_20261029.json`、`content_commit_20261029.log` 和 `content_push_20261029.log`。R1 独立 ZIP 与包内重放已完成；下文保留原准备时点的操作依据，不是当前未执行状态。后续记录提交与元数据刷新包不重跑原生实验。
+
 本说明记录 2026-10-28 20:53 UTC 左右的本地只读观察，并准备主流程和物理流程真实结束后的一次交付。编写时未执行 `git add`、commit、push、EDA、测试、哈希审计或凭据读取。下面的写操作命令仅供最终交付时使用。
 
 ## 当前 Git 位置

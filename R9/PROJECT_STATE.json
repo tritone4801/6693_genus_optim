@@ -1,7 +1,7 @@
 {
   "schema": "r9_1_project_state_v1",
-  "phase": "R_delivery",
-  "status": "in_progress",
+  "phase": "R_closed",
+  "status": "complete_below_target",
   "guidance_root": "D:/Cadence_projects/6693_PROJECT/AUTO_VLSI_R9_1_CODEX_GUIDANCE_20261028/AUTO_VLSI_R9_1_CODEX_GUIDANCE",
   "source_head": "ec6725e39dbabb1a3001ed3b541b8bfd24ee6950",
   "branch": "work/r9-1-20261028",
@@ -64,19 +64,17 @@
     "six-page final report rendered and visually reviewed; no postroute retention claim",
     "13-slide final presentation visually reviewed; editable tables and notes retained",
     "two-page proposal terminal status synchronized and visually reviewed",
-    "independent relocated analysis/report replay passed with all four CSV tables identical, four PNGs identical and zero source warnings"
+    "independent relocated analysis/report replay passed with all four CSV tables identical, four PNGs identical and zero source warnings",
+    "R9-only content commit and private branch push verified by actual remote ref",
+    "standalone R1 ZIP completed and key entries read back",
+    "analysis/report and four PNGs reproduced from the actual packaged copy with zero warnings"
   ],
-  "in_progress": [
-    "private source/evidence and standalone delivery"
-  ],
-  "pending": [
-    "private commit and push verification",
-    "standalone package/ZIP readback"
-  ],
+  "in_progress": [],
+  "pending": [],
   "confirmed_gain": 0.000525403834330088,
   "target_met": false,
   "physical_status": "physical_unqualified",
-  "updated_utc": "2026-10-29T00:36:41.812608+00:00",
+  "updated_utc": "2026-10-29T00:42:26.832273+00:00",
   "contract_path": "control/frozen/r9_1_epoch2/contract.json",
   "development_wall_before_native_s": 1240.6265487670898,
   "qualification_status": {
@@ -250,5 +248,23 @@
     "tables_identical": true,
     "regenerated_pngs": 4,
     "native_launches": 0
+  },
+  "private_publication": {
+    "content_commit": "be0b501fbbffe30ad1cca9c8b8b2f1b7dbe5b9b5",
+    "branch": "refs/heads/work/r9-1-20261028",
+    "remote_verified": true,
+    "receipt": "docs/publication/private_content_publication_20261029.json"
+  },
+  "delivery_status": "complete",
+  "standalone_delivery": {
+    "verified_package": "D:/Cadence_projects/SHA256_R9_1_PROJECT_20261029_R1",
+    "verified_archive": "D:/Cadence_projects/SHA256_R9_1_PROJECT_20261029_R1.zip",
+    "archive_bytes": 209438950,
+    "archive_entries": 8249,
+    "archive_readback_receipt": "docs/publication/package_readback_R1_20261029.json",
+    "packaged_replay_receipt": "validation/package_relocated_replay_R1_20261029.json",
+    "saved_evidence_replay": "passed",
+    "scientific_promotion_by_packaging": false,
+    "note": "Current container identity is in its outer PACKAGE_CONTENTS.json; this records the successfully verified delivery used before the metadata-refresh export."
   }
 }

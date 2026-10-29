@@ -1,0 +1,19 @@
+{
+  "schema": "r9_1_private_content_publication_v1",
+  "observed_at_utc": "2026-10-29T00:39:15.942635+00:00",
+  "repository": "tritone4801/6693_genus_optim",
+  "visibility_observed": "private",
+  "visibility_metadata": "control/development/project_remote_metadata_20261029T003300Z.json",
+  "branch": "refs/heads/work/r9-1-20261028",
+  "content_commit": "be0b501fbbffe30ad1cca9c8b8b2f1b7dbe5b9b5",
+  "push_exit_code": 0,
+  "ls_remote": "be0b501fbbffe30ad1cca9c8b8b2f1b7dbe5b9b5\trefs/heads/work/r9-1-20261028",
+  "remote_commit_confirmed": true,
+  "staged_files": 4148,
+  "outside_scope_or_protected_files": [],
+  "largest_staged_bytes": 7217055,
+  "scope": "R9 only; no force push, main update, PR, course submission or external messaging",
+  "git_add_note": "Explicit negative ignored pathspecs produced exit 1, but all 4148 permitted R9 files were staged; no untracked R9 files or protected/outside paths remained. No force-add was used.",
+  "commit_log": "docs/publication/content_commit_20261029.log",
+  "push_log": "docs/publication/content_push_20261029.log"
+}
