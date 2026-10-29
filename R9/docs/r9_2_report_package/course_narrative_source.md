@@ -76,9 +76,11 @@ in the companion CSV/model.
 
 {{COVERAGE}}
 
-**Table 2. Pilot cell composition.** Counts use complete saved cell-type
+**Table 2. Pilot cell composition: same-recipe panel ({{PILOT_RECIPE}}).** Counts use complete saved cell-type
 inventories; missing evidence stays unknown. This qualified subset supplements
-the coverage table. All failed, infeasible and pending attempts remain in the
+the coverage table with first qualified E observations in the strongest
+baseline's recipe. A selected or confirmed candidate in another recipe is
+described separately below. All failed, infeasible and pending attempts remain in the
 full CSV/model and their costs remain included.
 
 {{PILOT_CELL_COMPOSITION}}

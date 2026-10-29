@@ -1,0 +1,78 @@
+ID MMM: area; MME: area; HHE: area;
+F/I/X/P F/I/X/P F/I/X/P
+V3 -; 0/0/0/0 1311.821; -; 0/0/0/0
+1/0/0/0
+V4 1304.720; 1303.889; 1311.194;
+1/0/0/0 1/0/0/0 1/0/0/0
+V5 1304.720; 1303.889; 1311.296;
+1/0/0/0 1/0/0/0 1/0/0/0
+V6 -; 0/0/0/0 1304.254; -; 0/0/0/0
+1/0/0/0
+V7 -; 0/0/0/0 1311.456; -; 0/0/0/0
+1/0/0/0
+V8 -; 0/0/0/0 1311.821; -; 0/0/0/0
+1/0/0/0
+Table 2. Pilot cell composition: same-recipe panel (MME).
+Counts use complete saved cell-type inventories; missing
+evidence stays unknown. This qualified subset supplements the
+coverage table with first qualified E observations in the
+strongest baseline's recipe. A selected or confirmed candidate
+in another recipe is described separately below. All failed,
+infeasible and pending attempts remain in the full CSV/model
+and their costs remain included.
+Same-recipe screening panel: MME. Reference:
+r9_8e380e435937_B_02, original/MME, area 1304.25390; the
+smallest observed qualified baseline selects the recipe. Each
+other row is the first accepted feasible E/pilot for that variant
+under this recipe in saved trial order. Area delta is pilot minus
+this single reference (negative is smaller), a screening
+comparison, not min-B/max-W confirmation. It does not
+substitute the selected/confirmed candidate under another
+recipe into this panel.
+ID Area delta Leaves DFF FAx
+V0 +0.00000 8296 1806 178
+V1 -0.68526 8305 1806 181
+V2 -1.26846 8273 1806 180
+V3 +7.56702 8357 1806 239
+V4 -0.36450 8288 1806 178
+V5 -0.36450 8288 1806 178
+V6 +0.00000 8296 1806 178
+V7 +7.20252 8349 1806 239
+V8 +7.56702 8357 1806 239
+Named cell counts and hierarchy parent names cannot prove
+CSA connections, shared arithmetic, removal of
+constants/state, or confirmed area benefit.
+The snapshot reports 25 feasible mapped artifacts: 25 raw-byte,
+19 comment-stripped text, and 15 histogram classes. These
+identities do not establish topology equivalence. All 27
+mapped-diagnostic rows remain in the companion CSV/model.
+
+Selected diagnostics use the strict published min-B/max-W
+cohort, chosen before checking mapping availability. Recipes
+differ (MME versus MMM); this supports only a joint
+RTL/recipe observation. Published cohort minimum baseline,
+V0/original/MME (r9_8e380e435937_B_02), area 1304.25390,
+reports 8296 leaves, 1806 DFF-named and 178 FAx-named
+cells. Its reported worst setup path is (R)
+core/w_mem_inst_w_ctr_reg_reg[3]/CLK to (R)
+core/e_reg_reg[31]/D. Published cohort maximum comparable
+winner, V2/round_csa_t1/MMM (r9_8e380e435937_E_10),
+area 1302.63552, reports 8268 leaves, 1806 DFF-named and
+184 FAx-named cells. Its reported worst setup path is (R)
+core/w_mem_inst_w_mem_reg[1][4]/CLK to (R)
+core/a_reg_reg[31]/D. Fresh incumbent reference only,
+V1/combo_t1_w0_b1_d1/MME (r9_8e380e435937_E_01),
+area 1303.56864, reports 8305 leaves, 1806 DFF-named and
+181 FAx-named cells. Its reported worst setup path is (R)
+core/w_mem_inst_w_mem_reg[1][8]/CLK to (R)
+core/a_reg_reg[31]/D. Cell names and endpoint changes do
+not reconstruct CSA connectivity or prove causal area savings.
+Observed qualified area and setup slack; feasible and
+infeasible points remain distinguished.
+Observed area by owner elapsed time; unsuccessful attempts
+retain costs.
+Retained unsuccessful or unresolved work. No current PPA
+nonqualified-terminal or pending record is present; infeasible
+observations remain in Table 1 and the companion ledger.
+Published completion reasons: none recorded. Snapshot
+reporting warnings: none recorded.

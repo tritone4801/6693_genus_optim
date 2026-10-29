@@ -1,0 +1,20 @@
+{
+  "schema": "r9_2_course_r3_authoring_changes_v1",
+  "basis_source": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\final_20261029_r2\\course.md",
+  "automatic_source_preserved": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\final_20261029_r3\\course.auto_derived.md",
+  "changes": [
+    "Natural English finite local-regression counts",
+    "Display-only short development/physical status labels",
+    "Three root-verified primary references and limited methodological context"
+  ],
+  "model_unchanged_from_r2": true,
+  "physical_paragraph_unchanged_from_r2": true,
+  "scientific_values_changed": false,
+  "gates_changed": false,
+  "build_report_py_changed": false,
+  "global_source_changed": false,
+  "native_launches": 0,
+  "remote_calls": 0,
+  "marker_repeated": false,
+  "root_visual_confirmation_pending": true
+}

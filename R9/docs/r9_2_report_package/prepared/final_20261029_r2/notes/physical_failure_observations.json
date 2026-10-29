@@ -1,0 +1,477 @@
+{
+  "schema": "r9_2_physical_failure_saved_observations_v1",
+  "created_at_utc": "2026-10-29T21:04:30.024964+00:00",
+  "explicit_snapshot": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\results\\r9_2_epoch1\\analysis\\post_physical_20261029_r1",
+  "epoch_id": "r9_2_epoch1",
+  "source_reference_policy": "Reuse original snapshot/receipt byte identities; no additional checksum inventory or audit pass",
+  "snapshot_inputs_from_strict_reader": [
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\results\\r9_2_epoch1\\analysis\\post_physical_20261029_r1\\evidence_index.json",
+      "bytes": 122797,
+      "sha256": "2fd21761ed9ea5b771f754f248517e604a33e697208bdf931cdc93c38af95ad3"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\control\\frozen\\r9_2_epoch1\\contract.json",
+      "bytes": 8523,
+      "sha256": "905d1ec92a843fadb375f0f7f3e39ac68f346eb5da8206523a107a2cd0cf9322"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\config\\action_catalog_r9_2.json",
+      "bytes": 22731,
+      "sha256": "5ebbb0bc22957935d725ef71f9c8c15192f238552388f1f3e85c1d6b214a17d4"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\results\\r9_2_epoch1\\analysis\\post_physical_20261029_r1\\trial_results.csv",
+      "bytes": 228513,
+      "sha256": "266169a9bcb548da45162d5b37341217401ae9951a8144248e632860302a7c72"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\results\\r9_2_epoch1\\analysis\\post_physical_20261029_r1\\baseline_and_confirmations.csv",
+      "bytes": 83404,
+      "sha256": "f3e3db360cf046f82f1b2d595c58ca567a4f5993a6020968a5d472e01f94fee7"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\results\\r9_2_epoch1\\analysis\\post_physical_20261029_r1\\mapping_classes.csv",
+      "bytes": 329437,
+      "sha256": "86f2e4e0a9f3e73e2a5afd5388c5ce7938e0d371cfd251c9f24e6623f3b99ccd"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\results\\r9_2_epoch1\\analysis\\post_physical_20261029_r1\\cost_breakdown.csv",
+      "bytes": 3141,
+      "sha256": "93b21a20cf2492ccddcf62b810f77a4e72bb7ae61b637d6dee7552d395748bec"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\config\\candidate_qualifications_r9_2.json",
+      "bytes": 4008,
+      "sha256": "f528611f4ed7106ab1bd23b5c8a384b416c68446a3441c903cac4964265c2dfe"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\evidence\\r9_2_local\\rtl_regression_final.json",
+      "bytes": 130653,
+      "sha256": "6873324fb9d2b6f3153eca53ea08848192f69471c2d9a29bf24109ef60a17348"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\results\\r9_2_epoch1\\completion.json",
+      "bytes": 24849,
+      "sha256": "08a206a5de59269fafd4592ca480e3574f18f7a046e04191cd657117d0b75e73"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\results\\r9_2_epoch1\\analysis\\post_physical_20261029_r1\\physical_results.json",
+      "bytes": 24516,
+      "sha256": "e26abde59083c556ef3dccc8abf250cdb0d850feff5d8e05b12198fbab60a79d"
+    }
+  ],
+  "original_authority_source_references": [
+    {
+      "binding_verified": true,
+      "bytes": 17584,
+      "kind": "physical_contract",
+      "path": "physical_r9_2/control/frozen_contract.json",
+      "sha256": "950e9ae44f6870980e2f99d8453a3c0ade8bb9eba24898ad283f3548be0735a7"
+    },
+    {
+      "binding_verified": true,
+      "bytes": 3598,
+      "kind": "physical_keeper_return",
+      "path": "physical_r9_2/control/owner/keeper_return.json",
+      "sha256": "8cecdf919967099c753bc5cb74540f2c38398a515b2b3ed5be2d4e8c0c07ef92"
+    },
+    {
+      "binding_verified": true,
+      "bytes": 689,
+      "kind": "physical_final_disposition",
+      "path": "physical_r9_2/final_disposition.json",
+      "sha256": "af79330ba90227e000b88d5f1f205fdcaec1dd703e556fa486110f8393de035d"
+    },
+    {
+      "binding_verified": true,
+      "bytes": 2054021,
+      "kind": "physical_attempt",
+      "path": "physical_r9_2/results/trials/physical_r9_2_01_baseline_pilot.json",
+      "sha256": "8af7c0c0d112f5f3f0159b07436ad4e259448fc50f4af87c3f19b9d61cff5dda"
+    },
+    {
+      "binding_verified": true,
+      "bytes": 56930,
+      "kind": "physical_failure_stdout",
+      "native_reference": {
+        "bytes": 56930,
+        "path": "innovus.stdout.log",
+        "sha256": "9a9a79ee816eeef3cad15b0010b80d18f86127c2b5af1b8d85c53f6b6973ddb5"
+      },
+      "path": "physical_r9_2/runs/remote/physical_r9_2_01_baseline_pilot_physical/innovus.stdout.log",
+      "sha256": "9a9a79ee816eeef3cad15b0010b80d18f86127c2b5af1b8d85c53f6b6973ddb5"
+    },
+    {
+      "binding_verified": true,
+      "bytes": 10693,
+      "kind": "physical_failure_worker",
+      "native_reference": {
+        "bytes": 10693,
+        "path": "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/runs/remote/physical_r9_2_01_baseline_pilot_physical/worker_result.json",
+        "sha256": "20dc193a9eab4a7b8fe5368953dd0c4a962227fb43b03cb647c06d446f3ed112"
+      },
+      "path": "physical_r9_2/runs/remote/physical_r9_2_01_baseline_pilot_physical/worker_result.json",
+      "sha256": "20dc193a9eab4a7b8fe5368953dd0c4a962227fb43b03cb647c06d446f3ed112"
+    },
+    {
+      "bytes": 1249,
+      "kind": "physical_cost",
+      "path": "results/r9_2_epoch1/physical/cost.json",
+      "sha256": "7cdf6c3dcb026c3e295ba1201c9b99e64d7f4ff3db470e798b503ee8911f4f9b"
+    },
+    {
+      "bytes": 3837,
+      "kind": "physical_result_projection",
+      "path": "results/r9_2_epoch1/physical/postroute.json",
+      "sha256": "d9d989c5f0fa86102596edbc8d7ec46a6bf24eacfadd24e3626832fe2512d23e"
+    },
+    {
+      "binding_verified": true,
+      "bytes": 8340,
+      "kind": "physical_input_main_receipt",
+      "path": "results/r9_2_epoch1/trials/r9_8e380e435937_B_02.json",
+      "sha256": "38fa8cf1f229580d776c0822560f22b38d7833ad3e3fdcfb6557f58c8a1b0456"
+    },
+    {
+      "bytes": 10942,
+      "path": "bundle/plan.json",
+      "sha256": "76e0612c71e1bbc7f1756f8485b0299ad07ed71b8d11fb736ba4020403749a62"
+    },
+    {
+      "bytes": 55130,
+      "path": "source_facts.json",
+      "sha256": "c200e2264769e217e50ca2400b896222e6c172c22fc341f20778a004e6b82af7"
+    },
+    {
+      "bytes": 22910,
+      "path": "job.json",
+      "sha256": "80cce39cba4a03dfeabcd88205b047c5f33693c898e3cbb6c34aa0dfd01df33d"
+    },
+    {
+      "bytes": 259704,
+      "path": "bundle/inputs/emitted_sdc",
+      "sha256": "bc2286425a599d7a62749063bbf764bf154a9a50cafff5cc30c62ecd430c6cbc"
+    },
+    {
+      "bytes": 8523,
+      "path": "bundle/inputs/main_contract",
+      "sha256": "905d1ec92a843fadb375f0f7f3e39ac68f346eb5da8206523a107a2cd0cf9322"
+    },
+    {
+      "bytes": 8340,
+      "path": "bundle/inputs/main_receipt",
+      "sha256": "38fa8cf1f229580d776c0822560f22b38d7833ad3e3fdcfb6557f58c8a1b0456"
+    },
+    {
+      "bytes": 354,
+      "path": "bundle/inputs/main_selection_lock",
+      "sha256": "1d180b5589f58f084ad452759fa59e24e6e270658d08c42304bd363b7867871b"
+    },
+    {
+      "bytes": 1196485,
+      "path": "bundle/inputs/mapped_netlist",
+      "sha256": "2a94561052aad88976a4e392b4ada0fe514b408124c4efb521d2929e867a0b3d"
+    },
+    {
+      "bytes": 716,
+      "path": "bundle/mmmc.tcl",
+      "sha256": "07a33e68525fbd1187de7a6c85f012a1cd024152f6d8de029c86022ffcd8b366"
+    },
+    {
+      "bytes": 1660,
+      "path": "bundle/power_grid.tcl",
+      "sha256": "0d1183a0d634703d808ca975a2461782d88b6aa5336cc40a423f83f59c780916"
+    },
+    {
+      "bytes": 16508,
+      "path": "bundle/run.tcl",
+      "sha256": "414ddc9458fc42af3e7567d3d646292d9ef8410bf64018689ea456be09365ae2"
+    },
+    {
+      "bytes": 10459,
+      "path": "bundle/sdc_export.tcl",
+      "sha256": "fe1d92510f94bb93cc87718731ee9e0c3e36853ea15dc1c05723d953b6e2b86d"
+    },
+    {
+      "bytes": 56930,
+      "path": "innovus.stdout.log",
+      "sha256": "9a9a79ee816eeef3cad15b0010b80d18f86127c2b5af1b8d85c53f6b6973ddb5"
+    }
+  ],
+  "ancillary_helper_evidence": {
+    "schema": "r9_2_sdc_export_v1",
+    "status": "error",
+    "interface": "omitted_filename_current_directory_discovery",
+    "view": "R9_TT",
+    "invocation": "::write_sdc -view R9_TT",
+    "command_return_code": "0",
+    "requested_target": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PHYSICAL_R9_2_20261029/operations/physical_r9_2_01_baseline_pilot_physical/bundle/output/imported.sdc",
+    "target": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PHYSICAL_R9_2_20261029/operations/physical_r9_2_01_baseline_pilot_physical/bundle/output/imported.sdc",
+    "workspace": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PHYSICAL_R9_2_20261029/operations/physical_r9_2_01_baseline_pilot_physical/bundle/output/.r9_2_sdc_export_990576_1793307361989017_1/files",
+    "original_cwd": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PHYSICAL_R9_2_20261029/operations/physical_r9_2_01_baseline_pilot_physical",
+    "cwd_restored": "1",
+    "error": "Expected exactly one new write_sdc output, found 0",
+    "command_options": {
+      "-code": "0",
+      "-level": "0"
+    },
+    "command_before": {
+      "requested": "write_sdc",
+      "resolved": "::write_sdc",
+      "namespace": "",
+      "is_proc": "0",
+      "is_alias": "0"
+    },
+    "command_after": {
+      "requested": "write_sdc",
+      "resolved": "::write_sdc",
+      "namespace": "",
+      "is_proc": "0",
+      "is_alias": "0"
+    },
+    "discovered_outputs": [],
+    "command_return_characters": 76593,
+    "command_return_lines": 279,
+    "command_return_first_four_lines": [
+      "current_design sha256",
+      "set_clock_gating_check -rise -setup 0 ",
+      "set_clock_gating_check -fall -setup 0 ",
+      "create_clock [get_ports {clk}]  -name primary -period 1000.000000 -waveform {0.000000 500.000000}"
+    ],
+    "observed_command_names": [
+      "append_to_collection",
+      "create_clock",
+      "current_design",
+      "set",
+      "set_clock_gating_check",
+      "set_clock_transition",
+      "set_clock_uncertainty",
+      "set_false_path",
+      "set_input_delay",
+      "set_input_transition",
+      "set_load",
+      "set_max_transition",
+      "set_output_delay"
+    ],
+    "return_text_semantic_equivalence_validated": false,
+    "parser": "Tcl splitlist only; returned SDC text was not evaluated or sourced",
+    "evidence_path": "physical_r9_2/runs/remote/physical_r9_2_01_baseline_pilot_physical/bundle/output/.r9_2_sdc_export_990576_1793307361989017_1/evidence.tcllist",
+    "evidence_bytes": 79317
+  },
+  "ancillary_evidence_identity_basis": "Retained local file explicitly named by native stdout; original path and byte count only, no newly computed checksum",
+  "program_observed": {
+    "name": "Innovus Implementation System",
+    "version": "21.16-s078_1",
+    "executable": "/tools/cadence/INNOVUS/21.16/tools.lnx86/innovus/bin/64bit/innovus"
+  },
+  "native_stage_markers": {
+    "begin": [
+      {
+        "stage": "import",
+        "utc_seconds": 1793307346
+      }
+    ],
+    "end": []
+  },
+  "failure": {
+    "checkpoint": "import / r9_2_export_sdc imported.sdc",
+    "native_error": "Expected exactly one new write_sdc output, found 0",
+    "import_entered": true,
+    "import_completed": false,
+    "import_qualified": false,
+    "generic_admission_diagnostic": [
+      "Innovus stdout: incomplete or unsupported report"
+    ],
+    "returned_text_complete_or_constraint_equivalent_claimed": false,
+    "stdout_full_SDC_claimed": false
+  },
+  "worker_stage": {
+    "argv": [
+      "/tools/cadence/INNOVUS/21.16/bin/innovus",
+      "-stylus",
+      "-no_gui",
+      "-batch",
+      "-abort_on_error",
+      "-wait",
+      "0",
+      "-files",
+      "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PHYSICAL_R9_2_20261029/operations/physical_r9_2_01_baseline_pilot_physical/bundle/run.tcl",
+      "-log",
+      "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PHYSICAL_R9_2_20261029/operations/physical_r9_2_01_baseline_pilot_physical/innovus"
+    ],
+    "committed_before_deadline": true,
+    "cpu_seconds": 40.715552,
+    "deadline": 1793313332.323547,
+    "elapsed_s": 147.8801921980048,
+    "ended_at": 1793307362.8137496,
+    "execution_status": "tool_error",
+    "exit_code": 1,
+    "log_sha256": "9a9a79ee816eeef3cad15b0010b80d18f86127c2b5af1b8d85c53f6b6973ddb5",
+    "name": "innovus",
+    "process": {
+      "boot_id": "339a6482-7868-4e57-a006-95019d155dd4",
+      "pid": 990576,
+      "start_ticks": "18275013"
+    },
+    "remaining_owned": [],
+    "started_at": 1793307214.9335568,
+    "stdout": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_PHYSICAL_R9_2_20261029/operations/physical_r9_2_01_baseline_pilot_physical/innovus.stdout.log",
+    "terminal": true
+  },
+  "outer_native_execution": {
+    "execution_status": "tool_error",
+    "terminal": true,
+    "elapsed_seconds": 198.88765834798687,
+    "cpu_seconds": 64.25440499999999,
+    "exit_code": 1,
+    "remaining_owned": []
+  },
+  "pilot": {
+    "run_id": "physical_r9_2_01_baseline_pilot",
+    "operation_id": "physical_r9_2_01_baseline_pilot_physical",
+    "role": "baseline_pilot",
+    "qualified": false,
+    "execution_status": "tool_error",
+    "terminal": true,
+    "cost_final": true,
+    "raw_replay_validated": true,
+    "complete_started_at": 1793307092.323547,
+    "complete_ended_at": 1793307373.2062545,
+    "complete_wall_s": 280.882708297,
+    "native_wall_s": 198.88765834798687,
+    "native_cpu_s": 64.25440499999999
+  },
+  "physical_final_disposition": {
+    "basis": {
+      "attempts": [
+        {
+          "bytes": 2054021,
+          "path": "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/results/trials/physical_r9_2_01_baseline_pilot.json",
+          "sha256": "8af7c0c0d112f5f3f0159b07436ad4e259448fc50f4af87c3f19b9d61cff5dda"
+        }
+      ],
+      "keeper_return": {
+        "bytes": 3598,
+        "path": "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/control/owner/keeper_return.json",
+        "sha256": "8cecdf919967099c753bc5cb74540f2c38398a515b2b3ed5be2d4e8c0c07ef92"
+      },
+      "reason": "retained failure stops comparison; no retry"
+    },
+    "complete_owner_wall_s": 508.46864557266235,
+    "postroute_comparison_qualified": false,
+    "signoff_claim": false,
+    "status": "physical_unqualified",
+    "terminal": true,
+    "unresolved_operations": []
+  },
+  "physical_projection_summary": {
+    "status": "physical_unqualified",
+    "cost_final": true,
+    "uses_synthesis_area_as_postroute": false,
+    "signoff_claim": false
+  },
+  "physical_source_bindings_valid": true,
+  "physical_comparison_qualified": false,
+  "native_measurement": null,
+  "native_final_physical_proof": null,
+  "costs": {
+    "complete_physical_owner_wall_s": 508.46864557266235,
+    "complete_pilot_wall_s": 280.882708297,
+    "native_worker_wall_s": 198.88765834798687,
+    "native_cpu_s": 64.25440499999999,
+    "innovus_stage_wall_s": 147.8801921980048,
+    "innovus_stage_cpu_s": 40.715552,
+    "scope": "Independent physical owner; trial/native/stage times are nested and not added to each other or the main owner"
+  },
+  "actual_physical_control_tool_returns": [
+    {
+      "role": "keeper",
+      "exec_session_id": 13589,
+      "actual_return_path": "control/r9_2_development/physical_keeper13589_tool_return.json",
+      "exit_code": 0,
+      "actual_return": {
+        "chunk_id": "bc3b4c",
+        "wall_time_seconds": 6.5e-06,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "role": "controller",
+      "exec_session_id": 12918,
+      "actual_return_path": "control/r9_2_development/physical_controller12918_tool_return.json",
+      "exit_code": 0,
+      "actual_return": {
+        "chunk_id": "d378cf",
+        "wall_time_seconds": 6.7e-06,
+        "exit_code": 0,
+        "original_token_count": 28,
+        "output": "{\"action\": \"close\", \"status\": \"physical_unqualified\", \"reason\": \"retained failure stops comparison; no retry\"}\n"
+      }
+    }
+  ],
+  "unexecuted_scope": [
+    "floorplan qualification",
+    "placement",
+    "CTS",
+    "routing",
+    "postroute STA/setup/hold qualification",
+    "postroute DRC/connectivity/antenna/fill qualification",
+    "final original-to-physical-netlist LEC",
+    "confirmed-winner physical trial",
+    "baseline-repeat physical trial",
+    "baseline-winner routed comparison"
+  ],
+  "historical_distinction": {
+    "R9_1": "Positional output filename rejected with TCLCMD-981; historical failure remains unchanged",
+    "R9_2": "No-filename invocation returned code 0 and constraint text, but no new file was discovered; helper export contract failed"
+  },
+  "main_synthesis_independent": {
+    "confirmation": {
+      "published": true,
+      "status": "complete_below_target",
+      "winner_confirmed": true,
+      "confirmed_gain_fraction": 0.001240847353417834,
+      "target_met": false,
+      "stretch_met": false,
+      "baseline_minimum": 1304.2539,
+      "winner_maximum": 1302.63552,
+      "reasons": [],
+      "winner_variant": "round_csa_t1",
+      "winner_recipe": "MMM",
+      "baseline_recipe": "MME",
+      "baseline_runs": [
+        "r9_8e380e435937_B_02",
+        "r9_8e380e435937_B_04",
+        "r9_8e380e435937_B_05",
+        "r9_8e380e435937_C_04"
+      ],
+      "winner_runs": [
+        "r9_8e380e435937_E_10",
+        "r9_8e380e435937_C_01",
+        "r9_8e380e435937_C_02",
+        "r9_8e380e435937_C_03"
+      ]
+    },
+    "attempt_count": 27,
+    "pending_attempts": 0,
+    "warnings": [],
+    "interpretation": "Confirmed conservative 0.1240847353417834% synthesis reduction below 1%, original/MME to T1/MMM joint RTL+recipe observation; no physical retention claim"
+  },
+  "future_interface_candidates_not_implemented": [
+    "Investigate the matched Stylus build output model: the observed Tcl return contains constraint text, while current-directory file discovery found none.",
+    "A future separately registered compatibility experiment could capture the Tcl return as data and validate its full clock/I-O/load/electrical/exception semantics before writing one exclusive owned artifact; this is an unverified direction, not an approved fix.",
+    "A future accepted export interface would still require complete fresh baseline place/CTS/route/postroute STA/final LEC qualification before any comparison; local mocks or syntax changes alone are insufficient."
+  ],
+  "current_owner_boundary": "Closed owner and failure-stop rule remain final; do not reopen it or spend the two unexecuted planned roles as repair retries",
+  "ready_to_quote_English": "The original-baseline physical pilot remained physical_unqualified: in Innovus 21.16-s078_1, write_sdc returned constraint text (Tcl code 0), but the frozen import-stage helper discovered no new SDC file and aborted (native exit 1), before placement, CTS, routing, postroute STA, final physical LEC or baseline-winner comparison.",
+  "ready_to_quote_cost_sentence": "The independent physical owner used 508.469 s, including a 280.883 s complete pilot, 198.888 s native-worker wall and 64.254 CPU-s; these are nested scopes separate from the main owner, and controller/keeper exit 0 does not qualify the failed native flow.",
+  "delivery_boundary": "Unqualified physical scope is an allowed truthful terminal outcome; finish report/presentation/private delivery without inventing success or adding an audit/repair gate",
+  "native_launches": 0,
+  "tests_run": 0,
+  "renderers_run": 0,
+  "producer_modified": false,
+  "raw_data_modified": false
+}

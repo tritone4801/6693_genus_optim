@@ -170,6 +170,78 @@ class CourseReportTests(unittest.TestCase):
                       'do not reconstruct CSA connectivity'):
             self.assertIn(value,text)
 
+    def mapped_rows(self,model):
+        result=[]
+        for i,trial in enumerate(model['trials']):
+            area=course.saved.number(trial.get('area_library_area'))
+            if area is None:continue
+            histogram={'DFF_fixture':i+1,'FAx_fixture':2}
+            result.append({k:trial[k] for k in ('run_id','epoch_id','historical','variant_id','recipe_id')} |
+                {'raw_netlist_sha256':'fixture_'+trial['run_id'],'text_class':'fixture_text',
+                 'histogram_class':'fixture_histogram','leaf_count':sum(histogram.values()),
+                 'cell_histogram_json':fixtures.json.dumps(histogram),
+                 'cell_area_json':fixtures.json.dumps({'DFF_fixture':area*.7,'FAx_fixture':area*.3}),
+                 'critical_path_excerpt':'Startpoint: '+trial['run_id']+'_start\nEndpoint: '+trial['run_id']+'_end\n'})
+        return result
+
+    def published_mapping_model(self):
+        rows,c=fixtures.confirmed_fixture()
+        for trial in rows:
+            if trial['variant_id']=='round_csa_fused':
+                trial['recipe_id']='HHE'
+                trial['area_library_area']={'E1':93,'C1':94,'C2':95,'C3':94.5}[trial['run_id']]
+            elif trial['run_id']=='C4':trial['area_library_area']=99.5
+        rows += [fixtures.row('outside_smaller_E','wrapper_flat',recipe='MME',area=70,phase='candidate'),
+                 fixtures.row('fresh_incumbent','combo_t1_w0_b1_d1',area=80,phase='candidate')]
+        c['baseline']['minimum_area']=99.5;c['winner']['candidate']['recipe_id']='HHE'
+        c['confirmed_gain_fraction']=(99.5-95)/99.5
+        f=self.fixture(rows,c);model=course.saved.make_model(f.data())
+        model['mapping_classes']=self.mapped_rows(model)
+        return model
+
+    def test_mapping_comparison_uses_published_min_B_max_W_not_smaller_outside_E(self):
+        model=self.published_mapping_model();before=deepcopy(model)
+        text=course.mapping_notes(model)
+        for value in ('Published cohort minimum baseline','V0/original/MMM (`C4`), area 99.50000',
+                      'Published cohort maximum comparable winner','V3/round_csa_fused/HHE (`C2`), area 95.00000',
+                      'strict published min-B/max-W cohort','joint RTL/recipe observation',
+                      'Fresh incumbent reference only','(`fresh_incumbent`)'):
+            self.assertIn(value,text)
+        for value in ('(`E1`)','(`C1`)','(`C3`)','(`outside_smaller_E`)'):
+            self.assertNotIn(value,text)
+        self.assertEqual(model,before)
+        self.assertIn(f'All {len(model["mapping_classes"])} mapped-diagnostic rows remain',text)
+
+    def test_published_missing_selected_mapping_is_unassessed_without_pretty_substitute(self):
+        original=self.published_mapping_model()
+        for mode in ('missing_winner','incomplete_winner','missing_baseline'):
+            with self.subTest(mode=mode):
+                model=deepcopy(original);run='C4' if mode=='missing_baseline' else 'C2'
+                if mode=='incomplete_winner':
+                    row=next(r for r in model['mapping_classes'] if r['run_id']==run)
+                    row.update(cell_histogram_json='',cell_area_json='')
+                else:model['mapping_classes']=[r for r in model['mapping_classes'] if r['run_id']!=run]
+                text=course.mapping_notes(model)
+                self.assertIn('(`'+run+'`): mapped-cell analysis is unassessed',text)
+                self.assertIn('No alternative run substitutes for it',text)
+                for alternative in ('B1','E1','C1','C3','outside_smaller_E'):
+                    self.assertNotIn('(`'+alternative+'`)',text)
+
+    def test_unpublished_mapping_example_is_E_screening_not_C_minimum(self):
+        rows=[fixtures.row('base',recipe='MME',area=100),
+              fixtures.row('screen_E','round_csa_t1',recipe='MMM',area=99,phase='candidate'),
+              fixtures.row('smaller_C','round_csa_t1',recipe='MMM',area=90,phase='confirmation'),
+              fixtures.row('fresh_incumbent','combo_t1_w0_b1_d1',recipe='MME',area=80,phase='candidate'),
+              fixtures.row('historical_E','wrapper_flat',area=1,phase='candidate',historical=True)]
+        f=self.fixture(rows);model=course.saved.make_model(f.data());model['mapping_classes']=self.mapped_rows(model)
+        text=course.mapping_notes(model)
+        self.assertIn('Screening-only minimum new-mechanism E observation',text)
+        self.assertIn('V2/round_csa_t1/MMM (`screen_E`), area 99.00000',text)
+        self.assertIn('joint RTL/recipe observation',text)
+        self.assertIn('Fresh incumbent reference only',text)
+        self.assertNotIn('(`smaller_C`)',text);self.assertNotIn('(`historical_E`)',text)
+        self.assertNotIn('Published cohort maximum comparable winner',text)
+
     def test_pilot_composition_selects_current_strong_recipe_and_first_qualified_E_only(self):
         rows=[fixtures.row('base_high',recipe='MMM',area=110),fixtures.row('base_reference',recipe='MME',area=100),
               fixtures.row('base_third',recipe='HHE',area=120),
@@ -191,6 +263,7 @@ class CourseReportTests(unittest.TestCase):
             mapped('first_pilot','round_csa_t1',99,4,3),mapped('first_flat','wrapper_flat',101,4,2)]
         text=course.pilot_cell_composition(model)
         self.assertIn('base_reference',text);self.assertIn('original/MME',text)
+        self.assertIn('Same-recipe screening panel: **MME**',text)
         self.assertIn('| V0 | +0.00000 | 6 | 4 | 2 |',text)
         self.assertIn('| V2 | -1.00000 | 7 | 4 | 3 |',text)
         self.assertIn('| V4 | +1.00000 | 6 | 4 | 2 |',text)
@@ -200,6 +273,7 @@ class CourseReportTests(unittest.TestCase):
         data['contract_path']=f.contract_path
         narrative=course.compose(data,model,(HERE/'course_narrative_source.md').read_text(encoding='utf-8'))
         self.assertIn('Pilot cell composition',narrative);self.assertIn('cannot prove CSA connections',narrative)
+        self.assertIn('same-recipe panel (MME)',narrative)
         self.assertNotIn('{{PILOT_CELL_COMPOSITION}}',narrative)
 
     def test_pilot_composition_preserves_unknowns_and_rejects_inconsistent_complete_inventory(self):

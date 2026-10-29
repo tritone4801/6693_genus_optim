@@ -10,6 +10,8 @@ from datetime import datetime,timezone
 import importlib.util
 import json
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 import zipfile
 
@@ -96,6 +98,12 @@ def base_module():
         'R9/docs/r9_2_report_package/tmp':'rebuildable PDF renders',
         'R9/docs/r9_2_proposal_package/tmp':'rebuildable proposal PDF renders',
         'R9/docs/r9_2_presentation_package/.build':'rebuildable slide drafts and renders'})
+    original_exclusion=module.exclusion
+    def r9_2_exclusion(relative,is_dir):
+        if any(part.startswith('.chart-data-') for part in relative.parts):
+            return 'rebuildable presentation chart-workbook staging; editable workbook is embedded in the final PPTX'
+        return original_exclusion(relative,is_dir)
+    module.exclusion=r9_2_exclusion
     return module
 
 
@@ -108,6 +116,19 @@ def plan(module):
                  current_guidance='project/R9/CODEX_R9_2_EXECUTION_GUIDE_ZH.md',
                  saved_evidence_replay=state.get('offline_replay'),
                  scope='Private R9.2 implementation, all saved outcomes and evidence; no new EDA or scientific validation.')
+    git=shutil.which('git')
+    value['source_git']={'available':False}
+    if git:
+        try:
+            def read_git(*args):
+                return subprocess.check_output([git,*args],cwd=ROOT.parent,text=True,
+                    stderr=subprocess.DEVNULL,timeout=10).strip()
+            if Path(read_git('rev-parse','--show-toplevel')).resolve()==ROOT.parent.resolve():
+                value['source_git']={'available':True,'head':read_git('rev-parse','HEAD'),
+                    'branch':read_git('branch','--show-current'),
+                    'tracked_worktree_clean':not bool(read_git('status','--porcelain','--untracked-files=no'))}
+        except (OSError,subprocess.SubprocessError,ValueError):
+            pass
     return value
 
 

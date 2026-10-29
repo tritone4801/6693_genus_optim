@@ -130,6 +130,81 @@ def require_final_snapshot(data, model):
             raise ValueError('A started/bound physical projection must be terminal and settled before a final deck')
 
 
+def bound_physical_attempt_details(data):
+    """Read only receipts and raw logs already bound by the physical snapshot."""
+    physical = data.get('physical') or {}
+    if physical.get('source_bindings_valid') is not True:
+        return []
+    projection = physical.get('projection') or {}
+    references = (projection.get('source_refs') or {}).get('attempts') or []
+    contract_ref = (projection.get('source_refs') or {}).get('physical_contract')
+    if not references or not contract_ref:
+        return []
+    namespace = report.resolve(ROOT, contract_ref['path']).parent.parent
+    details = []
+    for reference in references:
+        receipt = report.bound(ROOT, reference, data['inputs'])
+        matches = [r for r in projection.get('attempts', [])
+                   if r.get('run_id') == receipt.get('run_id') and r.get('role') == receipt.get('role')]
+        if len(matches) != 1 or receipt.get('operation_id') != receipt.get('run_id')+'_physical':
+            raise ValueError('Physical receipt differs from its projected attempt')
+        row = matches[0]
+        if (receipt.get('terminal') is not True or receipt.get('cost_final') is not True
+            or receipt.get('execution_status') != row.get('execution_status')
+            or receipt.get('qualified') != row.get('qualified')):
+            raise ValueError('Physical receipt status differs from its settled projection')
+        stdout_refs = [r for r in row.get('raw_evidence', []) if r.get('path') == 'innovus.stdout.log']
+        if len(stdout_refs) != 1:
+            continue
+        stdout = namespace/'runs/remote'/receipt['operation_id']/'innovus.stdout.log'
+        actual = report.ref(stdout)
+        if any(actual[k] != stdout_refs[0].get(k) for k in ('bytes', 'sha256')):
+            raise ValueError('Physical stdout differs from the bound raw evidence')
+        data['inputs'].append(actual)
+        raw = stdout.read_text(encoding='utf-8')
+        versions = re.findall(r'^R9_PROGRAM \{Innovus Implementation System\} (\S+) ', raw, re.M)
+        errors = re.findall(r'^R9_PHYSICAL_ERROR \{([^\n]+)\}$', raw, re.M)
+        commands = re.findall(r'^#\s+Command:\s+(::write_sdc -view \S+)\s*$', raw, re.M)
+        stages = re.findall(r'^R9_STAGE_BEGIN (\S+) ', raw, re.M)
+        worker = report.bound(ROOT, receipt['worker_result'], data['inputs'])
+        if (worker.get('operation_id') != receipt['operation_id']
+            or worker.get('role') != receipt['role']
+            or worker.get('execution_status') != receipt['execution_status']):
+            raise ValueError('Physical worker identity differs from its bound receipt')
+        helper_facts = None
+        helper_sources = []
+        helper_refs = [r for r in worker.get('artifacts', [])
+                       if r.get('kind') == 'evidence.tcllist']
+        if len(helper_refs) == 1:
+            import tkinter
+            native_root = report.portable(receipt['execution']['native_output_dir'])
+            helper_tail = report.portable(helper_refs[0]['path']).relative_to(native_root)
+            helper_path = stdout.parent/Path(*helper_tail.parts)
+            helper_actual = report.ref(helper_path)
+            if any(helper_actual[k] != helper_refs[0].get(k) for k in ('bytes', 'sha256')):
+                raise ValueError('SDC helper evidence differs from the bound worker artifact')
+            data['inputs'].append(helper_actual)
+            tcl = tkinter.Tcl()
+            values = tcl.splitlist(helper_path.read_text(encoding='utf-8'))
+            if len(values) % 2:
+                raise ValueError('SDC helper evidence is not an even Tcl dict')
+            helper = dict(zip(values[::2], values[1::2]))
+            options = tcl.splitlist(helper.get('command_options', ''))
+            helper_facts = dict(command_return_code=helper.get('command_return_code'),
+                command_options=dict(zip(options[::2], options[1::2])),
+                discovered_outputs=list(tcl.splitlist(helper.get('discovered_outputs', ''))),
+                return_text_characters=len(helper.get('command_return_value', '')),
+                return_text_lines=len(helper.get('command_return_value', '').splitlines()),
+                cwd_restored=helper.get('cwd_restored'), evidence=helper_actual)
+            helper_sources.append(str(helper_path))
+        details.append(dict(receipt=receipt, stdout=actual, version=versions[-1] if versions else None,
+                            error=errors[-1] if errors else None, command=commands[-1] if commands else None,
+                            started_stages=stages, final_proof_started=worker.get('final_proof') is not None,
+                            helper=helper_facts,
+                            sources=[reference['path'], str(stdout), receipt['worker_result']['path']]+helper_sources))
+    return details
+
+
 def derive(snapshot, contract, *, final=False):
     data = report.read_snapshot(snapshot, contract, root=ROOT)
     model = report.make_model(data)
@@ -140,9 +215,10 @@ def derive(snapshot, contract, *, final=False):
     labels = dict(zip(report.CANDIDATES, report.LABELS))
     sources = [str(Path(snapshot) / 'evidence_index.json'), str(contract)]
     slides = []
+    physical_details = bound_physical_attempt_details(data)
 
     def add(kind, title, **kwargs):
-        slides.append(dict(kind=kind, title=title, sources=sources,
+        slides.append(dict(kind=kind, title=title, sources=kwargs.pop('sources', sources),
                            notes=kwargs.pop('notes', ''), **kwargs))
 
     date = datetime.fromtimestamp(model['snapshot_at'], timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
@@ -151,7 +227,7 @@ def derive(snapshot, contract, *, final=False):
     add('cover', 'RTL and synthesis optimization\nfor SHA224/SHA256',
         subtitle='R9.2 arithmetic compression and wrapper representations',
         detail='Shangqi Han\nEECS 6693  |  ' + date,
-        closing=result)
+        closing=result + (' (below the 1% target)' if c['winner_confirmed'] and not c['target_met'] else ''))
     add('text', 'Research question', lead='Can equivalent RTL representations reduce mapped area under the same 1 ns constraint?',
         items=['Target: 1% library_area reduction, with 3% as a stretch goal.',
                'Keep the full wrapper, SHA224/SHA256 modes, all 33 public output bits, reset and busy-preload behavior.',
@@ -181,7 +257,7 @@ def derive(snapshot, contract, *, final=False):
                'Each nonoriginal candidate needs original-to-candidate RTL precheck.',
                'Each mapped result needs a fresh original-to-final-netlist proof covering all 33 public bits.'],
         closing='Rotate16 and queue remain local diagnostics outside the production search.',
-        notes='Finite local simulation, native equivalence and mapped PPA are separate evidence. The deliberate negative fixture is expected to fail equivalence and is accepted only as diagnostic detection.')
+        notes='Counts are per production candidate. Four arithmetic cases each exercise 6678 samples. R9.2 independently rebuilt this local evidence. The execution guide historical package counts are different and are not substituted. Finite local simulation, native equivalence and mapped PPA are separate evidence. The deliberate negative fixture is expected to fail equivalence and is accepted only as diagnostic detection.')
     base = [r for r in rows if report.current(r, model['epoch_id']) and r['phase'] == 'baseline']
     add('table', 'Fresh original baseline',
         table=[['Run', 'Recipe', 'Area', 'WNS (ps)', 'Status']]+[
@@ -209,7 +285,7 @@ def derive(snapshot, contract, *, final=False):
                'After eight pilots, extend only candidates with valid feasible positive area signals.',
                'Rank observed gain per complete trial wall time. Replay the chronological decision prefix.',
                'Failures consume attempts. No retry resets the clock or replaces a failed observation.'],
-        closing='Independent main owner: 8 hours, with B/E/C limits of 5/18/4 attempts.')
+        closing='Fresh 8-hour owner. Actual Q/B/E/C: 2/5/16/4, within limits 2/5/18/4.')
     ordered = sorted(rows, key=lambda r: (report.number(r.get('started_at')) or float('inf'), r['run_id']))
     for begin in range(0, len(ordered), 7):
         part = ordered[begin:begin+7]
@@ -239,15 +315,24 @@ def derive(snapshot, contract, *, final=False):
             best = y if best is None else min(best, y)
             xs.append(x); ys.append(best)
         add('chart', 'Area and actual elapsed time', x_values=xs, y_values=ys,
-            closing='Observed sampled coverage only. The curve includes elapsed time spent on failed attempts.',
+            closing='Observed sampled coverage only. Elapsed time includes qualification and orchestration.',
             notes='Native editable XY scatter with straight step segments. X is actual owner elapsed seconds at each accepted feasible observation, rounded to 0.001 s for portable Excel literals. Area retains five decimals. Full raw values follow. No extrapolation or theoretical optimum.\n'+json.dumps(points))
-    add('text', 'Confirmation', lead=result,
-        items=['Freeze the selected winner, then run three fresh winner trials and one fresh selected baseline.',
-               'Gain = (minimum comparable baseline area - maximum comparable winner area) / minimum comparable baseline area.',
-               'Any comparable nonpassing repeat blocks confirmation under the frozen strict policy.'],
-        closing=('Baseline minimum '+report.fmt(c['baseline_minimum'], 5)+', winner maximum '+report.fmt(c['winner_maximum'], 5)
-                 if c['winner_confirmed'] else 'A screening minimum cannot establish a confirmed gain.'),
-        notes=json.dumps(c, sort_keys=True))
+    if c['winner_confirmed']:
+        add('table', 'Strict confirmation',
+            table=[['Comparable cohort', 'Recipe', 'Runs', 'Area bound'],
+                   ['Original baseline', c['baseline_recipe'], ', '.join(short_run(r) for r in c['baseline_runs']),
+                    'min '+report.fmt(c['baseline_minimum'], 5)],
+                   [labels[c['winner_variant']], c['winner_recipe'], ', '.join(short_run(r) for r in c['winner_runs']),
+                    'max '+report.fmt(c['winner_maximum'], 5)]],
+            widths=[290, 135, 427, 300], height=270,
+            closing=result + (' < 1% target' if not c['target_met'] else ''),
+            notes='Four comparable observations per cohort. The winner cohort includes E10 and three fresh C repeats. The baseline cohort includes selected B02, its two B repeats and fresh C04. Gain = (minimum comparable baseline area - maximum comparable winner area) / minimum comparable baseline area. Every comparable observation must pass under the frozen strict policy.\n'+json.dumps(c, sort_keys=True))
+    else:
+        add('text', 'Confirmation', lead=result,
+            items=['Freeze the selected winner, then run three fresh winner trials and one fresh selected baseline.',
+                   'Gain = (minimum comparable baseline area - maximum comparable winner area) / minimum comparable baseline area.',
+                   'Any comparable nonpassing repeat blocks confirmation under the frozen strict policy.'],
+            closing='A screening minimum cannot establish a confirmed gain.', notes=json.dumps(c, sort_keys=True))
     diagnostics = mapped_comparison(model, data['catalog'])
     if diagnostics['samples']:
         sample_labels = {'baseline':'Baseline', 'confirmed_worst':'Worst confirmed',
@@ -300,6 +385,36 @@ def derive(snapshot, contract, *, final=False):
                 widths=[320, 250, 190, 190, 202], size=22,
                 closing=closing,
                 notes='Actual bound physical measurements where present; unknown entries are never replaced by synthesis values. Cell area includes CTS and repair cells. Fixed core/die area is not die shrink.\n'+json.dumps(physical, sort_keys=True))
+        elif physical_details and physical_details[0]['error']:
+            observed = physical_details[0]
+            receipt = observed['receipt']
+            summary = {k: v for k, v in observed.items() if k != 'receipt'}
+            summary['receipt_costs'] = {k: receipt.get(k) for k in ('run_id', 'role', 'complete_wall_s', 'native_wall_s', 'native_cpu_s')}
+            helper = observed['helper'] or {}
+            return_observed = (helper.get('command_return_code') == '0'
+                and helper.get('return_text_characters', 0) > 0 and helper.get('discovered_outputs') == [])
+            add('table', 'Physical implementation outcome',
+                table=[['Observed item', 'Actual baseline outcome'],
+                       ['Matched native tool', 'Innovus '+str(observed['version'])],
+                       ['Import SDC export', str(observed['command']).removeprefix('::')],
+                       ['Command artifact behavior', 'Tcl text returned; no discovered file' if return_observed else 'See exact helper evidence'],
+                       ['Retained native failure', observed['error']],
+                       ['Native exit / attempts', str(receipt['execution']['exit_code'])+' / '+str(len(attempts))],
+                       ['Terminal status', model['physical_status'].replace('_', ' ')]],
+                widths=[370, 782], size=23, height=420,
+                closing='Stopped during import. No placement, CTS, route, postroute STA or final physical LEC.',
+                notes='The resolved write_sdc command returned Tcl text with command return code 0. The helper found no output file and failed its required file-artifact contract. The completeness or constraint equivalence of the returned text was not validated. Only import began. No winner comparison or retry ran.\n'+json.dumps(summary, sort_keys=True),
+                sources=sources+observed['sources'])
+            add('table', 'Independent physical costs',
+                table=[['Measured scope', 'Final seconds'],
+                       ['Complete baseline trial wall', report.fmt(receipt.get('complete_wall_s'), 6)],
+                       ['Native wall', report.fmt(receipt.get('native_wall_s'), 6)],
+                       ['Native CPU', report.fmt(receipt.get('native_cpu_s'), 6)],
+                       ['Independent physical owner wall', report.fmt(disposition.get('complete_owner_wall_s'), 6)]],
+                widths=[730, 422], size=24, height=330,
+                closing='One failed baseline. No retry or winner run. No physical PPA or signoff claim.',
+                notes='Trial wall nests native wall. CPU and wall use different clocks. The physical owner is separate from the main synthesis owner. Terminal controller/keeper returns close the workflow but cannot qualify the failed native result.\n'+json.dumps(disposition, sort_keys=True),
+                sources=sources+observed['sources'])
         else:
             failures = physical.get('native_failures') or []
             failure = failures[0] if failures else {}
@@ -332,7 +447,7 @@ def derive(snapshot, contract, *, final=False):
         items=[f"{model['current_PPA_attempts']} PPA attempts, {model['qualified_feasible_PPA_observations']} qualified feasible observations.",
                f"{model['pending_attempts']} pending attempts in this saved snapshot.",
                'Physical status: '+model['physical_status'].replace('_', ' ')],
-        closing=('The 1% target is met.' if c['target_met'] else 'The 1% target has not been established.'),
+        closing=('The 1% target is met.' if c['target_met'] else 'The confirmed synthesis gain is below the 1% target.'),
         notes='Status and totals derive from the exact saved snapshot. '+json.dumps(c))
     return dict(schema='r9_2_course_deck_content_v1', epoch_id=model['epoch_id'],
                 status=model['status'], final_requested=final, snapshot=str(Path(snapshot).resolve()),

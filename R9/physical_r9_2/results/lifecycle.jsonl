@@ -1,0 +1,4 @@
+{"at":1793307092.6988697,"operation_id":"physical_r9_2_01_baseline_pilot_physical","role":"baseline_pilot","run_id":"physical_r9_2_01_baseline_pilot","state":"planned"}
+{"at":1793307092.8194573,"operation_id":"physical_r9_2_01_baseline_pilot_physical","run_id":"physical_r9_2_01_baseline_pilot","state":"admitted"}
+{"at":1793307373.2398148,"cost_final":true,"operation_id":"physical_r9_2_01_baseline_pilot_physical","qualified":false,"run_id":"physical_r9_2_01_baseline_pilot","state":"terminal"}
+{"at":1793307373.2478895,"operation_id":"physical_r9_2_01_baseline_pilot_physical","qualified":false,"run_id":"physical_r9_2_01_baseline_pilot","state":"validated"}

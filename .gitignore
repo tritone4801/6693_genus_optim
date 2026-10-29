@@ -15,6 +15,7 @@ Thumbs.db
 /R9/docs/r9_2_presentation_package/.build/
 /R9/docs/r9_2_proposal_package/tmp/
 /R9/docs/r9_2_report_package/tmp/
+/R9/docs/**/.chart-data-*/
 
 # Restricted upstream checkouts stay external; pinned references are retained.
 /R9/physical/course_flow_source/

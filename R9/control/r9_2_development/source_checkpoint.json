@@ -1,0 +1,12 @@
+{
+  "schema": "r9_2_source_checkpoint_v1",
+  "commit": "fbdda6a5f8e932ced798e08f0033b9a5b990ef21",
+  "parent_source_commit": "ef59a3bc7ecdc1f34e2d41171a3f11c328a33ec4",
+  "branch": "work/r9-2-20261029",
+  "created_utc": "2026-10-29T18:06:31.291249+00:00",
+  "staged_file_count": 1497,
+  "scope": "Implementation, frozen source/local qualification and static reporting/physical preparation checkpoint",
+  "active_native_owner_or_result_records_included": false,
+  "private_pushed": false,
+  "scientific_completion_claim": false
+}

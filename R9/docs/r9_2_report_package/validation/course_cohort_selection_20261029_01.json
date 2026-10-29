@@ -1,0 +1,39 @@
+{
+  "schema": "r9_2_course_cohort_selection_validation_v1",
+  "status": "pass",
+  "source_scope": [
+    "docs/r9_2_report_package/course_report.py",
+    "docs/r9_2_report_package/course_narrative_source.md",
+    "docs/r9_2_report_package/tests/test_course_report.py"
+  ],
+  "local_tests": {
+    "tests_run": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "scope": "Only ten explicitly named report cohort/caption fixtures; no broad suite"
+  },
+  "synthetic_published_checks": [
+    "strict published baseline cohort minimum chosen",
+    "maximum comparable winner chosen despite differing repeats",
+    "smaller out-of-cohort E cannot replace winner",
+    "missing baseline/winner or incomplete selected inventory remains unassessed",
+    "fresh incumbent reference cannot replace published winner",
+    "unpublished C minimum is excluded from E screening example"
+  ],
+  "explicit_snapshot": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\results\\r9_2_epoch1\\analysis\\20261029T195915.789152Z",
+  "contract": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\control\\frozen\\r9_2_epoch1\\contract.json",
+  "actual_snapshot_status": "not_published",
+  "actual_pending_attempts": 1,
+  "same_recipe_panel": "MME; T1 uses first qualified E02/MME, area delta -1.26846, leaves8273/DFF1806/FAx180",
+  "actual_mapping_notes": "The snapshot reports 21 feasible mapped artifacts: 21 raw-byte, 19 comment-stripped text, and 15 histogram classes. These identities do not establish topology equivalence. All 24 mapped-diagnostic rows remain in the companion CSV/model. Selected examples are screening-only; no published confirmed winner cohort is available. Recipes differ (MME versus MMM); this supports only a joint RTL/recipe observation. Screening-only strongest fresh original reference, V0/original/MME (`r9_8e380e435937_B_02`), area 1304.25390, reports 8296 leaves, 1806 DFF-named and 178 FAx-named cells. Its reported worst setup path is `(R) core/w_mem_inst_w_ctr_reg_reg[3]/CLK` to `(R) core/e_reg_reg[31]/D`. Screening-only minimum new-mechanism E observation, V2/round_csa_t1/MMM (`r9_8e380e435937_E_10`), area 1302.63552, reports 8268 leaves, 1806 DFF-named and 184 FAx-named cells. Its reported worst setup path is `(R) core/w_mem_inst_w_mem_reg[1][4]/CLK` to `(R) core/a_reg_reg[31]/D`. Fresh incumbent reference only, V1/combo_t1_w0_b1_d1/MME (`r9_8e380e435937_E_01`), area 1303.56864, reports 8305 leaves, 1806 DFF-named and 181 FAx-named cells. Its reported worst setup path is `(R) core/w_mem_inst_w_mem_reg[1][8]/CLK` to `(R) core/a_reg_reg[31]/D`. Cell names and endpoint changes do not reconstruct CSA connectivity or prove causal area savings.",
+  "full_mapping_rows_preserved": 24,
+  "model_unchanged": true,
+  "strict_reader_edited": false,
+  "frozen_producer_edited": false,
+  "renderer_invoked": false,
+  "pdf_generated": false,
+  "remote_calls": 0,
+  "native_launches": 0,
+  "real_owner_operations": 0
+}

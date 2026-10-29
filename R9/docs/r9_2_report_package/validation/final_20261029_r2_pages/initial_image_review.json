@@ -1,0 +1,43 @@
+{
+  "schema": "r9_2_final_course_pdf_initial_image_review_v1",
+  "status": "ready_for_root_visual_confirmation",
+  "pdf": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\final_20261029_r2\\R9_2_Final_Course_Report_20261029_r2.pdf",
+  "pages_viewed": [
+    1,
+    2,
+    3
+  ],
+  "initial_reviewer": "validation agent",
+  "initial_visual_issues": [],
+  "observed": "Three Letter two-column pages; body/table/caption10pt; repeated coverage header; mapped cohort labels, cost table and physical failure readable; no obvious cutoff/overlap/black glyphs.",
+  "root_final_visual_confirmation_pending": true,
+  "render_receipt_binds_final_editable_source": true,
+  "original_automatic_source_preserved": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\final_20261029_r2\\course.auto_derived.md",
+  "source": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\final_20261029_r2\\course.md",
+  "physical_notes": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\final_20261029_r2\\physical_failure_notes.md",
+  "physical_note_source_links_checked": 10,
+  "missing_source_links": [],
+  "all_original_companion_CSVs_and_index_byte_preserved": true,
+  "figure_files": [
+    "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\final_20261029_r2\\figures\\area_elapsed.png",
+    "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\final_20261029_r2\\figures\\area_elapsed.svg",
+    "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\final_20261029_r2\\figures\\area_setup.png",
+    "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\final_20261029_r2\\figures\\area_setup.svg",
+    "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\final_20261029_r2\\figures\\recipe_coverage.png",
+    "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\final_20261029_r2\\figures\\recipe_coverage.svg"
+  ],
+  "PNG_files": [
+    "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\validation\\final_20261029_r2_pages\\page-1.png",
+    "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\validation\\final_20261029_r2_pages\\page-2.png",
+    "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\validation\\final_20261029_r2_pages\\page-3.png"
+  ],
+  "font_and_text_record": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\validation\\final_20261029_r2_pages\\text_font_check.json",
+  "failed_prepare_preserved": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\final_20261029_r1\\prepare_failure.json",
+  "build_report_py_modified": false,
+  "source_or_producer_modified": false,
+  "state_README_index_modified": false,
+  "remote_calls": 0,
+  "native_launches": 0,
+  "real_owner_operations": 0,
+  "commit_or_push": false
+}

@@ -62,9 +62,11 @@ def snapshot_readiness(data, model):
 
 
 def mapping_notes(model):
-    """Summarize actual mapped CSV diagnostics, without historical hardcoded IDs."""
+    """Keep mapped diagnostics distinct from the strict published statistic."""
     trials = {r['run_id']: r for r in model['trials']
-              if saved.current(r, model['epoch_id']) and saved.feasible(r)}
+              if saved.current(r, model['epoch_id']) and saved.ppa(r) and saved.feasible(r)
+              and r.get('proof_status') == 'pass' and saved.number(r.get('area_library_area')) is not None
+              and saved.number(r['area_library_area']) > 0}
     mapped = {}
     for row in model['mapping_classes']:
         trial = trials.get(row.get('run_id'))
@@ -74,31 +76,67 @@ def mapping_notes(model):
             raise ValueError('Mapped diagnostic identities differ from their measured trial')
         if not saved.current(row, model['epoch_id']):
             raise ValueError('Mapped diagnostic has a foreign epoch')
+        if row['run_id'] in mapped:
+            raise ValueError('Duplicate mapped diagnostic for the measured trial')
         mapped[row['run_id']] = row
-    if not mapped:
-        return 'Mapped-cell analysis is unassessed: no accepted feasible mapped artifact is present in this snapshot.'
     count = lambda key: len({r[key] for r in mapped.values() if r.get(key)})
     text = (f'The snapshot reports {len(mapped)} feasible mapped artifacts: '
             f'{count("raw_netlist_sha256")} raw-byte, {count("text_class")} comment-stripped text, '
-            f'and {count("histogram_class")} histogram classes. These identities do not establish topology equivalence.')
+            f'and {count("histogram_class")} histogram classes. These identities do not establish topology equivalence. '
+            f'All {len(model["mapping_classes"])} mapped-diagnostic rows remain in the companion CSV/model.')
+    if not mapped:
+        text += ' Mapped-cell analysis is unassessed: no accepted feasible mapped artifact is present in this snapshot.'
     selected = []
-    for variant, label in (('original', 'The smallest feasible fresh original observation'),
-                           ('combo_t1_w0_b1_d1', 'The remeasured incumbent observation')):
-        rows = [r for r in trials.values() if r['run_id'] in mapped and r.get('variant_id') == variant]
-        if rows:
-            selected.append((min(rows, key=lambda r: saved.number(r['area_library_area'])), label))
-    rows = [r for r in trials.values() if r['run_id'] in mapped and r.get('variant_id') not in
-            {'original', 'combo_t1_w0_b1_d1'}]
-    if rows:
-        selected.append((min(rows, key=lambda r: saved.number(r['area_library_area'])),
-                         'The smallest feasible new-mechanism observation (descriptive)'))
+    c = model['confirmation'];baseline = candidate = None
+    area = lambda r: saved.number(r['area_library_area'])
+    if c.get('winner_confirmed') is True:
+        if c.get('published') is not True:
+            raise ValueError('Confirmed mapping comparison requires the strict published model')
+        def cohort(ids, variant, recipe):
+            rows = [trials[run] for run in ids if run in trials
+                    and trials[run]['variant_id'] == variant and trials[run]['recipe_id'] == recipe]
+            if not rows or len(rows) != len(ids):
+                raise ValueError('Published mapping cohort differs from its qualified trials')
+            return rows
+        baseline = min(cohort(c['baseline_runs'], 'original', c['baseline_recipe']), key=area)
+        candidate = max(cohort(c['winner_runs'], c['winner_variant'], c['winner_recipe']), key=area)
+        selected = [(baseline, 'Published cohort minimum baseline'),
+                    (candidate, 'Published cohort maximum comparable winner')]
+        text += ' Selected diagnostics use the strict published min-B/max-W cohort, chosen before checking mapping availability.'
+    else:
+        text += (' The published decision has no confirmed winner mechanism cohort; E examples remain screening-only.'
+                 if c.get('published') else ' Selected examples are screening-only; no published confirmed winner cohort is available.')
+        originals = [r for r in trials.values() if r['variant_id'] == 'original']
+        if originals:
+            baseline = min(originals, key=area)
+            selected.append((baseline, 'Screening-only strongest fresh original reference'))
+        examples = [r for r in trials.values() if r['variant_id'] not in {'original', 'combo_t1_w0_b1_d1'}
+                    and r.get('phase') in {'candidate', 'screen_and_refine'}]
+        if examples:
+            candidate = min(examples, key=area)
+            selected.append((candidate, 'Screening-only minimum new-mechanism E observation'))
+    if baseline and candidate:
+        if baseline['recipe_id'] != candidate['recipe_id']:
+            text += (f' Recipes differ ({baseline["recipe_id"]} versus {candidate["recipe_id"]}); '
+                     'this supports only a joint RTL/recipe observation.')
+        else:
+            text += f' Both selected observations use recipe {baseline["recipe_id"]}.'
+    incumbent = [r for r in trials.values() if r['variant_id'] == 'combo_t1_w0_b1_d1'
+                 and r.get('phase') in {'candidate', 'screen_and_refine'}]
+    if incumbent and (candidate is None or candidate['variant_id'] != 'combo_t1_w0_b1_d1'):
+        selected.append((min(incumbent, key=area), 'Fresh incumbent reference only'))
     for trial, label in selected:
-        row = mapped[trial['run_id']]
+        identity = f'{LABELS[trial["variant_id"]]}/{trial["variant_id"]}/{trial["recipe_id"]} (`{trial["run_id"]}`)'
+        row = mapped.get(trial['run_id'])
+        if row is None:
+            text += f' {label}, {identity}: mapped-cell analysis is unassessed; the exact selected mapping is unavailable. No alternative run substitutes for it.'
+            continue
         counts = json.loads(row.get('cell_histogram_json') or '{}')
         areas = json.loads(row.get('cell_area_json') or '{}')
         if not counts or not areas:
+            text += f' {label}, {identity}: mapped-cell analysis is unassessed; its complete cell inventory is unavailable. No alternative run substitutes for it.'
             continue
-        if set(counts) != set(areas) or any(saved.number(v) is None or float(v) < 0
+        if not isinstance(counts, dict) or not isinstance(areas, dict) or set(counts) != set(areas) or any(saved.number(v) is None or float(v) < 0
                 or not float(v).is_integer() for v in counts.values()) or any(
                 saved.number(v) is None or float(v) < 0 for v in areas.values()):
             raise ValueError('Invalid mapped cell-count/area diagnostics')
@@ -108,8 +146,8 @@ def mapping_notes(model):
             raise ValueError('Mapped leaf counts/areas differ from the saved measured area')
         dff = sum(int(v) for k, v in counts.items() if k.startswith('DFF'))
         fa = sum(int(v) for k, v in counts.items() if k.startswith('FAx'))
-        text += (f' {label}, {LABELS[trial["variant_id"]]}/{trial["recipe_id"]} '
-                 f'(`{trial["run_id"]}`), reports {leaves} leaves, {dff} DFF-named and {fa} FAx-named cells.')
+        text += (f' {label}, {identity}, area {display(trial["area_library_area"], 5)}, '
+                 f'reports {leaves} leaves, {dff} DFF-named and {fa} FAx-named cells.')
         path = row.get('critical_path_excerpt', '')
         start = re.search(r'^\s*Startpoint:\s*([^\r\n]+)', path, re.M)
         end = re.search(r'^\s*Endpoint:\s*([^\r\n]+)', path, re.M)
@@ -118,14 +156,19 @@ def mapping_notes(model):
     return text+' Cell names and endpoint changes do not reconstruct CSA connectivity or prove causal area savings.'
 
 
+def pilot_baseline(model):
+    rows = [r for r in model['trials'] if saved.current(r, model['epoch_id']) and saved.feasible(r)
+            and r.get('phase') == 'baseline' and r.get('variant_id') == 'original'
+            and saved.number(r.get('area_library_area')) is not None]
+    return min(rows, key=lambda r: saved.number(r['area_library_area'])) if rows else None
+
+
 def pilot_cell_composition(model):
     """Current saved baseline and first qualified E observations; never confirmation."""
     current = [r for r in model['trials'] if saved.current(r, model['epoch_id']) and saved.feasible(r)]
-    baselines = [r for r in current if r.get('phase') == 'baseline' and r.get('variant_id') == 'original'
-                 and saved.number(r.get('area_library_area')) is not None]
-    if not baselines:
+    baseline = pilot_baseline(model)
+    if baseline is None:
         return 'Pilot cell composition is unassessed: no qualified feasible current baseline area is available.'
-    baseline = min(baselines, key=lambda r: saved.number(r['area_library_area']))
     recipe = baseline['recipe_id']; base_area = saved.number(baseline['area_library_area'])
     pilots = {}
     for trial in current:
@@ -171,10 +214,11 @@ def pilot_cell_composition(model):
         area = saved.number(trial.get('area_library_area'))
         delta = 'unknown' if area is None else f'{area-base_area:+.5f}'
         rows.append([LABELS[trial['variant_id']], delta] + counts(trial))
-    return (f'Reference: `{baseline["run_id"]}`, original/{recipe}, area {base_area:.5f}; '
+    return (f'Same-recipe screening panel: **{recipe}**. Reference: `{baseline["run_id"]}`, original/{recipe}, area {base_area:.5f}; '
             'the smallest observed qualified baseline selects the recipe. Each other row is the first accepted '
             'feasible E/pilot for that variant under this recipe in saved trial order. Area delta is pilot minus '
-            'this single reference (negative is smaller), a screening comparison, not min-B/max-W confirmation.\n\n'+
+            'this single reference (negative is smaller), a screening comparison, not min-B/max-W confirmation. '
+            'It does not substitute the selected/confirmed candidate under another recipe into this panel.\n\n'+
             saved.markdown_table(['ID', 'Area delta', 'Leaves', 'DFF', 'FAx'], rows))
 
 
@@ -275,6 +319,7 @@ def compose(data, model, template, figure_paths=()):
           [[LABELS[v]]+[compact_cell(model['coverage'][v][r]) for r in saved.RECIPES] for v in saved.CANDIDATES]),
       'MAPPING_EVIDENCE': mapping_notes(model),
       'PILOT_CELL_COMPOSITION': pilot_cell_composition(model),
+      'PILOT_RECIPE': pilot_baseline(model)['recipe_id'] if pilot_baseline(model) else 'unassessed',
       'FIGURES': '\n\n'.join('!['+caption+']('+str(path)+')' for caption,path in figure_paths),
       'FAILURES': ', '.join(f'{k} ({v})' for k,v in sorted(failures.items()))+'. All rows remain in the companion ledger.' if failures
           else 'No current PPA nonqualified-terminal or pending record is present; infeasible observations remain in Table 1 and the companion ledger.',
