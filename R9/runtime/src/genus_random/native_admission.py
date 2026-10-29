@@ -15,6 +15,7 @@ HOST = 'cadpc12.ee.columbia.edu'
 USER = 'sh4801'
 OWNER_POLICIES = {'SHA256_ASAP7_CONTINUE_20261025_R4': 'dad5385d74fc28d66e3a3666d7067bc029c5add3f0ae2f83f0156d42b2d789cc', 'SHA256_ASAP7_ADVANCE_20261025_R3': 'f046969c670cc890ee7ba7a59497d68bdadb5dca6db3c8a12b78c6a2aa425665', 'GENUS_ASAP7_SHA256_RANDOM_V2': '9247b4b136e1d2a1f3a03f589b1d9b36027578c11b48a4890472c2206cb48404'}
 FIXED_OWNER_POLICIES = {
+    'SHA256_ASAP7_R9_2_EPOCH1_20261029': '7f29bbcf1888e6434b295adfb4b7e16b73706981d52f359194f3224e050f6f26',
     'SHA256_ASAP7_R9_1_EPOCH2_20261028': '40e4985e229b18b5788728f29a1dc07ad4a13ae7bec6ad8a7d71293608b7d538',
     'SHA256_ASAP7_R9_1_20261028': 'be7e8c14a813d606558b651345da29f5f9b55a4a900647685af3bd93372b82e0',
     'SHA256_ASAP7_THREE_METHOD_PILOT_R8': '99f6288d6dc5cca83761ee2f2c9b4e0464aec0a62ba0d829544a98f0cff2d8b5',
@@ -233,7 +234,7 @@ def _validate_request(request, *, root=None, now=None, require_early=False):
     if root is not None and str(Path(root).resolve()) != context['canonical_root']:
         raise AdmissionDenied('Request belongs to a different canonical workspace')
     kind = context.get('operation_class')
-    if kind in {'r9_trial','r9_proof_fixture'} and context['owner_protocol_id'] not in {'SHA256_ASAP7_R9_1_20261028','SHA256_ASAP7_R9_1_EPOCH2_20261028'}:
+    if kind in {'r9_trial','r9_proof_fixture'} and context['owner_protocol_id'] not in {'SHA256_ASAP7_R9_1_20261028','SHA256_ASAP7_R9_1_EPOCH2_20261028','SHA256_ASAP7_R9_2_EPOCH1_20261029'}:
         raise AdmissionDenied('R9 operation requires the exact R9 policy')
     phase = context['owner_phase_id']
     budget=json.loads(context['owner_budget_policy_source_utf8'])

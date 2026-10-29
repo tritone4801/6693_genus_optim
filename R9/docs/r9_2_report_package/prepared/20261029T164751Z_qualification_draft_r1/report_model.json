@@ -1,0 +1,782 @@
+{
+  "schema": "r9_2_report_model_v1",
+  "epoch_id": "r9_2_epoch1",
+  "snapshot": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\results\\r9_2_epoch1\\analysis\\20261029T164751.873100Z",
+  "snapshot_at": 1793292471.8770669,
+  "status": "not_published",
+  "confirmation": {
+    "published": false,
+    "status": "not_published",
+    "winner_confirmed": false,
+    "confirmed_gain_fraction": null,
+    "target_met": false,
+    "stretch_met": false,
+    "baseline_minimum": null,
+    "winner_maximum": null,
+    "reasons": []
+  },
+  "attempt_count": 3,
+  "current_PPA_attempts": 1,
+  "eligible_PPA_attempts": 1,
+  "qualified_feasible_PPA_observations": 0,
+  "attempt_classifications": {
+    "diagnostic_expected_result": 2,
+    "observation_pending": 1
+  },
+  "pending_attempts": 1,
+  "coverage": {
+    "original": {
+      "MMM": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 1
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "MME": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "HHE": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      }
+    },
+    "combo_t1_w0_b1_d1": {
+      "MMM": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "MME": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "HHE": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      }
+    },
+    "round_csa_t1": {
+      "MMM": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "MME": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "HHE": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      }
+    },
+    "round_csa_fused": {
+      "MMM": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "MME": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "HHE": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      }
+    },
+    "wrapper_flat": {
+      "MMM": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "MME": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "HHE": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      }
+    },
+    "wrapper_banked": {
+      "MMM": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "MME": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "HHE": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      }
+    },
+    "wrapper_onehot": {
+      "MMM": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "MME": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "HHE": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      }
+    },
+    "round_fused_wrapper_banked": {
+      "MMM": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "MME": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "HHE": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      }
+    },
+    "round_fused_wrapper_onehot": {
+      "MMM": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "MME": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      },
+      "HHE": {
+        "counts": {
+          "F": 0,
+          "I": 0,
+          "X": 0,
+          "P": 0
+        },
+        "minimum": null,
+        "maximum": null,
+        "observed_feasible": 0
+      }
+    }
+  },
+  "local_evidence_text": "The bound finite local regression contains 9 production candidates; actual per-candidate cycles [9358], KAT [23], directed wrapper checks [528], and generated-RTL arithmetic samples [6678]. These are simulation observations, not Conformal equivalence, Genus PPA or admission. State-check invocations are not independent random samples.",
+  "physical_status": "not_run_or_not_bound",
+  "physical_comparison_qualified": false,
+  "physical_evidence": null,
+  "warnings": [],
+  "trials": [
+    {
+      "run_id": "r9_8e380e435937_Q_proof_01",
+      "operation_id": "r9_8e380e435937_Q_proof_01_fixture",
+      "phase": "qualification",
+      "role": "diagnostic",
+      "variant_id": "original",
+      "recipe_id": "MMM",
+      "sources_sha256": "a6dd7d5b6b87187625cf725fdba27e29b556317fca56fb4752e9a8fd4ac7d135",
+      "recipe_sha256": "31b9f3cca72fd97e687cd4bdf66b002d988bb4c789064185bab5637c3541f012",
+      "campaign_id": "sha256_r9_2_20261029",
+      "epoch_id": "r9_2_epoch1",
+      "owner_id": "R9_2_EPOCH1",
+      "record_sources": "[\"control\", \"lifecycle\", \"owner_admission\", \"receipt\"]",
+      "admitted": "true",
+      "native_executed": "true",
+      "terminal": "true",
+      "pending": "false",
+      "lifecycle_state": "classified",
+      "execution_status": "completed",
+      "classification": "diagnostic_expected_result",
+      "accepted_receipt": "true",
+      "validation_error": "",
+      "precheck_status": "pass",
+      "proof_status": "pass",
+      "proof_scope": "original_rtl_to_candidate_rtl",
+      "area_library_area": "",
+      "setup_wns_s": "",
+      "setup_tns_s": "",
+      "setup_violations": "",
+      "transition_applicable": "",
+      "transition_violations": "",
+      "capacitance_applicable": "",
+      "capacitance_violations": "",
+      "fanout_applicable": "",
+      "fanout_violations": "",
+      "started_at": "1793292120.1153023",
+      "ended_at": "1793292178.9116023",
+      "deadline": "1793293020.1153023",
+      "cost_final": "true",
+      "complete_wall_s": "58.79629993438721",
+      "observed_partial_wall_s": "",
+      "native_wall_s": "27.680938436998986",
+      "genus_wall_s": "0",
+      "proof_wall_s": "11.807448458013823",
+      "measured_cpu_s": "12.620324",
+      "owner_elapsed_start_s": "76.45401191711426",
+      "owner_elapsed_end_s": "135.25031185150146",
+      "receipt_path": "results/r9_2_epoch1/trials/r9_8e380e435937_Q_proof_01.json",
+      "failure_path": "",
+      "plan_path": "control/r9_2_epoch1/trials/r9_8e380e435937_Q_proof_01/plan.json",
+      "critical_path_excerpt": "",
+      "raw_netlist_sha256": "",
+      "historical": "false",
+      "eligible_current_epoch": "true",
+      "original_classification": "qualification",
+      "lineage_verified": "",
+      "proof_normal_completion": "true",
+      "native_exit_code": "0",
+      "historical_disposition": ""
+    },
+    {
+      "run_id": "r9_8e380e435937_Q_proof_02",
+      "operation_id": "r9_8e380e435937_Q_proof_02_fixture",
+      "phase": "qualification",
+      "role": "diagnostic",
+      "variant_id": "qualification_negative",
+      "recipe_id": "MMM",
+      "sources_sha256": "7eff04ebba19d5539541ebb89572ff9f49226a388bbbc5aea06ade1504bdb414",
+      "recipe_sha256": "31b9f3cca72fd97e687cd4bdf66b002d988bb4c789064185bab5637c3541f012",
+      "campaign_id": "sha256_r9_2_20261029",
+      "epoch_id": "r9_2_epoch1",
+      "owner_id": "R9_2_EPOCH1",
+      "record_sources": "[\"control\", \"lifecycle\", \"owner_admission\", \"receipt\"]",
+      "admitted": "true",
+      "native_executed": "true",
+      "terminal": "true",
+      "pending": "false",
+      "lifecycle_state": "classified",
+      "execution_status": "completed",
+      "classification": "diagnostic_expected_result",
+      "accepted_receipt": "true",
+      "validation_error": "",
+      "precheck_status": "fail",
+      "proof_status": "fail",
+      "proof_scope": "original_rtl_to_candidate_rtl",
+      "area_library_area": "",
+      "setup_wns_s": "",
+      "setup_tns_s": "",
+      "setup_violations": "",
+      "transition_applicable": "",
+      "transition_violations": "",
+      "capacitance_applicable": "",
+      "capacitance_violations": "",
+      "fanout_applicable": "",
+      "fanout_violations": "",
+      "started_at": "1793292179.331154",
+      "ended_at": "1793292238.265085",
+      "deadline": "1793293079.331154",
+      "cost_final": "true",
+      "complete_wall_s": "58.93393087387085",
+      "observed_partial_wall_s": "",
+      "native_wall_s": "27.969746004004264",
+      "genus_wall_s": "0",
+      "proof_wall_s": "12.556864854006562",
+      "measured_cpu_s": "12.690582999999998",
+      "owner_elapsed_start_s": "135.6698637008667",
+      "owner_elapsed_end_s": "194.60379457473755",
+      "receipt_path": "results/r9_2_epoch1/trials/r9_8e380e435937_Q_proof_02.json",
+      "failure_path": "",
+      "plan_path": "control/r9_2_epoch1/trials/r9_8e380e435937_Q_proof_02/plan.json",
+      "critical_path_excerpt": "",
+      "raw_netlist_sha256": "",
+      "historical": "false",
+      "eligible_current_epoch": "true",
+      "original_classification": "qualification",
+      "lineage_verified": "",
+      "proof_normal_completion": "true",
+      "native_exit_code": "16",
+      "historical_disposition": ""
+    },
+    {
+      "run_id": "r9_8e380e435937_B_01",
+      "operation_id": "r9_8e380e435937_B_01_trial",
+      "phase": "baseline",
+      "role": "baseline",
+      "variant_id": "original",
+      "recipe_id": "MMM",
+      "sources_sha256": "a6dd7d5b6b87187625cf725fdba27e29b556317fca56fb4752e9a8fd4ac7d135",
+      "recipe_sha256": "31b9f3cca72fd97e687cd4bdf66b002d988bb4c789064185bab5637c3541f012",
+      "campaign_id": "sha256_r9_2_20261029",
+      "epoch_id": "r9_2_epoch1",
+      "owner_id": "R9_2_EPOCH1",
+      "record_sources": "[\"control\", \"lifecycle\", \"owner_admission\"]",
+      "admitted": "true",
+      "native_executed": "",
+      "terminal": "",
+      "pending": "true",
+      "lifecycle_state": "admitted",
+      "execution_status": "",
+      "classification": "observation_pending",
+      "accepted_receipt": "false",
+      "validation_error": "",
+      "precheck_status": "",
+      "proof_status": "",
+      "proof_scope": "",
+      "area_library_area": "",
+      "setup_wns_s": "",
+      "setup_tns_s": "",
+      "setup_violations": "",
+      "transition_applicable": "",
+      "transition_violations": "",
+      "capacitance_applicable": "",
+      "capacitance_violations": "",
+      "fanout_applicable": "",
+      "fanout_violations": "",
+      "started_at": "1793292239.0071924",
+      "ended_at": "",
+      "deadline": "1793295239.0071924",
+      "cost_final": "",
+      "complete_wall_s": "",
+      "observed_partial_wall_s": "",
+      "native_wall_s": "",
+      "genus_wall_s": "",
+      "proof_wall_s": "",
+      "measured_cpu_s": "",
+      "owner_elapsed_start_s": "195.34590196609497",
+      "owner_elapsed_end_s": "",
+      "receipt_path": "",
+      "failure_path": "",
+      "plan_path": "control/r9_2_epoch1/trials/r9_8e380e435937_B_01/plan.json",
+      "critical_path_excerpt": "",
+      "raw_netlist_sha256": "",
+      "historical": "false",
+      "eligible_current_epoch": "true",
+      "original_classification": "",
+      "lineage_verified": "",
+      "proof_normal_completion": "",
+      "native_exit_code": "",
+      "historical_disposition": ""
+    }
+  ],
+  "mapping_classes": [
+    {
+      "run_id": "r9_8e380e435937_Q_proof_01",
+      "operation_id": "r9_8e380e435937_Q_proof_01_fixture",
+      "epoch_id": "r9_2_epoch1",
+      "historical": "false",
+      "variant_id": "original",
+      "recipe_id": "MMM",
+      "classification": "diagnostic_expected_result",
+      "raw_netlist_sha256": "",
+      "comment_stripped_text_sha256": "",
+      "text_class": "",
+      "histogram_sha256": "",
+      "histogram_class": "",
+      "leaf_count": "",
+      "cell_histogram_json": "",
+      "cell_area_json": "",
+      "critical_path_source": "",
+      "critical_path_excerpt": "",
+      "diagnostic_only_not_equivalence": "true",
+      "evidence_error": ""
+    },
+    {
+      "run_id": "r9_8e380e435937_Q_proof_02",
+      "operation_id": "r9_8e380e435937_Q_proof_02_fixture",
+      "epoch_id": "r9_2_epoch1",
+      "historical": "false",
+      "variant_id": "qualification_negative",
+      "recipe_id": "MMM",
+      "classification": "diagnostic_expected_result",
+      "raw_netlist_sha256": "",
+      "comment_stripped_text_sha256": "",
+      "text_class": "",
+      "histogram_sha256": "",
+      "histogram_class": "",
+      "leaf_count": "",
+      "cell_histogram_json": "",
+      "cell_area_json": "",
+      "critical_path_source": "",
+      "critical_path_excerpt": "",
+      "diagnostic_only_not_equivalence": "true",
+      "evidence_error": ""
+    },
+    {
+      "run_id": "r9_8e380e435937_B_01",
+      "operation_id": "r9_8e380e435937_B_01_trial",
+      "epoch_id": "r9_2_epoch1",
+      "historical": "false",
+      "variant_id": "original",
+      "recipe_id": "MMM",
+      "classification": "observation_pending",
+      "raw_netlist_sha256": "",
+      "comment_stripped_text_sha256": "",
+      "text_class": "",
+      "histogram_sha256": "",
+      "histogram_class": "",
+      "leaf_count": "",
+      "cell_histogram_json": "",
+      "cell_area_json": "",
+      "critical_path_source": "",
+      "critical_path_excerpt": "",
+      "diagnostic_only_not_equivalence": "true",
+      "evidence_error": "No validated retained artifacts"
+    }
+  ],
+  "costs": [
+    {
+      "category": "development",
+      "scope": "development",
+      "status": "unknown",
+      "cost_final": "false",
+      "complete_wall_s": "",
+      "observed_partial_wall_s": "",
+      "known_native_wall_subtotal_s": "",
+      "native_wall_s": "",
+      "native_unknown_count": "0",
+      "known_cpu_subtotal_s": "",
+      "measured_cpu_s": "",
+      "cpu_unknown_count": "0",
+      "attempts": "0",
+      "admitted_attempts": "0",
+      "pending_attempts": "0",
+      "no_launch_attempts": "0",
+      "rejected_attempts": "0",
+      "phase_ids": "[]",
+      "evidence_paths": "[\"PROJECT_STATE_R9_2.json\"]",
+      "notes": "Elapsed development interval only when explicitly recorded; not person-hours or native owner cost.",
+      "epoch_id": "r9_2_epoch1",
+      "historical": "false",
+      "aggregation_role": "independent",
+      "included_in_current_owner_wall": "false"
+    },
+    {
+      "category": "qualification",
+      "scope": "phase_owner_wall",
+      "status": "terminal",
+      "cost_final": "true",
+      "complete_wall_s": "194.99895345559582",
+      "observed_partial_wall_s": "",
+      "known_native_wall_subtotal_s": "55.65068444100325",
+      "native_wall_s": "55.65068444100325",
+      "native_unknown_count": "0",
+      "known_cpu_subtotal_s": "25.310907",
+      "measured_cpu_s": "25.310907",
+      "cpu_unknown_count": "0",
+      "attempts": "2",
+      "admitted_attempts": "2",
+      "pending_attempts": "0",
+      "no_launch_attempts": "0",
+      "rejected_attempts": "0",
+      "phase_ids": "[\"Q_resources\", \"Q_proof\"]",
+      "evidence_paths": "[\"control/owner_r9_2_epoch1/ledger.jsonl\"]",
+      "notes": "Phase wall includes waiting, transport, parsing and prestart charges. Trial and native subtotals are nested, never added to phase wall.",
+      "epoch_id": "r9_2_epoch1",
+      "historical": "false",
+      "aggregation_role": "component",
+      "included_in_current_owner_wall": "true"
+    },
+    {
+      "category": "baseline",
+      "scope": "phase_owner_wall",
+      "status": "running",
+      "cost_final": "false",
+      "complete_wall_s": "",
+      "observed_partial_wall_s": "233.21682286262512",
+      "known_native_wall_subtotal_s": "",
+      "native_wall_s": "",
+      "native_unknown_count": "1",
+      "known_cpu_subtotal_s": "",
+      "measured_cpu_s": "",
+      "cpu_unknown_count": "1",
+      "attempts": "1",
+      "admitted_attempts": "1",
+      "pending_attempts": "1",
+      "no_launch_attempts": "0",
+      "rejected_attempts": "0",
+      "phase_ids": "[\"B\"]",
+      "evidence_paths": "[\"control/owner_r9_2_epoch1/ledger.jsonl\"]",
+      "notes": "Phase wall includes waiting, transport, parsing and prestart charges. Trial and native subtotals are nested, never added to phase wall.",
+      "epoch_id": "r9_2_epoch1",
+      "historical": "false",
+      "aggregation_role": "component",
+      "included_in_current_owner_wall": "true"
+    },
+    {
+      "category": "candidate",
+      "scope": "candidate",
+      "status": "not_observed",
+      "cost_final": "false",
+      "complete_wall_s": "",
+      "observed_partial_wall_s": "",
+      "known_native_wall_subtotal_s": "",
+      "native_wall_s": "",
+      "native_unknown_count": "0",
+      "known_cpu_subtotal_s": "",
+      "measured_cpu_s": "",
+      "cpu_unknown_count": "0",
+      "attempts": "0",
+      "admitted_attempts": "0",
+      "pending_attempts": "0",
+      "no_launch_attempts": "0",
+      "rejected_attempts": "0",
+      "phase_ids": "[]",
+      "evidence_paths": "[]",
+      "notes": "Phase wall includes waiting, transport, parsing and prestart charges. Trial and native subtotals are nested, never added to phase wall.",
+      "epoch_id": "r9_2_epoch1",
+      "historical": "false",
+      "aggregation_role": "component",
+      "included_in_current_owner_wall": "true"
+    },
+    {
+      "category": "confirmation",
+      "scope": "confirmation",
+      "status": "not_observed",
+      "cost_final": "false",
+      "complete_wall_s": "",
+      "observed_partial_wall_s": "",
+      "known_native_wall_subtotal_s": "",
+      "native_wall_s": "",
+      "native_unknown_count": "0",
+      "known_cpu_subtotal_s": "",
+      "measured_cpu_s": "",
+      "cpu_unknown_count": "0",
+      "attempts": "0",
+      "admitted_attempts": "0",
+      "pending_attempts": "0",
+      "no_launch_attempts": "0",
+      "rejected_attempts": "0",
+      "phase_ids": "[]",
+      "evidence_paths": "[]",
+      "notes": "Phase wall includes waiting, transport, parsing and prestart charges. Trial and native subtotals are nested, never added to phase wall.",
+      "epoch_id": "r9_2_epoch1",
+      "historical": "false",
+      "aggregation_role": "component",
+      "included_in_current_owner_wall": "true"
+    },
+    {
+      "category": "physical",
+      "scope": "physical",
+      "status": "not_started",
+      "cost_final": "false",
+      "complete_wall_s": "",
+      "observed_partial_wall_s": "",
+      "known_native_wall_subtotal_s": "",
+      "native_wall_s": "",
+      "native_unknown_count": "0",
+      "known_cpu_subtotal_s": "",
+      "measured_cpu_s": "",
+      "cpu_unknown_count": "0",
+      "attempts": "0",
+      "admitted_attempts": "0",
+      "pending_attempts": "0",
+      "no_launch_attempts": "0",
+      "rejected_attempts": "0",
+      "phase_ids": "[]",
+      "evidence_paths": "[]",
+      "notes": "Independent physical budget. Missing cost is unknown; no synthesis-to-route estimate.",
+      "epoch_id": "r9_2_epoch1",
+      "historical": "false",
+      "aggregation_role": "independent",
+      "included_in_current_owner_wall": "false"
+    },
+    {
+      "category": "owner",
+      "scope": "owner_wall",
+      "status": "running",
+      "cost_final": "false",
+      "complete_wall_s": "",
+      "observed_partial_wall_s": "428.21577644348145",
+      "known_native_wall_subtotal_s": "55.65068444100325",
+      "native_wall_s": "",
+      "native_unknown_count": "1",
+      "known_cpu_subtotal_s": "25.310907",
+      "measured_cpu_s": "",
+      "cpu_unknown_count": "1",
+      "attempts": "3",
+      "admitted_attempts": "3",
+      "pending_attempts": "1",
+      "no_launch_attempts": "0",
+      "rejected_attempts": "0",
+      "phase_ids": "[\"Q_resources\", \"Q_proof\", \"B\"]",
+      "evidence_paths": "[\"control/owner_r9_2_epoch1/keeper_identity.json\", \"control/owner_r9_2_epoch1/keeper_return.json\"]",
+      "notes": "One elapsed interval from original inherited start. Phase rows are components and prior-epoch rows are nested disclosures; do not sum all CSV rows. Native/CPU subtotals include each retained attempt once.",
+      "epoch_id": "r9_2_epoch1",
+      "historical": "false",
+      "aggregation_role": "total",
+      "included_in_current_owner_wall": "true"
+    }
+  ],
+  "report_is_completion_authority": false,
+  "final_pdf_generated": false
+}

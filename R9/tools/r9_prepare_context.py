@@ -109,6 +109,7 @@ try:
         if afd!=pfd:os.close(afd)
 finally:os.close(pfd)
 '''
+    observation=observation.replace("'SHA256_ASAP7_R9_1_EPOCH2_20261028'",repr(NATIVE))
     # The SSH transport prepends its identity guard. Execute the sampler in a
     # module so its future import stays first and no __main__ hook can fire.
     source = ('import types\n'

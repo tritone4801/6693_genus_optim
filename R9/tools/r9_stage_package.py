@@ -6,7 +6,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'tools'))
-from r9_config import OWNER, NATIVE_ROOT
+from r9_config import OWNER, NATIVE_ROOT, PROTOCOL
 sys.path.insert(0, str(ROOT / 'runtime/src'))
 from genus_random.bounded_workspace import bundle_sha256
 
@@ -47,13 +47,14 @@ def main():
             directories.add(parent.as_posix())
             parent = parent.parent
     directories = sorted(directories, key=lambda x: (x.count('/'), x))
-    deployment = {'operation_id': 'r9_1_epoch2_deploy_001', 'canonical_root': NATIVE,
+    operation_prefix = OWNER.name.removeprefix('owner_')
+    deployment = {'operation_id': operation_prefix+'_deploy_001', 'canonical_root': NATIVE,
         'directories': [], 'files': files,
         'max_bytes': sum(r['bytes'] for r in files) + 4096 * (len(files) + 3) + 65536,
         'max_inodes': len(files) + 1}
     deployment['bundle_sha256'] = bundle_sha256(deployment)
     facts = json.loads((OWNER / 'prestart_facts.json').read_bytes())
-    bootstrap = {'operation_id': 'r9_1_epoch2_bootstrap_001', 'canonical_root': NATIVE,
+    bootstrap = {'operation_id': operation_prefix+'_bootstrap_001', 'canonical_root': NATIVE,
         'parent': str(Path(NATIVE).parent), 'parent_identity': facts['parent_identity'],
         'basename': Path(NATIVE).name, 'directories': directories, 'files': [],
         'bundle_sha256': deployment['bundle_sha256'],
@@ -64,8 +65,8 @@ def main():
     # All ten technology inputs already reside in the course read-only tree.
     # This is exact new text/control allocation, with documented future growth.
     allocation = {'model_id': 'ASAP7_28_LVT_TT_CCL_IDENTITY_NONE_R7_C1',
-        'experiment_id': 'SHA256_ASAP7_R9_1_EPOCH2_20261028',
-        'resource_policy_path': 'control/owner_r9_1/taskpack/config/resource_policy.json',
+        'experiment_id': PROTOCOL,
+        'resource_policy_path': (OWNER/'taskpack/config/resource_policy.json').relative_to(ROOT).as_posix(),
         'prediction': {'bytes': bootstrap['max_bytes'] + deployment['max_bytes'] + 1073741824,
             'inodes': bootstrap['max_inodes'] + deployment['max_inodes'] + 2000,
             'basis': 'Exact declared new text/control staging plus plan first-native 1GiB/2000-inode conservative allowance; not a measured peak'},

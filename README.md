@@ -1,5 +1,16 @@
 # Timing-Constrained Genus Optimization for SHA-256
 
+## R9.2 当前继续版本
+
+本分支在独立 R9.2 epoch 中研究轮算术和 wrapper 表示，保留课程工具、工艺和完整顶层功能约束。主实验仍在运行，尚未发布确认收益或新的物理结果；历史 R9.1/R8/R7 记录继续保留。当前状态和最终结论应读取本轮实际收据与完成记录。
+
+- [R9.2 实现概览](R9/README_R9_2.md)、[当前状态](R9/PROJECT_STATE_R9_2.json)
+- [R9.2 导航与保存证据复现](R9/docs/README_REPRODUCIBILITY_R9_2.md)
+- [本轮执行指南](R9/CODEX_R9_2_EXECUTION_GUIDE_ZH.md)、[RTL 机制](R9/docs/R9_2_RTL_MECHANISMS.md)
+- [独立物理路线及主阶段交接](R9/physical_r9_2/EXECUTION.md)
+
+## 历史 R8 结果
+
 本仓库保存已完成的 **R8 单种子三方法试验**：Random、约束 GP-EI 和成本感知 GP-EI/E[T]，以及它所依赖的 R7 baseline、模型修复和功能验证来源。实验使用真实 Columbia Cadence Genus / Conformal 运行结果。
 
 ## 报告与结果

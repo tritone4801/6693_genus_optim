@@ -1,0 +1,96 @@
+{
+  "kind": "arithmetic",
+  "negative_control": false,
+  "structural_diagnostic": null,
+  "arithmetic_boundary": "independent upstream T2 supplied; modified T1 and native a/e sums checked",
+  "compile": {
+    "argv": [
+      "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+      "-B",
+      "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+      "-g2012",
+      "-I",
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic",
+      "-s",
+      "tb_sha256_r9_2_arithmetic",
+      "-o",
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/simulation.vvp",
+      "-DR9_2_T1_ONLY",
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/tb_sha256_r9_2_arithmetic.v",
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/candidate_sha256.v",
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/candidate_sha256_core.v",
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/candidate_sha256_k_constants.v",
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/candidate_sha256_w_mem.v"
+    ],
+    "returncode": 0,
+    "elapsed_s": 0.05305210700000007,
+    "output": {
+      "path": "work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/compile.log",
+      "bytes": 2898,
+      "sha256": "2843ab073e15b273000d2d313b8df1798932f30109537c1540af5d3fcc729a9d"
+    }
+  },
+  "compiled_sources": [
+    {
+      "path": "work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/tb_sha256_r9_2_arithmetic.v",
+      "bytes": 1595,
+      "sha256": "9f2a5f14b80dd05134caab9b4012ca6b1b9093be65e2aeb8c92ac7c74188f04f"
+    },
+    {
+      "path": "work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/candidate_sha256.v",
+      "bytes": 8460,
+      "sha256": "85f996a96f3bd4a80dd65b85b5e551d47c6bf37b7c2a5196703bb084084abfb0"
+    },
+    {
+      "path": "work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/candidate_sha256_core.v",
+      "bytes": 16921,
+      "sha256": "d713bd2a187937701ebb6a8d66e6f0bb8e599b27c7a51ea792cdf573279026e4"
+    },
+    {
+      "path": "work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/candidate_sha256_k_constants.v",
+      "bytes": 4896,
+      "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+    },
+    {
+      "path": "work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/candidate_sha256_w_mem.v",
+      "bytes": 8750,
+      "sha256": "c3c63696f7bbcd80e36037fde6cff89f3c58fdc40a493bef4df06cc4c6c0eb02"
+    }
+  ],
+  "testbench": {
+    "path": "work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/tb_sha256_r9_2_arithmetic.v",
+    "bytes": 1595,
+    "sha256": "9f2a5f14b80dd05134caab9b4012ca6b1b9093be65e2aeb8c92ac7c74188f04f"
+  },
+  "driver": {
+    "path": "work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/arithmetic_vectors.mem",
+    "bytes": 594342,
+    "sha256": "d7687830a54be14ba8e415847ce8788ca8671a50d96930a719e20966f0fdba12"
+  },
+  "status": "pass",
+  "coverage": {
+    "samples": 6678,
+    "directed": 678,
+    "random": 6000
+  },
+  "simulation": {
+    "argv": [
+      "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+      "-M",
+      "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/simulation.vvp"
+    ],
+    "returncode": 0,
+    "elapsed_s": 0.267973252,
+    "output": {
+      "path": "work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/simulation.log",
+      "bytes": 220,
+      "sha256": "77d7190204bc09d93a5aaffd770a65103e37fabe606b96ebad8f0b25b935622c"
+    }
+  },
+  "artifact": {
+    "path": "work/r9_2_regression_20261029_r4/round_csa_t1_arithmetic/simulation.vvp",
+    "bytes": 84303,
+    "sha256": "bc3239fe4d66d20f77784ebe111c61ed666143e7d24963c146e6eb79837d5325"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "r9_2_local_tcl_extraction_v1",
+  "version": "8.6.14+dfsg-1build1",
+  "packages": [
+    "tcl8.6",
+    "libtcl8.6"
+  ],
+  "repository": "http://archive.ubuntu.com/ubuntu noble/main amd64",
+  "mode": "download and dpkg-deb extraction only; no system installation or sudo",
+  "tool_root": "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/tooling/tcl8.6_8.6.14_20261029_r1",
+  "archives": [
+    {
+      "name": "libtcl8.6_8.6.14+dfsg-1build1_amd64.deb",
+      "bytes": 987614
+    },
+    {
+      "name": "tcl8.6_8.6.14+dfsg-1build1_amd64.deb",
+      "bytes": 14736
+    }
+  ],
+  "observations": {
+    "apt_policy": {
+      "argv": [
+        "apt-cache",
+        "policy",
+        "tcl8.6",
+        "libtcl8.6"
+      ],
+      "exit_code": 0,
+      "log": "work/tooling/tcl8.6_8.6.14_20261029_r1/apt_policy.log"
+    },
+    "apt_metadata": {
+      "argv": [
+        "apt-cache",
+        "show",
+        "tcl8.6=8.6.14+dfsg-1build1",
+        "libtcl8.6=8.6.14+dfsg-1build1"
+      ],
+      "exit_code": 0,
+      "log": "work/tooling/tcl8.6_8.6.14_20261029_r1/apt_metadata.log"
+    },
+    "download_uris": {
+      "argv": [
+        "apt-get",
+        "--print-uris",
+        "download",
+        "tcl8.6=8.6.14+dfsg-1build1",
+        "libtcl8.6=8.6.14+dfsg-1build1"
+      ],
+      "exit_code": 0,
+      "log": "work/tooling/tcl8.6_8.6.14_20261029_r1/download_uris.log"
+    },
+    "download": {
+      "argv": [
+        "apt-get",
+        "download",
+        "tcl8.6=8.6.14+dfsg-1build1",
+        "libtcl8.6=8.6.14+dfsg-1build1"
+      ],
+      "exit_code": 0,
+      "log": "work/tooling/tcl8.6_8.6.14_20261029_r1/download.log"
+    },
+    "extract_0": {
+      "argv": [
+        "dpkg-deb",
+        "-x",
+        "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/tooling/tcl8.6_8.6.14_20261029_r1/libtcl8.6_8.6.14+dfsg-1build1_amd64.deb",
+        "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/tooling/tcl8.6_8.6.14_20261029_r1/extracted"
+      ],
+      "exit_code": 0,
+      "log": "work/tooling/tcl8.6_8.6.14_20261029_r1/extract_0.log"
+    },
+    "extract_1": {
+      "argv": [
+        "dpkg-deb",
+        "-x",
+        "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/tooling/tcl8.6_8.6.14_20261029_r1/tcl8.6_8.6.14+dfsg-1build1_amd64.deb",
+        "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/tooling/tcl8.6_8.6.14_20261029_r1/extracted"
+      ],
+      "exit_code": 0,
+      "log": "work/tooling/tcl8.6_8.6.14_20261029_r1/extract_1.log"
+    }
+  },
+  "native_tools_launched": 0
+}

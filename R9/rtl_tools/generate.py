@@ -25,6 +25,7 @@ SOURCE_HASHES = {
 DEFAULTS = {
     "t1_add": "native", "w_add": "native", "boolean": "native",
     "w_read": "indexed", "w_schedule": "original",
+    "round_impl": "native", "wrapper_impl": "native",
 }
 OPTIONS = {
     "t1_add": {"native", "balanced"},
@@ -32,12 +33,18 @@ OPTIONS = {
     "boolean": {"native", "factored"},
     "w_read": {"indexed", "decoded", "head"},
     "w_schedule": {"original", "queue", "rotate16"},
+    "round_impl": {"native", "csa_t1", "csa_fused"},
+    "wrapper_impl": {"native", "flat", "banked", "onehot"},
 }
 BUNDLED_GOLDEN = Path(__file__).resolve().parent / "golden"
 IDENTITY_PATH = Path(__file__).resolve().parents[1] / "native" / "identity.py"
 _identity_spec = importlib.util.spec_from_file_location("r9_source_identity", IDENTITY_PATH)
 _identity = importlib.util.module_from_spec(_identity_spec)
 _identity_spec.loader.exec_module(_identity)
+R9_2_TRANSFORMS_PATH = Path(__file__).resolve().with_name("r9_2_transforms.py")
+_r9_2_spec = importlib.util.spec_from_file_location("r9_2_transforms", R9_2_TRANSFORMS_PATH)
+_r9_2 = importlib.util.module_from_spec(_r9_2_spec)
+_r9_2_spec.loader.exec_module(_r9_2)
 
 
 def sha256(data: bytes) -> str:
@@ -63,6 +70,8 @@ def normalize_spec(spec: dict) -> dict:
             raise ValueError(f"Unsupported transform {key}={value!r}")
     if (opts["w_schedule"] in {"queue", "rotate16"}) != (opts["w_read"] == "head"):
         raise ValueError("queue/rotate16 schedule and head read must be selected together")
+    if opts["round_impl"] != "native" and opts["t1_add"] == "balanced":
+        raise ValueError("round_impl conflicts with t1_add=balanced")
     return {"candidate_id": name, "transforms": opts}
 
 
@@ -142,7 +151,7 @@ def transform(sources: dict[str, str], opts: dict[str, str]) -> dict[str, str]:
             "w_mem15_new = (w_ctr_reg < 16) ? w_mem[0] : w_new;")
     result["sha256_core.v"] = core
     result["sha256_w_mem.v"] = wmem
-    return result
+    return _r9_2.apply(result, opts)
 
 
 def generate(source_dir: Path, output_dir: Path, spec: dict) -> dict:
@@ -169,6 +178,7 @@ def generate(source_dir: Path, output_dir: Path, spec: dict) -> dict:
             "schema": SCHEMA, "candidate_id": spec["candidate_id"],
             "spec": spec, "spec_sha256": sha256(canonical(spec)),
             "generator_sha256": sha256(Path(__file__).read_bytes()),
+            "r9_2_transforms_sha256": sha256(R9_2_TRANSFORMS_PATH.read_bytes()),
             "identity_producer_sha256": sha256(IDENTITY_PATH.read_bytes()),
             "golden": {"role": "immutable_original", "top": "sha256",
                        "source_dir": str(source_dir), "files": source_records,
@@ -208,6 +218,8 @@ def verify_manifest(output_dir: Path, golden_dir: Path | None = None) -> dict:
         raise ValueError("Candidate identity mismatch")
     if manifest.get("generator_sha256") != sha256(Path(__file__).read_bytes()):
         raise ValueError("Generator implementation has changed since generation")
+    if manifest.get("r9_2_transforms_sha256") != sha256(R9_2_TRANSFORMS_PATH.read_bytes()):
+        raise ValueError("R9.2 transform implementation has changed since generation")
     if manifest.get("identity_producer_sha256") != sha256(IDENTITY_PATH.read_bytes()):
         raise ValueError("Source identity producer has changed since generation")
     changed_state = spec["transforms"]["w_schedule"] != "original"

@@ -1,0 +1,201 @@
+"""Reporting-only fixtures. No test creates a PDF or runs a native process."""
+from copy import deepcopy
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+
+HERE=Path(__file__).resolve().parents[1]
+def module(name,path):
+    spec=importlib.util.spec_from_file_location(name,path)
+    result=importlib.util.module_from_spec(spec);spec.loader.exec_module(result);return result
+course=module('r92_course_subject',HERE/'course_report.py')
+fixtures=module('r92_course_fixtures',HERE/'tests/test_report.py')
+
+
+class CourseReportTests(unittest.TestCase):
+    def setUp(self):
+        base=HERE/'tests/.tmp';base.mkdir(parents=True,exist_ok=True)
+        self.temp=tempfile.TemporaryDirectory(prefix='course_',dir=base)
+        self.addCleanup(self.temp.cleanup);self.base=Path(self.temp.name)
+
+    def fixture(self,rows=(),completion=None):
+        return fixtures.Fixture(self.base,rows,completion)
+
+    def text(self,f):
+        data=f.data();data['contract_path']=f.contract_path
+        model=course.saved.make_model(data)
+        return course.compose(data,model,(HERE/'course_narrative_source.md').read_text(encoding='utf-8')),model
+
+    def prepare(self,f):
+        output=self.base/'prepared'
+        result=course.prepare(f.snapshot,f.contract_path,output,root=f.root)
+        return output,result
+
+    def test_draft_has_actual_finite_counts_and_no_gain_or_native_qualification_claim(self):
+        text,_=self.text(self.fixture())
+        for value in ('9358','23','528','6678','No confirmed winner','not Conformal equivalence',
+                      'qualified_revised','instructor approval','saved draft remains incomplete'):
+            self.assertIn(value,text)
+        self.assertNotIn('{{',text)
+
+    def test_complete_confirmed_cohort_uses_strict_minimum_and_maximum(self):
+        rows,c=fixtures.confirmed_fixture();text,_=self.text(self.fixture(rows,c))
+        for value in ('5.000000%','min B=100.00000','max W=95.00000','over 4 comparable runs',
+                      'complete_target_met','strongest qualified original denominator'):
+            self.assertIn(value,text)
+        self.assertNotIn('saved draft remains incomplete',text)
+
+    def test_no_gain_and_partial_outcomes_remain_distinct(self):
+        c={'status':'complete_no_qualified_gain','winner_confirmed':False,'all_costs_final':True,
+           'checked_artifact_bytes':True,'target_met':False,'stretch_met':False,'reasons':['bounded study']}
+        f=self.fixture([],c);text,_=self.text(f)
+        self.assertIn('complete_no_qualified_gain',text);self.assertIn('No confirmed winner',text)
+        c.update(status='partial_budget_exhausted',all_costs_final=False,reasons=['budget expired'])
+        f.refresh();text,_=self.text(f)
+        self.assertIn('partial_budget_exhausted',text);self.assertIn('budget expired',text)
+        self.assertIn('saved draft remains incomplete',text)
+
+    def test_nine_by_three_coverage_retains_failed_and_pending_cells(self):
+        f=self.fixture([fixtures.row('pending',area='',pending=True,terminal=False,accepted_receipt=False,
+             classification='observation_pending'),fixtures.row('failed','wrapper_onehot',phase='candidate',
+             area='',accepted_receipt=False,eligible_current_epoch=False,classification='rejected_evidence')])
+        text,model=self.text(f)
+        table=next(v for k,v in course.blocks(text) if k=='table')
+        self.assertEqual(len(table),10);self.assertTrue(all(len(row)==4 for row in table))
+        self.assertEqual(table[0][0],'ID')
+        self.assertEqual(sum(sum(v['counts'].values()) for recipes in model['coverage'].values() for v in recipes.values()),2)
+        self.assertIn('-; 0/0/0/1',text);self.assertIn('-; 0/0/1/0',text)
+        self.assertIn('rejected_evidence (1)',text)
+
+    def test_full_original_ledgers_and_unknown_costs_remain_byte_identical(self):
+        f=self.fixture([fixtures.row('failed','wrapper_flat',phase='candidate',accepted_receipt=False,
+              eligible_current_epoch=False,classification='invalid_receipt',complete_wall_s='')])
+        output,result=self.prepare(f)
+        for name in course.saved.CSV_FILES+('evidence_index.json',):
+            self.assertEqual((output/name).read_bytes(),(f.snapshot/name).read_bytes())
+        text=(output/'course.md').read_text(encoding='utf-8')
+        self.assertIn('partial 7.250',text);self.assertIn('known 1.500 / known 0.500',text)
+        self.assertFalse(result['pdf_generated']);self.assertEqual(list(output.glob('*.pdf')),[])
+
+    def test_cost_table_labels_only_finite_known_subtotals_and_keeps_partial_wall(self):
+        costs=[{'category':'unknown','complete_wall_s':'','observed_partial_wall_s':'7.25',
+                'native_wall_s':'','known_native_wall_subtotal_s':'',
+                'measured_cpu_s':None,'known_cpu_subtotal_s':'nan'},
+               {'category':'subtotal','native_wall_s':'','known_native_wall_subtotal_s':0,
+                'measured_cpu_s':'','known_cpu_subtotal_s':1.5},
+               {'category':'complete','complete_wall_s':0,'observed_partial_wall_s':12,
+                'native_wall_s':0,'known_native_wall_subtotal_s':8,
+                'measured_cpu_s':2,'known_cpu_subtotal_s':9}]
+        text=course.cost_table({'costs':costs})
+        self.assertNotIn('known unknown',text)
+        self.assertIn('| partial 7.250 | unknown / unknown |',text)
+        self.assertIn('known 0.000 / known 1.500',text)
+        self.assertIn('| 0.000 | 0.000 / 2.000 |',text)
+        self.assertNotIn('partial 12.000',text)
+
+    def test_q_summary_distinguishes_positive_equivalence_from_negative_detection(self):
+        rows=[fixtures.row('Qpositive',phase='qualification',classification='diagnostic_expected_result'),
+              fixtures.row('Qnegative','qualification_negative',phase='qualification',
+                  classification='diagnostic_expected_result',proof_status='fail')]
+        f=self.fixture(rows);text,model=self.text(f)
+        self.assertIn('positive EQ (1); deliberate negative NON-EQ detection (1)',text)
+        self.assertNotIn('diagnostic_expected_result (2)',text)
+        model['trials'].extend([
+            fixtures.row('historical','qualification_negative',phase='qualification',historical=True,
+                classification='diagnostic_expected_result',proof_status='fail'),
+            fixtures.row('foreign',phase='qualification',epoch_id='r9_1_epoch2',
+                classification='diagnostic_expected_result'),
+            fixtures.row('unaccepted','qualification_negative',phase='qualification',accepted_receipt=False,
+                classification='diagnostic_expected_result',proof_status='fail'),
+            fixtures.row('unexpected_positive','qualification_negative',phase='qualification',
+                classification='diagnostic_expected_result',proof_status='pass')])
+        summary=course.qualification_text(model)
+        self.assertIn('positive EQ (1); deliberate negative NON-EQ detection (1)',summary)
+        self.assertIn('Other/unresolved fixture records: diagnostic_expected_result (2)',summary)
+
+    def test_prepare_refuses_overwrite_or_escape(self):
+        f=self.fixture();output,_=self.prepare(f)
+        with self.assertRaisesRegex(ValueError,'new course preparation'):
+            course.prepare(f.snapshot,f.contract_path,output,root=f.root)
+        with self.assertRaisesRegex(ValueError,'below docs'):
+            course.prepare(f.snapshot,f.contract_path,HERE.parent/'forbidden_course',root=f.root)
+
+    def test_final_render_blocks_running_snapshot_without_creating_pdf(self):
+        f=self.fixture();output,_=self.prepare(f)
+        with self.assertRaisesRegex(ValueError,'closed published'):
+            course.validate_prepared(output,root=f.root)
+        _,_,ready=course.validate_prepared(output,root=f.root,allow_draft=True)
+        self.assertFalse(ready['final_render_ready']);self.assertFalse(list(output.rglob('*.pdf')))
+
+    def test_replayed_complete_snapshot_can_be_prepared_for_later_render(self):
+        rows,c=fixtures.confirmed_fixture();f=self.fixture(rows,c);output,_=self.prepare(f)
+        _,model,ready=course.validate_prepared(output,root=f.root)
+        self.assertTrue(ready['final_render_ready']);self.assertTrue(model['confirmation']['winner_confirmed'])
+        self.assertFalse(list(output.rglob('*.pdf')))
+
+    def test_tampered_companion_and_changed_source_are_rejected(self):
+        f=self.fixture();output,_=self.prepare(f)
+        target=output/'trial_results.csv';original=target.read_bytes();target.write_bytes(original+b'changed\n')
+        with self.assertRaisesRegex(ValueError,'companion asset changed'):
+            course.validate_prepared(output,root=f.root,allow_draft=True)
+        target.write_bytes(original)
+        f.catalog_path.write_bytes(f.catalog_path.read_bytes()+b' ')
+        with self.assertRaisesRegex(ValueError,'source input changed'):
+            course.validate_prepared(output,root=f.root,allow_draft=True)
+
+    def test_readiness_requires_closed_physical_or_absent_scope_and_ignores_historical_pending(self):
+        rows,c=fixtures.confirmed_fixture();f=self.fixture(rows,c);data=f.data();model=course.saved.make_model(data)
+        self.assertTrue(course.snapshot_readiness(data,model)['final_render_ready'])
+        model['trials'].append(fixtures.row('oldpending',historical=True,pending=True,terminal=False))
+        self.assertTrue(course.snapshot_readiness(data,model)['final_render_ready'])
+        data['physical']={'source_bindings_valid':True,'projection':{'cost_final':False}}
+        self.assertFalse(course.snapshot_readiness(data,model)['final_render_ready'])
+        data['physical']['projection']['cost_final']=True
+        self.assertTrue(course.snapshot_readiness(data,model)['final_render_ready'])
+
+    def mapping_model(self):
+        f=self.fixture([fixtures.row('B1')]);_,model=self.text(f)
+        model['mapping_classes']=[{'run_id':'B1','epoch_id':'r9_2_epoch1','historical':False,
+            'variant_id':'original','recipe_id':'MMM','raw_netlist_sha256':'fixture_raw',
+            'text_class':'fixture_text','histogram_class':'fixture_histogram','leaf_count':2,
+            'cell_histogram_json':'{"DFF_fixture":1,"FAx_fixture":1}',
+            'cell_area_json':'{"DFF_fixture":70,"FAx_fixture":30}',
+            'critical_path_excerpt':'Startpoint: input_fixture\nEndpoint: a_reg[31]\n'}]
+        return model
+
+    def test_mapping_summary_reports_actual_cell_names_and_not_csa_topology(self):
+        text=course.mapping_notes(self.mapping_model())
+        for value in ('1 feasible mapped artifacts','2 leaves','1 DFF-named','1 FAx-named','a_reg[31]',
+                      'do not reconstruct CSA connectivity'):
+            self.assertIn(value,text)
+
+    def test_bad_mapping_counts_area_identity_and_foreign_epoch_fail_closed(self):
+        original=self.mapping_model()
+        for key,value in (('leaf_count',3),('cell_area_json','{"DFF_fixture":80,"FAx_fixture":30}'),
+                          ('cell_histogram_json','{"DFF_fixture":0.5,"FAx_fixture":1}'),
+                          ('variant_id','round_csa_fused'),('epoch_id','r9_1_epoch1')):
+            model=deepcopy(original);model['mapping_classes'][0][key]=value
+            with self.assertRaises(ValueError):course.mapping_notes(model)
+
+    def test_unqualified_mapping_and_physical_metrics_never_become_results(self):
+        model=self.mapping_model();model['trials'][0]['accepted_receipt']=False
+        self.assertIn('unassessed',course.mapping_notes(model))
+        model.update(physical_status='unresolved',physical_comparison_qualified=False,
+            physical_evidence={'source_bindings_valid':False,'diagnostics':['fixture source changed'],
+                'projection':{'attempts':[{'role':'baseline','qualified':True,'measurement':{'area_library_area':1234}}]}})
+        text=course.physical_text(model)
+        self.assertNotIn('1234',text);self.assertIn('prohibit reporting physical metrics',text)
+
+    def test_layout_and_markdown_guards_do_not_invoke_renderer(self):
+        self.assertEqual(course.LAYOUT['columns'],2)
+        self.assertEqual(course.LAYOUT['body_font_size'],10)
+        self.assertEqual(course.LAYOUT['table_font_size'],10)
+        self.assertEqual(course.LAYOUT['caption_font_size'],10)
+        self.assertEqual(course.LAYOUT['max_pages'],6)
+        for text in ('![bad](broken','| A | B |\n| --- | --- |\n| wrong |'):
+            with self.assertRaises(ValueError):course.blocks(text)
+        self.assertEqual(course.inline('<unsafe> **bold** `x`'), '&lt;unsafe&gt; <b>bold</b> <i>x</i>')
+
+
+if __name__=='__main__':unittest.main()

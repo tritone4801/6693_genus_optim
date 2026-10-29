@@ -1,0 +1,95 @@
+{
+  "kind": "arithmetic",
+  "negative_control": false,
+  "structural_diagnostic": null,
+  "arithmetic_boundary": "independent nonlinear-function outputs supplied; entire modified T1/a/e CSA network checked",
+  "compile": {
+    "argv": [
+      "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+      "-B",
+      "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+      "-g2012",
+      "-I",
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic",
+      "-s",
+      "tb_sha256_r9_2_arithmetic",
+      "-o",
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/simulation.vvp",
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/tb_sha256_r9_2_arithmetic.v",
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/candidate_sha256.v",
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/candidate_sha256_core.v",
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/candidate_sha256_k_constants.v",
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/candidate_sha256_w_mem.v"
+    ],
+    "returncode": 0,
+    "elapsed_s": 0.03720660900000183,
+    "output": {
+      "path": "work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/compile.log",
+      "bytes": 2688,
+      "sha256": "98dfeabea0306bebbd773f01c38c5e8dead19586216a78570ac9c24ffc9fb9be"
+    }
+  },
+  "compiled_sources": [
+    {
+      "path": "work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/tb_sha256_r9_2_arithmetic.v",
+      "bytes": 1595,
+      "sha256": "9f2a5f14b80dd05134caab9b4012ca6b1b9093be65e2aeb8c92ac7c74188f04f"
+    },
+    {
+      "path": "work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/candidate_sha256.v",
+      "bytes": 10998,
+      "sha256": "90a49e2507ba289e471c759c55363017eb6777e66326b422be406c7d4182a29e"
+    },
+    {
+      "path": "work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/candidate_sha256_core.v",
+      "bytes": 17775,
+      "sha256": "de24705b18e87bc65088f30a71735b9b9e34f27ba9bd10d2c923e4cbf367accf"
+    },
+    {
+      "path": "work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/candidate_sha256_k_constants.v",
+      "bytes": 4896,
+      "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+    },
+    {
+      "path": "work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/candidate_sha256_w_mem.v",
+      "bytes": 8750,
+      "sha256": "c3c63696f7bbcd80e36037fde6cff89f3c58fdc40a493bef4df06cc4c6c0eb02"
+    }
+  ],
+  "testbench": {
+    "path": "work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/tb_sha256_r9_2_arithmetic.v",
+    "bytes": 1595,
+    "sha256": "9f2a5f14b80dd05134caab9b4012ca6b1b9093be65e2aeb8c92ac7c74188f04f"
+  },
+  "driver": {
+    "path": "work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/arithmetic_vectors.mem",
+    "bytes": 594342,
+    "sha256": "d7687830a54be14ba8e415847ce8788ca8671a50d96930a719e20966f0fdba12"
+  },
+  "status": "pass",
+  "coverage": {
+    "samples": 6678,
+    "directed": 678,
+    "random": 6000
+  },
+  "simulation": {
+    "argv": [
+      "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+      "-M",
+      "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/simulation.vvp"
+    ],
+    "returncode": 0,
+    "elapsed_s": 0.5738203559999988,
+    "output": {
+      "path": "work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/simulation.log",
+      "bytes": 234,
+      "sha256": "40f36d3689fd76fdd66d8e74cbcfa9abc856bc0a30342982dd0d4d54bea52694"
+    }
+  },
+  "artifact": {
+    "path": "work/r9_2_regression_20261029_r4/round_fused_wrapper_onehot_arithmetic/simulation.vvp",
+    "bytes": 99281,
+    "sha256": "73317c6b9e0a513917331532ecf2345710182538d28ba7604bd7554a054d7a10"
+  }
+}

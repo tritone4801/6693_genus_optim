@@ -1,0 +1,20 @@
+{
+  "schema": "r9_2_local_readiness_v1",
+  "local_code_ready": true,
+  "checks": {
+    "pinned_golden_and_nine_specs": true,
+    "actual_local_qualification_and_catalog": true,
+    "actual_current_software_validation": true,
+    "independent_budget_and_exact_registration": true,
+    "all_historical_managed_roots_preserved": true,
+    "authorization_present": true
+  },
+  "errors": {},
+  "native_execution_ready": false,
+  "native_readiness_authority": "Fresh matching owner phase and locked native resource admission; this local checker grants neither.",
+  "active_execution_profile": "r9_2",
+  "required_native_profile": "r9_2",
+  "native_launches": 0,
+  "remote_calls": 0,
+  "claim_boundary": "Local source and saved simulation readiness only; no Conformal, Genus, Innovus or PPA qualification."
+}

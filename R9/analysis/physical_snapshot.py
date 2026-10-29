@@ -5,10 +5,35 @@ campaign disposition remain the scientific authorities; this module starts none.
 """
 import hashlib
 import json
+from pathlib import Path
 import re
 
 
-def native_failure(snapshot, receipt):
+def physical_root_from_bound_contract(snapshot, contract_path):
+    """Resolve only an already byte-bound physical contract's namespace.
+
+    Contract references may be relocated by Snapshot.bound_input, but this
+    routine never guesses a root from receipt paths or an unbound projection.
+    The two explicit layouts retain the older fixture/contract convention.
+    """
+    project=Path(snapshot.root).resolve();path=Path(contract_path).resolve()
+    if not path.is_relative_to(project):
+        raise ValueError('Physical contract path is outside the current R9 project')
+    entry=snapshot.index.get(snapshot.relative(path),{})
+    if entry.get('kind')!='physical_contract' or entry.get('binding_verified') is not True:
+        raise ValueError('Physical contract path lacks a verified byte binding')
+    if path.name=='frozen_contract.json' and path.parent.name=='control':
+        root=path.parent.parent
+    elif path.name=='contract.json' and path.parent.name=='frozen' and path.parent.parent.name=='control':
+        root=path.parent.parent.parent
+    else:
+        raise ValueError('Physical contract path has an ambiguous namespace layout')
+    if root==project or not root.is_relative_to(project):
+        raise ValueError('Physical namespace must be strictly inside the current R9 project')
+    return root
+
+
+def native_failure(snapshot, receipt, *, physical_contract_path=None):
     """Retain a native fatal diagnostic without changing its qualification."""
     if (receipt.get('qualified') is True or receipt.get('terminal') is not True
         or receipt.get('cost_final') is not True or receipt.get('raw_replay_validated') is not True):
@@ -19,9 +44,21 @@ def native_failure(snapshot, receipt):
     refs=[r for r in (receipt.get('admission') or {}).get('native_evidence',[])
           if r.get('path')=='innovus.stdout.log']
     if len(refs)!=1:return None
-    directory=snapshot.root/'physical/runs/remote'/operation
+    project=Path(snapshot.root).resolve()
+    # Direct legacy callers retain the old namespace. capture() always supplies
+    # the successfully bound contract path and never falls back on failure.
+    physical=(physical_root_from_bound_contract(snapshot,physical_contract_path)
+              if physical_contract_path is not None else (project/'physical').resolve())
+    if physical==project or not physical.is_relative_to(project):
+        raise ValueError('Physical failure namespace escapes the current R9 project')
+    directory=(physical/'runs/remote'/operation).resolve()
+    if not directory.is_relative_to(physical):
+        raise ValueError('Physical failure operation escapes its bound namespace')
     def bound(name,expected,kind):
-        path=directory/name;raw=path.read_bytes();key=snapshot.relative(path)
+        path=(directory/name).resolve()
+        if path.parent!=directory:
+            raise ValueError('Physical failure evidence escapes its bound operation')
+        raw=path.read_bytes();key=snapshot.relative(path)
         item={'path':key,'kind':kind,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),
               'native_reference':expected}
         item['binding_verified']=all(item[k]==expected.get(k) for k in ('sha256','bytes'))
@@ -59,9 +96,16 @@ def capture(snapshot, output, trials=None):
     if projection.get('signoff_claim') is not False:
         problems.append('physical projection has an unsupported signoff claim')
     refs = projection.get('source_refs') or {}
-    contract, _ = snapshot.bound_input(refs.get('physical_contract') or {}, 'physical_contract')
+    contract, contract_path = snapshot.bound_input(refs.get('physical_contract') or {}, 'physical_contract')
+    diagnostic_contract_path=None
     if not contract or contract.get('schema') != 'r9_physical_contract_v1' or contract.get('synthetic') is not False:
         problems.append('physical projection lacks its bound nonsynthetic frozen contract')
+    else:
+        try:
+            physical_root_from_bound_contract(snapshot,contract_path)
+            diagnostic_contract_path=contract_path
+        except (ValueError,TypeError,OSError) as error:
+            problems.append(str(error))
     if trials is not None and contract:
         current_contracts=[value for value in snapshot.index.values() if value.get('kind')=='frozen_contract']
         main=contract.get('main_contract') or {}
@@ -86,7 +130,8 @@ def capture(snapshot, output, trials=None):
             continue
         admission = receipt.get('admission') or {}
         try:
-            failure=native_failure(snapshot,receipt)
+            failure=(native_failure(snapshot,receipt,physical_contract_path=diagnostic_contract_path)
+                     if diagnostic_contract_path is not None else None)
             if failure:failures.append(failure)
         except (ValueError,KeyError,TypeError,OSError) as error:
             problems.append(str(error))

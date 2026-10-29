@@ -20,6 +20,7 @@ if str(ROOT) not in sys.path:
 from native.identity import digest, finite
 from protocol import evidence, completion
 from tools.select_next import validate_catalog
+from tools import r9_2_policy
 
 PHASE_LIMITS = completion.PHASES
 PILOT = ['bool_factored', 't1_balanced', 'w_balanced', 'w_decoded', 'rotate16', 'all_same_state']
@@ -186,11 +187,16 @@ def _choose_winner(rows, recipe, contract, now):
     return None
 
 
-def plan_rows(contract, catalog, rows, owner, now):
+def _plan_rows(contract, catalog, rows, owner, now):
     """Internal policy entry for already validated rows; runtime uses next_intent."""
     finite(now, 'now')
-    validate_catalog(catalog)
-    if catalog['schema'] != 'r9_1_action_catalog_v2':
+    r9_2=catalog.get('schema')=='r9_2_action_catalog_v1'
+    if r9_2:
+        r9_2_policy.validate_catalog(catalog)
+        r9_2_policy.validate_frozen_policy(contract)
+    else:
+        validate_catalog(catalog)
+    if catalog['schema'] not in {'r9_1_action_catalog_v2','r9_2_action_catalog_v1'}:
         raise ValueError('The production planner requires the separate R9.1 catalog')
     if contract['content'].get('catalog_sha256') != catalog['catalog_sha256']:
         raise ValueError('Catalog differs from the frozen content contract')
@@ -232,6 +238,9 @@ def plan_rows(contract, catalog, rows, owner, now):
             return result('stop', 'native_qualification_failed_no_automatic_retry', fixture_id=fixture_id)
     baselines = [r for r in rows if r['phase'] == 'baseline']
     expected_recipes = ['MMM', 'MME', 'HHE']
+    if r9_2 and any(row['candidate']['variant_id']!='original' or row['candidate']['recipe_id']!=recipe
+                    for row,recipe in zip(baselines[:3],expected_recipes)):
+        raise ValueError('R9.2 original controls deviate from frozen recipe order')
     if len(baselines) < 3:
         for row, recipe in zip(baselines, expected_recipes):
             if row['candidate']['variant_id'] != 'original' or row['candidate']['recipe_id'] != recipe:
@@ -266,8 +275,13 @@ def plan_rows(contract, catalog, rows, owner, now):
     keys = [(r['candidate']['variant_id'], r['candidate']['recipe_id']) for r in screen]
     if len(set(keys)) != len(keys):
         raise ValueError('Screening retries or duplicate pilot attempts are not allowed')
+    if r9_2:
+        r9_2_policy.verify_prefix(screen,recipe,min(r['area_library_area'] for r in repeats))
     winner = contract.get('winner_lock')
     if winner is None:
+        if r9_2:
+            return r9_2_policy.plan_screen(contract,catalog,rows,owner,now,recipe,
+                intent=_intent,choose_winner=_choose_winner,result=result)
         for variant in PILOT:
             if (variant, recipe) not in keys:
                 return _intent('screen_and_refine', variant, recipe, 'search', rows, owner, now, catalog, contract)
@@ -323,6 +337,10 @@ def plan_rows(contract, catalog, rows, owner, now):
     if winner['content'] != contract['content'] or not set(winner['selection_run_ids']).issubset(run_ids):
         raise ValueError('Winner lock changed content or selected future data')
     selected_rows = [r for r in rows if r['run_id'] in winner['selection_run_ids']]
+    if r9_2:
+        prior=[r for r in rows if r['phase']!='qualification' and r['native']['ended_at']<=winner['locked_at']]
+        if winner!=_choose_winner(prior,recipe,contract,winner['locked_at']):
+            raise ValueError('R9.2 winner lock omitted prior evidence or changed deterministic selection')
     if any(r['phase'] == 'confirmation' or r['native']['ended_at'] > winner['locked_at'] for r in selected_rows):
         raise ValueError('Winner lock used future/final information')
     if winner['locked_at'] > now:
@@ -347,6 +365,12 @@ def plan_rows(contract, catalog, rows, owner, now):
     if len(final_w) != 3 or len(final_b) != 1 or len(final) != 4:
         raise ValueError('Confirmation must be exactly three winner plus one original baseline')
     return result('complete_gate', 'fresh_final_3_plus_1_finished_request_independent_completion_gate')
+
+
+def plan_rows(contract,catalog,rows,owner,now):
+    value=_plan_rows(contract,catalog,rows,owner,now)
+    if catalog.get('schema')=='r9_2_action_catalog_v1':value['schema']='r9_2_offline_campaign_intent_v1'
+    return value
 
 
 def next_intent(contract, catalog, receipts, ledger, owner, now, evidence_root, *, allow_synthetic=False):

@@ -5,3 +5,19 @@ __pycache__/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Rebuildable local dependencies, isolated test sandboxes and document previews.
+/R9/work/tooling/
+/R9/work/test_tmp/
+/R9/docs/presentation_package/.build/
+/R9/docs/proposal_package/tmp/
+/R9/docs/report_package/tmp/
+/R9/docs/r9_2_presentation_package/.build/
+/R9/docs/r9_2_proposal_package/tmp/
+/R9/docs/r9_2_report_package/tmp/
+
+# Restricted upstream checkouts stay external; pinned references are retained.
+/R9/physical/course_flow_source/
+/R9/physical/course_design_source/
+/R9/physical_r9_2/course_flow_source/
+/R9/physical_r9_2/course_design_source/

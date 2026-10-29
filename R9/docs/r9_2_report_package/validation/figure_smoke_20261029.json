@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "scope": "Synthetic test-only fixture figure rendering; no native or actual-result plot claim",
+  "png_files": [
+    "recipe_coverage.png",
+    "area_setup.png",
+    "area_elapsed.png"
+  ],
+  "svg_files": [
+    "recipe_coverage.svg",
+    "area_setup.svg",
+    "area_elapsed.svg"
+  ],
+  "files_removed_with_temporary_fixture": true,
+  "native_launches": 0,
+  "confirmed_gain_claimed": false
+}

@@ -1,0 +1,2661 @@
+{
+  "schema": "r9_2_local_rtl_regression_v1",
+  "workspace_root": "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9",
+  "status": "pass",
+  "source_assets": [
+    {
+      "path": "tests/run_r9_2_regression.py",
+      "bytes": 16518,
+      "sha256": "126456b6933556f65f59d145aa6154bee6e41e922e05506f0d2493c62e9ebfbf"
+    },
+    {
+      "path": "tests/tb_sha256_r9_2.v",
+      "bytes": 10235,
+      "sha256": "3d22919af01af93a8836e95a44a3dd797f82995d63a1abe194e9fcd98047fc81"
+    },
+    {
+      "path": "tests/tb_sha256_r9_2_arithmetic.v",
+      "bytes": 1595,
+      "sha256": "9f2a5f14b80dd05134caab9b4012ca6b1b9093be65e2aeb8c92ac7c74188f04f"
+    },
+    {
+      "path": "rtl_tools/generate.py",
+      "bytes": 14854,
+      "sha256": "c75862928d2551ee3892e129f8f8c8cb05c592f5125ae9aca655295b901f0817"
+    },
+    {
+      "path": "rtl_tools/r9_2_transforms.py",
+      "bytes": 9210,
+      "sha256": "f149bdb7b22f1f06d216770c55169f8c10b53840fb92e86125a405d459d7f913"
+    },
+    {
+      "path": "native/identity.py",
+      "bytes": 3557,
+      "sha256": "8294de62f72ae9e059afbf4635c168c4667be24ffa62a958213ef8c73873ef07"
+    }
+  ],
+  "golden_sources_sha256": {
+    "sha256.v": "0d0117e4138841edecdf646c7e13945f1966adad2f3c4ff4514ea63d2c276dcc",
+    "sha256_core.v": "9ba35b47ab8c367c6a986a8e57390905343465e2992135fcb875e354b019f07e",
+    "sha256_k_constants.v": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4",
+    "sha256_w_mem.v": "bb752173d17a2602cf512ea55ea94dcb967aa1c344521496782876b2c52c93d8"
+  },
+  "generator_sha256": "c75862928d2551ee3892e129f8f8c8cb05c592f5125ae9aca655295b901f0817",
+  "r9_2_transforms_sha256": "f149bdb7b22f1f06d216770c55169f8c10b53840fb92e86125a405d459d7f913",
+  "identity_producer_sha256": "8294de62f72ae9e059afbf4635c168c4667be24ffa62a958213ef8c73873ef07",
+  "vectors": [
+    {
+      "algorithm": "sha256",
+      "name": "empty",
+      "message_hex": "",
+      "blocks": 1,
+      "expected_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "algorithm": "sha224",
+      "name": "empty",
+      "message_hex": "",
+      "blocks": 1,
+      "expected_digest": "d14a028c2a3a2bc9476102bb288234c415a2b01f828ea62ac5b3e42f"
+    },
+    {
+      "algorithm": "sha256",
+      "name": "abc",
+      "message_hex": "616263",
+      "blocks": 1,
+      "expected_digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    {
+      "algorithm": "sha224",
+      "name": "abc",
+      "message_hex": "616263",
+      "blocks": 1,
+      "expected_digest": "23097d223405d8228642a477bda255b32aadbce4bda0b3f7e36c9da7"
+    },
+    {
+      "algorithm": "sha256",
+      "name": "nist_56",
+      "message_hex": "6162636462636465636465666465666765666768666768696768696a68696a6b696a6b6c6a6b6c6d6b6c6d6e6c6d6e6f6d6e6f706e6f7071",
+      "blocks": 2,
+      "expected_digest": "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+    },
+    {
+      "algorithm": "sha224",
+      "name": "nist_56",
+      "message_hex": "6162636462636465636465666465666765666768666768696768696a68696a6b696a6b6c6a6b6c6d6b6c6d6e6c6d6e6f6d6e6f706e6f7071",
+      "blocks": 2,
+      "expected_digest": "75388b16512776cc5dba5da1fd890150b0c6455cb4f58b1952522525"
+    },
+    {
+      "algorithm": "sha256",
+      "name": "boundary_55",
+      "message_hex": "03203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f5122f4c6986a3c0ddfa1734516e8ba8c5e2ff1c39567390adcae70421",
+      "blocks": 1,
+      "expected_digest": "c68cdcb6098d4e6b8f496f90b16425b09df4ac7068660de2ddbe41c39dba6c4b"
+    },
+    {
+      "algorithm": "sha224",
+      "name": "boundary_55",
+      "message_hex": "03203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f5122f4c6986a3c0ddfa1734516e8ba8c5e2ff1c39567390adcae70421",
+      "blocks": 1,
+      "expected_digest": "47d9d3f76b24dc353aecccfbde66c1248e6627b669db54650fd68519"
+    },
+    {
+      "algorithm": "sha256",
+      "name": "boundary_56",
+      "message_hex": "03203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f5122f4c6986a3c0ddfa1734516e8ba8c5e2ff1c39567390adcae704213e",
+      "blocks": 2,
+      "expected_digest": "46e33f2b906a6dd98e35898ca8f5420213694109ed1b58818f9462e8775568b2"
+    },
+    {
+      "algorithm": "sha224",
+      "name": "boundary_56",
+      "message_hex": "03203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f5122f4c6986a3c0ddfa1734516e8ba8c5e2ff1c39567390adcae704213e",
+      "blocks": 2,
+      "expected_digest": "976722cd967574d7947e2515faae594dc495fa88eca038e3b87e2100"
+    },
+    {
+      "algorithm": "sha256",
+      "name": "boundary_63",
+      "message_hex": "03203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f5122f4c6986a3c0ddfa1734516e8ba8c5e2ff1c39567390adcae704213e5b7895b2cfec09",
+      "blocks": 2,
+      "expected_digest": "a6f28405393c193e468b6702780ca882414ccf29dd6925415d40c2ffc6601cf8"
+    },
+    {
+      "algorithm": "sha224",
+      "name": "boundary_63",
+      "message_hex": "03203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f5122f4c6986a3c0ddfa1734516e8ba8c5e2ff1c39567390adcae704213e5b7895b2cfec09",
+      "blocks": 2,
+      "expected_digest": "462378e1af213e4b917f9ee2395777a81c15a95407437969e462b4e5"
+    },
+    {
+      "algorithm": "sha256",
+      "name": "boundary_64",
+      "message_hex": "03203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f5122f4c6986a3c0ddfa1734516e8ba8c5e2ff1c39567390adcae704213e5b7895b2cfec0926",
+      "blocks": 2,
+      "expected_digest": "3ce444057f0b62607535bf4c7d980854756b87fc42c522bbb4243c8878a275c9"
+    },
+    {
+      "algorithm": "sha224",
+      "name": "boundary_64",
+      "message_hex": "03203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f5122f4c6986a3c0ddfa1734516e8ba8c5e2ff1c39567390adcae704213e5b7895b2cfec0926",
+      "blocks": 2,
+      "expected_digest": "fa7fb1590c7b6f7d4c4412611fa33165a840b2285ebde03eddcf5288"
+    },
+    {
+      "algorithm": "sha256",
+      "name": "boundary_65",
+      "message_hex": "03203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f5122f4c6986a3c0ddfa1734516e8ba8c5e2ff1c39567390adcae704213e5b7895b2cfec092643",
+      "blocks": 2,
+      "expected_digest": "7d33f72234ffc80b34b2e78e344186b8c434519bda30170e294d41f0dae39438"
+    },
+    {
+      "algorithm": "sha224",
+      "name": "boundary_65",
+      "message_hex": "03203d5a7794b1ceeb0825425f7c99b6d3f00d2a4764819ebbd8f5122f4c6986a3c0ddfa1734516e8ba8c5e2ff1c39567390adcae704213e5b7895b2cfec092643",
+      "blocks": 2,
+      "expected_digest": "37502f56a2f9e3202efc99dc04c4131acb1d8816eab9001bc333b49d"
+    },
+    {
+      "algorithm": "sha256",
+      "name": "multi_129",
+      "message_hex": "0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b",
+      "blocks": 3,
+      "expected_digest": "350f1bef21c3bb90edff9404068816b7e5d60c35034f96a55b481e4d0f90a874"
+    },
+    {
+      "algorithm": "sha224",
+      "name": "multi_129",
+      "message_hex": "0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b",
+      "blocks": 3,
+      "expected_digest": "1d11fef999b3cef7e80a2a5251424b6cc3b456c7ab54290429463b10"
+    },
+    {
+      "algorithm": "sha256",
+      "name": "random_127",
+      "message_hex": "2c106973fbce17a2083d92c3955f08736eae3bf10e593f11a2b60a142d812ec912bedc76de7f296a7eff42767c723b9ed733b2c28cba00b60b898a2fcc50e17dfe75f23d1bf6182f2b3cc8ed4fc4d7235e5e9d2a11bf182699c86267180a8335e99c8fcd59a9dd1c28dca7ebd8d8b10848a92ccba0ccae9e67ddc4525a5f3f",
+      "blocks": 3,
+      "expected_digest": "f2902a872093189b2d43c3dfe180ea2e77b5aafa3f869e6572feda466718df99"
+    },
+    {
+      "algorithm": "sha224",
+      "name": "random_127",
+      "message_hex": "2c106973fbce17a2083d92c3955f08736eae3bf10e593f11a2b60a142d812ec912bedc76de7f296a7eff42767c723b9ed733b2c28cba00b60b898a2fcc50e17dfe75f23d1bf6182f2b3cc8ed4fc4d7235e5e9d2a11bf182699c86267180a8335e99c8fcd59a9dd1c28dca7ebd8d8b10848a92ccba0ccae9e67ddc4525a5f3f",
+      "blocks": 3,
+      "expected_digest": "106300c06ebed2e9317c9d78ede206db3e1ef7a8b77f3a99a108fcad"
+    },
+    {
+      "algorithm": "sha256",
+      "name": "random_255",
+      "message_hex": "5abdce76278393a178bddc44bf0b908219d39703da2a94dbf3deca32ba480c69c383bec0f48a3e3ea577b8f6cfcd1cf349f663cd7c80114f86df2ca10d9d8850219535f7e1c026cb49af295d0d9fe740b2a7a3997e8e09c23eff8e26cd59ff910f88e3cbf91f5ad67073f02ceafebd8cace2b80605d8e17e320c1b41fc11e3615089c9f41a9a5cf9c8b2350a80deae8431c7ec6a70f9552b99c29e83258c6e90bed2d70a3cb307e8b6f992de8e16518ec2a96fd447433007e2636c0c2686eece67d9d192216d29977358878238df5d54e83c17e39428742ab750a3a8f5c60f90350d7234398604c3932a620aada1c6b6d50f2d957ddfc2f490f3d64807b7ed",
+      "blocks": 5,
+      "expected_digest": "cd7851c07294b16526bf82bbcac5b132c3a9527f139066132cf859629ebad0f1"
+    },
+    {
+      "algorithm": "sha224",
+      "name": "random_255",
+      "message_hex": "5abdce76278393a178bddc44bf0b908219d39703da2a94dbf3deca32ba480c69c383bec0f48a3e3ea577b8f6cfcd1cf349f663cd7c80114f86df2ca10d9d8850219535f7e1c026cb49af295d0d9fe740b2a7a3997e8e09c23eff8e26cd59ff910f88e3cbf91f5ad67073f02ceafebd8cace2b80605d8e17e320c1b41fc11e3615089c9f41a9a5cf9c8b2350a80deae8431c7ec6a70f9552b99c29e83258c6e90bed2d70a3cb307e8b6f992de8e16518ec2a96fd447433007e2636c0c2686eece67d9d192216d29977358878238df5d54e83c17e39428742ab750a3a8f5c60f90350d7234398604c3932a620aada1c6b6d50f2d957ddfc2f490f3d64807b7ed",
+      "blocks": 5,
+      "expected_digest": "808576650e85fe465d3d334c492399524ed293ebe042d0e621b62cbf"
+    }
+  ],
+  "results": [
+    {
+      "candidate_id": "original",
+      "spec": {
+        "candidate_id": "original",
+        "transforms": {
+          "t1_add": "native",
+          "w_add": "native",
+          "boolean": "native",
+          "w_read": "indexed",
+          "w_schedule": "original",
+          "round_impl": "native",
+          "wrapper_impl": "native"
+        }
+      },
+      "spec_file": {
+        "path": "config/r9_2_candidates/original.json",
+        "bytes": 44,
+        "sha256": "4c2d039b156c0cc5e5449ccf82ef8ea3918e94616942db7f652edfde9d8270a7"
+      },
+      "generated_directory": "work/r9_2_regression_20261029_r3/original",
+      "manifest": {
+        "path": "work/r9_2_regression_20261029_r3/original/manifest.json",
+        "bytes": 2766,
+        "sha256": "0187bbc2a84ba2f0eec6480867bf85bebc0a2f733699cf6d6172aa3363336cc6"
+      },
+      "candidate_sha256": {
+        "sources/sha256.v": "0d0117e4138841edecdf646c7e13945f1966adad2f3c4ff4514ea63d2c276dcc",
+        "sources/sha256_core.v": "9ba35b47ab8c367c6a986a8e57390905343465e2992135fcb875e354b019f07e",
+        "sources/sha256_k_constants.v": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4",
+        "sources/sha256_w_mem.v": "bb752173d17a2602cf512ea55ea94dcb967aa1c344521496782876b2c52c93d8"
+      },
+      "top": {
+        "kind": "top",
+        "negative_control": false,
+        "structural_diagnostic": null,
+        "arithmetic_boundary": null,
+        "compile": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+            "-B",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "-g2012",
+            "-I",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/original_top",
+            "-s",
+            "tb_sha256_r9_2",
+            "-o",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/original_top/simulation.vvp",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/original_top/tb_sha256_r9_2.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/original_top/golden_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/original_top/golden_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/original_top/golden_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/original_top/golden_sha256_w_mem.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/original_top/candidate_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/original_top/candidate_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/original_top/candidate_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/original_top/candidate_sha256_w_mem.v"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.05571411000000026,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/original_top/compile.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "compiled_sources": [
+          {
+            "path": "work/r9_2_regression_20261029_r3/original_top/tb_sha256_r9_2.v",
+            "bytes": 9974,
+            "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/original_top/golden_sha256.v",
+            "bytes": 8445,
+            "sha256": "51158e666fbeea5052b1f3066fc56bcad6cc6f8b8d8bc7faeadd3d6ac657a955"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/original_top/golden_sha256_core.v",
+            "bytes": 15420,
+            "sha256": "213ce3516878207dfb505db84b101704af80fe782201152372eb23ed3baa763b"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/original_top/golden_sha256_k_constants.v",
+            "bytes": 4884,
+            "sha256": "539727990884a6d0c7cc660ecbe94756f40c3faa774bae8b3b93ca6459e87d49"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/original_top/golden_sha256_w_mem.v",
+            "bytes": 8741,
+            "sha256": "d15fc410d5b8e282896973cbb0d5099da1d2a7ad4a84062c1fcad54ff868ccc6"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/original_top/candidate_sha256.v",
+            "bytes": 8460,
+            "sha256": "85f996a96f3bd4a80dd65b85b5e551d47c6bf37b7c2a5196703bb084084abfb0"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/original_top/candidate_sha256_core.v",
+            "bytes": 15438,
+            "sha256": "cf23d3ca886d8592c92953227afd43f0833ddf891321c2e8dd8513fbd53b23c7"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/original_top/candidate_sha256_k_constants.v",
+            "bytes": 4896,
+            "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/original_top/candidate_sha256_w_mem.v",
+            "bytes": 8750,
+            "sha256": "c3c63696f7bbcd80e36037fde6cff89f3c58fdc40a493bef4df06cc4c6c0eb02"
+          }
+        ],
+        "testbench": {
+          "path": "work/r9_2_regression_20261029_r3/original_top/tb_sha256_r9_2.v",
+          "bytes": 9974,
+          "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+        },
+        "driver": {
+          "path": "work/r9_2_regression_20261029_r3/original_top/kat_calls.vh",
+          "bytes": 12484,
+          "sha256": "4b7bd998b92e102ae07de8a2780282ff964683ecbe839420860972ff86742e6a"
+        },
+        "status": "pass",
+        "coverage": {
+          "cycles": 8846,
+          "known_answers": 23,
+          "state_samples": 17675,
+          "reset_boundaries": 6,
+          "mode_reentries": 28,
+          "requested_mode_changes": 22,
+          "directed_wrapper": 272,
+          "random_cycles": 2500
+        },
+        "simulation": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+            "-M",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/original_top/simulation.vvp"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.4348959759999995,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/original_top/simulation.log",
+            "bytes": 384,
+            "sha256": "8252080433afef75a463539f4325efc0da5d0acd5ac4b47565217c0387429456"
+          }
+        },
+        "artifact": {
+          "path": "work/r9_2_regression_20261029_r3/original_top/simulation.vvp",
+          "bytes": 221279,
+          "sha256": "0b1593e3ca4e736adb80c4ddb674fcd7b483873d239c7a9e52b94c224ac5cd9f"
+        },
+        "execution": {
+          "path": "work/r9_2_regression_20261029_r3/original_top/execution.json",
+          "bytes": 5424,
+          "sha256": "e52e79b2f14a265014c737bb4de64e4b9fa65e543ad05b72589734ece1084acc"
+        }
+      },
+      "arithmetic": null,
+      "native_proof_qualified": false,
+      "admitted": false,
+      "status": "pass"
+    },
+    {
+      "candidate_id": "combo_t1_w0_b1_d1",
+      "spec": {
+        "candidate_id": "combo_t1_w0_b1_d1",
+        "transforms": {
+          "t1_add": "balanced",
+          "w_add": "native",
+          "boolean": "factored",
+          "w_read": "decoded",
+          "w_schedule": "original",
+          "round_impl": "native",
+          "wrapper_impl": "native"
+        }
+      },
+      "spec_file": {
+        "path": "config/r9_2_candidates/combo_t1_w0_b1_d1.json",
+        "bytes": 112,
+        "sha256": "309a11e939b27cd4613cae4765d0b5a65c3eef8d5c4e3cd800f1e5eee2573c2e"
+      },
+      "generated_directory": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1",
+      "manifest": {
+        "path": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1/manifest.json",
+        "bytes": 2833,
+        "sha256": "f568d01402b2aa3714e56d16ac469571e1433e064ed2a5971e83ad5c720777f1"
+      },
+      "candidate_sha256": {
+        "sources/sha256.v": "0d0117e4138841edecdf646c7e13945f1966adad2f3c4ff4514ea63d2c276dcc",
+        "sources/sha256_core.v": "13f6d88357c7b2798c4cc3cc38270c2ae5a9d041cee657afd209d5c5f10db337",
+        "sources/sha256_k_constants.v": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4",
+        "sources/sha256_w_mem.v": "764fb6d96aa6309890b5e8d975f0c8d10b6674318ea3adee5b0f15a771f0c731"
+      },
+      "top": {
+        "kind": "top",
+        "negative_control": false,
+        "structural_diagnostic": null,
+        "arithmetic_boundary": null,
+        "compile": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+            "-B",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "-g2012",
+            "-I",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top",
+            "-s",
+            "tb_sha256_r9_2",
+            "-o",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/simulation.vvp",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/tb_sha256_r9_2.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/golden_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/golden_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/golden_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/golden_sha256_w_mem.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/candidate_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/candidate_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/candidate_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/candidate_sha256_w_mem.v"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.0571403970000004,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/compile.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "compiled_sources": [
+          {
+            "path": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/tb_sha256_r9_2.v",
+            "bytes": 9974,
+            "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/golden_sha256.v",
+            "bytes": 8445,
+            "sha256": "51158e666fbeea5052b1f3066fc56bcad6cc6f8b8d8bc7faeadd3d6ac657a955"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/golden_sha256_core.v",
+            "bytes": 15420,
+            "sha256": "213ce3516878207dfb505db84b101704af80fe782201152372eb23ed3baa763b"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/golden_sha256_k_constants.v",
+            "bytes": 4884,
+            "sha256": "539727990884a6d0c7cc660ecbe94756f40c3faa774bae8b3b93ca6459e87d49"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/golden_sha256_w_mem.v",
+            "bytes": 8741,
+            "sha256": "d15fc410d5b8e282896973cbb0d5099da1d2a7ad4a84062c1fcad54ff868ccc6"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/candidate_sha256.v",
+            "bytes": 8460,
+            "sha256": "85f996a96f3bd4a80dd65b85b5e551d47c6bf37b7c2a5196703bb084084abfb0"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/candidate_sha256_core.v",
+            "bytes": 15506,
+            "sha256": "089648af384b3b980ddf0096be2ca38061362182bae2cb4db44661565e91bc8f"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/candidate_sha256_k_constants.v",
+            "bytes": 4896,
+            "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/candidate_sha256_w_mem.v",
+            "bytes": 9786,
+            "sha256": "73137736139a21b8f25511b46d9fc065ddc5b8d6babf63d72f6f0a6f172480ef"
+          }
+        ],
+        "testbench": {
+          "path": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/tb_sha256_r9_2.v",
+          "bytes": 9974,
+          "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+        },
+        "driver": {
+          "path": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/kat_calls.vh",
+          "bytes": 12484,
+          "sha256": "4b7bd998b92e102ae07de8a2780282ff964683ecbe839420860972ff86742e6a"
+        },
+        "status": "pass",
+        "coverage": {
+          "cycles": 8846,
+          "known_answers": 23,
+          "state_samples": 17675,
+          "reset_boundaries": 6,
+          "mode_reentries": 28,
+          "requested_mode_changes": 22,
+          "directed_wrapper": 272,
+          "random_cycles": 2500
+        },
+        "simulation": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+            "-M",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/simulation.vvp"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.45330581899999967,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/simulation.log",
+            "bytes": 393,
+            "sha256": "fc812be01221a2061edc06d675163a8086b3ab108f0075177ec26d9c09b36e47"
+          }
+        },
+        "artifact": {
+          "path": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/simulation.vvp",
+          "bytes": 224945,
+          "sha256": "07460fa3eea4d2c7653266757b7a04ffcd0cf677a9fc75b1f95b168becd1c589"
+        },
+        "execution": {
+          "path": "work/r9_2_regression_20261029_r3/combo_t1_w0_b1_d1_top/execution.json",
+          "bytes": 5658,
+          "sha256": "9374e36334f5ca19aa8aaa483eb72f92ce03aeeac4d41253db3587e3fc2e4096"
+        }
+      },
+      "arithmetic": null,
+      "native_proof_qualified": false,
+      "admitted": false,
+      "status": "pass"
+    },
+    {
+      "candidate_id": "round_csa_t1",
+      "spec": {
+        "candidate_id": "round_csa_t1",
+        "transforms": {
+          "t1_add": "native",
+          "w_add": "native",
+          "boolean": "native",
+          "w_read": "indexed",
+          "w_schedule": "original",
+          "round_impl": "csa_t1",
+          "wrapper_impl": "native"
+        }
+      },
+      "spec_file": {
+        "path": "config/r9_2_candidates/round_csa_t1.json",
+        "bytes": 69,
+        "sha256": "e96517883358fd53b3e3f482e7cbadad4066376c8dd1977e960eefc1d2e74a17"
+      },
+      "generated_directory": "work/r9_2_regression_20261029_r3/round_csa_t1",
+      "manifest": {
+        "path": "work/r9_2_regression_20261029_r3/round_csa_t1/manifest.json",
+        "bytes": 2797,
+        "sha256": "0b3607028936811e572d56cc0ab92c09b77af29df141a8fad2e58fbb922c4469"
+      },
+      "candidate_sha256": {
+        "sources/sha256.v": "0d0117e4138841edecdf646c7e13945f1966adad2f3c4ff4514ea63d2c276dcc",
+        "sources/sha256_core.v": "8e56f3d23de33fdc69db02aa1cd8dca02010f8bc125b191ded22b60ee64dd77c",
+        "sources/sha256_k_constants.v": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4",
+        "sources/sha256_w_mem.v": "bb752173d17a2602cf512ea55ea94dcb967aa1c344521496782876b2c52c93d8"
+      },
+      "top": {
+        "kind": "top",
+        "negative_control": false,
+        "structural_diagnostic": null,
+        "arithmetic_boundary": null,
+        "compile": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+            "-B",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "-g2012",
+            "-I",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_top",
+            "-s",
+            "tb_sha256_r9_2",
+            "-o",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_top/simulation.vvp",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_top/tb_sha256_r9_2.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_top/golden_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_top/golden_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_top/golden_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_top/golden_sha256_w_mem.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_top/candidate_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_top/candidate_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_top/candidate_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_top/candidate_sha256_w_mem.v"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.058616942999999644,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_top/compile.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "compiled_sources": [
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_top/tb_sha256_r9_2.v",
+            "bytes": 9974,
+            "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_top/golden_sha256.v",
+            "bytes": 8445,
+            "sha256": "51158e666fbeea5052b1f3066fc56bcad6cc6f8b8d8bc7faeadd3d6ac657a955"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_top/golden_sha256_core.v",
+            "bytes": 15420,
+            "sha256": "213ce3516878207dfb505db84b101704af80fe782201152372eb23ed3baa763b"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_top/golden_sha256_k_constants.v",
+            "bytes": 4884,
+            "sha256": "539727990884a6d0c7cc660ecbe94756f40c3faa774bae8b3b93ca6459e87d49"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_top/golden_sha256_w_mem.v",
+            "bytes": 8741,
+            "sha256": "d15fc410d5b8e282896973cbb0d5099da1d2a7ad4a84062c1fcad54ff868ccc6"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_top/candidate_sha256.v",
+            "bytes": 8460,
+            "sha256": "85f996a96f3bd4a80dd65b85b5e551d47c6bf37b7c2a5196703bb084084abfb0"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_top/candidate_sha256_core.v",
+            "bytes": 16921,
+            "sha256": "d713bd2a187937701ebb6a8d66e6f0bb8e599b27c7a51ea792cdf573279026e4"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_top/candidate_sha256_k_constants.v",
+            "bytes": 4896,
+            "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_top/candidate_sha256_w_mem.v",
+            "bytes": 8750,
+            "sha256": "c3c63696f7bbcd80e36037fde6cff89f3c58fdc40a493bef4df06cc4c6c0eb02"
+          }
+        ],
+        "testbench": {
+          "path": "work/r9_2_regression_20261029_r3/round_csa_t1_top/tb_sha256_r9_2.v",
+          "bytes": 9974,
+          "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+        },
+        "driver": {
+          "path": "work/r9_2_regression_20261029_r3/round_csa_t1_top/kat_calls.vh",
+          "bytes": 12484,
+          "sha256": "4b7bd998b92e102ae07de8a2780282ff964683ecbe839420860972ff86742e6a"
+        },
+        "status": "pass",
+        "coverage": {
+          "cycles": 8846,
+          "known_answers": 23,
+          "state_samples": 17675,
+          "reset_boundaries": 6,
+          "mode_reentries": 28,
+          "requested_mode_changes": 22,
+          "directed_wrapper": 272,
+          "random_cycles": 2500
+        },
+        "simulation": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+            "-M",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_top/simulation.vvp"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.7319572760000002,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_top/simulation.log",
+            "bytes": 388,
+            "sha256": "b0b5affe4d0c24df198605f34f73e5a6fceb72b8b6d0c515d55e0fd8bd796886"
+          }
+        },
+        "artifact": {
+          "path": "work/r9_2_regression_20261029_r3/round_csa_t1_top/simulation.vvp",
+          "bytes": 231684,
+          "sha256": "4fcece3e7badcf823ee4b2e8591a8c096c413db03a8d08f0dd8d2f1e0117e575"
+        },
+        "execution": {
+          "path": "work/r9_2_regression_20261029_r3/round_csa_t1_top/execution.json",
+          "bytes": 5529,
+          "sha256": "ba76615154ce437ae88393672c921902ba76dc367ced8dd9ea5d26f3060a9d64"
+        }
+      },
+      "arithmetic": {
+        "kind": "arithmetic",
+        "negative_control": false,
+        "structural_diagnostic": null,
+        "arithmetic_boundary": "independent upstream T2 supplied; modified T1 and native a/e sums checked",
+        "compile": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+            "-B",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "-g2012",
+            "-I",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic",
+            "-s",
+            "tb_sha256_r9_2_arithmetic",
+            "-o",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/simulation.vvp",
+            "-DR9_2_T1_ONLY",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/tb_sha256_r9_2_arithmetic.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/candidate_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/candidate_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/candidate_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/candidate_sha256_w_mem.v"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.04501599600000006,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/compile.log",
+            "bytes": 2898,
+            "sha256": "0c4e064ec0239ebc7529acecf29d782a51bd2da09bca406c833a886ae24b9328"
+          }
+        },
+        "compiled_sources": [
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/tb_sha256_r9_2_arithmetic.v",
+            "bytes": 1595,
+            "sha256": "9f2a5f14b80dd05134caab9b4012ca6b1b9093be65e2aeb8c92ac7c74188f04f"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/candidate_sha256.v",
+            "bytes": 8460,
+            "sha256": "85f996a96f3bd4a80dd65b85b5e551d47c6bf37b7c2a5196703bb084084abfb0"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/candidate_sha256_core.v",
+            "bytes": 16921,
+            "sha256": "d713bd2a187937701ebb6a8d66e6f0bb8e599b27c7a51ea792cdf573279026e4"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/candidate_sha256_k_constants.v",
+            "bytes": 4896,
+            "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/candidate_sha256_w_mem.v",
+            "bytes": 8750,
+            "sha256": "c3c63696f7bbcd80e36037fde6cff89f3c58fdc40a493bef4df06cc4c6c0eb02"
+          }
+        ],
+        "testbench": {
+          "path": "work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/tb_sha256_r9_2_arithmetic.v",
+          "bytes": 1595,
+          "sha256": "9f2a5f14b80dd05134caab9b4012ca6b1b9093be65e2aeb8c92ac7c74188f04f"
+        },
+        "driver": {
+          "path": "work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/arithmetic_vectors.mem",
+          "bytes": 594342,
+          "sha256": "d7687830a54be14ba8e415847ce8788ca8671a50d96930a719e20966f0fdba12"
+        },
+        "status": "pass",
+        "coverage": {
+          "samples": 6678,
+          "directed": 678,
+          "random": 6000
+        },
+        "simulation": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+            "-M",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/simulation.vvp"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.260411747,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/simulation.log",
+            "bytes": 220,
+            "sha256": "98b9a7361afb3cb96757b122e8619d5c658e3d9e524b7cd3287dac688c65f581"
+          }
+        },
+        "artifact": {
+          "path": "work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/simulation.vvp",
+          "bytes": 84303,
+          "sha256": "392427d7885eae8df2e192b4f4b9e08bc06ee4dfd13f89f9379a92de07818dad"
+        },
+        "execution": {
+          "path": "work/r9_2_regression_20261029_r3/round_csa_t1_arithmetic/execution.json",
+          "bytes": 4309,
+          "sha256": "40fb01f93b28edc2a0c048353410196f1879eac1a95883f6ac9c40693dcbdbab"
+        }
+      },
+      "native_proof_qualified": false,
+      "admitted": false,
+      "status": "pass"
+    },
+    {
+      "candidate_id": "round_csa_fused",
+      "spec": {
+        "candidate_id": "round_csa_fused",
+        "transforms": {
+          "t1_add": "native",
+          "w_add": "native",
+          "boolean": "native",
+          "w_read": "indexed",
+          "w_schedule": "original",
+          "round_impl": "csa_fused",
+          "wrapper_impl": "native"
+        }
+      },
+      "spec_file": {
+        "path": "config/r9_2_candidates/round_csa_fused.json",
+        "bytes": 75,
+        "sha256": "49e6c0b3d3c48c3a35fe6d97a2e848301ea5c1573764c7b99e930afc5be52a44"
+      },
+      "generated_directory": "work/r9_2_regression_20261029_r3/round_csa_fused",
+      "manifest": {
+        "path": "work/r9_2_regression_20261029_r3/round_csa_fused/manifest.json",
+        "bytes": 2806,
+        "sha256": "5d56912af101f4df1a5f03685d882844d2fc4ede21acaf8c46d88f6a70b70e4a"
+      },
+      "candidate_sha256": {
+        "sources/sha256.v": "0d0117e4138841edecdf646c7e13945f1966adad2f3c4ff4514ea63d2c276dcc",
+        "sources/sha256_core.v": "e6b6df56c595201e9f549164da7b4bcc49f3da8e938f787317c59acd15d3d7d7",
+        "sources/sha256_k_constants.v": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4",
+        "sources/sha256_w_mem.v": "bb752173d17a2602cf512ea55ea94dcb967aa1c344521496782876b2c52c93d8"
+      },
+      "top": {
+        "kind": "top",
+        "negative_control": false,
+        "structural_diagnostic": null,
+        "arithmetic_boundary": null,
+        "compile": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+            "-B",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "-g2012",
+            "-I",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_top",
+            "-s",
+            "tb_sha256_r9_2",
+            "-o",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_top/simulation.vvp",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_top/tb_sha256_r9_2.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_top/golden_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_top/golden_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_top/golden_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_top/golden_sha256_w_mem.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_top/candidate_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_top/candidate_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_top/candidate_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_top/candidate_sha256_w_mem.v"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.06359724100000008,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_top/compile.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "compiled_sources": [
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_top/tb_sha256_r9_2.v",
+            "bytes": 9974,
+            "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_top/golden_sha256.v",
+            "bytes": 8445,
+            "sha256": "51158e666fbeea5052b1f3066fc56bcad6cc6f8b8d8bc7faeadd3d6ac657a955"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_top/golden_sha256_core.v",
+            "bytes": 15420,
+            "sha256": "213ce3516878207dfb505db84b101704af80fe782201152372eb23ed3baa763b"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_top/golden_sha256_k_constants.v",
+            "bytes": 4884,
+            "sha256": "539727990884a6d0c7cc660ecbe94756f40c3faa774bae8b3b93ca6459e87d49"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_top/golden_sha256_w_mem.v",
+            "bytes": 8741,
+            "sha256": "d15fc410d5b8e282896973cbb0d5099da1d2a7ad4a84062c1fcad54ff868ccc6"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_top/candidate_sha256.v",
+            "bytes": 8460,
+            "sha256": "85f996a96f3bd4a80dd65b85b5e551d47c6bf37b7c2a5196703bb084084abfb0"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_top/candidate_sha256_core.v",
+            "bytes": 17775,
+            "sha256": "de24705b18e87bc65088f30a71735b9b9e34f27ba9bd10d2c923e4cbf367accf"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_top/candidate_sha256_k_constants.v",
+            "bytes": 4896,
+            "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_top/candidate_sha256_w_mem.v",
+            "bytes": 8750,
+            "sha256": "c3c63696f7bbcd80e36037fde6cff89f3c58fdc40a493bef4df06cc4c6c0eb02"
+          }
+        ],
+        "testbench": {
+          "path": "work/r9_2_regression_20261029_r3/round_csa_fused_top/tb_sha256_r9_2.v",
+          "bytes": 9974,
+          "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+        },
+        "driver": {
+          "path": "work/r9_2_regression_20261029_r3/round_csa_fused_top/kat_calls.vh",
+          "bytes": 12484,
+          "sha256": "4b7bd998b92e102ae07de8a2780282ff964683ecbe839420860972ff86742e6a"
+        },
+        "status": "pass",
+        "coverage": {
+          "cycles": 8846,
+          "known_answers": 23,
+          "state_samples": 17675,
+          "reset_boundaries": 6,
+          "mode_reentries": 28,
+          "requested_mode_changes": 22,
+          "directed_wrapper": 272,
+          "random_cycles": 2500
+        },
+        "simulation": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+            "-M",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_top/simulation.vvp"
+          ],
+          "returncode": 0,
+          "elapsed_s": 1.14111619,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_top/simulation.log",
+            "bytes": 391,
+            "sha256": "26c77c1f39e5988a512440902a147d84f9593e23bd84512b037b5d5396ff043c"
+          }
+        },
+        "artifact": {
+          "path": "work/r9_2_regression_20261029_r3/round_csa_fused_top/simulation.vvp",
+          "bytes": 237486,
+          "sha256": "dd85cf24b9d6eacd8edc5900ea2089e97ce9616c825b996d19c0314e73de019a"
+        },
+        "execution": {
+          "path": "work/r9_2_regression_20261029_r3/round_csa_fused_top/execution.json",
+          "bytes": 5598,
+          "sha256": "778cc0e448c3c3b868a340351c76d3e161b9591ee7d88945e1565942fe21d52f"
+        }
+      },
+      "arithmetic": {
+        "kind": "arithmetic",
+        "negative_control": false,
+        "structural_diagnostic": null,
+        "arithmetic_boundary": "independent nonlinear-function outputs supplied; entire modified T1/a/e CSA network checked",
+        "compile": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+            "-B",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "-g2012",
+            "-I",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic",
+            "-s",
+            "tb_sha256_r9_2_arithmetic",
+            "-o",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/simulation.vvp",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/tb_sha256_r9_2_arithmetic.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/candidate_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/candidate_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/candidate_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/candidate_sha256_w_mem.v"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.04664099099999852,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/compile.log",
+            "bytes": 2600,
+            "sha256": "ba7a173d2adf523773e0baf71820d9099a074acf3b2a57d9f1c3591bf982d2ee"
+          }
+        },
+        "compiled_sources": [
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/tb_sha256_r9_2_arithmetic.v",
+            "bytes": 1595,
+            "sha256": "9f2a5f14b80dd05134caab9b4012ca6b1b9093be65e2aeb8c92ac7c74188f04f"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/candidate_sha256.v",
+            "bytes": 8460,
+            "sha256": "85f996a96f3bd4a80dd65b85b5e551d47c6bf37b7c2a5196703bb084084abfb0"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/candidate_sha256_core.v",
+            "bytes": 17775,
+            "sha256": "de24705b18e87bc65088f30a71735b9b9e34f27ba9bd10d2c923e4cbf367accf"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/candidate_sha256_k_constants.v",
+            "bytes": 4896,
+            "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/candidate_sha256_w_mem.v",
+            "bytes": 8750,
+            "sha256": "c3c63696f7bbcd80e36037fde6cff89f3c58fdc40a493bef4df06cc4c6c0eb02"
+          }
+        ],
+        "testbench": {
+          "path": "work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/tb_sha256_r9_2_arithmetic.v",
+          "bytes": 1595,
+          "sha256": "9f2a5f14b80dd05134caab9b4012ca6b1b9093be65e2aeb8c92ac7c74188f04f"
+        },
+        "driver": {
+          "path": "work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/arithmetic_vectors.mem",
+          "bytes": 594342,
+          "sha256": "d7687830a54be14ba8e415847ce8788ca8671a50d96930a719e20966f0fdba12"
+        },
+        "status": "pass",
+        "coverage": {
+          "samples": 6678,
+          "directed": 678,
+          "random": 6000
+        },
+        "simulation": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+            "-M",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/simulation.vvp"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.5950255430000002,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/simulation.log",
+            "bytes": 223,
+            "sha256": "c4d32aaf486cd6b7d52a45535435843d2a17ad124c1fc0ce487f9f4f85ef1f3b"
+          }
+        },
+        "artifact": {
+          "path": "work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/simulation.vvp",
+          "bytes": 89930,
+          "sha256": "f2c366499b640f8c4fcfb61613e9cb0090db1a3de989f48ec24576b2c9afd063"
+        },
+        "execution": {
+          "path": "work/r9_2_regression_20261029_r3/round_csa_fused_arithmetic/execution.json",
+          "bytes": 4364,
+          "sha256": "9f84ba8b94e228ce2513091308f487020615cb1717322986f8e4a40b73316359"
+        }
+      },
+      "native_proof_qualified": false,
+      "admitted": false,
+      "status": "pass"
+    },
+    {
+      "candidate_id": "wrapper_flat",
+      "spec": {
+        "candidate_id": "wrapper_flat",
+        "transforms": {
+          "t1_add": "native",
+          "w_add": "native",
+          "boolean": "native",
+          "w_read": "indexed",
+          "w_schedule": "original",
+          "round_impl": "native",
+          "wrapper_impl": "flat"
+        }
+      },
+      "spec_file": {
+        "path": "config/r9_2_candidates/wrapper_flat.json",
+        "bytes": 69,
+        "sha256": "e0a047220e76da33f72d89b9ea24baf6dfbd686bdb00570104f92c88065fca2d"
+      },
+      "generated_directory": "work/r9_2_regression_20261029_r3/wrapper_flat",
+      "manifest": {
+        "path": "work/r9_2_regression_20261029_r3/wrapper_flat/manifest.json",
+        "bytes": 2790,
+        "sha256": "b8247834d6369e7f19a10959eb219b1e8aea9a3fb3c2dc34620fb6036e0e6a9c"
+      },
+      "candidate_sha256": {
+        "sources/sha256.v": "48e9f8df45cf55bea50edbcde16ecd331954c4268270295a7642d53cf97d07cd",
+        "sources/sha256_core.v": "9ba35b47ab8c367c6a986a8e57390905343465e2992135fcb875e354b019f07e",
+        "sources/sha256_k_constants.v": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4",
+        "sources/sha256_w_mem.v": "bb752173d17a2602cf512ea55ea94dcb967aa1c344521496782876b2c52c93d8"
+      },
+      "top": {
+        "kind": "top",
+        "negative_control": false,
+        "structural_diagnostic": null,
+        "arithmetic_boundary": null,
+        "compile": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+            "-B",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "-g2012",
+            "-I",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_flat_top",
+            "-s",
+            "tb_sha256_r9_2",
+            "-o",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_flat_top/simulation.vvp",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_flat_top/tb_sha256_r9_2.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_flat_top/golden_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_flat_top/golden_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_flat_top/golden_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_flat_top/golden_sha256_w_mem.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_flat_top/candidate_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_flat_top/candidate_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_flat_top/candidate_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_flat_top/candidate_sha256_w_mem.v"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.05907526200000035,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_flat_top/compile.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "compiled_sources": [
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_flat_top/tb_sha256_r9_2.v",
+            "bytes": 9974,
+            "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_flat_top/golden_sha256.v",
+            "bytes": 8445,
+            "sha256": "51158e666fbeea5052b1f3066fc56bcad6cc6f8b8d8bc7faeadd3d6ac657a955"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_flat_top/golden_sha256_core.v",
+            "bytes": 15420,
+            "sha256": "213ce3516878207dfb505db84b101704af80fe782201152372eb23ed3baa763b"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_flat_top/golden_sha256_k_constants.v",
+            "bytes": 4884,
+            "sha256": "539727990884a6d0c7cc660ecbe94756f40c3faa774bae8b3b93ca6459e87d49"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_flat_top/golden_sha256_w_mem.v",
+            "bytes": 8741,
+            "sha256": "d15fc410d5b8e282896973cbb0d5099da1d2a7ad4a84062c1fcad54ff868ccc6"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_flat_top/candidate_sha256.v",
+            "bytes": 9910,
+            "sha256": "6eadd55d791567650a48cbcda7ec991d89aa276552d3041d7283508188ab2163"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_flat_top/candidate_sha256_core.v",
+            "bytes": 15438,
+            "sha256": "cf23d3ca886d8592c92953227afd43f0833ddf891321c2e8dd8513fbd53b23c7"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_flat_top/candidate_sha256_k_constants.v",
+            "bytes": 4896,
+            "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_flat_top/candidate_sha256_w_mem.v",
+            "bytes": 8750,
+            "sha256": "c3c63696f7bbcd80e36037fde6cff89f3c58fdc40a493bef4df06cc4c6c0eb02"
+          }
+        ],
+        "testbench": {
+          "path": "work/r9_2_regression_20261029_r3/wrapper_flat_top/tb_sha256_r9_2.v",
+          "bytes": 9974,
+          "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+        },
+        "driver": {
+          "path": "work/r9_2_regression_20261029_r3/wrapper_flat_top/kat_calls.vh",
+          "bytes": 12484,
+          "sha256": "4b7bd998b92e102ae07de8a2780282ff964683ecbe839420860972ff86742e6a"
+        },
+        "status": "pass",
+        "coverage": {
+          "cycles": 8846,
+          "known_answers": 23,
+          "state_samples": 17675,
+          "reset_boundaries": 6,
+          "mode_reentries": 28,
+          "requested_mode_changes": 22,
+          "directed_wrapper": 272,
+          "random_cycles": 2500
+        },
+        "simulation": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+            "-M",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_flat_top/simulation.vvp"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.4505491199999998,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_flat_top/simulation.log",
+            "bytes": 388,
+            "sha256": "b4f7208a8291374e9b6e099c9ef9226706d74cdd165299f7eb2c5afcaeff57d7"
+          }
+        },
+        "artifact": {
+          "path": "work/r9_2_regression_20261029_r3/wrapper_flat_top/simulation.vvp",
+          "bytes": 228144,
+          "sha256": "b642369fe0cc63e3a231f978418f9538eab0e20d1d044f68d168a86d71456181"
+        },
+        "execution": {
+          "path": "work/r9_2_regression_20261029_r3/wrapper_flat_top/execution.json",
+          "bytes": 5528,
+          "sha256": "3c13d0f18b8e3450bd306f438cbe827a8a087a9964e7040ced18d94c5eb6c14e"
+        }
+      },
+      "arithmetic": null,
+      "native_proof_qualified": false,
+      "admitted": false,
+      "status": "pass"
+    },
+    {
+      "candidate_id": "wrapper_banked",
+      "spec": {
+        "candidate_id": "wrapper_banked",
+        "transforms": {
+          "t1_add": "native",
+          "w_add": "native",
+          "boolean": "native",
+          "w_read": "indexed",
+          "w_schedule": "original",
+          "round_impl": "native",
+          "wrapper_impl": "banked"
+        }
+      },
+      "spec_file": {
+        "path": "config/r9_2_candidates/wrapper_banked.json",
+        "bytes": 73,
+        "sha256": "5bc5c762b902b2428ed539fc5b04a572b1b8f8b77d21c15c7e2bced01297e814"
+      },
+      "generated_directory": "work/r9_2_regression_20261029_r3/wrapper_banked",
+      "manifest": {
+        "path": "work/r9_2_regression_20261029_r3/wrapper_banked/manifest.json",
+        "bytes": 2796,
+        "sha256": "7abe295b7f2c60e6e2500af6e146e52df757d12acd92f65b0cd200e2239211ad"
+      },
+      "candidate_sha256": {
+        "sources/sha256.v": "fc7b44bfeb19e4be049760aaf1b194ec887f0a83d0942f15ade2d056f97fba66",
+        "sources/sha256_core.v": "9ba35b47ab8c367c6a986a8e57390905343465e2992135fcb875e354b019f07e",
+        "sources/sha256_k_constants.v": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4",
+        "sources/sha256_w_mem.v": "bb752173d17a2602cf512ea55ea94dcb967aa1c344521496782876b2c52c93d8"
+      },
+      "top": {
+        "kind": "top",
+        "negative_control": false,
+        "structural_diagnostic": null,
+        "arithmetic_boundary": null,
+        "compile": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+            "-B",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "-g2012",
+            "-I",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_banked_top",
+            "-s",
+            "tb_sha256_r9_2",
+            "-o",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_banked_top/simulation.vvp",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_banked_top/tb_sha256_r9_2.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_banked_top/golden_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_banked_top/golden_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_banked_top/golden_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_banked_top/golden_sha256_w_mem.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_banked_top/candidate_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_banked_top/candidate_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_banked_top/candidate_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_banked_top/candidate_sha256_w_mem.v"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.06283851500000104,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_banked_top/compile.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "compiled_sources": [
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_banked_top/tb_sha256_r9_2.v",
+            "bytes": 9974,
+            "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_banked_top/golden_sha256.v",
+            "bytes": 8445,
+            "sha256": "51158e666fbeea5052b1f3066fc56bcad6cc6f8b8d8bc7faeadd3d6ac657a955"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_banked_top/golden_sha256_core.v",
+            "bytes": 15420,
+            "sha256": "213ce3516878207dfb505db84b101704af80fe782201152372eb23ed3baa763b"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_banked_top/golden_sha256_k_constants.v",
+            "bytes": 4884,
+            "sha256": "539727990884a6d0c7cc660ecbe94756f40c3faa774bae8b3b93ca6459e87d49"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_banked_top/golden_sha256_w_mem.v",
+            "bytes": 8741,
+            "sha256": "d15fc410d5b8e282896973cbb0d5099da1d2a7ad4a84062c1fcad54ff868ccc6"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_banked_top/candidate_sha256.v",
+            "bytes": 9065,
+            "sha256": "17a84a8a4b58c3fbafed115570d02488f881c35a3239e06f5836b7b8ec635c4d"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_banked_top/candidate_sha256_core.v",
+            "bytes": 15438,
+            "sha256": "cf23d3ca886d8592c92953227afd43f0833ddf891321c2e8dd8513fbd53b23c7"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_banked_top/candidate_sha256_k_constants.v",
+            "bytes": 4896,
+            "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_banked_top/candidate_sha256_w_mem.v",
+            "bytes": 8750,
+            "sha256": "c3c63696f7bbcd80e36037fde6cff89f3c58fdc40a493bef4df06cc4c6c0eb02"
+          }
+        ],
+        "testbench": {
+          "path": "work/r9_2_regression_20261029_r3/wrapper_banked_top/tb_sha256_r9_2.v",
+          "bytes": 9974,
+          "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+        },
+        "driver": {
+          "path": "work/r9_2_regression_20261029_r3/wrapper_banked_top/kat_calls.vh",
+          "bytes": 12484,
+          "sha256": "4b7bd998b92e102ae07de8a2780282ff964683ecbe839420860972ff86742e6a"
+        },
+        "status": "pass",
+        "coverage": {
+          "cycles": 8846,
+          "known_answers": 23,
+          "state_samples": 17675,
+          "reset_boundaries": 6,
+          "mode_reentries": 28,
+          "requested_mode_changes": 22,
+          "directed_wrapper": 272,
+          "random_cycles": 2500
+        },
+        "simulation": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+            "-M",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_banked_top/simulation.vvp"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.45429079599999866,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_banked_top/simulation.log",
+            "bytes": 390,
+            "sha256": "77e733def36ed24c3c1920e9b84c7fafc5682854d336b2a8fec44874a65aff59"
+          }
+        },
+        "artifact": {
+          "path": "work/r9_2_regression_20261029_r3/wrapper_banked_top/simulation.vvp",
+          "bytes": 222775,
+          "sha256": "ba9664ba7687fd57f94eccbfe3348dd9c656fc0aa492fcecaf3f217b62cb99ec"
+        },
+        "execution": {
+          "path": "work/r9_2_regression_20261029_r3/wrapper_banked_top/execution.json",
+          "bytes": 5581,
+          "sha256": "5cd50211e3e9aa8ec5dbd66eb3241b3382f26949bec400da4fe9e2d9bcef4d05"
+        }
+      },
+      "arithmetic": null,
+      "native_proof_qualified": false,
+      "admitted": false,
+      "status": "pass"
+    },
+    {
+      "candidate_id": "wrapper_onehot",
+      "spec": {
+        "candidate_id": "wrapper_onehot",
+        "transforms": {
+          "t1_add": "native",
+          "w_add": "native",
+          "boolean": "native",
+          "w_read": "indexed",
+          "w_schedule": "original",
+          "round_impl": "native",
+          "wrapper_impl": "onehot"
+        }
+      },
+      "spec_file": {
+        "path": "config/r9_2_candidates/wrapper_onehot.json",
+        "bytes": 73,
+        "sha256": "8f2ad4ff7ec42bd6eed8d8d675e87e878b90620577b5f066e0c71c6fa86a8486"
+      },
+      "generated_directory": "work/r9_2_regression_20261029_r3/wrapper_onehot",
+      "manifest": {
+        "path": "work/r9_2_regression_20261029_r3/wrapper_onehot/manifest.json",
+        "bytes": 2796,
+        "sha256": "04a70a1d0339ed8ca0c633838e3c9470c717d5be1a0839a4a5396129845754c7"
+      },
+      "candidate_sha256": {
+        "sources/sha256.v": "6c750d1c7c030c67c2ad53c973487fc40c64b1e341ea299c99175f6bdd58be92",
+        "sources/sha256_core.v": "9ba35b47ab8c367c6a986a8e57390905343465e2992135fcb875e354b019f07e",
+        "sources/sha256_k_constants.v": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4",
+        "sources/sha256_w_mem.v": "bb752173d17a2602cf512ea55ea94dcb967aa1c344521496782876b2c52c93d8"
+      },
+      "top": {
+        "kind": "top",
+        "negative_control": false,
+        "structural_diagnostic": null,
+        "arithmetic_boundary": null,
+        "compile": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+            "-B",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "-g2012",
+            "-I",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_onehot_top",
+            "-s",
+            "tb_sha256_r9_2",
+            "-o",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_onehot_top/simulation.vvp",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_onehot_top/tb_sha256_r9_2.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_onehot_top/golden_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_onehot_top/golden_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_onehot_top/golden_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_onehot_top/golden_sha256_w_mem.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_onehot_top/candidate_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_onehot_top/candidate_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_onehot_top/candidate_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_onehot_top/candidate_sha256_w_mem.v"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.06681156699999846,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_onehot_top/compile.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "compiled_sources": [
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_onehot_top/tb_sha256_r9_2.v",
+            "bytes": 9974,
+            "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_onehot_top/golden_sha256.v",
+            "bytes": 8445,
+            "sha256": "51158e666fbeea5052b1f3066fc56bcad6cc6f8b8d8bc7faeadd3d6ac657a955"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_onehot_top/golden_sha256_core.v",
+            "bytes": 15420,
+            "sha256": "213ce3516878207dfb505db84b101704af80fe782201152372eb23ed3baa763b"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_onehot_top/golden_sha256_k_constants.v",
+            "bytes": 4884,
+            "sha256": "539727990884a6d0c7cc660ecbe94756f40c3faa774bae8b3b93ca6459e87d49"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_onehot_top/golden_sha256_w_mem.v",
+            "bytes": 8741,
+            "sha256": "d15fc410d5b8e282896973cbb0d5099da1d2a7ad4a84062c1fcad54ff868ccc6"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_onehot_top/candidate_sha256.v",
+            "bytes": 10998,
+            "sha256": "90a49e2507ba289e471c759c55363017eb6777e66326b422be406c7d4182a29e"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_onehot_top/candidate_sha256_core.v",
+            "bytes": 15438,
+            "sha256": "cf23d3ca886d8592c92953227afd43f0833ddf891321c2e8dd8513fbd53b23c7"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_onehot_top/candidate_sha256_k_constants.v",
+            "bytes": 4896,
+            "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_onehot_top/candidate_sha256_w_mem.v",
+            "bytes": 8750,
+            "sha256": "c3c63696f7bbcd80e36037fde6cff89f3c58fdc40a493bef4df06cc4c6c0eb02"
+          }
+        ],
+        "testbench": {
+          "path": "work/r9_2_regression_20261029_r3/wrapper_onehot_top/tb_sha256_r9_2.v",
+          "bytes": 9974,
+          "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+        },
+        "driver": {
+          "path": "work/r9_2_regression_20261029_r3/wrapper_onehot_top/kat_calls.vh",
+          "bytes": 12484,
+          "sha256": "4b7bd998b92e102ae07de8a2780282ff964683ecbe839420860972ff86742e6a"
+        },
+        "status": "pass",
+        "coverage": {
+          "cycles": 8846,
+          "known_answers": 23,
+          "state_samples": 17675,
+          "reset_boundaries": 6,
+          "mode_reentries": 28,
+          "requested_mode_changes": 22,
+          "directed_wrapper": 272,
+          "random_cycles": 2500
+        },
+        "simulation": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+            "-M",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrapper_onehot_top/simulation.vvp"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.499092537000001,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/wrapper_onehot_top/simulation.log",
+            "bytes": 390,
+            "sha256": "d4d40b2ae399d0546b037cb7b6e28fc03289abe40f68b72a450ac3b10a938250"
+          }
+        },
+        "artifact": {
+          "path": "work/r9_2_regression_20261029_r3/wrapper_onehot_top/simulation.vvp",
+          "bytes": 230647,
+          "sha256": "e8d86f3a4baa1533322a3ed1bee7eb3ca5ac933f8e859d22a05ceb4ebec3d076"
+        },
+        "execution": {
+          "path": "work/r9_2_regression_20261029_r3/wrapper_onehot_top/execution.json",
+          "bytes": 5580,
+          "sha256": "42bb17f0760905b645841b47406fe92fb90884ccd547e93dcdde6b344532e251"
+        }
+      },
+      "arithmetic": null,
+      "native_proof_qualified": false,
+      "admitted": false,
+      "status": "pass"
+    },
+    {
+      "candidate_id": "round_fused_wrapper_banked",
+      "spec": {
+        "candidate_id": "round_fused_wrapper_banked",
+        "transforms": {
+          "t1_add": "native",
+          "w_add": "native",
+          "boolean": "native",
+          "w_read": "indexed",
+          "w_schedule": "original",
+          "round_impl": "csa_fused",
+          "wrapper_impl": "banked"
+        }
+      },
+      "spec_file": {
+        "path": "config/r9_2_candidates/round_fused_wrapper_banked.json",
+        "bytes": 110,
+        "sha256": "11454b6cc37fae99e341f579d498c8e326897906e70c5e13aebe55c010fabb47"
+      },
+      "generated_directory": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked",
+      "manifest": {
+        "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked/manifest.json",
+        "bytes": 2844,
+        "sha256": "9213a953e979e2db9c454564cc3867ae962d9ca9e207c7c2b7fc38283e2c472c"
+      },
+      "candidate_sha256": {
+        "sources/sha256.v": "fc7b44bfeb19e4be049760aaf1b194ec887f0a83d0942f15ade2d056f97fba66",
+        "sources/sha256_core.v": "e6b6df56c595201e9f549164da7b4bcc49f3da8e938f787317c59acd15d3d7d7",
+        "sources/sha256_k_constants.v": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4",
+        "sources/sha256_w_mem.v": "bb752173d17a2602cf512ea55ea94dcb967aa1c344521496782876b2c52c93d8"
+      },
+      "top": {
+        "kind": "top",
+        "negative_control": false,
+        "structural_diagnostic": null,
+        "arithmetic_boundary": null,
+        "compile": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+            "-B",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "-g2012",
+            "-I",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top",
+            "-s",
+            "tb_sha256_r9_2",
+            "-o",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/simulation.vvp",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/tb_sha256_r9_2.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/golden_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/golden_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/golden_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/golden_sha256_w_mem.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/candidate_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/candidate_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/candidate_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/candidate_sha256_w_mem.v"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.060588815000000906,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/compile.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "compiled_sources": [
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/tb_sha256_r9_2.v",
+            "bytes": 9974,
+            "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/golden_sha256.v",
+            "bytes": 8445,
+            "sha256": "51158e666fbeea5052b1f3066fc56bcad6cc6f8b8d8bc7faeadd3d6ac657a955"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/golden_sha256_core.v",
+            "bytes": 15420,
+            "sha256": "213ce3516878207dfb505db84b101704af80fe782201152372eb23ed3baa763b"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/golden_sha256_k_constants.v",
+            "bytes": 4884,
+            "sha256": "539727990884a6d0c7cc660ecbe94756f40c3faa774bae8b3b93ca6459e87d49"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/golden_sha256_w_mem.v",
+            "bytes": 8741,
+            "sha256": "d15fc410d5b8e282896973cbb0d5099da1d2a7ad4a84062c1fcad54ff868ccc6"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/candidate_sha256.v",
+            "bytes": 9065,
+            "sha256": "17a84a8a4b58c3fbafed115570d02488f881c35a3239e06f5836b7b8ec635c4d"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/candidate_sha256_core.v",
+            "bytes": 17775,
+            "sha256": "de24705b18e87bc65088f30a71735b9b9e34f27ba9bd10d2c923e4cbf367accf"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/candidate_sha256_k_constants.v",
+            "bytes": 4896,
+            "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/candidate_sha256_w_mem.v",
+            "bytes": 8750,
+            "sha256": "c3c63696f7bbcd80e36037fde6cff89f3c58fdc40a493bef4df06cc4c6c0eb02"
+          }
+        ],
+        "testbench": {
+          "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/tb_sha256_r9_2.v",
+          "bytes": 9974,
+          "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+        },
+        "driver": {
+          "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/kat_calls.vh",
+          "bytes": 12484,
+          "sha256": "4b7bd998b92e102ae07de8a2780282ff964683ecbe839420860972ff86742e6a"
+        },
+        "status": "pass",
+        "coverage": {
+          "cycles": 8846,
+          "known_answers": 23,
+          "state_samples": 17675,
+          "reset_boundaries": 6,
+          "mode_reentries": 28,
+          "requested_mode_changes": 22,
+          "directed_wrapper": 272,
+          "random_cycles": 2500
+        },
+        "simulation": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+            "-M",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/simulation.vvp"
+          ],
+          "returncode": 0,
+          "elapsed_s": 1.1320578459999986,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/simulation.log",
+            "bytes": 402,
+            "sha256": "ec705def8300399e7ee1567be617b2a220b10fd4278d46a5b2f11a9d349151be"
+          }
+        },
+        "artifact": {
+          "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/simulation.vvp",
+          "bytes": 239027,
+          "sha256": "d56109156c8ca0fbf6a3295e7c8a4ac011f9069cf2f7ceec7424742ce8fa70ae"
+        },
+        "execution": {
+          "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_top/execution.json",
+          "bytes": 5893,
+          "sha256": "c5262e2f0b343fb71528d38a9d69a0bba157d370d40585a28ef017552898e0a5"
+        }
+      },
+      "arithmetic": {
+        "kind": "arithmetic",
+        "negative_control": false,
+        "structural_diagnostic": null,
+        "arithmetic_boundary": "independent nonlinear-function outputs supplied; entire modified T1/a/e CSA network checked",
+        "compile": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+            "-B",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "-g2012",
+            "-I",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic",
+            "-s",
+            "tb_sha256_r9_2_arithmetic",
+            "-o",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/simulation.vvp",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/tb_sha256_r9_2_arithmetic.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/candidate_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/candidate_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/candidate_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/candidate_sha256_w_mem.v"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.04086984799999982,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/compile.log",
+            "bytes": 2688,
+            "sha256": "277b8338cbdb4e9f56b99ca0e6f9d8de811fbe8c44ba5870393925d93b5a5699"
+          }
+        },
+        "compiled_sources": [
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/tb_sha256_r9_2_arithmetic.v",
+            "bytes": 1595,
+            "sha256": "9f2a5f14b80dd05134caab9b4012ca6b1b9093be65e2aeb8c92ac7c74188f04f"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/candidate_sha256.v",
+            "bytes": 9065,
+            "sha256": "17a84a8a4b58c3fbafed115570d02488f881c35a3239e06f5836b7b8ec635c4d"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/candidate_sha256_core.v",
+            "bytes": 17775,
+            "sha256": "de24705b18e87bc65088f30a71735b9b9e34f27ba9bd10d2c923e4cbf367accf"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/candidate_sha256_k_constants.v",
+            "bytes": 4896,
+            "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/candidate_sha256_w_mem.v",
+            "bytes": 8750,
+            "sha256": "c3c63696f7bbcd80e36037fde6cff89f3c58fdc40a493bef4df06cc4c6c0eb02"
+          }
+        ],
+        "testbench": {
+          "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/tb_sha256_r9_2_arithmetic.v",
+          "bytes": 1595,
+          "sha256": "9f2a5f14b80dd05134caab9b4012ca6b1b9093be65e2aeb8c92ac7c74188f04f"
+        },
+        "driver": {
+          "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/arithmetic_vectors.mem",
+          "bytes": 594342,
+          "sha256": "d7687830a54be14ba8e415847ce8788ca8671a50d96930a719e20966f0fdba12"
+        },
+        "status": "pass",
+        "coverage": {
+          "samples": 6678,
+          "directed": 678,
+          "random": 6000
+        },
+        "simulation": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+            "-M",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/simulation.vvp"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.5681684960000002,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/simulation.log",
+            "bytes": 234,
+            "sha256": "cd1a33b3b7e20f2371d3c3fa7fb76d870714bb9353ef8af22b92dabcc21c768e"
+          }
+        },
+        "artifact": {
+          "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/simulation.vvp",
+          "bytes": 91427,
+          "sha256": "e5c34fbe91fe26ff94f6a11aca277bc3fe893bf4ee3ef200ef5b0f7ab2486dfc"
+        },
+        "execution": {
+          "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_banked_arithmetic/execution.json",
+          "bytes": 4562,
+          "sha256": "45094593046b6c5638cb2ea91b3225518242052f9e49f80e68befd1c56784103"
+        }
+      },
+      "native_proof_qualified": false,
+      "admitted": false,
+      "status": "pass"
+    },
+    {
+      "candidate_id": "round_fused_wrapper_onehot",
+      "spec": {
+        "candidate_id": "round_fused_wrapper_onehot",
+        "transforms": {
+          "t1_add": "native",
+          "w_add": "native",
+          "boolean": "native",
+          "w_read": "indexed",
+          "w_schedule": "original",
+          "round_impl": "csa_fused",
+          "wrapper_impl": "onehot"
+        }
+      },
+      "spec_file": {
+        "path": "config/r9_2_candidates/round_fused_wrapper_onehot.json",
+        "bytes": 110,
+        "sha256": "49a3556a1042f8aa9519023f27733a092abbdbc8f2ccaac036fe2e236aaaf1ed"
+      },
+      "generated_directory": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot",
+      "manifest": {
+        "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot/manifest.json",
+        "bytes": 2844,
+        "sha256": "5b4c4c5c5d97dd712bd237daa5ff4954912ce6ba7ef49df3f1157b74194b71db"
+      },
+      "candidate_sha256": {
+        "sources/sha256.v": "6c750d1c7c030c67c2ad53c973487fc40c64b1e341ea299c99175f6bdd58be92",
+        "sources/sha256_core.v": "e6b6df56c595201e9f549164da7b4bcc49f3da8e938f787317c59acd15d3d7d7",
+        "sources/sha256_k_constants.v": "edf472bf0d3d28189fbe9d93342d7564f48c50b9241d0aca074a0138fb3c64f4",
+        "sources/sha256_w_mem.v": "bb752173d17a2602cf512ea55ea94dcb967aa1c344521496782876b2c52c93d8"
+      },
+      "top": {
+        "kind": "top",
+        "negative_control": false,
+        "structural_diagnostic": null,
+        "arithmetic_boundary": null,
+        "compile": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+            "-B",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "-g2012",
+            "-I",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top",
+            "-s",
+            "tb_sha256_r9_2",
+            "-o",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/simulation.vvp",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/tb_sha256_r9_2.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/golden_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/golden_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/golden_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/golden_sha256_w_mem.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/candidate_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/candidate_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/candidate_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/candidate_sha256_w_mem.v"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.05789644899999935,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/compile.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "compiled_sources": [
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/tb_sha256_r9_2.v",
+            "bytes": 9974,
+            "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/golden_sha256.v",
+            "bytes": 8445,
+            "sha256": "51158e666fbeea5052b1f3066fc56bcad6cc6f8b8d8bc7faeadd3d6ac657a955"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/golden_sha256_core.v",
+            "bytes": 15420,
+            "sha256": "213ce3516878207dfb505db84b101704af80fe782201152372eb23ed3baa763b"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/golden_sha256_k_constants.v",
+            "bytes": 4884,
+            "sha256": "539727990884a6d0c7cc660ecbe94756f40c3faa774bae8b3b93ca6459e87d49"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/golden_sha256_w_mem.v",
+            "bytes": 8741,
+            "sha256": "d15fc410d5b8e282896973cbb0d5099da1d2a7ad4a84062c1fcad54ff868ccc6"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/candidate_sha256.v",
+            "bytes": 10998,
+            "sha256": "90a49e2507ba289e471c759c55363017eb6777e66326b422be406c7d4182a29e"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/candidate_sha256_core.v",
+            "bytes": 17775,
+            "sha256": "de24705b18e87bc65088f30a71735b9b9e34f27ba9bd10d2c923e4cbf367accf"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/candidate_sha256_k_constants.v",
+            "bytes": 4896,
+            "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/candidate_sha256_w_mem.v",
+            "bytes": 8750,
+            "sha256": "c3c63696f7bbcd80e36037fde6cff89f3c58fdc40a493bef4df06cc4c6c0eb02"
+          }
+        ],
+        "testbench": {
+          "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/tb_sha256_r9_2.v",
+          "bytes": 9974,
+          "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+        },
+        "driver": {
+          "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/kat_calls.vh",
+          "bytes": 12484,
+          "sha256": "4b7bd998b92e102ae07de8a2780282ff964683ecbe839420860972ff86742e6a"
+        },
+        "status": "pass",
+        "coverage": {
+          "cycles": 8846,
+          "known_answers": 23,
+          "state_samples": 17675,
+          "reset_boundaries": 6,
+          "mode_reentries": 28,
+          "requested_mode_changes": 22,
+          "directed_wrapper": 272,
+          "random_cycles": 2500
+        },
+        "simulation": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+            "-M",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/simulation.vvp"
+          ],
+          "returncode": 0,
+          "elapsed_s": 1.166114879000002,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/simulation.log",
+            "bytes": 402,
+            "sha256": "464e858d3c71180553a7d8d9facdce5585ecdd2b35027f5d5dba46d0d8830cd1"
+          }
+        },
+        "artifact": {
+          "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/simulation.vvp",
+          "bytes": 246899,
+          "sha256": "0390eb5395fa4227659e7203ba3724ff31e01d39bc1923fb26b5b250d2ce32e1"
+        },
+        "execution": {
+          "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_top/execution.json",
+          "bytes": 5892,
+          "sha256": "71eba47e332a6c25020cc9434e5ca03b8f6ddfb0820db017f62bb93e32d6df4c"
+        }
+      },
+      "arithmetic": {
+        "kind": "arithmetic",
+        "negative_control": false,
+        "structural_diagnostic": null,
+        "arithmetic_boundary": "independent nonlinear-function outputs supplied; entire modified T1/a/e CSA network checked",
+        "compile": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+            "-B",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "-g2012",
+            "-I",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic",
+            "-s",
+            "tb_sha256_r9_2_arithmetic",
+            "-o",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/simulation.vvp",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/tb_sha256_r9_2_arithmetic.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/candidate_sha256.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/candidate_sha256_core.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/candidate_sha256_k_constants.v",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/candidate_sha256_w_mem.v"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.043503510999997275,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/compile.log",
+            "bytes": 2688,
+            "sha256": "26b52afde825be764d0c8db6f208e4c5ca50d05e7fc171f893be826092bce5aa"
+          }
+        },
+        "compiled_sources": [
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/tb_sha256_r9_2_arithmetic.v",
+            "bytes": 1595,
+            "sha256": "9f2a5f14b80dd05134caab9b4012ca6b1b9093be65e2aeb8c92ac7c74188f04f"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/candidate_sha256.v",
+            "bytes": 10998,
+            "sha256": "90a49e2507ba289e471c759c55363017eb6777e66326b422be406c7d4182a29e"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/candidate_sha256_core.v",
+            "bytes": 17775,
+            "sha256": "de24705b18e87bc65088f30a71735b9b9e34f27ba9bd10d2c923e4cbf367accf"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/candidate_sha256_k_constants.v",
+            "bytes": 4896,
+            "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+          },
+          {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/candidate_sha256_w_mem.v",
+            "bytes": 8750,
+            "sha256": "c3c63696f7bbcd80e36037fde6cff89f3c58fdc40a493bef4df06cc4c6c0eb02"
+          }
+        ],
+        "testbench": {
+          "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/tb_sha256_r9_2_arithmetic.v",
+          "bytes": 1595,
+          "sha256": "9f2a5f14b80dd05134caab9b4012ca6b1b9093be65e2aeb8c92ac7c74188f04f"
+        },
+        "driver": {
+          "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/arithmetic_vectors.mem",
+          "bytes": 594342,
+          "sha256": "d7687830a54be14ba8e415847ce8788ca8671a50d96930a719e20966f0fdba12"
+        },
+        "status": "pass",
+        "coverage": {
+          "samples": 6678,
+          "directed": 678,
+          "random": 6000
+        },
+        "simulation": {
+          "argv": [
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+            "-M",
+            "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+            "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/simulation.vvp"
+          ],
+          "returncode": 0,
+          "elapsed_s": 0.5645059789999998,
+          "output": {
+            "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/simulation.log",
+            "bytes": 234,
+            "sha256": "5b90a65df7401ae00504f29ad6391fdacd2581b4eb4123e59aad9688cd75bca1"
+          }
+        },
+        "artifact": {
+          "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/simulation.vvp",
+          "bytes": 99281,
+          "sha256": "4c049f40073a6072e2a39f430cdf5ff08f6ef52f10756ed5b1dea09214a0569b"
+        },
+        "execution": {
+          "path": "work/r9_2_regression_20261029_r3/round_fused_wrapper_onehot_arithmetic/execution.json",
+          "bytes": 4564,
+          "sha256": "eef65b18d1677de6dcfbcb70b4df742769831fe4e3074085e300442fb8d0818e"
+        }
+      },
+      "native_proof_qualified": false,
+      "admitted": false,
+      "status": "pass"
+    }
+  ],
+  "structural_diagnostics": [
+    {
+      "kind": "top",
+      "negative_control": false,
+      "structural_diagnostic": "rotate16",
+      "arithmetic_boundary": null,
+      "compile": {
+        "argv": [
+          "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+          "-B",
+          "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+          "-g2012",
+          "-I",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_rotate16_top",
+          "-s",
+          "tb_sha256_r9_2",
+          "-o",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_rotate16_top/simulation.vvp",
+          "-DR9_2_DIAGNOSTIC",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_rotate16_top/tb_sha256_r9_2.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_rotate16_top/golden_sha256.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_rotate16_top/golden_sha256_core.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_rotate16_top/golden_sha256_k_constants.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_rotate16_top/golden_sha256_w_mem.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_rotate16_top/candidate_sha256.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_rotate16_top/candidate_sha256_core.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_rotate16_top/candidate_sha256_k_constants.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_rotate16_top/candidate_sha256_w_mem.v"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.05652584399999938,
+        "output": {
+          "path": "work/r9_2_regression_20261029_r3/structural_rotate16_top/compile.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "compiled_sources": [
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_rotate16_top/tb_sha256_r9_2.v",
+          "bytes": 11408,
+          "sha256": "5906aad5b6cb9b901a94535f117900a1fdc0276e80294be6dbe8c6932e3f502c"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_rotate16_top/golden_sha256.v",
+          "bytes": 8445,
+          "sha256": "51158e666fbeea5052b1f3066fc56bcad6cc6f8b8d8bc7faeadd3d6ac657a955"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_rotate16_top/golden_sha256_core.v",
+          "bytes": 15420,
+          "sha256": "213ce3516878207dfb505db84b101704af80fe782201152372eb23ed3baa763b"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_rotate16_top/golden_sha256_k_constants.v",
+          "bytes": 4884,
+          "sha256": "539727990884a6d0c7cc660ecbe94756f40c3faa774bae8b3b93ca6459e87d49"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_rotate16_top/golden_sha256_w_mem.v",
+          "bytes": 8741,
+          "sha256": "d15fc410d5b8e282896973cbb0d5099da1d2a7ad4a84062c1fcad54ff868ccc6"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_rotate16_top/candidate_sha256.v",
+          "bytes": 8460,
+          "sha256": "85f996a96f3bd4a80dd65b85b5e551d47c6bf37b7c2a5196703bb084084abfb0"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_rotate16_top/candidate_sha256_core.v",
+          "bytes": 15438,
+          "sha256": "cf23d3ca886d8592c92953227afd43f0833ddf891321c2e8dd8513fbd53b23c7"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_rotate16_top/candidate_sha256_k_constants.v",
+          "bytes": 4896,
+          "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_rotate16_top/candidate_sha256_w_mem.v",
+          "bytes": 8796,
+          "sha256": "af2b2fad6448a9c5b7cff598b64a5e5bf1d9b9de7d2a460c5ea45e953ce231f9"
+        }
+      ],
+      "testbench": {
+        "path": "work/r9_2_regression_20261029_r3/structural_rotate16_top/tb_sha256_r9_2.v",
+        "bytes": 11408,
+        "sha256": "5906aad5b6cb9b901a94535f117900a1fdc0276e80294be6dbe8c6932e3f502c"
+      },
+      "driver": {
+        "path": "work/r9_2_regression_20261029_r3/structural_rotate16_top/kat_calls.vh",
+        "bytes": 12484,
+        "sha256": "4b7bd998b92e102ae07de8a2780282ff964683ecbe839420860972ff86742e6a"
+      },
+      "status": "pass",
+      "coverage": {
+        "cycles": 8846,
+        "known_answers": 23,
+        "state_samples": 17675,
+        "reset_boundaries": 6,
+        "mode_reentries": 28,
+        "requested_mode_changes": 22,
+        "directed_wrapper": 272,
+        "random_cycles": 2500
+      },
+      "simulation": {
+        "argv": [
+          "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+          "-M",
+          "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_rotate16_top/simulation.vvp"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.36158953400000016,
+        "output": {
+          "path": "work/r9_2_regression_20261029_r3/structural_rotate16_top/simulation.log",
+          "bytes": 453,
+          "sha256": "ca5d0d43231d801bda88fb858be5b4f92e0dff7948303ff58517816c2f388433"
+        }
+      },
+      "artifact": {
+        "path": "work/r9_2_regression_20261029_r3/structural_rotate16_top/simulation.vvp",
+        "bytes": 223490,
+        "sha256": "d3e6d3f318290a9cf2b9df60840cb836a12f73f6e0772894d7998323dbbbd7b3"
+      },
+      "structural_coverage": [
+        8856,
+        80,
+        87
+      ],
+      "execution": {
+        "path": "work/r9_2_regression_20261029_r3/structural_rotate16_top/execution.json",
+        "bytes": 5803,
+        "sha256": "dc976510e2d077bfb82b9245659fdcb3b6252b3e1d7b59ea4525e7f04cbe2224"
+      },
+      "candidate_id": "rotate16",
+      "native_proof_qualified": false,
+      "production_candidate": false
+    },
+    {
+      "kind": "top",
+      "negative_control": false,
+      "structural_diagnostic": "queue",
+      "arithmetic_boundary": null,
+      "compile": {
+        "argv": [
+          "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+          "-B",
+          "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+          "-g2012",
+          "-I",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_queue_top",
+          "-s",
+          "tb_sha256_r9_2",
+          "-o",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_queue_top/simulation.vvp",
+          "-DR9_2_DIAGNOSTIC",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_queue_top/tb_sha256_r9_2.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_queue_top/golden_sha256.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_queue_top/golden_sha256_core.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_queue_top/golden_sha256_k_constants.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_queue_top/golden_sha256_w_mem.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_queue_top/candidate_sha256.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_queue_top/candidate_sha256_core.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_queue_top/candidate_sha256_k_constants.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_queue_top/candidate_sha256_w_mem.v"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.057926383999998166,
+        "output": {
+          "path": "work/r9_2_regression_20261029_r3/structural_queue_top/compile.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "compiled_sources": [
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_queue_top/tb_sha256_r9_2.v",
+          "bytes": 11385,
+          "sha256": "e3fce86bfd6301b1877da75b610439e3c1775d1cca5295604866d06c3404021c"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_queue_top/golden_sha256.v",
+          "bytes": 8445,
+          "sha256": "51158e666fbeea5052b1f3066fc56bcad6cc6f8b8d8bc7faeadd3d6ac657a955"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_queue_top/golden_sha256_core.v",
+          "bytes": 15420,
+          "sha256": "213ce3516878207dfb505db84b101704af80fe782201152372eb23ed3baa763b"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_queue_top/golden_sha256_k_constants.v",
+          "bytes": 4884,
+          "sha256": "539727990884a6d0c7cc660ecbe94756f40c3faa774bae8b3b93ca6459e87d49"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_queue_top/golden_sha256_w_mem.v",
+          "bytes": 8741,
+          "sha256": "d15fc410d5b8e282896973cbb0d5099da1d2a7ad4a84062c1fcad54ff868ccc6"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_queue_top/candidate_sha256.v",
+          "bytes": 8460,
+          "sha256": "85f996a96f3bd4a80dd65b85b5e551d47c6bf37b7c2a5196703bb084084abfb0"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_queue_top/candidate_sha256_core.v",
+          "bytes": 15438,
+          "sha256": "cf23d3ca886d8592c92953227afd43f0833ddf891321c2e8dd8513fbd53b23c7"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_queue_top/candidate_sha256_k_constants.v",
+          "bytes": 4896,
+          "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/structural_queue_top/candidate_sha256_w_mem.v",
+          "bytes": 9005,
+          "sha256": "6e98da99126302290ddcb81d9c16aab926b20d3562355e6ed943d2613617f122"
+        }
+      ],
+      "testbench": {
+        "path": "work/r9_2_regression_20261029_r3/structural_queue_top/tb_sha256_r9_2.v",
+        "bytes": 11385,
+        "sha256": "e3fce86bfd6301b1877da75b610439e3c1775d1cca5295604866d06c3404021c"
+      },
+      "driver": {
+        "path": "work/r9_2_regression_20261029_r3/structural_queue_top/kat_calls.vh",
+        "bytes": 12484,
+        "sha256": "4b7bd998b92e102ae07de8a2780282ff964683ecbe839420860972ff86742e6a"
+      },
+      "status": "pass",
+      "coverage": {
+        "cycles": 8846,
+        "known_answers": 23,
+        "state_samples": 17675,
+        "reset_boundaries": 6,
+        "mode_reentries": 28,
+        "requested_mode_changes": 22,
+        "directed_wrapper": 272,
+        "random_cycles": 2500
+      },
+      "simulation": {
+        "argv": [
+          "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+          "-M",
+          "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_queue_top/simulation.vvp"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.364760700999998,
+        "output": {
+          "path": "work/r9_2_regression_20261029_r3/structural_queue_top/simulation.log",
+          "bytes": 450,
+          "sha256": "b61fc6e4b15ff72759643fa2e0cd818d4feeac930320ae37b42d6c5edc3f7c6b"
+        }
+      },
+      "artifact": {
+        "path": "work/r9_2_regression_20261029_r3/structural_queue_top/simulation.vvp",
+        "bytes": 222535,
+        "sha256": "39eb796dadc9e5a13f5f2083205f876a3b5803bbbe733b11f6c9d1db972f6025"
+      },
+      "structural_coverage": [
+        8856,
+        80,
+        87
+      ],
+      "execution": {
+        "path": "work/r9_2_regression_20261029_r3/structural_queue_top/execution.json",
+        "bytes": 5721,
+        "sha256": "07a49a4143436a32a5700b061faf5caf4657cf725e62ac1ce36602ccc73da1c8"
+      },
+      "candidate_id": "queue",
+      "native_proof_qualified": false,
+      "production_candidate": false
+    }
+  ],
+  "formal_status": "not_run",
+  "native_ppa_status": "not_run",
+  "native_tools_launched": 0,
+  "native_proof_qualified": false,
+  "admitted": false,
+  "claim_scope": "Finite binary simulation after reset and sampled arbitrary combinational operands; not formal proof or PPA.",
+  "simulator_probe": {
+    "iverilog": {
+      "returncode": 0,
+      "output": {
+        "path": "work/r9_2_regression_20261029_r3/iverilog_version.log",
+        "bytes": 3294,
+        "sha256": "f9199cc8658f4afcec3edeb93f29f23bb2aebf66d3eeb217cdc728aaa692f946"
+      },
+      "elapsed_s": 0.028593199999999985,
+      "argv": [
+        "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+        "-B",
+        "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+        "-V"
+      ]
+    },
+    "vvp": {
+      "returncode": 0,
+      "output": {
+        "path": "work/r9_2_regression_20261029_r3/vvp_version.log",
+        "bytes": 814,
+        "sha256": "c9010a85df9399c2adb11b59115cdc285ea6f0a399802944367c3813c6772a42"
+      },
+      "elapsed_s": 0.009016394000000094,
+      "argv": [
+        "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+        "-V"
+      ]
+    }
+  },
+  "negative_control": {
+    "mutation": "wrong final T1 carry left shift by two instead of one",
+    "native_proof_qualified": false,
+    "top": {
+      "kind": "top",
+      "negative_control": true,
+      "structural_diagnostic": null,
+      "arithmetic_boundary": null,
+      "compile": {
+        "argv": [
+          "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+          "-B",
+          "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+          "-g2012",
+          "-I",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_top",
+          "-s",
+          "tb_sha256_r9_2",
+          "-o",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_top/simulation.vvp",
+          "-DR9_2_DIAGNOSTIC",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_top/tb_sha256_r9_2.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_top/golden_sha256.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_top/golden_sha256_core.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_top/golden_sha256_k_constants.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_top/golden_sha256_w_mem.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_top/candidate_sha256.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_top/candidate_sha256_core.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_top/candidate_sha256_k_constants.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_top/candidate_sha256_w_mem.v"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.05802615200000005,
+        "output": {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_top/compile.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "compiled_sources": [
+        {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_top/tb_sha256_r9_2.v",
+          "bytes": 9974,
+          "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_top/golden_sha256.v",
+          "bytes": 8445,
+          "sha256": "51158e666fbeea5052b1f3066fc56bcad6cc6f8b8d8bc7faeadd3d6ac657a955"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_top/golden_sha256_core.v",
+          "bytes": 15420,
+          "sha256": "213ce3516878207dfb505db84b101704af80fe782201152372eb23ed3baa763b"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_top/golden_sha256_k_constants.v",
+          "bytes": 4884,
+          "sha256": "539727990884a6d0c7cc660ecbe94756f40c3faa774bae8b3b93ca6459e87d49"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_top/golden_sha256_w_mem.v",
+          "bytes": 8741,
+          "sha256": "d15fc410d5b8e282896973cbb0d5099da1d2a7ad4a84062c1fcad54ff868ccc6"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_top/candidate_sha256.v",
+          "bytes": 8460,
+          "sha256": "85f996a96f3bd4a80dd65b85b5e551d47c6bf37b7c2a5196703bb084084abfb0"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_top/candidate_sha256_core.v",
+          "bytes": 17776,
+          "sha256": "337b56957519a4eccb238af697734f6a26d91be316e8621c8780944d3bc11edd"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_top/candidate_sha256_k_constants.v",
+          "bytes": 4896,
+          "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_top/candidate_sha256_w_mem.v",
+          "bytes": 8750,
+          "sha256": "c3c63696f7bbcd80e36037fde6cff89f3c58fdc40a493bef4df06cc4c6c0eb02"
+        }
+      ],
+      "testbench": {
+        "path": "work/r9_2_regression_20261029_r3/wrong_carry_top/tb_sha256_r9_2.v",
+        "bytes": 9974,
+        "sha256": "ab0956d33b6459a7fd5764fc5de365289a261017113e1366e066e846b59ccd1a"
+      },
+      "driver": {
+        "path": "work/r9_2_regression_20261029_r3/wrong_carry_top/kat_calls.vh",
+        "bytes": 12484,
+        "sha256": "4b7bd998b92e102ae07de8a2780282ff964683ecbe839420860972ff86742e6a"
+      },
+      "status": "simulation_failed",
+      "coverage": null,
+      "simulation": {
+        "argv": [
+          "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+          "-M",
+          "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_top/simulation.vvp"
+        ],
+        "returncode": 1,
+        "elapsed_s": 0.04797196300000195,
+        "output": {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_top/simulation.log",
+          "bytes": 308,
+          "sha256": "5e04bd9ccacdc6553b73e6c8b79d175a3ec58275184e341f262165d7ed6f7f3c"
+        }
+      },
+      "artifact": {
+        "path": "work/r9_2_regression_20261029_r3/wrong_carry_top/simulation.vvp",
+        "bytes": 232696,
+        "sha256": "cbefb938b4d927e4910dd3fd5e70507a44fa876464760bb6e056633cc583655c"
+      },
+      "execution": {
+        "path": "work/r9_2_regression_20261029_r3/wrong_carry_top/execution.json",
+        "bytes": 5326,
+        "sha256": "e8b3111263d7f49f98afdacf01317a9324329adf00655fb41933b62ced7ff2e8"
+      },
+      "detected": true
+    },
+    "arithmetic": {
+      "kind": "arithmetic",
+      "negative_control": true,
+      "structural_diagnostic": null,
+      "arithmetic_boundary": "independent nonlinear-function outputs supplied; entire modified T1/a/e CSA network checked",
+      "compile": {
+        "argv": [
+          "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/iverilog",
+          "-B",
+          "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+          "-g2012",
+          "-I",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_arithmetic",
+          "-s",
+          "tb_sha256_r9_2_arithmetic",
+          "-o",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/simulation.vvp",
+          "-DR9_2_DIAGNOSTIC",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/tb_sha256_r9_2_arithmetic.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/candidate_sha256.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/candidate_sha256_core.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/candidate_sha256_k_constants.v",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/candidate_sha256_w_mem.v"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.04186251900000215,
+        "output": {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/compile.log",
+          "bytes": 2568,
+          "sha256": "46210e29e781332b67ddc78202b7dc5984fba5578ccd45c80dc207b96d4f5b95"
+        }
+      },
+      "compiled_sources": [
+        {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/tb_sha256_r9_2_arithmetic.v",
+          "bytes": 1595,
+          "sha256": "9f2a5f14b80dd05134caab9b4012ca6b1b9093be65e2aeb8c92ac7c74188f04f"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/candidate_sha256.v",
+          "bytes": 8460,
+          "sha256": "85f996a96f3bd4a80dd65b85b5e551d47c6bf37b7c2a5196703bb084084abfb0"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/candidate_sha256_core.v",
+          "bytes": 17776,
+          "sha256": "337b56957519a4eccb238af697734f6a26d91be316e8621c8780944d3bc11edd"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/candidate_sha256_k_constants.v",
+          "bytes": 4896,
+          "sha256": "72d561faffd36954d2d2a0fee9e531d536d539baf0c12ece3106661ab8b60c27"
+        },
+        {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/candidate_sha256_w_mem.v",
+          "bytes": 8750,
+          "sha256": "c3c63696f7bbcd80e36037fde6cff89f3c58fdc40a493bef4df06cc4c6c0eb02"
+        }
+      ],
+      "testbench": {
+        "path": "work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/tb_sha256_r9_2_arithmetic.v",
+        "bytes": 1595,
+        "sha256": "9f2a5f14b80dd05134caab9b4012ca6b1b9093be65e2aeb8c92ac7c74188f04f"
+      },
+      "driver": {
+        "path": "work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/arithmetic_vectors.mem",
+        "bytes": 594342,
+        "sha256": "d7687830a54be14ba8e415847ce8788ca8671a50d96930a719e20966f0fdba12"
+      },
+      "status": "simulation_failed",
+      "coverage": null,
+      "simulation": {
+        "argv": [
+          "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/bin/vvp",
+          "-M",
+          "/mnt/d/Cadence_projects/6693_genus_optim/R9/work/tooling/iverilog/extracted/usr/lib/x86_64-linux-gnu/ivl",
+          "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/simulation.vvp"
+        ],
+        "returncode": 1,
+        "elapsed_s": 0.051295066000001555,
+        "output": {
+          "path": "work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/simulation.log",
+          "bytes": 322,
+          "sha256": "b7f8b7aa80dd8a5f1fe980ae3966ae8737868b0824b37f95178d6a608ce5b6c4"
+        }
+      },
+      "artifact": {
+        "path": "work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/simulation.vvp",
+        "bytes": 89911,
+        "sha256": "8a5e914aa0ac49a581f1e9e1d26e8475cd4a55c94543e844ca55e790d8e9d852"
+      },
+      "execution": {
+        "path": "work/r9_2_regression_20261029_r3/wrong_carry_arithmetic/execution.json",
+        "bytes": 4271,
+        "sha256": "2fc2c17ece7a9f68adb560123da303e8dd4a9819fbae6c36cb257e752d10069e"
+      },
+      "detected": true
+    }
+  },
+  "status_scope": "nine production candidates and compiled wrong-carry controls; optional structural diagnostics are separate and cannot grant production eligibility",
+  "structural_diagnostics_status": "pass",
+  "mode_coverage_semantics": "mode_reentries counts actual golden mode_reg changes between sampled post-clock states, including resets; requested_mode_changes separately counts start_block mode requests",
+  "sample_coverage_semantics": "state_samples counts explicit post-reset compare_outputs invocations at clock and bus/reset checkpoints; it is not a count of independent random samples or unique clock cycles",
+  "tested_candidates": 9,
+  "source_assets_after": [
+    {
+      "path": "tests/run_r9_2_regression.py",
+      "bytes": 16518,
+      "sha256": "126456b6933556f65f59d145aa6154bee6e41e922e05506f0d2493c62e9ebfbf"
+    },
+    {
+      "path": "tests/tb_sha256_r9_2.v",
+      "bytes": 10235,
+      "sha256": "3d22919af01af93a8836e95a44a3dd797f82995d63a1abe194e9fcd98047fc81"
+    },
+    {
+      "path": "tests/tb_sha256_r9_2_arithmetic.v",
+      "bytes": 1595,
+      "sha256": "9f2a5f14b80dd05134caab9b4012ca6b1b9093be65e2aeb8c92ac7c74188f04f"
+    },
+    {
+      "path": "rtl_tools/generate.py",
+      "bytes": 14854,
+      "sha256": "c75862928d2551ee3892e129f8f8c8cb05c592f5125ae9aca655295b901f0817"
+    },
+    {
+      "path": "rtl_tools/r9_2_transforms.py",
+      "bytes": 9210,
+      "sha256": "f149bdb7b22f1f06d216770c55169f8c10b53840fb92e86125a405d459d7f913"
+    },
+    {
+      "path": "native/identity.py",
+      "bytes": 3557,
+      "sha256": "8294de62f72ae9e059afbf4635c168c4667be24ffa62a958213ef8c73873ef07"
+    }
+  ]
+}

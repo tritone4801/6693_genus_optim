@@ -1,0 +1,374 @@
+{
+  "schema": "r9_2_project_state_v1",
+  "execution_profile": "r9_2",
+  "phase": "E",
+  "status": "in_progress",
+  "guidance": "CODEX_R9_2_EXECUTION_GUIDE_ZH.md",
+  "guidance_source": "D:\\Cadence_projects\\6693_PROJECT\\CODEX_R9_2_EXECUTION_GUIDE_ZH.md",
+  "source_commit": "ef59a3bc7ecdc1f34e2d41171a3f11c328a33ec4",
+  "branch": "work/r9-2-20261029",
+  "workspace": "D:\\Cadence_projects\\6693_genus_optim_R9_2",
+  "historical_workspace": "D:/Cadence_projects/6693_genus_optim",
+  "development_started_utc": "2026-10-29T16:05:40.357879+00:00",
+  "updated_utc": "2026-10-29T18:02:07.577689+00:00",
+  "guide_implementation_claims_verified": false,
+  "overlay_found": false,
+  "local_code_ready": true,
+  "native_execution_ready": false,
+  "native_attempts": 11,
+  "confirmed_gain_fraction": null,
+  "target_met": null,
+  "physical_status": "not_started",
+  "completed": [
+    "R9.2 guidance located and read",
+    "actual source gaps confirmed",
+    "isolated R9.2 worktree created from delivered R9.1 commit",
+    "nine production RTL candidates implemented and basic compile/regression checks passed",
+    "new independent budget registered by exact bytes; resource limits unchanged",
+    "fresh cadpc12 identity and declared tool/input observations captured",
+    "new analysis state routing and Linux runtime route checks passed",
+    "actual R9.2 complete-top/arithmetic/negative regressions and strict catalog consumption",
+    "independent copied-workspace local qualification replay",
+    "full actual Linux software/analysis suite: 262 passed without skips",
+    "new LF budget exact registration, formal freeze and local owner/deployment preparation",
+    "unique fresh keeper started and Q_resources completed with actual dynamic admission",
+    "both fresh declared Conformal qualification fixtures accepted; first new baseline admitted",
+    "five fresh original baseline trials passed; MME selected with three identical 1304.25390 library_area observations"
+  ],
+  "in_progress": [
+    "screen_and_refine round_csa_fused/MME (r9_8e380e435937_E_04)"
+  ],
+  "pending": [
+    "bounded ordered pilots and eligible recipe extension",
+    "strict fresh final confirmation or qualified closure",
+    "conditional physical interface qualification and results",
+    "R9.2 final analysis/report/presentation/private delivery"
+  ],
+  "historical_state_preserved": "PROJECT_STATE.json",
+  "budget": {
+    "owner_s": 28800,
+    "Q_s": 3600,
+    "B_s": 5400,
+    "E_s": 14400,
+    "C_s": 5400,
+    "full_trial_cap": 27,
+    "Q_fixture_cap": 2,
+    "automatic_retries": 0
+  },
+  "claim_boundary": "Five fresh baseline trials qualified; MME is selected with three equal area observations. Production search is active. No R9.2 confirmed gain or native physical qualification is claimed.",
+  "fresh_observations": {
+    "prestart": "control/r9_2_development/prestart.json",
+    "environment": "control/r9_2_development/environment.json",
+    "host": "cadpc12.ee.columbia.edu",
+    "user": "sh4801",
+    "uid": 35234,
+    "boot_id": "339a6482-7868-4e57-a006-95019d155dd4",
+    "workspace_exists": false,
+    "parent_writable": true,
+    "managed_roots": 9,
+    "tool_builds": [
+      "21.16-s062_1",
+      "21.20-s200",
+      "python_runtime_content_bound"
+    ],
+    "inputs_observed": 12,
+    "not_native_resource_admission": true
+  },
+  "local_checks_so_far": {
+    "RTL_protection_checks": 8,
+    "existing_generator_checks": 11,
+    "basic_full_top_candidates": 9,
+    "native_control_checks": 68,
+    "Linux_runtime_route_checks": 3,
+    "expanded_qualification": "nine actual complete-top and four CSA arithmetic checks passed; strict qualification/catalog and relocated replay passed",
+    "full_software_validation": {
+      "passed": 262,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "record": "evidence/r9_2_local/software_validation_final.json"
+    }
+  },
+  "local_evidence": {
+    "RTL_report": "evidence/r9_2_local/rtl_regression_final.json",
+    "qualification": "config/candidate_qualifications_r9_2.json",
+    "catalog": "config/action_catalog_r9_2.json",
+    "consumer_tests": "evidence/r9_2_local/qualification_consumer_validation.json",
+    "relocated_replay": "evidence/r9_2_local/qualification_relocation.json",
+    "per_candidate": {
+      "KAT": 23,
+      "clock_cycles": 9358,
+      "directed_wrapper_checks": 528,
+      "random_bus_cycles": 2500,
+      "reset_boundaries": 6,
+      "observed_mode_transitions_including_reset_and_random": 28,
+      "requested_mode_changes": 22
+    },
+    "CSA_candidates": 4,
+    "arithmetic_samples_per_CSA_candidate": 6678,
+    "negative_control": {
+      "compile_exit": 0,
+      "top_mismatch_cycle": 684,
+      "arithmetic_mismatch_sample": 1,
+      "simulation_exit": 1
+    },
+    "local_simulation_is_native_proof": false
+  },
+  "native_execution_started": true,
+  "native_admission_observed": true,
+  "native_qualification_status": "qualified",
+  "contract_path": "control/frozen/r9_2_epoch1/contract.json",
+  "native_owner": {
+    "birth": "10356",
+    "boot_id": "372f2681-98b4-4f86-8da5-c5d68bb2ab43",
+    "deadline_monotonic": 28903.967725169,
+    "deadline_utc": 1793320843.6612904,
+    "envelope_sha256": "7f29bbcf1888e6434b295adfb4b7e16b73706981d52f359194f3224e050f6f26",
+    "pid": 340,
+    "schema": "r9_1_keeper_identity_v1",
+    "started_monotonic": 103.967725169,
+    "started_utc": 1793292043.6612904
+  },
+  "execution_handles": {
+    "keeper_exec_session_id": 69077,
+    "campaign_exec_session_id": 18263
+  },
+  "frozen_content": {
+    "catalog_sha256": "753e91a2793babf6f2307ace266d11188d7d41bf0d0f15587105fb4c238f7127",
+    "producer_sha256": "63c8a0c8b539335d88865cd3a374bb3a2225ad6d93591526ddf7510e71e9e5c9",
+    "proof_policy_sha256": "3873eda1c0d70c46bc731eb01484c394b381dda597e8f4894c9cf904fa4c88d8",
+    "sdc_sha256": "8f1a7f1f54b89d9daede9757cc2a52cc5e4007a29a1ca489f06aa1579bb08a8d",
+    "search_policy_sha256": "b8cc0528f03001cecf610b7e92bec0a93f3a9998127486021b67546538e79334",
+    "technology_sha256": "ab773462f8a07aa01afa698d283490a8de0d7471f011fc17bc94e3f168940669",
+    "toolchain_sha256": "1ee017a63b73c5065a089a4c3a3c0ce282c843f99ad49a7a59a291c120551fca"
+  },
+  "budget_encoding_fix": "control/r9_2_development/budget_encoding_fix.json",
+  "current_native_run_id": "r9_8e380e435937_E_04",
+  "latest_analysis_snapshot": "results/r9_2_epoch1/analysis/20261029T175709.541863Z",
+  "development_wall_before_native_s": 2642.661290407181,
+  "development_accounting": {
+    "goal_created_at_utc": 1793289401,
+    "source": "current get_goal createdAt, verified 2026-10-29 during active goal",
+    "scope": "Elapsed goal interval before the new keeper start, including discovery/local implementation/parallel local checks; not person-hours. Later overlapping development remains untimed, so total development cost is unknown.",
+    "initial_state_checkpoint_utc": "2026-10-29T16:05:40.357879+00:00"
+  },
+  "qualification_status": {
+    "positive_fixture": "normal full-top 33-public-bit proof pass",
+    "negative_fixture": "declared public-output mismatch detected, normal NONEQ-only exit16 accepted diagnostically",
+    "actual_receipts": [
+      "results/r9_2_epoch1/trials/r9_8e380e435937_Q_proof_01.json",
+      "results/r9_2_epoch1/trials/r9_8e380e435937_Q_proof_02.json"
+    ],
+    "native_candidate_proofs_not_yet_claimed": false
+  },
+  "current_native_operation_id": "r9_8e380e435937_E_04_trial",
+  "latest_baseline_observation": {
+    "run_id": "r9_8e380e435937_B_01",
+    "recipe": "MMM",
+    "area_library_area": 1305.08496,
+    "setup_wns_s": 0.0,
+    "setup_tns_s": 0.0,
+    "final_proof_status": "pass",
+    "covered_public_output_bits": 33,
+    "normal_completion": true,
+    "timing": {
+      "complete_wall_s": 520.8927850723267,
+      "cost_final": true,
+      "measured_cpu_s": 260.041227,
+      "native_stage_wall_s": {
+        "genus": 412.4579590219946,
+        "proof": 30.36135897701024
+      }
+    },
+    "receipt": "results/r9_2_epoch1/trials/r9_8e380e435937_B_01.json",
+    "selected_baseline_not_yet_locked": true
+  },
+  "baseline_observations": [
+    {
+      "run_id": "r9_8e380e435937_B_01",
+      "recipe_id": "MMM",
+      "classification": "valid_feasible",
+      "area_library_area": "1305.08496",
+      "setup_wns_s": "0.0",
+      "setup_tns_s": "0.0",
+      "proof_status": "pass",
+      "proof_scope": "original_rtl_to_final_netlist",
+      "proof_normal_completion": "true",
+      "complete_wall_s": "520.8927850723267",
+      "cost_final": "true",
+      "receipt_path": "results/r9_2_epoch1/trials/r9_8e380e435937_B_01.json"
+    },
+    {
+      "run_id": "r9_8e380e435937_B_02",
+      "recipe_id": "MME",
+      "classification": "valid_feasible",
+      "area_library_area": "1304.2539",
+      "setup_wns_s": "0.0",
+      "setup_tns_s": "0.0",
+      "proof_status": "pass",
+      "proof_scope": "original_rtl_to_final_netlist",
+      "proof_normal_completion": "true",
+      "complete_wall_s": "522.2469055652618",
+      "cost_final": "true",
+      "receipt_path": "results/r9_2_epoch1/trials/r9_8e380e435937_B_02.json"
+    },
+    {
+      "run_id": "r9_8e380e435937_B_03",
+      "recipe_id": "HHE",
+      "classification": "valid_feasible",
+      "area_library_area": "1311.15024",
+      "setup_wns_s": "0.0",
+      "setup_tns_s": "0.0",
+      "proof_status": "pass",
+      "proof_scope": "original_rtl_to_final_netlist",
+      "proof_normal_completion": "true",
+      "complete_wall_s": "537.560626745224",
+      "cost_final": "true",
+      "receipt_path": "results/r9_2_epoch1/trials/r9_8e380e435937_B_03.json"
+    },
+    {
+      "run_id": "r9_8e380e435937_B_04",
+      "recipe_id": "MME",
+      "classification": "valid_feasible",
+      "area_library_area": "1304.2539",
+      "setup_wns_s": "0.0",
+      "setup_tns_s": "0.0",
+      "proof_status": "pass",
+      "proof_scope": "original_rtl_to_final_netlist",
+      "proof_normal_completion": "true",
+      "complete_wall_s": "521.5494620800018",
+      "cost_final": "true",
+      "receipt_path": "results/r9_2_epoch1/trials/r9_8e380e435937_B_04.json"
+    },
+    {
+      "run_id": "r9_8e380e435937_B_05",
+      "recipe_id": "MME",
+      "classification": "valid_feasible",
+      "area_library_area": "1304.2539",
+      "setup_wns_s": "0.0",
+      "setup_tns_s": "0.0",
+      "proof_status": "pass",
+      "proof_scope": "original_rtl_to_final_netlist",
+      "proof_normal_completion": "true",
+      "complete_wall_s": "528.2452719211578",
+      "cost_final": "true",
+      "receipt_path": "results/r9_2_epoch1/trials/r9_8e380e435937_B_05.json"
+    }
+  ],
+  "baseline_recipe_lock": {
+    "contract_sha256": "905d1ec92a843fadb375f0f7f3e39ac68f346eb5da8206523a107a2cd0cf9322",
+    "created_at": 1793293822.9883785,
+    "kind": "baseline_lock",
+    "owner_id": "R9_2_EPOCH1",
+    "schema": "r9_1_selection_sidecar_v1",
+    "value": {
+      "locked_at": 1793293821.9321184,
+      "recipe_id": "MME",
+      "selection_run_ids": [
+        "r9_8e380e435937_B_01",
+        "r9_8e380e435937_B_02",
+        "r9_8e380e435937_B_03"
+      ]
+    }
+  },
+  "physical_preparation": {
+    "namespace": "physical_r9_2",
+    "status": "local_preparation_only",
+    "Linux_Tcl_cases": 26,
+    "Linux_Tcl_failures": 0,
+    "native_qualification": false,
+    "evidence": "physical_r9_2/adapter/tests/linux_01/validation.json"
+  },
+  "latest_search_observation": {
+    "run_id": "r9_8e380e435937_E_03",
+    "variant": "wrapper_flat",
+    "recipe": "MME",
+    "area_library_area": 1303.8894,
+    "setup_wns_s": 0.0,
+    "classification": "valid_feasible",
+    "proof": "pass",
+    "cost_final": true,
+    "complete_wall_s": 537.5102639198303,
+    "receipt": "results/r9_2_epoch1/trials/r9_8e380e435937_E_03.json",
+    "confirmed": false
+  },
+  "report_preparation": {
+    "proposal_source": "docs/r9_2_proposal_package/proposal.md",
+    "report_source": "docs/r9_2_report_package/course_report.py",
+    "presentation_source": "docs/r9_2_presentation_package/source/build_deck.mjs",
+    "actual_baseline_report_pages": 2,
+    "actual_baseline_presentation_slides": 18,
+    "drafts_are_final": false,
+    "final_render_pending": true,
+    "draft_visual_review": "docs/r9_2_report_package/validation/artifact_draft_visual_review_20261029_r1.json",
+    "latest_internal_presentation": "docs/r9_2_presentation_package/output/R9_2_Course_Presentation_interim_baseline_r5.pptx",
+    "repaired_slide_review": "docs/r9_2_presentation_package/validation/visual_review_20261029_r5.json"
+  },
+  "search_observations": [
+    {
+      "run_id": "r9_8e380e435937_E_01",
+      "variant": "combo_t1_w0_b1_d1",
+      "recipe": "MME",
+      "area_library_area": 1303.56864,
+      "setup_wns_s": 3e-13,
+      "classification": "valid_feasible",
+      "proof": "pass",
+      "cost_final": true,
+      "complete_wall_s": 558.8038058280945,
+      "receipt": "results/r9_2_epoch1/trials/r9_8e380e435937_E_01.json",
+      "confirmed": false
+    },
+    {
+      "run_id": "r9_8e380e435937_E_02",
+      "variant": "round_csa_t1",
+      "recipe": "MME",
+      "area_library_area": 1302.98544,
+      "setup_wns_s": 0.0,
+      "classification": "valid_feasible",
+      "proof": "pass",
+      "cost_final": true,
+      "complete_wall_s": 554.434273481369,
+      "receipt": "results/r9_2_epoch1/trials/r9_8e380e435937_E_02.json",
+      "confirmed": false,
+      "screening_gain_fraction": 0.0009725560337599947
+    },
+    {
+      "run_id": "r9_8e380e435937_E_03",
+      "variant": "wrapper_flat",
+      "recipe": "MME",
+      "area_library_area": 1303.8894,
+      "setup_wns_s": 0.0,
+      "classification": "valid_feasible",
+      "proof": "pass",
+      "cost_final": true,
+      "complete_wall_s": 537.5102639198303,
+      "receipt": "results/r9_2_epoch1/trials/r9_8e380e435937_E_03.json",
+      "confirmed": false
+    }
+  ],
+  "best_search_observation": {
+    "run_id": "r9_8e380e435937_E_02",
+    "variant": "round_csa_t1",
+    "recipe": "MME",
+    "area_library_area": 1302.98544,
+    "setup_wns_s": 0.0,
+    "classification": "valid_feasible",
+    "proof": "pass",
+    "cost_final": true,
+    "complete_wall_s": 554.434273481369,
+    "receipt": "results/r9_2_epoch1/trials/r9_8e380e435937_E_02.json",
+    "confirmed": false,
+    "screening_gain_fraction": 0.0009725560337599947
+  },
+  "delivery_preparation": {
+    "reproduction_guide": "docs/README_REPRODUCIBILITY_R9_2.md",
+    "postmain_physical_commands": "physical_r9_2/POST_MAIN_COMMANDS.md",
+    "new_packager": "docs/package_delivery_r9_2.py",
+    "closed_main_partial_supported": true,
+    "focused_packager_gate_cases": 7,
+    "main_exec_returns_observed_terminal": false,
+    "physical_owner_started": false,
+    "package_created": false,
+    "private_R9_2_commit_pushed": false
+  }
+}

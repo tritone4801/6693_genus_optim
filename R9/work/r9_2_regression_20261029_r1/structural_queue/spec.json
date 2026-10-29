@@ -1,0 +1,1 @@
+{"candidate_id":"queue","transforms":{"boolean":"native","round_impl":"native","t1_add":"native","w_add":"native","w_read":"head","w_schedule":"queue","wrapper_impl":"native"}}

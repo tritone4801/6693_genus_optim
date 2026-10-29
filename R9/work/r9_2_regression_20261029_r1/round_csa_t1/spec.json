@@ -1,0 +1,1 @@
+{"candidate_id":"round_csa_t1","transforms":{"boolean":"native","round_impl":"csa_t1","t1_add":"native","w_add":"native","w_read":"indexed","w_schedule":"original","wrapper_impl":"native"}}

@@ -1,0 +1,1 @@
+{"candidate_id":"round_fused_wrapper_banked","transforms":{"boolean":"native","round_impl":"csa_fused","t1_add":"native","w_add":"native","w_read":"indexed","w_schedule":"original","wrapper_impl":"banked"}}

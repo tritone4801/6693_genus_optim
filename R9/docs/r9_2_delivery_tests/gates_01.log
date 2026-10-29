@@ -1,0 +1,10 @@
+test_historical_state_and_active_new_keeper_rejected (test_gate.DeliveryGates.test_historical_state_and_active_new_keeper_rejected) ... ok
+test_missing_actual_exec_return_and_boolean_exit_rejected (test_gate.DeliveryGates.test_missing_actual_exec_return_and_boolean_exit_rejected) ... ok
+test_normalized_owner_without_unsupported_operations_field_accepted (test_gate.DeliveryGates.test_normalized_owner_without_unsupported_operations_field_accepted) ... ok
+test_old_physical_disposition_cannot_substitute_new_one (test_gate.DeliveryGates.test_old_physical_disposition_cannot_substitute_new_one) ... ok
+test_unsettled_admission_cannot_hide_in_normalized_owner (test_gate.DeliveryGates.test_unsettled_admission_cannot_hide_in_normalized_owner) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.073s
+
+OK

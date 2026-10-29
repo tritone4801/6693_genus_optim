@@ -1,0 +1,25 @@
+{
+  "schema": "r9_2_draft_revision_visual_review_v1",
+  "at_utc": "2026-10-29T17:44:55.709636+00:00",
+  "revision": "interim_baseline_r5",
+  "file": {
+    "path": "docs\\r9_2_presentation_package\\output\\R9_2_Course_Presentation_interim_baseline_r5.pptx",
+    "bytes": 102034,
+    "sha256": "9f4954bbe0975ae2dc670d37b58451c88e7b526d6e7037dfbddf94a3d6a36b19"
+  },
+  "selected_slides_seen": [
+    5,
+    6,
+    7,
+    8,
+    12
+  ],
+  "observations": [
+    "two coverage pages preserve all27 nominal cells with no closing-line overlap",
+    "native chart axes/ticks readable at 22/24 sizes",
+    "WNS unit ps and positive/negative qualification wording visible"
+  ],
+  "final_delivery": false,
+  "final_snapshot_requires_full_visual_review": true,
+  "native_launches": 0
+}

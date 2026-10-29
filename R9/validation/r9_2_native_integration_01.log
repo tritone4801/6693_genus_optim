@@ -1,0 +1,106 @@
+test_baseline_is_strongest_recipe_with_two_fresh_repeats (test_r9_2_search_policy.R92SearchTests.test_baseline_is_strongest_recipe_with_two_fresh_repeats) ... ERROR
+test_duplicate_action_is_rejected (test_r9_2_search_policy.R92SearchTests.test_duplicate_action_is_rejected) ... ok
+test_exact_eight_registered_pilot_order (test_r9_2_search_policy.R92SearchTests.test_exact_eight_registered_pilot_order) ... ok
+test_failed_pilot_is_charged_and_not_retried (test_r9_2_search_policy.R92SearchTests.test_failed_pilot_is_charged_and_not_retried) ... ok
+test_final_three_plus_one_and_failed_repeat_is_not_replaced (test_r9_2_search_policy.R92SearchTests.test_final_three_plus_one_and_failed_repeat_is_not_replaced) ... ok
+test_first_five_budget_stop_remains_partial (test_r9_2_search_policy.R92SearchTests.test_first_five_budget_stop_remains_partial) ... ok
+test_first_six_budget_stop_can_lock_observed_winner (test_r9_2_search_policy.R92SearchTests.test_first_six_budget_stop_can_lock_observed_winner) ... ok
+test_first_six_budget_stop_no_gain_keeps_unrun_interactions_explicit (test_r9_2_search_policy.R92SearchTests.test_first_six_budget_stop_no_gain_keeps_unrun_interactions_explicit) ... ok
+test_frozen_policy_cannot_relax_caps_or_enable_structural_lane (test_r9_2_search_policy.R92SearchTests.test_frozen_policy_cannot_relax_caps_or_enable_structural_lane) ... ok
+test_future_result_cannot_retroactively_justify_prior_cross (test_r9_2_search_policy.R92SearchTests.test_future_result_cannot_retroactively_justify_prior_cross) ... ok
+test_mapping_change_or_equal_area_cannot_trigger_recipe_cross (test_r9_2_search_policy.R92SearchTests.test_mapping_change_or_equal_area_cannot_trigger_recipe_cross) ... ok
+test_mechanism_extension_cap_counts_failed_crosses (test_r9_2_search_policy.R92SearchTests.test_mechanism_extension_cap_counts_failed_crosses) ... ok
+test_missing_local_qualification_never_turns_into_no_gain (test_r9_2_search_policy.R92SearchTests.test_missing_local_qualification_never_turns_into_no_gain) ... ok
+test_only_feasible_positive_gain_can_trigger_extension (test_r9_2_search_policy.R92SearchTests.test_only_feasible_positive_gain_can_trigger_extension) ... ok
+test_rank_uses_observed_gain_per_full_wall (test_r9_2_search_policy.R92SearchTests.test_rank_uses_observed_gain_per_full_wall) ... FAIL
+test_total_E_cap_eighteen_and_no_repeat (test_r9_2_search_policy.R92SearchTests.test_total_E_cap_eighteen_and_no_repeat) ... ok
+test_unresolved_capability_is_not_successful_no_gain (test_r9_2_search_policy.R92SearchTests.test_unresolved_capability_is_not_successful_no_gain) ... ok
+test_winner_lock_cannot_cherry_pick_or_select_weaker_observation (test_r9_2_search_policy.R92SearchTests.test_winner_lock_cannot_cherry_pick_or_select_weaker_observation) ... ok
+test_wrong_prefix_order_is_rejected (test_r9_2_search_policy.R92SearchTests.test_wrong_prefix_order_is_rejected) ... ok
+test_default_is_historical_r9_1_and_closed_paths (test_r9_2_profile.R92ProfileTests.test_default_is_historical_r9_1_and_closed_paths) ... ok
+test_explicit_new_profile_is_independent (test_r9_2_profile.R92ProfileTests.test_explicit_new_profile_is_independent) ... ok
+test_new_budget_has_fresh_clock_and_exact_subcaps (test_r9_2_profile.R92ProfileTests.test_new_budget_has_fresh_clock_and_exact_subcaps) ... ok
+test_tuple_list_roundtrip_only_is_accepted (test_r9_2_profile.R92ProfileTests.test_tuple_list_roundtrip_only_is_accepted) ... ok
+test_unknown_profile_fails_instead_of_falling_back (test_r9_2_profile.R92ProfileTests.test_unknown_profile_fails_instead_of_falling_back) ... ok
+test_baseline_denominator_cannot_be_weakened (test_r9_campaign.R91CampaignPlannerTests.test_baseline_denominator_cannot_be_weakened) ... ok
+test_baseline_failure_never_retried_or_ignored (test_r9_campaign.R91CampaignPlannerTests.test_baseline_failure_never_retried_or_ignored) ... ok
+test_factorial_counts_pilot_and_stays_within_eighteen_attempts (test_r9_campaign.R91CampaignPlannerTests.test_factorial_counts_pilot_and_stays_within_eighteen_attempts) ... ok
+test_failed_selected_repeat_stops (test_r9_campaign.R91CampaignPlannerTests.test_failed_selected_repeat_stops) ... ok
+test_final_failure_does_not_allow_replacement_confirmation (test_r9_campaign.R91CampaignPlannerTests.test_final_failure_does_not_allow_replacement_confirmation) ... ok
+test_final_requires_three_fresh_winner_plus_one_baseline (test_r9_campaign.R91CampaignPlannerTests.test_final_requires_three_fresh_winner_plus_one_baseline) ... ok
+test_finished_pilot_budget_stop_allows_only_predeclared_no_gain (test_r9_campaign.R91CampaignPlannerTests.test_finished_pilot_budget_stop_allows_only_predeclared_no_gain) ... ok
+test_fresh_phase_and_owner_reserve_guard (test_r9_campaign.R91CampaignPlannerTests.test_fresh_phase_and_owner_reserve_guard) ... ok
+test_incomplete_pilot_time_limit_cannot_be_closed_as_no_gain (test_r9_campaign.R91CampaignPlannerTests.test_incomplete_pilot_time_limit_cannot_be_closed_as_no_gain) ... ok
+test_initial_sequence_baseline_lock_then_exact_two_repeats (test_r9_campaign.R91CampaignPlannerTests.test_initial_sequence_baseline_lock_then_exact_two_repeats) ... ok
+test_ledger_dropped_operation_forces_reconciliation (test_r9_campaign.R91CampaignPlannerTests.test_ledger_dropped_operation_forces_reconciliation) ... ok
+test_local_qualification_required_before_trial (test_r9_campaign.R91CampaignPlannerTests.test_local_qualification_required_before_trial) ... ok
+test_new_phase_does_not_reset_owner_reserve_or_cleanup_allowance (test_r9_campaign.R91CampaignPlannerTests.test_new_phase_does_not_reset_owner_reserve_or_cleanup_allowance) ... ok
+test_no_gain_close_requires_all_six_predeclared_pilot_attempts (test_r9_campaign.R91CampaignPlannerTests.test_no_gain_close_requires_all_six_predeclared_pilot_attempts) ... ok
+test_raw_receipts_drive_the_locked_three_plus_one_sequence (test_r9_campaign.R91CampaignPlannerTests.test_raw_receipts_drive_the_locked_three_plus_one_sequence) ... ok
+test_refinement_time_limit_preserves_observed_winner_for_new_c_phase (test_r9_campaign.R91CampaignPlannerTests.test_refinement_time_limit_preserves_observed_winner_for_new_c_phase) ... ok
+test_six_pilot_alias_and_no_repeat_after_failed_precheck (test_r9_campaign.R91CampaignPlannerTests.test_six_pilot_alias_and_no_repeat_after_failed_precheck) ... ok
+test_structural_proof_cost_can_stop_expansion_without_losing_winner (test_r9_campaign.R91CampaignPlannerTests.test_structural_proof_cost_can_stop_expansion_without_losing_winner) ... ok
+test_tampered_raw_evidence_rejected_before_proposal (test_r9_campaign.R91CampaignPlannerTests.test_tampered_raw_evidence_rejected_before_proposal) ... ok
+test_closed_owner_replay_accepts_real_gate_with_immutable_sidecars (test_r9_run_campaign.ControllerTests.test_closed_owner_replay_accepts_real_gate_with_immutable_sidecars) ... ok
+test_closure_is_owner_sidecar_not_contract_field (test_r9_run_campaign.ControllerTests.test_closure_is_owner_sidecar_not_contract_field) ... ok
+test_existing_runtime_phase_cannot_be_reopened (test_r9_run_campaign.ControllerTests.test_existing_runtime_phase_cannot_be_reopened) ... ok
+test_no_gain_sidecar_passes_gate_and_cannot_omit_failed_attempt (test_r9_run_campaign.ControllerTests.test_no_gain_sidecar_passes_gate_and_cannot_omit_failed_attempt) ... ok
+test_positive_and_negative_qualification_sources_reach_real_executor_binding (test_r9_run_campaign.ControllerTests.test_positive_and_negative_qualification_sources_reach_real_executor_binding) ... ok
+test_qualification_combines_resource_and_proof_with_one_hour_limit (test_r9_run_campaign.ControllerTests.test_qualification_combines_resource_and_proof_with_one_hour_limit) ... ok
+test_request_uses_actual_sources_dir_and_stable_operation_identity (test_r9_run_campaign.ControllerTests.test_request_uses_actual_sources_dir_and_stable_operation_identity) ... ok
+test_sidecars_are_exclusive_bound_and_do_not_modify_frozen_contract (test_r9_run_campaign.ControllerTests.test_sidecars_are_exclusive_bound_and_do_not_modify_frozen_contract) ... ok
+test_unresolved_failure_does_not_disappear_without_receipt (test_r9_run_campaign.ControllerTests.test_unresolved_failure_does_not_disappear_without_receipt) ... ok
+test_actual_constraint_and_proof_source_extraction (test_freeze_projection.FreezeTests.test_actual_constraint_and_proof_source_extraction) ... ok
+test_environment_stale_or_future_rejected (test_freeze_projection.FreezeTests.test_environment_stale_or_future_rejected) ... ok
+test_environment_unknown_version_rejected (test_freeze_projection.FreezeTests.test_environment_unknown_version_rejected) ... ok
+test_same_filename_changed_content_requires_rebaseline (test_freeze_projection.FreezeTests.test_same_filename_changed_content_requires_rebaseline) ... ok
+test_synthetic_observation_rejected (test_freeze_projection.FreezeTests.test_synthetic_observation_rejected) ... ok
+test_budget_exhausted_keeper_is_retained_but_cannot_complete (test_freeze_projection.OwnerProjectionTests.test_budget_exhausted_keeper_is_retained_but_cannot_complete) ... ok
+test_build_inputs_consumes_controller_lock_and_closure_sidecars (test_freeze_projection.OwnerProjectionTests.test_build_inputs_consumes_controller_lock_and_closure_sidecars) ... ok
+test_child_identity_comes_from_actual_admission_binding (test_freeze_projection.OwnerProjectionTests.test_child_identity_comes_from_actual_admission_binding) ... ok
+test_child_identity_not_inferred_from_name (test_freeze_projection.OwnerProjectionTests.test_child_identity_not_inferred_from_name) ... ok
+test_controller_sidecar_payload_is_extracted_only_with_exact_binding (test_freeze_projection.OwnerProjectionTests.test_controller_sidecar_payload_is_extracted_only_with_exact_binding) ... ok
+test_missing_terminal_receipt_cannot_be_reconstructed (test_freeze_projection.OwnerProjectionTests.test_missing_terminal_receipt_cannot_be_reconstructed) ... ok
+test_owner_projection_retains_rejected_parser_record (test_freeze_projection.OwnerProjectionTests.test_owner_projection_retains_rejected_parser_record) ... ok
+test_qualification_phases_project_actual_combined_interval (test_freeze_projection.OwnerProjectionTests.test_qualification_phases_project_actual_combined_interval) ... ok
+test_running_snapshot_leaves_unknown_cost_and_end (test_freeze_projection.OwnerProjectionTests.test_running_snapshot_leaves_unknown_cost_and_end) ... ok
+test_wrong_keeper_birth_cannot_close_owner (test_freeze_projection.OwnerProjectionTests.test_wrong_keeper_birth_cannot_close_owner) ... ok
+
+======================================================================
+ERROR: test_baseline_is_strongest_recipe_with_two_fresh_repeats (test_r9_2_search_policy.R92SearchTests.test_baseline_is_strongest_recipe_with_two_fresh_repeats)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Cadence_projects\6693_genus_optim_R9_2\R9\tests\test_r9_2_search_policy.py", line 75, in test_baseline_is_strongest_recipe_with_two_fresh_repeats
+    self.assertEqual(f.plan()['candidate']['variant_id'],policy.PILOT[0])
+                     ^^^^^^^^
+  File "D:\Cadence_projects\6693_genus_optim_R9_2\R9\tests\test_r9_2_search_policy.py", line 42, in plan
+    def plan(self):return campaign.plan_rows(self.contract,self.catalog,self.rows,self.owner,self.now)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Cadence_projects\6693_genus_optim_R9_2\R9\tools\r9_campaign.py", line 371, in plan_rows
+    value=_plan_rows(contract,catalog,rows,owner,now)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Cadence_projects\6693_genus_optim_R9_2\R9\tools\r9_campaign.py", line 283, in _plan_rows
+    return r9_2_policy.plan_screen(contract,catalog,rows,owner,now,recipe,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Cadence_projects\6693_genus_optim_R9_2\R9\tools\r9_2_policy.py", line 107, in plan_screen
+    proposed=intent('screen_and_refine',*action,'search',rows,owner,now,catalog,contract)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Cadence_projects\6693_genus_optim_R9_2\R9\tools\r9_campaign.py", line 102, in _intent
+    raise ValueError('Current time predates active phase')
+ValueError: Current time predates active phase
+
+======================================================================
+FAIL: test_rank_uses_observed_gain_per_full_wall (test_r9_2_search_policy.R92SearchTests.test_rank_uses_observed_gain_per_full_wall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Cadence_projects\6693_genus_optim_R9_2\R9\tests\test_r9_2_search_policy.py", line 91, in test_rank_uses_observed_gain_per_full_wall
+    self.assertEqual(f.plan()['candidate']['recipe_id'],'MMM')
+AssertionError: 'HHE' != 'MMM'
+- HHE
++ MMM
+
+
+----------------------------------------------------------------------
+Ran 67 tests in 2.876s
+
+FAILED (failures=1, errors=1)

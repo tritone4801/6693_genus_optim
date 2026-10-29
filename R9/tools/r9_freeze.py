@@ -20,6 +20,7 @@ from protocol.completion import validate_contract
 from rtl_tools.generate import generate
 from tools.build_catalog import build_r9_1_catalog
 from tools import r9_config
+from tools import r9_2_policy
 from protocol.recovery_lineage import validate_recovery_lineage
 
 
@@ -121,6 +122,13 @@ def frozen_proof_policy():
 def freeze_bundle(output, environment, *, campaign_id, epoch_id, owner_id,
                   selected_path, preparation_path, recovery_lineage_path=None, now=None):
     now = time.time() if now is None else now
+    r9_2=r9_config.PROFILE=='r9_2'
+    if r9_2:
+        if recovery_lineage_path is not None:raise ValueError('R9.2 starts an independent owner; recovery lineage is forbidden')
+        if (epoch_id,owner_id)!=('r9_2_epoch1','R9_2_EPOCH1'):
+            raise ValueError('R9.2 fixed epoch/owner identity differs')
+    elif 'r9_2' in epoch_id.lower() or 'r9_2' in owner_id.lower():
+        raise ValueError('Set R9_EXECUTION_PROFILE=r9_2 before preparing R9.2')
     output = Path(output).resolve()
     if not output.is_relative_to(ROOT):
         raise ValueError('Freeze bundle must remain within R9 workspace')
@@ -128,9 +136,19 @@ def freeze_bundle(output, environment, *, campaign_id, epoch_id, owner_id,
         raise ValueError('Freeze output already exists; refusing overwrite')
     selected, preparation = load(selected_path), load(preparation_path)
     observation = observe_environment(environment, selected, preparation, now)
-    catalog = load(ROOT/'config/action_catalog_r9_1.json')
-    qualifications = load(ROOT/'config/candidate_qualifications_r9_1.json')
-    if build_r9_1_catalog(ROOT, qualifications) != catalog:
+    catalog_path=r9_config.CATALOG_FILE
+    qualification_path=r9_config.QUALIFICATION_FILE
+    catalog = load(catalog_path)
+    qualifications = load(qualification_path)
+    if r9_2:
+        from tools.build_r9_2_catalog import build_r9_2_catalog
+        current_catalog=build_r9_2_catalog(ROOT,qualification_table=qualifications)
+        r9_2_policy.validate_catalog(catalog)
+        search_policy=load(r9_config.SEARCH_POLICY_FILE)
+        if digest(search_policy)!=digest(r9_2_policy.POLICY):raise ValueError('R9.2 search policy differs from the supported frozen rules')
+    else:
+        current_catalog=build_r9_1_catalog(ROOT, qualifications)
+    if current_catalog != catalog:
         raise ValueError('Catalog/qualification contents differ from current producer')
     if not all(v['qualification']['locally_checked'] for v in catalog['variants']):
         raise ValueError('Catalog contains a candidate without current local regression')
@@ -165,6 +183,7 @@ def freeze_bundle(output, environment, *, campaign_id, epoch_id, owner_id,
     content = {'producer_sha256': producer['sha256'], 'technology_sha256': technology['sha256'],
                'sdc_sha256': digest(constraints), 'proof_policy_sha256': digest(proof_policy),
                'catalog_sha256': catalog['catalog_sha256'], 'toolchain_sha256': digest(toolchain)}
+    if r9_2:content['search_policy_sha256']=digest(search_policy)
     output.mkdir(parents=True, exist_ok=False)
     candidates, manifests = {}, {}
     for variant in catalog['variants']:
@@ -172,6 +191,8 @@ def freeze_bundle(output, environment, *, campaign_id, epoch_id, owner_id,
         manifest = generate(ROOT/'golden', output/'candidates'/name,
                             {'candidate_id': name, 'transforms': variant['transforms']})
         candidates[name] = manifest['candidate']['native_sources_sha256']
+        if r9_2 and candidates[name]!=variant.get('sources_sha256'):
+            raise ValueError('Frozen candidate differs from its locally qualified source identity: '+name)
         manifests[name] = logical_ref(output/'candidates'/name/'manifest.json')
     # Register a deliberately wrong public-output fixture before any owner opens.
     negative = output/'qualification/negative_control'
@@ -202,17 +223,26 @@ def freeze_bundle(output, environment, *, campaign_id, epoch_id, owner_id,
                 'hme_diagnostic': None,
                 'study_stop': {'registered_at': now, 'condition_id': 'bounded_pilot_plateau_or_capability_limit',
                                'kind': 'bounded_screen_closed', 'minimum_screen_attempts': 6,
-                               'required_variants': catalog['screen_order']},
+                               'required_variants': catalog['screen_order'][:6] if r9_2 else catalog['screen_order']},
                 'source_manifests': manifests, 'golden_manifest': golden,
                 'inputs': {'environment_observation': logical_ref(environment),
                            'selected_technology': logical_ref(selected_path),
                            'trial_preparation': logical_ref(preparation_path),
                            'policy': logical_ref(getattr(r9_config, 'POLICY_FILE', ROOT/'config/r9_1_policy.json')),
                            'budget': logical_ref(getattr(r9_config, 'BUDGET_FILE', ROOT/'config/r9_budget.json')),
-                           'catalog': logical_ref(ROOT/'config/action_catalog_r9_1.json'),
-                           'local_qualification': logical_ref(ROOT/'config/candidate_qualifications_r9_1.json')},
+                           'catalog': logical_ref(catalog_path),
+                           'local_qualification': logical_ref(qualification_path)},
                 'prepared_not_admitted': True,
                 'model_limit': 'qualified_revised; independent numerical RC calibration not established'}
+    if r9_2:
+        contract.update(execution_profile='r9_2',search_policy=search_policy)
+        contract['study_stop']['condition_id']='bounded_r9_2_positive_gain_only_search'
+        contract['inputs'].update(search_policy=logical_ref(r9_config.SEARCH_POLICY_FILE),
+            candidate_generator=logical_ref(ROOT/'rtl_tools/generate.py'),
+            r9_2_transform_helper=logical_ref(ROOT/'rtl_tools/r9_2_transforms.py'))
+        r9_2_policy.validate_frozen_policy(contract)
+        write_new(output/'search_policy.json',search_policy)
+        contract['inputs']['frozen_search_policy']=logical_ref(output/'search_policy.json')
     if recovery_lineage_path is not None:
         contract['recovery_lineage'] = load(recovery_lineage_path)
         contract['inputs']['recovery_lineage'] = logical_ref(recovery_lineage_path)

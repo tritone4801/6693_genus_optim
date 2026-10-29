@@ -1,0 +1,35 @@
+# R9.2 decisions and actual evidence
+
+- Located the user-specified Markdown guide and confirmed that its claimed overlay/tests were absent from the actual R9.1 checkout. Implemented the new scope in a separate D: worktree; no R9.1 original file/result/owner was overwritten.
+- Reconstructed nine same-state candidates and preserved pinned original and incumbent source identity. New local evidence uses actual workloads and counts, not the historical guide report hash/count.
+- Removed an initial verification idle-padding target and clarified observed/requested mode-transition semantics. Corrected the csa_t1 arithmetic fixture to supply its unchanged upstream T2 term; fused fixtures exercise the complete changed arithmetic cone. Failed/intermediate runs remain retained.
+- Independently reviewed the qualification consumer and hardened version-probe completeness and compile-argument/source/binary/simulation association. Positive production compiles reject diagnostic-only macros; compiler failure is never a successful negative control.
+- Registered only the exact new protocol and exact fresh budget bytes. Host/user, shared exclusion, resources, quotas, time/attempt limits, proof and feasibility gates remain enforced. Managed roots are the union of both old main and physical lists plus the new leaf.
+- Fixed profile-dependent deployment operation IDs and policy paths, fact-observation protocol identity, separate analysis state routing/fresh-clock cost labeling, and exact budget reconstruction. Old default profile remains historical.
+- Actual cadpc12 identity and selected tool/input content were reobserved. Genus 21.16-s062_1 and Conformal 21.20-s200 match; these version probes are not synthesis or formal workload results.
+- Full R9 test/analysis integration and local freeze preview are required before a new owner is prepared/started. No native workload or confirmed R9.2 gain exists at this checkpoint.
+
+Physical follow-up: the installed 21.16 reference lists a positional write_sdc filename, while the exact -stylus run rejected it with TCLCMD-981. Missing timing view is not established as the cause. Before a new functional attempt, collect exact-mode command help/mapping/provenance under an appropriately bounded physical qualification path; no guessed -out_file/redirection fix is accepted. All three existing write_sdc call sites would require a verified interface, followed by the full baseline import/place/CTS/route/final-proof gates.
+
+
+## Freeze and unique native start
+
+The first full Linux suite retained 9 setup errors: a legacy synthetic fixture attempted to start an immutable recovery envelope against the current WSL boot. Production guards correctly rejected it. The fixture now uses the exact fresh R9.2 budget and retains the nine behavior cases plus two explicit wrong-boot rejection checks. This also exposed a real pre-freeze CRLF/raw-budget versus normalized-text identity mismatch. Only the new unstarted budget was converted to LF and exactly re-registered; semantic values, caps and all historical budget bytes stayed unchanged. Failed logs and the original new-budget encoding are preserved. The final complete suite passed 262 tests, zero failures/errors/skips.
+
+Frozen producer is 63c8a0c8b539335d88865cd3a374bb3a2225ad6d93591526ddf7510e71e9e5c9; exact budget is 7f29bbcf1888e6434b295adfb4b7e16b73706981d52f359194f3224e050f6f26. The exclusive contract is control/frozen/r9_2_epoch1/contract.json. Keeper PID340/birth10356, WSL boot372f2681-98b4-4f86-8da5-c5d68bb2ab43, started 1793292043.6612904 with absolute deadline1793320843.6612904. Tool sessions69077 (keeper) and18263 (controller) identify the original live processes; no replacement owner/retry was started. Q_resources bootstrap/deployment settled; first positive proof fixture is admitted. All later native results remain unknown until actual receipts settle.
+
+## Fresh baseline and first search observation
+
+Both declared Q fixtures settled: the positive control passed normal full-top proof, and the deliberate public-output-error control produced the expected normal NONEQ-only exit16. The latter is diagnostic detection, never a production proof pass.
+
+Fresh B01/B02/B03 original MMM/MME/HHE qualified with areas 1305.08496/1304.25390/1311.15024 library_area. The frozen selector chose MME; B04/B05 repeated 1304.25390, each with complete proof, timing/electrical coverage and final costs. E01 remeasured the exact incumbent at 1303.56864 with setup WNS 0.3 ps and final original-to-netlist proof pass. This is a screening observation, not confirmed gain. The original controller continues ordered E pilots without a new owner, retry or clock extension.
+
+The new isolated physical preparation is `physical_r9_2/`. All three SDC export sites use the documented no-filename helper. Twenty local Windows Tcl behaviors and 26 actual Linux Tcl cases (including real symlink guards) passed. The helper still mocks write_sdc, so the old native failure remains unresolved until a counted matched-tool baseline. Prefreeze review closed canonical-contract-path and full managed-roots inheritance gaps; 23 focused guard checks passed. No physical freeze, owner or native run exists at this checkpoint.
+
+R9.2 reporting now consumes explicit saved snapshots. The first actual baseline report PDF and editable PPTX are internal drafts; final publication requires the actual settled main and conditional physical outcome. Rendering, package presence and local test counts never promote scientific status.
+
+E02 `round_csa_t1/MME` then qualified at 1302.98544 library_area, WNS/TNS zero, normal full-top 33-public-bit final proof pass, complete wall554.434273481369s. It is a positive screening signal only; no winner is frozen and no confirmation has occurred. The same controller proceeds to E03 `wrapper_flat/MME`. Document preparation now includes a visually repaired 18-slide internal r5 baseline deck, a two-page draft report and a two-page preliminary proposal; all final outputs still require the actual terminal experiment and physical disposition.
+
+Private delivery preparation adds root `.gitattributes` `R9/** -text` so a future Windows clone preserves raw source/contract/receipt bytes. Root ignore rules now match the existing package's explicit rebuildable tool/test/preview and restricted-checkout exclusions. Current qualification executable artifacts and retained results are not excluded by those directory rules. These repository delivery settings do not edit the frozen producer or current experiment inputs.
+
+E03 `wrapper_flat/MME` qualified at 1303.88940 library_area with WNS/TNS zero, full-top 33-public-bit normal final proof pass and complete wall537.5102639198303s. Three ordered pilots are now observed; T1 CSA remains the screening minimum. E04 `round_csa_fused/MME` is running. Snapshot `results/r9_2_epoch1/analysis/20261029T175709.541863Z` retains11 attempts,10 accepted receipts and one pending trial, with zero reporting warnings. No confirmation or new physical execution has occurred.

@@ -1,0 +1,52 @@
+{
+  "active_main_handoff_rejected": true,
+  "actual_keeper_identity_status": null,
+  "completed_prefix_replayed": [
+    {
+      "phase": "baseline",
+      "raw_replay_validated": true,
+      "run_id": "r9_8e380e435937_B_01",
+      "status": "valid_feasible"
+    },
+    {
+      "phase": "baseline",
+      "raw_replay_validated": true,
+      "run_id": "r9_8e380e435937_B_02",
+      "status": "valid_feasible"
+    },
+    {
+      "phase": "baseline",
+      "raw_replay_validated": true,
+      "run_id": "r9_8e380e435937_B_03",
+      "status": "valid_feasible"
+    },
+    {
+      "phase": "qualification",
+      "raw_replay_validated": true,
+      "run_id": "r9_8e380e435937_Q_proof_01",
+      "status": "diagnostic_expected_result"
+    },
+    {
+      "phase": "qualification",
+      "raw_replay_validated": true,
+      "run_id": "r9_8e380e435937_Q_proof_02",
+      "status": "diagnostic_expected_result"
+    }
+  ],
+  "current_main_contract": {
+    "bytes": 8523,
+    "path": "control/frozen/r9_2_epoch1/contract.json",
+    "sha256": "905d1ec92a843fadb375f0f7f3e39ac68f346eb5da8206523a107a2cd0cf9322"
+  },
+  "main_budget_registration": "7f29bbcf1888e6434b295adfb4b7e16b73706981d52f359194f3224e050f6f26",
+  "native_launches": 0,
+  "negative_input_is_not_a_handoff": true,
+  "observed_utc": 1793293976.9784179,
+  "owner": "R9_2_EPOCH1",
+  "physical_budget_registration": "f6bf1a0ab4ed6bd8d71a47c3f41848b06b487e42b4e82a095ba55d4612b6134b",
+  "physical_owner_started": false,
+  "profile": "r9_2",
+  "reason": "Actual terminal main keeper return required",
+  "runtime_file": "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/runtime/src/genus_random/__init__.py",
+  "schema": "r9_2_physical_main_replay_local_v1"
+}

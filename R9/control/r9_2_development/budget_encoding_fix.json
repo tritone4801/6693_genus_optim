@@ -1,0 +1,10 @@
+{
+  "schema": "r9_2_pre_freeze_budget_encoding_fix_v1",
+  "before_sha256": "e2c121c90d67606d04edf047f07b5701f40eb368b103e842c91cbbb39ebdcb38",
+  "after_sha256": "7f29bbcf1888e6434b295adfb4b7e16b73706981d52f359194f3224e050f6f26",
+  "semantic_values_unchanged": true,
+  "historical_budgets_changed": false,
+  "owner_started": false,
+  "before_copy": "control/r9_2_development/budget_before_line_ending_fix.json",
+  "cause": "Native authority text is read with universal line endings; new LF bytes now exactly match the registered source text."
+}

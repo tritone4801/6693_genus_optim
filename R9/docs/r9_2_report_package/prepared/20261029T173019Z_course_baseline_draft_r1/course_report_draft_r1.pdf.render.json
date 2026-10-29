@@ -1,0 +1,31 @@
+{
+  "schema": "r9_2_course_render_v1",
+  "rendered_at_utc": "2026-10-29T17:36:31.516302+00:00",
+  "preparation": {
+    "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\20261029T173019Z_course_baseline_draft_r1\\course_build.json",
+    "bytes": 6604,
+    "sha256": "ec028ff0190cfa8ffe94f970635cc0295977e58ca85b9d4405161adba7e4d326"
+  },
+  "source": {
+    "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\20261029T173019Z_course_baseline_draft_r1\\course.md",
+    "bytes": 9370,
+    "sha256": "0dd568bd0036018c1298b614f198b2aa8d6f7c8b740ffeb5b9e973551c9bd3d3"
+  },
+  "pdf": {
+    "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\20261029T173019Z_course_baseline_draft_r1\\course_report_draft_r1.pdf",
+    "bytes": 257611,
+    "sha256": "e083aa6275aff1de27c95b93be8cc8dc5da1df2e5e85238f99c449b83ebd22d3"
+  },
+  "pages": 2,
+  "readiness": {
+    "closed_main_snapshot": false,
+    "physical_terminal_or_absent": true,
+    "final_render_ready": false,
+    "report_is_completion_authority": false
+  },
+  "draft": true,
+  "visual_reviewed": false,
+  "published": false,
+  "native_launches": 0,
+  "report_is_completion_authority": false
+}

@@ -1,5 +1,6 @@
 # Preserve the completed engineering snapshots byte-for-byte across platforms.
 R8/** -text
+R9/** -text
 baseline/** -text
 dependencies/** -text
 PACKAGE_README.json -text

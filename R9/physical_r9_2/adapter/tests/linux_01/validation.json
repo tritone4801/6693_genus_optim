@@ -1,0 +1,95 @@
+{
+  "schema": "r9_2_actual_linux_tcl_mock_validation_v1",
+  "status": "pass",
+  "observed_at_utc": "2026-10-29T17:28:13.995534+00:00",
+  "exit_code": 0,
+  "argv": [
+    "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/tooling/tcl8.6_8.6.14_20261029_r1/extracted/usr/bin/tclsh8.6",
+    "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/linux_sdc_export_mock.tcl",
+    "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/sdc_export.tcl",
+    "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/linux_01/current_write_sdc_mock.tcl",
+    "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/linux_01/current_sdc_fixture.sdc",
+    "/tmp/r9_2_sdc_linux_84tmoxea"
+  ],
+  "tests_passed": 26,
+  "failed_cases": [],
+  "test_names": [
+    "test_discovers_unknown_basename_without_filename_or_redirect",
+    "test_proc_namespace_and_body_provenance_are_retained",
+    "test_alias_provenance_is_retained",
+    "test_nested_declared_target_is_supported",
+    "test_no_file_and_returned_sdc_text_are_rejected",
+    "test_multiple_outputs_are_rejected_and_preserved",
+    "test_hidden_companion_output_is_not_ignored",
+    "test_empty_output_is_rejected",
+    "test_logs_comments_and_clock_only_are_not_substantive_project_sdc",
+    "test_output_directory_is_rejected",
+    "test_mock_lstat_output_symlink_is_rejected",
+    "test_mock_lstat_parent_symlink_is_rejected",
+    "test_existing_destination_is_never_overwritten",
+    "test_destination_appearing_during_command_is_preserved",
+    "test_target_escape_is_rejected_before_command",
+    "test_command_error_restores_cwd_and_retains_partial_output",
+    "test_nonlocal_tcl_return_fails_closed",
+    "test_tool_cwd_change_does_not_escape_final_restore",
+    "test_missing_command_fails_closed",
+    "test_invalid_view_fails_before_command",
+    "linux_real_output_symlink_is_rejected",
+    "linux_real_destination_symlink_is_rejected",
+    "linux_real_parent_symlink_is_rejected",
+    "linux_real_owned_root_symlink_is_rejected",
+    "linux_repeated_exports_keep_unique_empty_workspaces",
+    "linux_crlf_bytes_are_preserved"
+  ],
+  "same_twenty_windows_behaviors_covered": true,
+  "actual_linux_symlink_cases": [
+    "linux_real_destination_symlink_is_rejected",
+    "linux_real_output_symlink_is_rejected",
+    "linux_real_owned_root_symlink_is_rejected",
+    "linux_real_parent_symlink_is_rejected"
+  ],
+  "additional_linux_cases": [
+    "linux_crlf_bytes_are_preserved",
+    "linux_real_destination_symlink_is_rejected",
+    "linux_real_output_symlink_is_rejected",
+    "linux_real_owned_root_symlink_is_rejected",
+    "linux_real_parent_symlink_is_rejected",
+    "linux_repeated_exports_keep_unique_empty_workspaces"
+  ],
+  "tcl_patchlevel": "8.6.14",
+  "platform": "unix",
+  "retained_temporary_workspace": "/tmp/r9_2_sdc_linux_84tmoxea",
+  "helper": {
+    "path": "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/sdc_export.tcl",
+    "bytes": 10459,
+    "sha256": "fe1d92510f94bb93cc87718731ee9e0c3e36853ea15dc1c05723d953b6e2b86d"
+  },
+  "python_windows_test_source": {
+    "path": "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/test_sdc_export.py",
+    "bytes": 10852,
+    "sha256": "f57a6090e4d7939eb937db1297a22b29063b8a2b5dd2bdf31773b817d70f9326"
+  },
+  "linux_test_source": {
+    "path": "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/linux_sdc_export_mock.tcl",
+    "bytes": 11383,
+    "sha256": "8044191991fc8f9e00149397481444baadf081aa87281dda387d27703e4702dc"
+  },
+  "runner": {
+    "path": "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/run_linux_sdc_export_mocks.py",
+    "bytes": 4920,
+    "sha256": "3ec29f2bf3bdd43f463c978f0e94647066fe45d059ca73e5b39c5b6b17754f5e"
+  },
+  "interpreter": {
+    "path": "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/tooling/tcl8.6_8.6.14_20261029_r1/extracted/usr/bin/tclsh8.6",
+    "bytes": 14488,
+    "sha256": "08fc0602422887d601fd1a3c08d611b3c81d7c9e2817834f21e7f65a814fd299"
+  },
+  "log": "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/linux_01/linux_sdc_export_mocks.log",
+  "environment_overrides": {
+    "TCL_LIBRARY": "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/tooling/tcl8.6_8.6.14_20261029_r1/extracted/usr/share/tcltk/tcl8.6",
+    "LD_LIBRARY_PATH": "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/tooling/tcl8.6_8.6.14_20261029_r1/extracted/usr/lib/x86_64-linux-gnu"
+  },
+  "new_native_tools_launched": 0,
+  "innovus_qualification_status": "not_run",
+  "claim_boundary": "Actual local Linux Tcl and POSIX filesystem helper behavior with mocked write_sdc only. It does not establish installed Innovus API compatibility, complete SDC constraint preservation, baseline qualification or physical sign-off."
+}

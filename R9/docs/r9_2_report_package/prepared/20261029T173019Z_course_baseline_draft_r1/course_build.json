@@ -1,0 +1,168 @@
+{
+  "schema": "r9_2_course_preparation_v1",
+  "built_at_utc": "2026-10-29T17:36:20.421659+00:00",
+  "snapshot": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\results\\r9_2_epoch1\\analysis\\20261029T173019.321337Z",
+  "contract": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\control\\frozen\\r9_2_epoch1\\contract.json",
+  "root": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9",
+  "layout": {
+    "page_size": [
+      612,
+      792
+    ],
+    "columns": 2,
+    "margin": 42,
+    "gutter": 18,
+    "body_font_size": 10,
+    "body_leading": 12,
+    "table_font_size": 10,
+    "caption_font_size": 10,
+    "max_pages": 6
+  },
+  "readiness": {
+    "closed_main_snapshot": false,
+    "physical_terminal_or_absent": true,
+    "final_render_ready": false,
+    "report_is_completion_authority": false
+  },
+  "inputs": [
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\results\\r9_2_epoch1\\analysis\\20261029T173019.321337Z\\evidence_index.json",
+      "bytes": 29542,
+      "sha256": "368b013419c556d13e60f5743a070edc21e42b8cc78abbccf9044e1dff867be5"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\control\\frozen\\r9_2_epoch1\\contract.json",
+      "bytes": 8523,
+      "sha256": "905d1ec92a843fadb375f0f7f3e39ac68f346eb5da8206523a107a2cd0cf9322"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\config\\action_catalog_r9_2.json",
+      "bytes": 22731,
+      "sha256": "5ebbb0bc22957935d725ef71f9c8c15192f238552388f1f3e85c1d6b214a17d4"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\results\\r9_2_epoch1\\analysis\\20261029T173019.321337Z\\trial_results.csv",
+      "bytes": 48720,
+      "sha256": "3f47d16dd5b8123e15e6193eda3f2bb66a1ed6908423e94b79faed9f8e9127e5"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\results\\r9_2_epoch1\\analysis\\20261029T173019.321337Z\\baseline_and_confirmations.csv",
+      "bytes": 46584,
+      "sha256": "11d13304f279faa4b92a271696187af3656992a744056fb245bd5363ce96f920"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\results\\r9_2_epoch1\\analysis\\20261029T173019.321337Z\\mapping_classes.csv",
+      "bytes": 66941,
+      "sha256": "cc516a9e4fac6560c326313bccb0e18d2dc30c78dcfa497f9be147f95f6fe0c8"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\results\\r9_2_epoch1\\analysis\\20261029T173019.321337Z\\cost_breakdown.csv",
+      "bytes": 2754,
+      "sha256": "b9bffb4a6cd6d0affb18338880bf5e4e1fee007c7446cfc604cbbd9c141a93de"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\config\\candidate_qualifications_r9_2.json",
+      "bytes": 4008,
+      "sha256": "f528611f4ed7106ab1bd23b5c8a384b416c68446a3441c903cac4964265c2dfe"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\evidence\\r9_2_local\\rtl_regression_final.json",
+      "bytes": 130653,
+      "sha256": "6873324fb9d2b6f3153eca53ea08848192f69471c2d9a29bf24109ef60a17348"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\course_narrative_source.md",
+      "bytes": 6175,
+      "sha256": "2096c3c283fd432105d2cdf2e5ee4f3befad64db225389e2b72d3a4331ba3ad3",
+      "course_source_role": "narrative"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\course_report.py",
+      "bytes": 28523,
+      "sha256": "e36ee108d29ccc394547cd0b8731ac4561c991e3f24707bb890e3f4ce6778806",
+      "course_source_role": "renderer"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\build_report.py",
+      "bytes": 25129,
+      "sha256": "82eff8d895344a9ec3714be2bae5dbdc4559140f1f175b2b393f361b2c5b447b",
+      "course_source_role": "snapshot_reader"
+    }
+  ],
+  "assets": [
+    {
+      "path": "trial_results.csv",
+      "bytes": 48720,
+      "sha256": "3f47d16dd5b8123e15e6193eda3f2bb66a1ed6908423e94b79faed9f8e9127e5"
+    },
+    {
+      "path": "baseline_and_confirmations.csv",
+      "bytes": 46584,
+      "sha256": "11d13304f279faa4b92a271696187af3656992a744056fb245bd5363ce96f920"
+    },
+    {
+      "path": "mapping_classes.csv",
+      "bytes": 66941,
+      "sha256": "cc516a9e4fac6560c326313bccb0e18d2dc30c78dcfa497f9be147f95f6fe0c8"
+    },
+    {
+      "path": "cost_breakdown.csv",
+      "bytes": 2754,
+      "sha256": "b9bffb4a6cd6d0affb18338880bf5e4e1fee007c7446cfc604cbbd9c141a93de"
+    },
+    {
+      "path": "evidence_index.json",
+      "bytes": 29542,
+      "sha256": "368b013419c556d13e60f5743a070edc21e42b8cc78abbccf9044e1dff867be5"
+    },
+    {
+      "path": "frozen_contract.json",
+      "bytes": 8523,
+      "sha256": "905d1ec92a843fadb375f0f7f3e39ac68f346eb5da8206523a107a2cd0cf9322"
+    },
+    {
+      "path": "report_model.json",
+      "bytes": 147759,
+      "sha256": "5e6134782254abaea37c970ace7c9a2a6d98b6faee30ee59a3367a85a2bf6cf7"
+    },
+    {
+      "path": "figures/recipe_coverage.png",
+      "bytes": 131885,
+      "sha256": "fa642157ea889e20f241b2adc87882c05a0c41a24409be86867a9ea2af2d1694"
+    },
+    {
+      "path": "figures/recipe_coverage.svg",
+      "bytes": 102395,
+      "sha256": "9b1a8c12ac8a604fa568da461480a03257addc2e0f59f6bcec067b0a895dc282"
+    },
+    {
+      "path": "figures/area_setup.png",
+      "bytes": 40213,
+      "sha256": "9227706acac4cae4a3f9f383451f082f1ac80542aa474bddb172ed352913f4b6"
+    },
+    {
+      "path": "figures/area_setup.svg",
+      "bytes": 35502,
+      "sha256": "295e34789e9bbaaa6ae77c0ba77f23a91469c4766f3e2bd8545d57c9a2fedb59"
+    },
+    {
+      "path": "figures/area_elapsed.png",
+      "bytes": 47363,
+      "sha256": "b2a8409fc4babfd12fef4def11e237eb786f0b4482a2a1ec8e5492b7b22905d1"
+    },
+    {
+      "path": "figures/area_elapsed.svg",
+      "bytes": 40772,
+      "sha256": "d49c144f8beb962837578a155c2ac017b116fdc86113465f13185467666ab35d"
+    }
+  ],
+  "initial_editable_source": {
+    "path": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\docs\\r9_2_report_package\\prepared\\20261029T173019Z_course_baseline_draft_r1\\course.md",
+    "bytes": 9370,
+    "sha256": "0dd568bd0036018c1298b614f198b2aa8d6f7c8b740ffeb5b9e973551c9bd3d3"
+  },
+  "native_launches": 0,
+  "pdf_generated": false,
+  "report_is_completion_authority": false,
+  "authoring_note": "PDF marker, final rendering, visual review and publication remain separate root operations."
+}

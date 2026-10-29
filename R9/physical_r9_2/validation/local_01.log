@@ -1,0 +1,79 @@
+test_actual_B01_SDC_clock_and_transition_inventory (test_admission.PhysicalIdentityTests.test_actual_B01_SDC_clock_and_transition_inventory) ... ok
+test_actual_route_layers_and_vias (test_admission.PhysicalIdentityTests.test_actual_route_layers_and_vias) ... ok
+test_bound_original_technology_and_exact_budget (test_admission.PhysicalIdentityTests.test_bound_original_technology_and_exact_budget) ... ok
+test_documented_route_statistics_and_wrong_sum (test_admission.PhysicalIdentityTests.test_documented_route_statistics_and_wrong_sum) ... ok
+test_no_native_files_never_qualifies (test_admission.PhysicalIdentityTests.test_no_native_files_never_qualifies) ... ok
+test_pin_omission_and_movement_rejected (test_admission.PhysicalIdentityTests.test_pin_omission_and_movement_rejected) ... ok
+test_same_area_other_vt_is_not_allowed (test_admission.PhysicalIdentityTests.test_same_area_other_vt_is_not_allowed) ... ok
+test_sdc_new_exception_detected_without_evaluation (test_admission.PhysicalIdentityTests.test_sdc_new_exception_detected_without_evaluation) ... ok
+test_source_area_join_counts_added_clock_cells (test_admission.PhysicalIdentityTests.test_source_area_join_counts_added_clock_cells) ... ok
+test_tcl_list_is_data_and_never_executes (test_admission.PhysicalIdentityTests.test_tcl_list_is_data_and_never_executes) ... ok
+test_technology_substitution_is_rejected (test_admission.PhysicalIdentityTests.test_technology_substitution_is_rejected) ... ok
+test_timeout_cleanup_and_changed_log_block_success (test_admission.PhysicalIdentityTests.test_timeout_cleanup_and_changed_log_block_success) ... ok
+test_blank_and_no_checks_are_not_coverage (test_admission.TimingEvidenceTests.test_blank_and_no_checks_are_not_coverage) ... ok
+test_clock_requires_actual_propagation_period_and_unique_row (test_admission.TimingEvidenceTests.test_clock_requires_actual_propagation_period_and_unique_row) ... ok
+test_coverage_requires_both_external_delay_directions (test_admission.TimingEvidenceTests.test_coverage_requires_both_external_delay_directions) ... ok
+test_documented_drv_worst_entry (test_admission.TimingEvidenceTests.test_documented_drv_worst_entry) ... ok
+test_documented_summary_counts_not_assumed (test_admission.TimingEvidenceTests.test_documented_summary_counts_not_assumed) ... ok
+test_documented_units_allow_scaled_pf_return (test_admission.TimingEvidenceTests.test_documented_units_allow_scaled_pf_return) ... ok
+test_drc_zero_cannot_hide_violation_or_truncation (test_admission.TimingEvidenceTests.test_drc_zero_cannot_hide_violation_or_truncation) ... ok
+test_drv_violation_is_not_a_parse_failure (test_admission.TimingEvidenceTests.test_drv_violation_is_not_a_parse_failure) ... ok
+test_frozen_reset_exception_only_allows_named_async_checks (test_admission.TimingEvidenceTests.test_frozen_reset_exception_only_allows_named_async_checks) ... ok
+test_full_ports_and_loads_required (test_admission.TimingEvidenceTests.test_full_ports_and_loads_required) ... ok
+test_inconsistent_total_and_missing_hold_rejected (test_admission.TimingEvidenceTests.test_inconsistent_total_and_missing_hold_rejected) ... ok
+test_negative_setup_is_retained_not_clamped (test_admission.TimingEvidenceTests.test_negative_setup_is_retained_not_clamped) ... ok
+test_nonzero_connectivity_preserved (test_admission.TimingEvidenceTests.test_nonzero_connectivity_preserved) ... ok
+test_operating_condition_not_arbitrary_TT_name (test_admission.TimingEvidenceTests.test_operating_condition_not_arbitrary_TT_name) ... ok
+test_propagation_consumes_documented_return (test_admission.TimingEvidenceTests.test_propagation_consumes_documented_return) ... ok
+test_source_and_native_joint_not_applicable_preserves_null (test_admission.TimingEvidenceTests.test_source_and_native_joint_not_applicable_preserves_null) ... ok
+test_source_scope_masks_comment_and_string_literals (test_admission.TimingEvidenceTests.test_source_scope_masks_comment_and_string_literals) ... ok
+test_uncertainty_both_early_and_late (test_admission.TimingEvidenceTests.test_uncertainty_both_early_and_late) ... ok
+test_untested_requires_exact_const_error_detail (test_admission.TimingEvidenceTests.test_untested_requires_exact_const_error_detail) ... ok
+test_fanout_absence_requires_source_lexing_not_comment_hits (test_execution.PhysicalFiles.test_fanout_absence_requires_source_lexing_not_comment_hits) ... ok
+test_frozen_source_mutation_rejected (test_execution.PhysicalFiles.test_frozen_source_mutation_rejected) ... ok
+test_native_free_stage_process_exit_and_timeout (test_execution.PhysicalFiles.test_native_free_stage_process_exit_and_timeout) ... skipped 'Linux process ownership test'
+test_source_via_layers_and_macro_class (test_execution.PhysicalFiles.test_source_via_layers_and_macro_class) ... ok
+test_tool_failure_retained_without_final_proof_or_retry (test_execution.PhysicalFiles.test_tool_failure_retained_without_final_proof_or_retry) ... ok
+test_baseline_first_failure_stops_without_retry (test_execution.PhysicalPolicy.test_baseline_first_failure_stops_without_retry) ... ok
+test_baseline_only_does_not_claim_comparison (test_execution.PhysicalPolicy.test_baseline_only_does_not_claim_comparison) ... ok
+test_geometry_deterministic_fixed_and_rejects_foreign_cells (test_execution.PhysicalPolicy.test_geometry_deterministic_fixed_and_rejects_foreign_cells) ... ok
+test_pending_blocks_and_finite_reserve (test_execution.PhysicalPolicy.test_pending_blocks_and_finite_reserve) ... ok
+test_three_attempt_cap_and_order (test_execution.PhysicalPolicy.test_three_attempt_cap_and_order) ... ok
+test_unsettled_cost_cannot_start_next (test_execution.PhysicalPolicy.test_unsettled_cost_cannot_start_next) ... ok
+test_comparison_requires_successful_both_session_returns (test_handoff_r9_2.R92HandoffTests.test_comparison_requires_successful_both_session_returns) ... ok
+test_missing_session_receipt_is_not_a_terminal_process (test_handoff_r9_2.R92HandoffTests.test_missing_session_receipt_is_not_a_terminal_process) ... ok
+test_nonterminal_keeper_session_denies_handoff (test_handoff_r9_2.R92HandoffTests.test_nonterminal_keeper_session_denies_handoff) ... ok
+test_old_main_contract_cannot_substitute_for_current_epoch (test_handoff_r9_2.R92HandoffTests.test_old_main_contract_cannot_substitute_for_current_epoch) ... ok
+test_old_project_state_has_no_effect_on_current_pending_guard (test_handoff_r9_2.R92HandoffTests.test_old_project_state_has_no_effect_on_current_pending_guard) ... ok
+test_omitted_real_ledger_bytes_denies_handoff (test_handoff_r9_2.R92HandoffTests.test_omitted_real_ledger_bytes_denies_handoff) ... ok
+test_pending_main_marker_denies_even_after_close_record (test_handoff_r9_2.R92HandoffTests.test_pending_main_marker_denies_even_after_close_record) ... ok
+test_sdk_operation_must_have_terminal_observation (test_handoff_r9_2.R92HandoffTests.test_sdk_operation_must_have_terminal_observation) ... ok
+test_status_or_close_marker_cannot_replace_actual_keeper_return (test_handoff_r9_2.R92HandoffTests.test_status_or_close_marker_cannot_replace_actual_keeper_return) ... ok
+test_terminal_partial_baseline_allows_only_actual_returned_sessions (test_handoff_r9_2.R92HandoffTests.test_terminal_partial_baseline_allows_only_actual_returned_sessions) ... ok
+test_unknown_session_exit_never_counts_as_returned (test_handoff_r9_2.R92HandoffTests.test_unknown_session_exit_never_counts_as_returned) ... ok
+test_unsettled_main_costs_denies_handoff (test_handoff_r9_2.R92HandoffTests.test_unsettled_main_costs_denies_handoff) ... ok
+test_payload (unittest.loader._FailedTest.test_payload) ... ERROR
+test_all_actual_settings_match_frozen_program (test_settings.SettingTests.test_all_actual_settings_match_frozen_program) ... ok
+test_missing_extra_changed_and_reordered_cell_list_fail (test_settings.SettingTests.test_missing_extra_changed_and_reordered_cell_list_fail) ... ok
+test_tcl_rejects_actual_mismatch_before_tool_stage_continues (test_settings.SettingTests.test_tcl_rejects_actual_mismatch_before_tool_stage_continues) ... ok
+test_units_and_boolean_readback_equivalence (test_settings.SettingTests.test_units_and_boolean_readback_equivalence) ... ok
+
+======================================================================
+ERROR: test_payload (unittest.loader._FailedTest.test_payload)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_payload
+Traceback (most recent call last):
+  File "C:\Users\15031\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\15031\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "D:\Cadence_projects\6693_genus_optim_R9_2\R9\physical_r9_2\tests\test_payload.py", line 11, in <module>
+    import test_prepare
+ModuleNotFoundError: No module named 'test_prepare'
+
+
+----------------------------------------------------------------------
+Ran 59 tests in 0.913s
+
+FAILED (errors=1, skipped=1)

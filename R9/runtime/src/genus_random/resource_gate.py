@@ -18,7 +18,7 @@ BINDING_KEYS = ("host", "uid", "boot_id", "canonical_root", "mount_identity", "q
                 "policy_sha256", "implementation_sha256", "owner_phase_id", "owner_phase_start",
                 "owner_envelope_sha256", "owner_deadline_utc", "operation_id", "request_sha256",
                 "owner_protocol_id", "owner_budget_policy_sha256", "mount_namespace")
-FIXED_PROTOCOLS = {'SHA256_ASAP7_R9_1_EPOCH2_20261028', 'SHA256_ASAP7_R9_1_20261028', 'SHA256_ASAP7_QUALIFY_FIXED_CADPC_R5', 'GENUS_ASAP7_SHA256_RANDOM_V2_CADPC_R1', 'SHA256_ASAP7_THREE_METHOD_PILOT_R8'}
+FIXED_PROTOCOLS = {'SHA256_ASAP7_R9_2_EPOCH1_20261029', 'SHA256_ASAP7_R9_1_EPOCH2_20261028', 'SHA256_ASAP7_R9_1_20261028', 'SHA256_ASAP7_QUALIFY_FIXED_CADPC_R5', 'GENUS_ASAP7_SHA256_RANDOM_V2_CADPC_R1', 'SHA256_ASAP7_THREE_METHOD_PILOT_R8'}
 
 
 def _fixed_profile(context):

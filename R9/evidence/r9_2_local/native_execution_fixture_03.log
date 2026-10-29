@@ -1,0 +1,16 @@
+test_context_failure_after_admission_is_retained_as_no_launch (test_native_execution.ExecutionTests.test_context_failure_after_admission_is_retained_as_no_launch) ... ok
+test_lost_transport_after_intent_is_unknown_not_no_launch (test_native_execution.ExecutionTests.test_lost_transport_after_intent_is_unknown_not_no_launch) ... ok
+test_missing_required_binding_is_rejected_by_unmodified_budget_validator (test_native_execution.ExecutionTests.test_missing_required_binding_is_rejected_by_unmodified_budget_validator) ... ok
+test_pending_retains_exact_receipt_and_blocks_new_id (test_native_execution.ExecutionTests.test_pending_retains_exact_receipt_and_blocks_new_id) ... ok
+test_qualification_uses_proof_only_allowance_without_parent_trial_claim (test_native_execution.ExecutionTests.test_qualification_uses_proof_only_allowance_without_parent_trial_claim) ... ok
+test_raw_parser_failure_preserves_terminal_and_never_classifies (test_native_execution.ExecutionTests.test_raw_parser_failure_preserves_terminal_and_never_classifies) ... ok
+test_real_prepare_admit_and_request_binding_then_one_complete_lifecycle (test_native_execution.ExecutionTests.test_real_prepare_admit_and_request_binding_then_one_complete_lifecycle) ... ok
+test_recovery_envelope_still_rejects_foreign_boot_without_starting_phase (test_native_execution.ExecutionTests.test_recovery_envelope_still_rejects_foreign_boot_without_starting_phase) ... ok
+test_resource_denial_retains_zero_native_cost_without_parser (test_native_execution.ExecutionTests.test_resource_denial_retains_zero_native_cost_without_parser) ... ok
+test_too_small_allowance_does_not_plan_admit_or_launch (test_native_execution.ExecutionTests.test_too_small_allowance_does_not_plan_admit_or_launch) ... ok
+test_wrong_keeper_boot_is_rejected_before_plan_or_native_admission (test_native_execution.ExecutionTests.test_wrong_keeper_boot_is_rejected_before_plan_or_native_admission) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.186s
+
+OK

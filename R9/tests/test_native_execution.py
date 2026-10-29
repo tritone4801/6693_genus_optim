@@ -32,25 +32,37 @@ class ExecutionTests(unittest.TestCase):
         self.root=Path(self.temp.name)/'R9';self.root.mkdir()
         self.owner=self.root/'control/owner'
         self.stack=ExitStack();self.addCleanup(self.stack.close)
+        # Exercise current execution with an independent, exact registered
+        # envelope. The copied historical recovery owner belongs to another
+        # boot and an expired absolute interval; it must never be restarted by
+        # a unit fixture. Only these temporary module bindings are replaced.
+        fresh_envelope=(ROOT/'config/r9_2_budget.json').read_bytes()
+        fresh_protocol=json.loads(fresh_envelope)['protocol_id']
         for module in (execute,owner):
             self.stack.enter_context(patch.object(module,'ROOT',self.root))
             self.stack.enter_context(patch.object(module,'OWNER',self.owner))
-        for name in ('POLICY_FILE','AUTHORIZATION_FILE','RECOVERY_LINEAGE','MANAGED_ROOTS','PRESTART_FACTS'):
-            source=getattr(r9_config,name);target=self.root/source.relative_to(ROOT)
+            self.stack.enter_context(patch.object(module,'PROTOCOL',fresh_protocol))
+        self.stack.enter_context(patch.object(owner,'envelope_bytes',return_value=fresh_envelope))
+        self.control_relative=Path('control/synthetic_execution/trials')
+        self.results_relative=Path('results/synthetic_execution')
+        self.stack.enter_context(patch.object(execute,'CONTROL_REL',self.control_relative))
+        self.stack.enter_context(patch.object(execute,'RESULTS_REL',self.results_relative))
+        sources={'POLICY_FILE':ROOT/'config/r9_2_policy_epoch1.json',
+                 'AUTHORIZATION_FILE':ROOT/'AUTHORIZATION_R9_2.md',
+                 'RECOVERY_LINEAGE':ROOT/'control/r9_2_development/no_recovery_lineage.json',
+                 'MANAGED_ROOTS':ROOT/'control/r9_2_development/managed_roots.json',
+                 'PRESTART_FACTS':ROOT/'control/r9_2_development/prestart.json'}
+        for name,source in sources.items():
+            target=self.root/source.relative_to(ROOT)
             target.parent.mkdir(parents=True,exist_ok=True)
-            target.write_bytes(source.read_bytes() if source.is_file() else b'{}\n')
+            if name!='RECOVERY_LINEAGE':target.write_bytes(source.read_bytes())
             self.stack.enter_context(patch.object(owner,name,target))
-        lineage=json.loads(r9_config.RECOVERY_LINEAGE.read_bytes())
-        for ref in [v for v in lineage.values() if isinstance(v,dict) and 'path' in v and 'sha256' in v]:
-            target=self.root/ref['path'];target.parent.mkdir(parents=True,exist_ok=True)
-            target.write_bytes((ROOT/ref['path']).read_bytes())
         target=self.root.parent/'R8/control/owner_r8/taskpack/config/resource_policy.json'
         target.parent.mkdir(parents=True)
         shutil.copyfile(ROOT.parent/'R8/control/owner_r8/taskpack/config/resource_policy.json',target)
         self.contract={'native_started':False,'synthetic':False,'campaign_id':'synthetic_unit_campaign',
                        'owner_id':'synthetic_owner','epoch_id':'synthetic_epoch',
-                       'evidence_contract':{'identity':{'model_id':'synthetic_model'}},
-                       'recovery_lineage':lineage}
+                       'evidence_contract':{'identity':{'model_id':'synthetic_model'}}}
         self.contract_path=self.root/'contract.json';atomic_json(self.contract_path,self.contract)
         self.assertFalse(owner.prepare(self.contract_path)['owner_started'])
         self.budget=ClosureBudget(self.owner)
@@ -111,7 +123,7 @@ class ExecutionTests(unittest.TestCase):
         return Mock(run=run)
 
     def receipt(self,validated,job,contract,**kwargs):
-        native_start=execute.load(self.root/'control/epoch2/trials'/job['run_id']/'execution.json')['native_state']['started_utc']
+        native_start=execute.load(self.root/self.control_relative/job['run_id']/'execution.json')['native_state']['started_utc']
         return {'synthetic_unit':True,'run_id':job['run_id'],'execution_status':'completed',
                 'timing':{'complete_wall_s':kwargs['complete_ended_at']-kwargs['complete_started_at']},
                 'native':{'native_started_at':native_start,'artifacts':[{'kind':'execution','sha256':'a'*64}]}}
@@ -120,9 +132,9 @@ class ExecutionTests(unittest.TestCase):
         return execute.run(self.spec_path,self.contract_path,self.context_path)
 
     def failure(self):
-        return execute.load(self.root/'control/epoch2/trials/r9_unit/failure.json')
+        return execute.load(self.root/self.control_relative/'r9_unit/failure.json')
 
-    def events(self):return Ledger(self.root/'results/epoch2/lifecycle.jsonl').events()
+    def events(self):return Ledger(self.root/self.results_relative/'lifecycle.jsonl').events()
 
     def test_real_prepare_admit_and_request_binding_then_one_complete_lifecycle(self):
         result=self.run_trial()
@@ -167,7 +179,7 @@ class ExecutionTests(unittest.TestCase):
         with self.assertRaises(RemoteObservationPending):self.run_trial()
         failure=self.failure();self.assertTrue(failure['pending']);self.assertFalse(failure['cost_final'])
         self.assertTrue(failure['execution']['started']);self.assertEqual(len(self.calls),1)
-        self.assertTrue((self.root/'control/epoch2/pending_operation.json').is_file())
+        self.assertTrue((self.root/self.control_relative.parent/'pending_operation.json').is_file())
         self.assertEqual([r['state'] for r in self.events()],['planned','admitted','running'])
         self.spec['run_id']='r9_other';atomic_json(self.spec_path,self.spec)
         with self.assertRaisesRegex(ValueError,'pending reconciliation'):self.run_trial()
@@ -205,8 +217,29 @@ class ExecutionTests(unittest.TestCase):
     def test_too_small_allowance_does_not_plan_admit_or_launch(self):
         with patch.object(execute,'owner_window',return_value={'remaining_s':1800}):
             with self.assertRaisesRegex(ValueError,'Insufficient'):self.run_trial()
-        self.assertFalse((self.root/'control/epoch2/trials').exists());self.assertEqual(self.calls,[])
+        self.assertFalse((self.root/self.control_relative).exists());self.assertEqual(self.calls,[])
         self.assertFalse(any(r.get('event')=='native_admitted' for r in self.budget.events()))
+
+    def test_wrong_keeper_boot_is_rejected_before_plan_or_native_admission(self):
+        path=self.owner/'keeper_identity.json'
+        identity=execute.load(path);identity['boot_id']='SYNTHETIC_FOREIGN_BOOT'
+        atomic_json(path,identity)
+        with self.assertRaisesRegex(ValueError,'Owner WSL boot changed'):self.run_trial()
+        self.assertEqual(self.calls,[])
+        self.assertFalse((self.root/self.control_relative).exists())
+        self.assertFalse(any(r.get('event')=='native_admitted' for r in self.budget.events()))
+
+    def test_recovery_envelope_still_rejects_foreign_boot_without_starting_phase(self):
+        directory=self.root/'synthetic_recovery_guard';directory.mkdir()
+        raw=(ROOT/'config/r9_budget_epoch2.json').read_bytes()
+        (directory/'envelope.json').write_bytes(raw)
+        inherited=json.loads(raw)['recovery_clock']
+        budget=ClosureBudget(directory,clock=lambda:inherited['original_started_at']+1,
+            monotonic_clock=lambda:inherited['original_started_monotonic']+1,
+            domain={'platform':'linux','boot_id':'SYNTHETIC_FOREIGN_BOOT','clock':'time.monotonic'})
+        with self.assertRaisesRegex(ValueError,'Inherited WSL boot clock differs'):
+            budget.start('Q_resources')
+        self.assertEqual(budget.events(),[])
 
 
 if __name__=='__main__':unittest.main()

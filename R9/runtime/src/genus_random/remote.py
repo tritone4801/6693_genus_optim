@@ -431,7 +431,7 @@ class RemoteRunner:
                 operation_class = self.admission_context.get('operation_class')
                 if 'job.json' in input_text_files:
                     operation_class = json.loads(input_text_files['job.json']).get('kind')
-                    if self.admission_context.get('owner_protocol_id') in {'SHA256_ASAP7_R9_1_20261028','SHA256_ASAP7_R9_1_EPOCH2_20261028'}:
+                    if self.admission_context.get('owner_protocol_id') in {'SHA256_ASAP7_R9_1_20261028','SHA256_ASAP7_R9_1_EPOCH2_20261028','SHA256_ASAP7_R9_2_EPOCH1_20261029'}:
                         operation_class = {'trial': 'r9_trial', 'qualification': 'r9_proof_fixture'}.get(operation_class, operation_class)
                 request = bind_request(request,self.admission_context,operation_class)
                 atomic_json(request_path,request)

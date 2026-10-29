@@ -272,7 +272,9 @@ class Snapshot:
         if pending.get('operation_id'):
             row=self.record(pending['operation_id'],pending.get('run_id'));row['sources'].add('project_pending')
             row.setdefault('failure',pending);row['pending_marker']=True
-        self.project=self.read(self.root/'PROJECT_STATE.json','project_state',{})
+        state_file=getattr(r9_config,'STATE_FILE',SOURCE_ROOT/'PROJECT_STATE.json')
+        self.project_state_path=path_in(self.root,Path(state_file).relative_to(SOURCE_ROOT))
+        self.project=self.read(self.project_state_path,'project_state',{})
         self.completion=self.read(self.routes['RESULTS']/'completion.json','published_completion',{})
         self.selections={self.relative(p):self.read(p,'selection') for p in sorted(self.routes['SELECTIONS'].glob('*.json'))}
         self.campaign={self.relative(p):self.read(p,'campaign_state') for p in sorted(self.routes['CAMPAIGN'].glob('*.json'))}
@@ -440,7 +442,7 @@ class Snapshot:
                 wall=number(self.project.get('development_wall_s'))
                 if wall is None and a is not None and b is not None and b>=a:wall=b-a
                 final=wall is not None;status='terminal' if final else 'unknown'
-                paths=['PROJECT_STATE.json'];notes='Elapsed development interval only when explicitly recorded; not person-hours or native owner cost.'
+                paths=[self.relative(self.project_state_path)];notes='Elapsed development interval only when explicitly recorded; not person-hours or native owner cost.'
                 if not final:
                     observed=number(self.project.get('development_wall_before_native_s'))
                     if observed is not None:
@@ -554,7 +556,8 @@ def build(root,output,*,owner=None,contract=None,plots=False):
         'historical_attempt_count':sum(r['historical'] for r in trials),
         'current_attempt_count':sum(not r['historical'] for r in trials),
         'recovery_lineage':snapshot.lineage or None,'selection_records':snapshot.selections,'campaign_records':snapshot.campaign,
-        'cost_aggregation':'owner total is one inherited elapsed interval; historical rows are nested and never added to it',
+        'cost_aggregation':('owner total is one inherited elapsed interval; historical rows are nested and never added to it'
+                            if snapshot.lineage else 'owner total is one fresh elapsed interval; component and nested native costs are never added to it'),
         'inputs':sorted(snapshot.index.values(),key=lambda r:r['path']),
         'warnings':snapshot.warnings,'attempt_count':len(trials),'accepted_receipts':sum(r['accepted_receipt'] for r in trials),
         'owner_ledger_valid':snapshot.owner_valid,'owner_started_at':snapshot.keeper.get('started_utc'),

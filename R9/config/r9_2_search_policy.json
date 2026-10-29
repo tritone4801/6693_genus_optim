@@ -1,0 +1,39 @@
+{
+  "schema": "r9_2_search_policy_v1",
+  "pilot_order": [
+    "combo_t1_w0_b1_d1",
+    "round_csa_t1",
+    "wrapper_flat",
+    "round_csa_fused",
+    "wrapper_banked",
+    "wrapper_onehot",
+    "round_fused_wrapper_banked",
+    "round_fused_wrapper_onehot"
+  ],
+  "minimum_pilots": 6,
+  "recipes": [
+    "MMM",
+    "MME",
+    "HHE"
+  ],
+  "max_screen_attempts": 18,
+  "extension_requires": "valid_feasible_area_below_min_fresh_baseline",
+  "ranking": "descending_observed_gain_fraction_per_complete_wall_then_area_variant_recipe",
+  "mechanisms": {
+    "combo_t1_w0_b1_d1": "legacy",
+    "round_csa_t1": "round",
+    "round_csa_fused": "round",
+    "wrapper_flat": "wrapper",
+    "wrapper_banked": "wrapper",
+    "wrapper_onehot": "wrapper",
+    "round_fused_wrapper_banked": "interaction",
+    "round_fused_wrapper_onehot": "interaction"
+  },
+  "max_extensions_per_mechanism": 4,
+  "repeat_action": false,
+  "full_prefix_replay": true,
+  "native_authorization": false,
+  "structural_lane": {
+    "enabled": false
+  }
+}

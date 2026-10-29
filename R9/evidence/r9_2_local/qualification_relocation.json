@@ -1,0 +1,12 @@
+{
+  "schema": "r9_2_local_qualification_relocation_v1",
+  "status": "pass",
+  "source_workspace": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9",
+  "copy_workspace": "D:\\Cadence_projects\\6693_genus_optim_R9_2\\R9\\work\\test_tmp\\r9_2_qualification_relocated\\R9",
+  "report_bytes_unchanged": true,
+  "qualification_table_identical": true,
+  "catalog_identical": true,
+  "catalog_sha256": "753e91a2793babf6f2307ace266d11188d7d41bf0d0f15587105fb4c238f7127",
+  "native_tools_launched": 0,
+  "scope": "Independent copied-root lookup of all source/manifest/compile/log/binary identities; no simulator rerun or native qualification."
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "r9_2_structural_proof_obligations_v1",
+  "structural_lane": {
+    "enabled": false,
+    "production_candidates": []
+  },
+  "candidates": [
+    "rotate16",
+    "queue"
+  ],
+  "native_proof_qualified": false,
+  "historical_noneq_disposition": "retained; finite local simulation does not resolve the R9.1 Conformal NONEQ",
+  "proof_commands": "No unverified native commands are prescribed by this document.",
+  "obligations": [
+    {
+      "id": "SEQ-01",
+      "topic": "full_top",
+      "requirement": "Preserve all 33 public wrapper output bits for every binary input trace after common reset.",
+      "required_native_evidence": "Completed original-full-top to structural-candidate sequential equivalence, with no omitted outputs.",
+      "status": "not_proven"
+    },
+    {
+      "id": "SEQ-02",
+      "topic": "reset_initial_state",
+      "requirement": "Prove the complete reset relation for working state, hash state, W memory, counters and wrapper storage.",
+      "required_native_evidence": "Both sides use identical reset/initial-state policy; every state mapping obligation is discharged.",
+      "status": "not_proven"
+    },
+    {
+      "id": "SEQ-03",
+      "topic": "message_state_relation",
+      "requirement": "Prove the complete 16-word original-window to rotated/look-ahead-window relation at every transition.",
+      "required_native_evidence": "Explicit inductive relation includes every W bit, including generated future words; no unproved cuts.",
+      "status": "not_proven"
+    },
+    {
+      "id": "SEQ-04",
+      "topic": "independent_progress",
+      "requirement": "Relate independent progress counters through all rounds, t=15/16 boundary and n=64 wrap.",
+      "required_native_evidence": "Full reachable-state counter relation, not equality inferred from a subset of point names.",
+      "status": "not_proven"
+    },
+    {
+      "id": "SEQ-05",
+      "topic": "init_reload_busy_preload",
+      "requirement": "Preserve init/reload, next, busy-time block writes and queued block preloading.",
+      "required_native_evidence": "Full wrapper inputs remain unconstrained except common declared reset protocol; no asymmetric legality assumptions.",
+      "status": "not_proven"
+    },
+    {
+      "id": "SEQ-06",
+      "topic": "mode_control",
+      "requirement": "Preserve SHA224 and SHA256 mode writes, reentry and simultaneous init/next handling.",
+      "required_native_evidence": "Both mode values and arbitrary full-top control traces are covered by the proof.",
+      "status": "not_proven"
+    },
+    {
+      "id": "SEQ-07",
+      "topic": "working_state",
+      "requirement": "Discharge every working-state a/e/W non-equivalent point reported in the historical rotate16 precheck.",
+      "required_native_evidence": "All failed state points are explained by a proved complete-state relation; none are deleted or waived.",
+      "status": "not_proven"
+    },
+    {
+      "id": "SEQ-08",
+      "topic": "digest_observability",
+      "requirement": "Preserve digest snapshots, ready/valid timing, latency and throughput.",
+      "required_native_evidence": "All public readback slices, error behavior and cycle observability are compared without blackboxes.",
+      "status": "not_proven"
+    },
+    {
+      "id": "SEQ-09",
+      "topic": "native_completion",
+      "requirement": "Bind the exact declared sources, producer, proof policy, toolchain and constraints to an actual completed native comparison.",
+      "required_native_evidence": "No aborted or uncompared points, no unknown result, no unsupported proof command or unchecked assumptions.",
+      "status": "not_proven"
+    },
+    {
+      "id": "SEQ-10",
+      "topic": "final_mapped_proof",
+      "requirement": "After candidate qualification, prove the immutable original full top to every fresh final mapped netlist.",
+      "required_native_evidence": "Fresh original-to-final proof per measured trial, preserving complete public/state scope and actual costs.",
+      "status": "not_proven"
+    }
+  ],
+  "claim_boundary": "Sampled state relations and differential simulation are diagnostics, not inductive state proof or native qualification."
+}

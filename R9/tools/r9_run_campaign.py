@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 from r9_config import ROOT, OWNER, RESULTS, TRIAL_CONTROL, SELECTIONS, CAMPAIGN
+import r9_config
 RESULTS_REL=RESULTS.relative_to(ROOT)
 TRIAL_CONTROL_REL=TRIAL_CONTROL.relative_to(ROOT)
 SELECTIONS_REL=SELECTIONS.relative_to(ROOT)
@@ -228,11 +229,16 @@ def finalize_closed(frozen, contract_ref, identity, budget, selections, *, dry_r
     for name,value in [('completion_owner',owner),('completion_contract_view',merged),('completion',checked)]:
         path=ROOT/RESULTS_REL/(name+'.json')
         if path.exists():
-            if load(path)!=value:
+            if not json_roundtrip_equal(load(path),value):
                 raise ValueError('Previously persisted completion differs from fresh replay: '+name)
         else:
             exclusive_json(path,value)
     return checked
+
+
+def json_roundtrip_equal(left,right):
+    """Only JSON sequence representation is normalized, not scalar values."""
+    return canonical(left)==canonical(right)
 
 
 def run(contract_path, *, dry_run=False, max_steps=80):
@@ -240,7 +246,9 @@ def run(contract_path, *, dry_run=False, max_steps=80):
         raise ValueError('Execute only in the established WSL control plane')
     contract_path=Path(contract_path).resolve()
     frozen=load(contract_path);contract_ref=file_ref(contract_path)
-    catalog=load(ROOT/'config/action_catalog_r9_1.json')
+    if frozen.get('execution_profile','r9_1')!=r9_config.PROFILE:
+        raise ValueError('Explicit execution profile differs from frozen contract')
+    catalog=load(r9_config.CATALOG_FILE)
     budget=ClosureBudget(OWNER);binding=r9_owner.verify_binding(budget)
     if binding['contract']['sha256']!=contract_ref['sha256']:
         raise ValueError('Controller contract differs from existing owner')

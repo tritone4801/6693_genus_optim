@@ -1,0 +1,86 @@
+R9_2_SDC_EXPORT status exported target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_rw56wq9w/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_rw56wq9w/output/.r9_2_sdc_export_27532_11347309865887_1/evidence.tcllist
+test_alias_provenance_is_retained (__main__.ExportHelperTests.test_alias_provenance_is_retained) ... FAIL
+R9_2_SDC_EXPORT status error target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_r0jag6ff/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_r0jag6ff/output/.r9_2_sdc_export_27532_11347310368311_1/evidence.tcllist
+test_command_error_restores_cwd_and_retains_partial_output (__main__.ExportHelperTests.test_command_error_restores_cwd_and_retains_partial_output) ... ok
+R9_2_SDC_EXPORT status error target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_50agdhbq/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_50agdhbq/output/.r9_2_sdc_export_27532_11347310796844_1/evidence.tcllist
+test_destination_appearing_during_command_is_preserved (__main__.ExportHelperTests.test_destination_appearing_during_command_is_preserved) ... ok
+R9_2_SDC_EXPORT status exported target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_l8po4lu2/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_l8po4lu2/output/.r9_2_sdc_export_27532_11347311329438_1/evidence.tcllist
+test_discovers_unknown_basename_without_filename_or_redirect (__main__.ExportHelperTests.test_discovers_unknown_basename_without_filename_or_redirect) ... FAIL
+R9_2_SDC_EXPORT status error target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_ndg21x__/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_ndg21x__/output/.r9_2_sdc_export_27532_11347311833754_1/evidence.tcllist
+test_empty_output_is_rejected (__main__.ExportHelperTests.test_empty_output_is_rejected) ... ok
+R9_2_SDC_EXPORT status error target {D:\Cadence_projects\6693_genus_optim_R9_2\R9\physical_r9_2\adapter\tests\.test_tmp\sdc_lsn0x1re\output\imported.sdc} evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_lsn0x1re/output/.r9_2_sdc_export_27532_11347312329224_1/evidence.tcllist
+test_existing_destination_is_never_overwritten (__main__.ExportHelperTests.test_existing_destination_is_never_overwritten) ... ok
+R9_2_SDC_EXPORT status error target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_4rg3v4m0/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_4rg3v4m0/output/.r9_2_sdc_export_27532_11347312688731_1/evidence.tcllist
+test_hidden_companion_output_is_not_ignored (__main__.ExportHelperTests.test_hidden_companion_output_is_not_ignored) ... ok
+R9_2_SDC_EXPORT status error target {D:\Cadence_projects\6693_genus_optim_R9_2\R9\physical_r9_2\adapter\tests\.test_tmp\sdc_j7ca58n2\output\imported.sdc} evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_j7ca58n2/output/.r9_2_sdc_export_27532_11347313171804_1/evidence.tcllist
+test_invalid_view_fails_before_command (__main__.ExportHelperTests.test_invalid_view_fails_before_command) ... ok
+R9_2_SDC_EXPORT status error target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_oiiforl7/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_oiiforl7/output/.r9_2_sdc_export_27532_11347313395231_1/evidence.tcllist
+R9_2_SDC_EXPORT status error target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_oiiforl7/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_oiiforl7/output/.r9_2_sdc_export_27532_11347313740278_2/evidence.tcllist
+R9_2_SDC_EXPORT status error target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_oiiforl7/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_oiiforl7/output/.r9_2_sdc_export_27532_11347314099934_3/evidence.tcllist
+test_logs_comments_and_clock_only_are_not_substantive_project_sdc (__main__.ExportHelperTests.test_logs_comments_and_clock_only_are_not_substantive_project_sdc) ... ok
+R9_2_SDC_EXPORT status error target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_w29d0shk/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_w29d0shk/output/.r9_2_sdc_export_27532_11347314570896_1/evidence.tcllist
+test_missing_command_fails_closed (__main__.ExportHelperTests.test_missing_command_fails_closed) ... ok
+R9_2_SDC_EXPORT status error target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_cvn2znxd/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_cvn2znxd/output/.r9_2_sdc_export_27532_11347314974799_1/evidence.tcllist
+test_mock_lstat_output_symlink_is_rejected (__main__.ExportHelperTests.test_mock_lstat_output_symlink_is_rejected) ... ok
+R9_2_SDC_EXPORT status error target {D:\Cadence_projects\6693_genus_optim_R9_2\R9\physical_r9_2\adapter\tests\.test_tmp\sdc_hzne54_d\output\linked\effective.sdc} evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_hzne54_d/output/.r9_2_sdc_export_27532_11347315459992_1/evidence.tcllist
+test_mock_lstat_parent_symlink_is_rejected (__main__.ExportHelperTests.test_mock_lstat_parent_symlink_is_rejected) ... ok
+R9_2_SDC_EXPORT status error target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_l6opk98i/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_l6opk98i/output/.r9_2_sdc_export_27532_11347315791992_1/evidence.tcllist
+test_multiple_outputs_are_rejected_and_preserved (__main__.ExportHelperTests.test_multiple_outputs_are_rejected_and_preserved) ... ok
+R9_2_SDC_EXPORT status exported target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_6hr7e0ph/output/reports/place/effective.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_6hr7e0ph/output/.r9_2_sdc_export_27532_11347316293849_1/evidence.tcllist
+test_nested_declared_target_is_supported (__main__.ExportHelperTests.test_nested_declared_target_is_supported) ... ok
+R9_2_SDC_EXPORT status error target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_vlithnnx/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_vlithnnx/output/.r9_2_sdc_export_27532_11347316820828_1/evidence.tcllist
+R9_2_SDC_EXPORT status error target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_vlithnnx/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_vlithnnx/output/.r9_2_sdc_export_27532_11347317122482_2/evidence.tcllist
+test_no_file_and_returned_sdc_text_are_rejected (__main__.ExportHelperTests.test_no_file_and_returned_sdc_text_are_rejected) ... ok
+R9_2_SDC_EXPORT status error target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_vvwbkves/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_vvwbkves/output/.r9_2_sdc_export_27532_11347317552831_1/evidence.tcllist
+test_nonlocal_tcl_return_fails_closed (__main__.ExportHelperTests.test_nonlocal_tcl_return_fails_closed) ... ok
+R9_2_SDC_EXPORT status error target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_po7p5j9s/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_po7p5j9s/output/.r9_2_sdc_export_27532_11347317947969_1/evidence.tcllist
+test_output_directory_is_rejected (__main__.ExportHelperTests.test_output_directory_is_rejected) ... ok
+R9_2_SDC_EXPORT status exported target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_3dfd61pe/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_3dfd61pe/output/.r9_2_sdc_export_27532_11347318426335_1/evidence.tcllist
+test_proc_namespace_and_body_provenance_are_retained (__main__.ExportHelperTests.test_proc_namespace_and_body_provenance_are_retained) ... ok
+R9_2_SDC_EXPORT status error target {D:\Cadence_projects\6693_genus_optim_R9_2\R9\physical_r9_2\adapter\tests\.test_tmp\sdc_0yx0466r\outside.sdc} evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_0yx0466r/output/.r9_2_sdc_export_27532_11347318945192_1/evidence.tcllist
+test_target_escape_is_rejected_before_command (__main__.ExportHelperTests.test_target_escape_is_rejected_before_command) ... ok
+R9_2_SDC_EXPORT status exported target D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_h78q3nco/output/imported.sdc evidence D:/Cadence_projects/6693_genus_optim_R9_2/R9/physical_r9_2/adapter/tests/.test_tmp/sdc_h78q3nco/output/.r9_2_sdc_export_27532_11347319249933_1/evidence.tcllist
+test_tool_cwd_change_does_not_escape_final_restore (__main__.ExportHelperTests.test_tool_cwd_change_does_not_escape_final_restore) ... ok
+
+======================================================================
+FAIL: test_alias_provenance_is_retained (__main__.ExportHelperTests.test_alias_provenance_is_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Cadence_projects\6693_genus_optim_R9_2\R9\physical_r9_2\adapter\tests\test_sdc_export.py", line 132, in test_alias_provenance_is_retained
+    self.assertEqual(self.tcl.splitlist(self.field(record,'command_before','alias_target')),('::mock_implementation',))
+AssertionError: Tuples differ: ('(<cmdName', 'object:', "'::mock_implementation'>,)") != ('::mock_implementation',)
+
+First differing element 0:
+'(<cmdName'
+'::mock_implementation'
+
+First tuple contains 2 additional elements.
+First extra element 1:
+'object:'
+
+- ('(<cmdName', 'object:', "'::mock_implementation'>,)")
++ ('::mock_implementation',)
+
+======================================================================
+FAIL: test_discovers_unknown_basename_without_filename_or_redirect (__main__.ExportHelperTests.test_discovers_unknown_basename_without_filename_or_redirect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Cadence_projects\6693_genus_optim_R9_2\R9\physical_r9_2\adapter\tests\test_sdc_export.py", line 118, in test_discovers_unknown_basename_without_filename_or_redirect
+    self.assertEqual(self.tcl.splitlist(self.field(record,'substantive_commands')),('create_clock','set_input_delay','set_output_delay'))
+AssertionError: Tuples differ: ("('create_clock',", "'set_input_delay',", "'set_output_delay')") != ('create_clock', 'set_input_delay', 'set_output_delay')
+
+First differing element 0:
+"('create_clock',"
+'create_clock'
+
+- ("('create_clock',", "'set_input_delay',", "'set_output_delay')")
+? --                ^^^^                  ^^^^                   --
+
++ ('create_clock', 'set_input_delay', 'set_output_delay')
+?                 ^                  ^
+
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.988s
+
+FAILED (failures=2)

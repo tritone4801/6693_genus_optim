@@ -49,3 +49,8 @@
 - HME只可作为冻结前登记的可选E阶段诊断，最多一次且扣18槽；发现更优原RTL或合同漂移须停止收益认定并版本化重建对照，不自动扩预算或重置owner。
 - 完成研究不要求结果必须达到1%；达不到则报告真实边界。不能放宽分母、功能或时序制造达标。
 - 未实际运行/推送/完成物理流就不能声称已完成。不要代发邮件、联系教师或提交课程材料。
+
+
+## R9.2 active worktree scope
+
+This isolated worktree follows CODEX_R9_2_EXECUTION_GUIDE_ZH.md for the user-requested continuation. Preserve historical PROJECT_STATE.json, frozen contracts, owners and results. Update PROJECT_STATE_R9_2.json for new work, and explicitly select R9_EXECUTION_PROFILE=r9_2 in every new controller/keeper. Default r9_1 remains historical. Guide assertions of completed source/tests are unverified until reproduced here; no current R9.2 overlay was supplied. New implementation and evidence are required. Do not change producer or qualification assets after a new owner starts.

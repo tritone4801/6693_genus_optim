@@ -1,0 +1,44 @@
+{
+  "schema": "r9_2_qualification_consumer_validation_v1",
+  "status": "pass",
+  "tests_run": 13,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "log": "evidence/r9_2_local/qualification_consumer_tests.log",
+  "scope": "Focused qualification consumer tests; not total project software tests, native formal or PPA.",
+  "regression_report": "evidence/r9_2_local/rtl_regression_final.json",
+  "source_run": "evidence/r9_2_local/rtl_regression_20261029_r4.json",
+  "production_candidates": 9,
+  "top_coverage_per_candidate": {
+    "cycles": 9358,
+    "known_answers": 23,
+    "state_samples": 18699,
+    "reset_boundaries": 6,
+    "mode_reentries": 28,
+    "requested_mode_changes": 22,
+    "directed_wrapper": 528,
+    "random_cycles": 2500
+  },
+  "arithmetic_samples_per_CSA_candidate": 6678,
+  "arithmetic_directed_samples": 678,
+  "arithmetic_random_samples": 6000,
+  "negative_control": {
+    "top": {
+      "compile_exit": 0,
+      "simulation_exit": 1,
+      "detected": true,
+      "first_mismatch_cycle": 684
+    },
+    "arithmetic": {
+      "compile_exit": 0,
+      "simulation_exit": 1,
+      "detected": true,
+      "first_mismatch_sample": 1
+    }
+  },
+  "structural_diagnostics_status": "pass",
+  "structural_candidates_are_production": false,
+  "independent_relocation": "evidence/r9_2_local/qualification_relocation.json",
+  "native_tools_launched": 0
+}

@@ -1,0 +1,61 @@
+Package: tcl8.6
+Architecture: amd64
+Version: 8.6.14+dfsg-1build1
+Multi-Arch: foreign
+Priority: optional
+Section: interpreters
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Tcl/Tk Packagers <pkg-tcltk-devel@lists.alioth.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 42
+Depends: libc6 (>= 2.34), libtcl8.6 (>= 8.6.0)
+Suggests: tcl-tclreadline
+Conflicts: tcl74 (<= 7.4p3-2)
+Filename: pool/main/t/tcl8.6/tcl8.6_8.6.14+dfsg-1build1_amd64.deb
+Size: 14736
+MD5sum: 0bb99e2a6f19932d227fc1029a505f71
+SHA1: f94bba497ccce31ca97ffe63c50aeb670fdf4125
+SHA256: c262c559f67f37a150376c164642f63519469ed288559257f7502aae5448748c
+SHA512: 47fc7f78861f7020c14fb1d6b1ce3e96ddbce2207de8eaa88fc9a3180c0f19915e74a70001eb735bc6b0152289aa50b6d3892f112a68d27464c0a62de041edb5
+Homepage: http://www.tcl.tk/
+Description-en: Tcl (the Tool Command Language) v8.6 - shell
+ Tcl is a powerful, easy to use, embeddable, cross-platform interpreted
+ scripting language.  This package contains the Tcl shell which you need
+ to run Tcl scripts.  This version includes thread support.
+Description-md5: db96a3d5e5af8fae5a2b1f4b947f010b
+Task: ubuntu-desktop-minimal, ubuntu-desktop, cloud-image, cloud-image, server, ubuntu-server-raspi, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+
+Package: libtcl8.6
+Architecture: amd64
+Version: 8.6.14+dfsg-1build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: tcl8.6
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Tcl/Tk Packagers <pkg-tcltk-devel@lists.alioth.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 4085
+Provides: libtcl
+Depends: tzdata, libc6 (>= 2.38), zlib1g (>= 1:1.2.2)
+Suggests: tcl8.6
+Conflicts: tcl74 (<= 7.4p3-2), tcl8.6 (<< 8.6.0-2)
+Breaks: nsf (<< 2.2.0)
+Replaces: tcl8.6 (<< 8.6.0-2)
+Filename: pool/main/t/tcl8.6/libtcl8.6_8.6.14+dfsg-1build1_amd64.deb
+Size: 987614
+MD5sum: 1bfa0868a19f04d1089a67b08f4551ae
+SHA1: 8a4ab845fb16f2d2645f43c2b506b661393e6505
+SHA256: 7534eb825f6317514d747ce53b4d6c23bf24df1dc1785f9599610ece5515e685
+SHA512: 116b4113c004463c1ddd90e6d2d78a2677de203fecc8d4d280519117c8044f7cf3b93f6b26cb06518d3cf88f56febd96baac20b578f9ab6dd558dbe9f829abe6
+Homepage: http://www.tcl.tk/
+Description-en: Tcl (the Tool Command Language) v8.6 - run-time library files
+ Tcl is a powerful, easy to use, embeddable, cross-platform interpreted
+ scripting language.  This package contains the Tcl library and auxiliary
+ code which allows one to run Tcl-enabled applications.  This version
+ includes thread support.
+Description-md5: 0900ad020fbf5b0aca4aa49a8044d863
+Task: ubuntu-desktop-minimal, ubuntu-desktop, cloud-image, cloud-image, server, ubuntu-server-raspi, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+

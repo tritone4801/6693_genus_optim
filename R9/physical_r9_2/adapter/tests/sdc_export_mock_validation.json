@@ -1,0 +1,34 @@
+{
+  "schema": "r9_2_sdc_export_local_mock_validation_v1",
+  "observed_at_utc": "2026-10-29T17:03:22.969657+00:00",
+  "status": "pass",
+  "tests_run": 20,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "interpreter": "Python tkinter.Tcl, no Tk UI",
+  "tcl_patchlevel": "8.6.12",
+  "helper": {
+    "path": "physical_r9_2/adapter/sdc_export.tcl",
+    "bytes": 10459,
+    "sha256": "fe1d92510f94bb93cc87718731ee9e0c3e36853ea15dc1c05723d953b6e2b86d"
+  },
+  "test_source": {
+    "path": "physical_r9_2/adapter/tests/test_sdc_export.py",
+    "bytes": 10852,
+    "sha256": "f57a6090e4d7939eb937db1297a22b29063b8a2b5dd2bdf31773b817d70f9326"
+  },
+  "log": "physical_r9_2/adapter/tests/sdc_export_mock_r3.log",
+  "prior_attempt_logs": [
+    "physical_r9_2/adapter/tests/sdc_export_mock_r1.log",
+    "physical_r9_2/adapter/tests/sdc_export_mock_r2.log"
+  ],
+  "prior_attempt_corrections": "Python/Tcl object serialization and the mock nonlocal-return level were corrected; failed logs retained.",
+  "symlink_test_scope": "Local Tcl lstat responses are interposed for link-path cases; these do not establish Linux/Innovus symlink behavior.",
+  "api": "r9_2_export_sdc OWNED_OUTPUT_ROOT DECLARED_TARGET VIEW",
+  "proposed_native_invocation": "write_sdc -view VIEW in one fresh empty owned directory; discover exactly one regular nonempty substantive SDC output; default basename is not assumed.",
+  "new_native_tools_launched": 0,
+  "native_qualification_status": "not_run",
+  "production_signoff": false,
+  "claim_boundary": "Tests prove only fail-closed local helper mechanics with a mocked write_sdc command. Exact installed Innovus behavior, complete constraint preservation and baseline physical qualification remain unverified."
+}

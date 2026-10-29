@@ -7,7 +7,7 @@ import hashlib
 import json
 import shutil
 import argparse
-from r9_config import PROTOCOL, POLICY_FILE, BUDGET_FILE, RECOVERY_LINEAGE
+from r9_config import PROTOCOL, POLICY_FILE, BUDGET_FILE, RECOVERY_LINEAGE, SEARCH_POLICY_FILE
 
 ROOT = Path(__file__).resolve().parents[1]
 R8 = ROOT.parent / 'R8'
@@ -43,7 +43,7 @@ def build_envelope():
              'active_phase_concurrency','closed_phase_reopen','cross_phase_borrowing',
              'automatic_retry_or_new_id_reset','native_attempts_include_failure_and_uncertain_admission',
              'bootstrap_cap_s','deployment_code_cap_s')}
-    value.update(protocol_id=PROTOCOL,owner_id='R9_1_EPOCH2',total_wall_cap_s=28800,
+    value.update(protocol_id=PROTOCOL,owner_id=('R9_2_EPOCH1' if PROTOCOL=='SHA256_ASAP7_R9_2_EPOCH1_20261029' else 'R9_1_EPOCH2'),total_wall_cap_s=28800,
                  phases=phases,groups=groups,reserve_by_role_s={},search_enabled=True,
                  owner_final_reserve_s=600,
                  clock='same_boot_monotonic_including_wait_transfer_parse_interphase',
@@ -52,11 +52,14 @@ def build_envelope():
                  q_fixtures={'positive':'original_identity','negative':'observable_public_output_bit_flip',
                              'predeclared':True,'optimization_candidates':False},
                  automatic_HME_diagnostic=False)
-    lineage=json.loads(RECOVERY_LINEAGE.read_bytes())
-    fields=('original_started_at','original_started_monotonic','owner_deadline','owner_deadline_monotonic',
-            'qualification_deadline','qualification_deadline_monotonic','boot_id','prior_qualification_attempts',
-            'replacement_qualification_attempt_cap','total_qualification_attempt_cap','full_trial_caps')
-    value['recovery_clock']={'schema':'r9_1_recovery_clock_v1',**{k:lineage[k] for k in fields}}
+    if PROTOCOL=='SHA256_ASAP7_R9_2_EPOCH1_20261029':
+        value['source_contract_bindings']['search_policy_sha256']=hashlib.sha256(SEARCH_POLICY_FILE.read_bytes()).hexdigest()
+    if PROTOCOL=='SHA256_ASAP7_R9_1_EPOCH2_20261028':
+        lineage=json.loads(RECOVERY_LINEAGE.read_bytes())
+        fields=('original_started_at','original_started_monotonic','owner_deadline','owner_deadline_monotonic',
+                'qualification_deadline','qualification_deadline_monotonic','boot_id','prior_qualification_attempts',
+                'replacement_qualification_attempt_cap','total_qualification_attempt_cap','full_trial_caps')
+        value['recovery_clock']={'schema':'r9_1_recovery_clock_v1',**{k:lineage[k] for k in fields}}
     return value
 
 

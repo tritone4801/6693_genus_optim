@@ -1,0 +1,27 @@
+{
+  "schema": "r9_2_freeze_preview_invocation_v1",
+  "observed_at_utc": "2026-10-29T16:32:29.266414+00:00",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "tools/r9_freeze.py",
+    "--preview",
+    "--environment",
+    "control/r9_2_development/environment.json",
+    "--campaign-id",
+    "sha256_r9_2_20261029",
+    "--epoch-id",
+    "r9_2_epoch1",
+    "--owner-id",
+    "R9_2_EPOCH1",
+    "--selected",
+    "config/native_inputs/selected_inputs.json",
+    "--preparation",
+    "config/native_inputs/preparation.json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"mode\": \"preview\", \"native_started\": false, \"owner_started\": false, \"campaign_id\": \"sha256_r9_2_20261029\", \"content\": {\"producer_sha256\": \"63c8a0c8b539335d88865cd3a374bb3a2225ad6d93591526ddf7510e71e9e5c9\", \"technology_sha256\": \"ab773462f8a07aa01afa698d283490a8de0d7471f011fc17bc94e3f168940669\", \"sdc_sha256\": \"8f1a7f1f54b89d9daede9757cc2a52cc5e4007a29a1ca489f06aa1579bb08a8d\", \"proof_policy_sha256\": \"3873eda1c0d70c46bc731eb01484c394b381dda597e8f4894c9cf904fa4c88d8\", \"catalog_sha256\": \"753e91a2793babf6f2307ace266d11188d7d41bf0d0f15587105fb4c238f7127\", \"toolchain_sha256\": \"1ee017a63b73c5065a089a4c3a3c0ce282c843f99ad49a7a59a291c120551fca\", \"search_policy_sha256\": \"b8cc0528f03001cecf610b7e92bec0a93f3a9998127486021b67546538e79334\"}, \"candidate_count\": 10}\n",
+  "stderr": "",
+  "native_launches": 0,
+  "owner_started": false
+}

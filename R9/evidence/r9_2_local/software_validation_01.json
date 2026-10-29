@@ -1,0 +1,130 @@
+{
+  "schema": "r9_2_software_validation_v1",
+  "status": "failed",
+  "returncode": 1,
+  "tests_run": 260,
+  "failures": 0,
+  "errors": 9,
+  "skipped": 0,
+  "started_at": 1793290873.5865939,
+  "ended_at": 1793290984.3574245,
+  "scope": "R9/tests test_*.py and R9/analysis/tests test_*.py; not the entire historical runtime",
+  "log": {
+    "path": "evidence/r9_2_local/software_validation_01.log",
+    "bytes": 47605,
+    "sha256": "7c075240b915fbaec79c51aa017cb18e5bf88899de941203f0d5f28519f365db"
+  },
+  "test_sources": [
+    {
+      "path": "analysis/tests/test_build_results.py",
+      "bytes": 15024,
+      "sha256": "595cd41562e02d17e7a65db635eb3937d18df1f3f53e4fa72424e2b70e41e7da"
+    },
+    {
+      "path": "analysis/tests/test_physical_failure_diagnostic.py",
+      "bytes": 1708,
+      "sha256": "3c5d3dd1956d64e964249c5294a80b5bb011df9db39354c93aa3902d040c2796"
+    },
+    {
+      "path": "analysis/tests/test_physical_snapshot.py",
+      "bytes": 5584,
+      "sha256": "cf26b28c72d5959228b7d699f8e9f91b06e96e08aece8927f55d7ca5c9652365"
+    },
+    {
+      "path": "analysis/tests/test_relocated_lookup.py",
+      "bytes": 3518,
+      "sha256": "60613bad5242fb7ca1d851aeb7dafea3b1b0955622146fabff3db725b3fe1c70"
+    },
+    {
+      "path": "tests/test_completion.py",
+      "bytes": 22293,
+      "sha256": "6d3efaf2612093af2206d3ef0dd4dc0ce588f5e86292ac3be74958583d6c247e"
+    },
+    {
+      "path": "tests/test_freeze_projection.py",
+      "bytes": 11038,
+      "sha256": "35a6b8c69eb4a03b43675d6f7ecc3033cbe2463ff21bc0bae402da213201daf4"
+    },
+    {
+      "path": "tests/test_generator.py",
+      "bytes": 7379,
+      "sha256": "28191e97115b501356baa7e8c9b709d7c1bf6f3146d805605949ae281ad7f752"
+    },
+    {
+      "path": "tests/test_native_adapter.py",
+      "bytes": 8375,
+      "sha256": "1a1550c07a019abfb0d3f0877abacf873ef5a6ec00833d402f19f5f1dc31f78e"
+    },
+    {
+      "path": "tests/test_native_execution.py",
+      "bytes": 14017,
+      "sha256": "e17db815421ae04b8b1d7d2695fd1e2d09f73e74628855e75bdb2c665c7871e2"
+    },
+    {
+      "path": "tests/test_native_worker.py",
+      "bytes": 3942,
+      "sha256": "0c501ce438305e7a0f462103738fdd379e6ef7802d13867a9c665958e49611b6"
+    },
+    {
+      "path": "tests/test_protocol.py",
+      "bytes": 14413,
+      "sha256": "872748920c38b30b67bc02678916bbd88e7a9bc74d8cfc7493a9874b004909e7"
+    },
+    {
+      "path": "tests/test_r9_2_profile.py",
+      "bytes": 3504,
+      "sha256": "90d1fb374dce8a9779a776b9c8cd247998ace1f7eb48086ab5aae43381c59e33"
+    },
+    {
+      "path": "tests/test_r9_2_qualification.py",
+      "bytes": 7137,
+      "sha256": "d516266c3c7b25f0234c02ecb5ea44b788e1cf5b9d9ad3cd06f5fe496daf437c"
+    },
+    {
+      "path": "tests/test_r9_2_runtime_routes.py",
+      "bytes": 3338,
+      "sha256": "bd13869367e8ff68d96ff6424b553835d9f34e34cd26fbfe32e43ab5f2454e58"
+    },
+    {
+      "path": "tests/test_r9_2_search_policy.py",
+      "bytes": 11398,
+      "sha256": "692787c4f5fd185b22a91b02bff7304b5b8744a3a636150abad7ac8d14d5b688"
+    },
+    {
+      "path": "tests/test_r9_2_transforms.py",
+      "bytes": 5005,
+      "sha256": "bfb9f2127ad79bba3aa6c89143910048287a941782524e2bc55a6a46ecc08458"
+    },
+    {
+      "path": "tests/test_r9_campaign.py",
+      "bytes": 15600,
+      "sha256": "208c50109914ec5ec0a6b0745c650f65cefc1b421b57668abd315b68e9085d3f"
+    },
+    {
+      "path": "tests/test_r9_run_campaign.py",
+      "bytes": 13460,
+      "sha256": "05a9de5bd5bbc84d0aa780b9974f9112e3d80471e23cf6322a6f74c169b9395c"
+    },
+    {
+      "path": "tests/test_r9_runtime.py",
+      "bytes": 4549,
+      "sha256": "036f24445534fc1a34c4bfd3533d360e6957a29b99c03e0e9b5bdd6041e207d9"
+    },
+    {
+      "path": "tests/test_recovery_budget.py",
+      "bytes": 6845,
+      "sha256": "bf5c4a2a123b8ed1511950fadea65447cf7e83131b009e8605aac697442ff43f"
+    },
+    {
+      "path": "tests/test_recovery_lineage.py",
+      "bytes": 6334,
+      "sha256": "44aca09d342e50d1fabc63ebeac502f7712d9225e9f1e9dc63287ee6939c9a1f"
+    },
+    {
+      "path": "tests/test_search_policy.py",
+      "bytes": 7084,
+      "sha256": "000171de5d884250b59e7f50de391e93c54d4f5f959d70cb70cd96af036196c9"
+    }
+  ],
+  "native_launches": 0
+}

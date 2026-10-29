@@ -1,0 +1,142 @@
+# SHA224/SHA256: Carry-Save Rounds and Wrapper Representations
+
+Shangqi Han | EECS E6693 | R9.2 | 2026-10-29 17:30 UTC
+
+## Abstract
+
+The saved published status is **not_published**. No confirmed winner or area gain is claimed. We study nine RTL variants across three synthesis recipes under
+the same complete top-level interface and 1 ns contract. The preserved record
+contains 8 retained attempts, 6 current PPA attempts, 5 qualified feasible PPA observations and 1 pending attempts. Area denotes source-Liberty leaf-cell area in
+`library_area`, not floorplan area or power. This report describes one bounded
+adaptive study; unmeasured actions and unsuccessful attempts remain explicit.
+
+## 1. Objective and implementation
+
+The objective is at least 1% area reduction against the strongest fresh,
+qualified original-RTL baseline; 3% is a stretch. The full `sha256` design keeps
+all 33 public output bits, SHA224/SHA256 operation, reset, busy preload, digest
+snapshot, latency and throughput. Clock period/uncertainty remain 1000/50 ps,
+input/output delays 20/200 ps, with the frozen load and electrical limits.
+No pipeline stage, state reduction, retiming, clock gating, extra Vt, macro or
+relaxed assumptions are introduced. The old incumbent is a registered
+remeasurement reference; only fresh accepted observations can enter R9.2
+comparisons, and its historical area is excluded from the denominator.
+
+The T1 candidate compresses five modulo-2^32 operands into a shared sum/carry
+pair; each carry shifts left by one with the overflow discarded. The fused
+round retains the shared T1 representation through the a/e branches, leaving
+final carry propagation at the endpoints. All new signals are combinational.
+Flat, banked and onehot wrappers rewrite complete read/write decode and mux
+representations while retaining block registers, control/status, digest slices
+and invalid-address defaults. Two fused-round/wrapper combinations probe
+interactions. V0 is original; V1 the R9.1 incumbent; V2 T1 CSA; V3 fused round;
+V4 flat wrapper; V5 banked wrapper; V6 onehot wrapper; V7 fused+banked; and V8
+fused+onehot. The companion model records all exact variant identifiers.
+
+## 2. Correctness and qualification
+
+The bound finite local regression contains 9 production candidates; actual per-candidate cycles [9358], KAT [23], directed wrapper checks [528], and generated-RTL arithmetic samples [6678]. These are simulation observations, not Conformal equivalence, Genus PPA or admission. State-check invocations are not independent random samples.
+
+These finite checks exercise both SHA modes, known answers, wrapper addresses,
+reset, busy writes and digest behavior. They do not establish arbitrary
+four-state equivalence. Each non-original candidate still needs complete
+original-to-candidate proof, and every measured mapped implementation needs
+fresh original-to-final-netlist proof, complete setup and electrical checks.
+Saved native Q fixture records: diagnostic_expected_result (2). Rotate16/queue remain outside the production domain;
+optional diagnostics cannot admit a structural native lane. An explicit CSA
+expression alone proves neither mapped topology nor physical benefit.
+
+## 3. Frozen experiment
+
+A fresh eight-hour owner bounds Q/B/E/C to 1/1.5/4/1.5 hours and B/E/C to
+5/18/4 attempts. Q runs one positive and one deliberate negative fixture.
+Native work is serial on CPU 0-7 with eight Genus threads. B first measures
+original MMM/MME/HHE, selects the smallest qualified feasible recipe, then
+repeats it twice. E follows the eight preregistered pilots (first six minimum
+scope); subsequent recipe crosses require a qualified improvement and obey
+the frozen gain/wall ordering and mechanism caps. MMM/MME/HHE denote the
+frozen synthesis-effort recipes. This is adaptive sampled coverage, not a full
+27-action experiment or a global optimum. Failed attempts consume their
+attempts and costs; automatic retries and clock resets are excluded.
+
+C requires three new winner trials and one new selected-baseline trial. Final
+gain is `(min B - max W) / min B` over all comparable fresh observations,
+using the strongest qualified original denominator. Earlier comparable
+failures remain blocking. A discovery minimum is not confirmation, and these
+repeats are not a confidence interval. This snapshot does not authorize a confirmed min-B/max-W gain.
+
+## 4. Observed results
+
+**Table 1. Nine-variant by three-recipe coverage.** Each entry is feasible
+minimum area followed by F/I/X/P attempt counts: feasible, infeasible,
+nonqualified terminal, pending. A dash means no feasible area observation;
+zero counts mean no attempt in that cell. Infeasible and failed rows never
+supply the area minimum. Full ranges, timing, proofs and all attempts remain
+in the companion CSV/model.
+
+| Variant | MMM: area; F/I/X/P | MME: area; F/I/X/P | HHE: area; F/I/X/P |
+| --- | --- | --- | --- |
+| V0 | 1305.085; 1/0/0/0 | 1304.254; 3/0/0/0 | 1311.150; 1/0/0/0 |
+| V1 | -; 0/0/0/0 | -; 0/0/0/1 | -; 0/0/0/0 |
+| V2 | -; 0/0/0/0 | -; 0/0/0/0 | -; 0/0/0/0 |
+| V3 | -; 0/0/0/0 | -; 0/0/0/0 | -; 0/0/0/0 |
+| V4 | -; 0/0/0/0 | -; 0/0/0/0 | -; 0/0/0/0 |
+| V5 | -; 0/0/0/0 | -; 0/0/0/0 | -; 0/0/0/0 |
+| V6 | -; 0/0/0/0 | -; 0/0/0/0 | -; 0/0/0/0 |
+| V7 | -; 0/0/0/0 | -; 0/0/0/0 | -; 0/0/0/0 |
+| V8 | -; 0/0/0/0 | -; 0/0/0/0 | -; 0/0/0/0 |
+
+The snapshot reports 5 feasible mapped artifacts: 5 raw-byte, 3 comment-stripped text, and 3 histogram classes. These identities do not establish topology equivalence. The smallest feasible fresh original observation, V0/MME (`r9_8e380e435937_B_02`), reports 8296 leaves, 1806 DFF-named and 178 FAx-named cells. Its reported worst setup path is `(R) core/w_mem_inst_w_ctr_reg_reg[3]/CLK` to `(R) core/e_reg_reg[31]/D`. Cell names and endpoint changes do not reconstruct CSA connectivity or prove causal area savings.
+
+![Observed qualified area and setup slack; feasible and infeasible points remain distinguished.](figures/area_setup.png)
+
+![Observed area by owner elapsed time; unsuccessful attempts retain costs.](figures/area_elapsed.png)
+
+**Retained unsuccessful or unresolved work.** observation_pending (1). All rows remain in the companion ledger.
+Published completion reasons: none recorded. Snapshot reporting warnings: none recorded.
+
+## 5. Costs
+
+**Table 2. Actual cost scopes (seconds).** Wall/partial reports a complete wall
+interval or an observed partial interval, never their sum. Native and CPU
+columns show complete totals when known, otherwise labeled known subtotals.
+Owner totals contain phase components; nested native/CPU times are not added
+to owner or phase wall. Development and physical work have independent scopes.
+
+| Scope / status; role | Wall / partial | Native / CPU |
+| --- | --- | --- |
+| development / pre_native_subtotal_only; independent | partial 2642.661 | known unknown / known unknown |
+| qualification / terminal; component | 194.999 | 55.651 / 25.311 |
+| baseline / terminal; component | 2639.371 | 2445.905 / 1318.133 |
+| candidate / running; component | partial 141.291 | known unknown / known unknown |
+| confirmation / not_observed; component | unknown | known unknown / known unknown |
+| physical / not_started; independent | unknown | known unknown / known unknown |
+| owner / running; total | partial 2975.661 | known 2501.556 / known 1343.443 |
+
+All successful, failed, unknown and partial rows remain in
+`trial_results.csv`, `cost_breakdown.csv` and `report_model.json` beside this
+report. Historical R9.1 time is excluded from the fresh R9.2 owner. Untimed
+development is unknown, not zero or estimated labor hours. Unknown total native/CPU durations retain their known subtotals; all original cost rows, evidence paths and finality flags are preserved in the companion CSV.
+
+## 6. Physical scope and limitations
+
+R9.2 physical status: **not_run_or_not_bound**. No R9.2 routed observation is bound by this snapshot.
+
+The ASAP7 LVT/TT model remains `qualified_revised`; independent numerical RC
+calibration is unresolved. R9.1's retained `physical_unqualified` write_sdc
+import failure is historical evidence, not an R9.2 routed measurement or a
+verified repair. Any R9.2 physical follow-up first qualifies the actual
+installed import/SDC interface and original baseline, then compares a
+confirmed winner under the same flow. Synthesis area never substitutes for
+postroute area. Fixed-flow TT observations do not establish cross-seed
+robustness, multicorner closure, antenna/fill closure or production sign-off.
+
+This saved draft remains incomplete; active, partial, blocked or unresolved scope cannot become scientific completion through rendering. User authorization does not establish instructor approval.
+This report performs no submission or external communication.
+
+## Evidence and reproducibility
+
+Snapshot `20261029T173019.321337Z`; epoch `r9_2_epoch1`. The exact frozen contract SHA-256 is `905d1ec92a843fadb375f0f7f3e39ac68f346eb5da8206523a107a2cd0cf9322`. The accompanying original CSVs, `evidence_index.json`, frozen
+contract copy, complete model and build/render receipts retain source byte
+identities and the actual saved decision. Mapping/path summaries are
+descriptive diagnostics, not causal attribution or independent equivalence.
