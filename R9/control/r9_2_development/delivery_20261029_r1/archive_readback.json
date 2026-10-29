@@ -1,0 +1,232 @@
+{
+  "schema": "r9_2_selected_archive_readback_v1",
+  "observed_at_utc": "2026-10-29T21:33:10.656646+00:00",
+  "status": "selected_readback_passed",
+  "archive": "D:\\Cadence_projects\\SHA256_R9_2_PROJECT_20261029_R1.zip",
+  "archive_bytes": 302584953,
+  "compression_session": {
+    "exec_session_id": 72518,
+    "exit_code": null,
+    "exit_code_verified": false,
+    "last_observation": "Unknown process id",
+    "observation_basis": "Root reported the original tool session was no longer available; its earlier exit output may already have been consumed.",
+    "restarted": false,
+    "claim_boundary": "A readable completed central directory is archive evidence, not an inferred tool exit0."
+  },
+  "central_directory": {
+    "opened": true,
+    "listing_completed": true,
+    "entry_count": 12769,
+    "directory_start_offset": 300668438,
+    "evidence_scope": "ZIP central directory is readable. This does not read every payload or prove the compression tool exit code."
+  },
+  "source_commit_binding": {
+    "expected_commit": "9d6c2ca0fa46845024834e674f41fb7f3c5a21f8",
+    "package_contents_source_git_head": "9d6c2ca0fa46845024834e674f41fb7f3c5a21f8",
+    "package_replay_source_commit": "9d6c2ca0fa46845024834e674f41fb7f3c5a21f8",
+    "matches_expected": true
+  },
+  "report": {
+    "member": "SHA256_R9_2_PROJECT_20261029_R1/project/R9/docs/r9_2_report_package/prepared/final_20261029_r3/R9_2_Final_Course_Report_20261029_r3.pdf",
+    "page_count": 3,
+    "text_read_from_all_pages": true,
+    "confirmed_gain_0_124085_percent_present": true,
+    "physical_unqualified_present": true,
+    "write_sdc_and_found_0_present": true,
+    "returned_Tcl_text_present": true,
+    "scope": "PDF syntax/pages and extracted text only; no new visual review."
+  },
+  "proposal_page_count": 2,
+  "presentation": {
+    "member": "SHA256_R9_2_PROJECT_20261029_R1/project/R9/docs/r9_2_presentation_package/output/R9_2_Course_Presentation_final_20261029_r1.pptx",
+    "slide_count": 21,
+    "native_table_count": 14,
+    "native_chart_count": 1,
+    "embedded_workbook_count": 1,
+    "notes_part_count": 21,
+    "slide_notes_chart_xml_parse_completed": true,
+    "embedded_workbooks": [
+      {
+        "member": "ppt/embeddings/chart-data-snapshot-001.xlsx",
+        "workbook_xml_readable": true
+      }
+    ],
+    "confirmed_gain_0_124085_percent_present": true,
+    "below_1_percent_present": true,
+    "Tcl_text_no_discovered_file_present": true,
+    "physical_unqualified_present": true,
+    "native_exit_and_attempts_1_1_present": true,
+    "scope": "Actual PPTX XML and embedded workbook reads, not native PowerPoint rendering."
+  },
+  "key_json_readback": {
+    "PACKAGE_CONTENTS": {
+      "mode": "created",
+      "execution_profile": "r9_2",
+      "copied_file_count": 12740
+    },
+    "PACKAGE_REPLAY": {
+      "status": "saved_evidence_replay_succeeded",
+      "source_commit": "9d6c2ca0fa46845024834e674f41fb7f3c5a21f8",
+      "bookkeeping_failure_count_retained": 2
+    },
+    "main_completion": {
+      "status": "complete_below_target",
+      "winner_confirmed": true,
+      "confirmed_gain_fraction": 0.001240847353417834,
+      "all_costs_final": true,
+      "attempt_counts": {
+        "baseline": 5,
+        "confirmation": 4,
+        "qualification": 2,
+        "screen_and_refine": 16
+      },
+      "baseline": {
+        "minimum_area": 1304.2539,
+        "recipe_id": "MME",
+        "run_ids": [
+          "r9_8e380e435937_B_02",
+          "r9_8e380e435937_B_04",
+          "r9_8e380e435937_B_05",
+          "r9_8e380e435937_C_04"
+        ]
+      },
+      "winner": {
+        "candidate": {
+          "recipe_id": "MMM",
+          "recipe_sha256": "31b9f3cca72fd97e687cd4bdf66b002d988bb4c789064185bab5637c3541f012",
+          "sources_sha256": "ef2d52a50bc3efb7920944151c4303f176e2e29b0c38fc19f94bc18a0975d30f",
+          "variant_id": "round_csa_t1"
+        },
+        "maximum_area": 1302.63552,
+        "run_ids": [
+          "r9_8e380e435937_E_10",
+          "r9_8e380e435937_C_01",
+          "r9_8e380e435937_C_02",
+          "r9_8e380e435937_C_03"
+        ]
+      }
+    },
+    "main_owner": {
+      "owner_id": "R9_2_EPOCH1",
+      "epoch_id": "r9_2_epoch1",
+      "status": "closed",
+      "cost_final": true,
+      "unresolved_rejections": []
+    },
+    "main_exec_returns": {
+      "owner_id": "R9_2_EPOCH1",
+      "epoch_id": "r9_2_epoch1",
+      "keeper": {
+        "exec_session_id": 69077,
+        "exit_code": 0,
+        "terminal": true
+      },
+      "controller": {
+        "exec_session_id": 18263,
+        "exit_code": 0,
+        "terminal": true
+      }
+    },
+    "physical_disposition": {
+      "status": "physical_unqualified",
+      "terminal": true,
+      "unresolved_operations": [],
+      "complete_owner_wall_s": 508.46864557266235,
+      "postroute_comparison_qualified": false,
+      "signoff_claim": false
+    },
+    "copied_state_checkpoint": {
+      "phase": "private_delivery",
+      "status": "results_complete_delivery_pending",
+      "updated_utc": "2026-10-29T21:16:03.758203+00:00",
+      "physical_status": "physical_unqualified",
+      "confirmed_gain_fraction": 0.001240847353417834
+    },
+    "contract_identity": {
+      "campaign_id": "sha256_r9_2_20261029",
+      "epoch_id": "r9_2_epoch1",
+      "owner_id": "R9_2_EPOCH1",
+      "protocol_id": null
+    },
+    "state_scope": "Copied State is an operation checkpoint, not a current delivery receipt; historical R9.1 publication files are not R9.2 publication proof."
+  },
+  "checks": {
+    "source_commit_matches": true,
+    "report_3_pages": true,
+    "proposal_2_pages": true,
+    "PPT_21_slides_14_tables_1_chart_1_workbook_21_notes": true,
+    "main_actual_status": true,
+    "main_cost_final": true,
+    "main_gain_exact": true,
+    "main_counts": true,
+    "main_actual_exec_returns": true,
+    "physical_terminal_unqualified": true,
+    "saved_copy_replay_completed": true,
+    "root_visual_records_present": true,
+    "final_content_scope": true
+  },
+  "findings": [],
+  "selected_archive_entries_read": [
+    {
+      "member": "SHA256_R9_2_PROJECT_20261029_R1/PACKAGE_CONTENTS.json",
+      "read_bytes": 3826999
+    },
+    {
+      "member": "SHA256_R9_2_PROJECT_20261029_R1/PACKAGE_REPLAY.json",
+      "read_bytes": 14883
+    },
+    {
+      "member": "SHA256_R9_2_PROJECT_20261029_R1/project/R9/results/r9_2_epoch1/completion.json",
+      "read_bytes": 24849
+    },
+    {
+      "member": "SHA256_R9_2_PROJECT_20261029_R1/project/R9/results/r9_2_epoch1/completion_owner.json",
+      "read_bytes": 731
+    },
+    {
+      "member": "SHA256_R9_2_PROJECT_20261029_R1/project/R9/physical_r9_2/final_disposition.json",
+      "read_bytes": 689
+    },
+    {
+      "member": "SHA256_R9_2_PROJECT_20261029_R1/project/R9/control/r9_2_development/main_exec_returns.json",
+      "read_bytes": 767
+    },
+    {
+      "member": "SHA256_R9_2_PROJECT_20261029_R1/project/R9/PROJECT_STATE_R9_2.json",
+      "read_bytes": 35551
+    },
+    {
+      "member": "SHA256_R9_2_PROJECT_20261029_R1/project/R9/control/frozen/r9_2_epoch1/contract.json",
+      "read_bytes": 8523
+    },
+    {
+      "member": "SHA256_R9_2_PROJECT_20261029_R1/project/R9/docs/r9_2_presentation_package/source/versions/final_20261029_r1/deck_content.json",
+      "read_bytes": 1443995
+    },
+    {
+      "member": "SHA256_R9_2_PROJECT_20261029_R1/project/R9/docs/r9_2_report_package/validation/final_20261029_r3_pages/root_visual_review.json",
+      "read_bytes": 1149
+    },
+    {
+      "member": "SHA256_R9_2_PROJECT_20261029_R1/project/R9/docs/r9_2_presentation_package/validation/final_20261029_r1_root_visual_review.json",
+      "read_bytes": 2832
+    },
+    {
+      "member": "SHA256_R9_2_PROJECT_20261029_R1/project/R9/docs/r9_2_report_package/prepared/final_20261029_r3/R9_2_Final_Course_Report_20261029_r3.pdf",
+      "read_bytes": 275291
+    },
+    {
+      "member": "SHA256_R9_2_PROJECT_20261029_R1/project/R9/docs/r9_2_proposal_package/R9_2_Revised_Proposal.pdf",
+      "read_bytes": 173714
+    },
+    {
+      "member": "SHA256_R9_2_PROJECT_20261029_R1/project/R9/docs/r9_2_presentation_package/output/R9_2_Course_Presentation_final_20261029_r1.pptx",
+      "read_bytes": 188904
+    }
+  ],
+  "full_archive_testzip_performed": false,
+  "full_archive_hash_audit_performed": false,
+  "archive_modified": false,
+  "native_launches": 0,
+  "claim_boundary": "Central-directory readability and selected artifact content readback only. No claim that every archive payload is read, no scientific revalidation, no new EDA, and no invented compression-session exit code."
+}

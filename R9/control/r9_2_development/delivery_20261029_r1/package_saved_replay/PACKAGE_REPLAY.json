@@ -1,0 +1,360 @@
+{
+  "schema": "r9_2_package_saved_evidence_replay_v1",
+  "completed_at_utc": "2026-10-29T21:26:31.565535+00:00",
+  "status": "saved_evidence_replay_succeeded",
+  "package_root": "D:\\Cadence_projects\\SHA256_R9_2_PROJECT_20261029_R1",
+  "copy_R9_root": "D:\\Cadence_projects\\SHA256_R9_2_PROJECT_20261029_R1\\project\\R9",
+  "source_commit": "9d6c2ca0fa46845024834e674f41fb7f3c5a21f8",
+  "source_git_as_copied": {
+    "available": true,
+    "head": "9d6c2ca0fa46845024834e674f41fb7f3c5a21f8",
+    "branch": "work/r9-2-20261029",
+    "tracked_worktree_clean": true
+  },
+  "source_commit_basis": "Unmodified PACKAGE_CONTENTS.json source_git from the actual copy; no git query or remote action",
+  "execution_profile": "r9_2",
+  "interpreter": "C:\\Users\\15031\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": {
+    "sys_platform": "win32",
+    "os_name": "nt",
+    "windows_version": "sys.getwindowsversion(major=10, minor=0, build=26200, platform=2, service_pack='')"
+  },
+  "working_directory": "D:\\Cadence_projects\\SHA256_R9_2_PROJECT_20261029_R1\\project\\R9",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "work/delivery_replay_20261029_r1/run_saved_replay.py",
+        "qualification"
+      ],
+      "result": "unchanged strict consumer completed successfully; wrapper metadata failed afterwards",
+      "wrapper_exit_code": 1,
+      "failure_record": "project/R9/work/delivery_replay_20261029_r1/qualification.wrapper_metadata_failure.json"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "work/delivery_replay_20261029_r1/run_saved_replay.py",
+        "analysis"
+      ],
+      "result": "wrapper did not emulate direct CLI script-directory sys.path; import failed before output",
+      "wrapper_exit_code": 1,
+      "failure_record": "project/R9/work/delivery_replay_20261029_r1/analysis.execution.json"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "work/delivery_replay_20261029_r1/run_saved_replay.py",
+        "qualification_r2"
+      ],
+      "equivalent_unchanged_CLI_argv": [
+        "D:\\Cadence_projects\\SHA256_R9_2_PROJECT_20261029_R1\\project\\R9\\tools\\build_r9_2_catalog.py",
+        "--report",
+        "evidence/r9_2_local/rtl_regression_final.json",
+        "--qualification-output",
+        "D:\\Cadence_projects\\SHA256_R9_2_PROJECT_20261029_R1\\project\\R9\\work\\delivery_replay_20261029_r1\\local_qualification_r2.json",
+        "--output",
+        "D:\\Cadence_projects\\SHA256_R9_2_PROJECT_20261029_R1\\project\\R9\\work\\delivery_replay_20261029_r1\\action_catalog_r2.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "work/delivery_replay_20261029_r1/run_saved_replay.py",
+        "analysis_r2"
+      ],
+      "equivalent_unchanged_CLI_argv": [
+        "D:\\Cadence_projects\\SHA256_R9_2_PROJECT_20261029_R1\\project\\R9\\analysis\\build_results.py",
+        "--root",
+        "D:\\Cadence_projects\\SHA256_R9_2_PROJECT_20261029_R1\\project\\R9",
+        "--owner",
+        "D:\\Cadence_projects\\SHA256_R9_2_PROJECT_20261029_R1\\project\\R9\\control\\owner_r9_2_epoch1",
+        "--contract",
+        "D:\\Cadence_projects\\SHA256_R9_2_PROJECT_20261029_R1\\project\\R9\\control\\frozen\\r9_2_epoch1\\contract.json",
+        "--output",
+        "D:\\Cadence_projects\\SHA256_R9_2_PROJECT_20261029_R1\\project\\R9\\results\\r9_2_epoch1\\analysis\\package_replay_20261029_r1"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "bookkeeping_failures_retained": {
+    "count": 2,
+    "qualification_metadata": {
+      "schema": "r9_2_delivery_wrapper_metadata_failure_v1",
+      "recorded_at_utc": "2026-10-29T21:23:34.621337+00:00",
+      "unchanged_consumer_status": "success",
+      "consumer_stdout": "qualification.stdout.log",
+      "consumer_stderr": "qualification.stderr.log",
+      "consumer_outputs": [
+        "local_qualification.json",
+        "action_catalog.json"
+      ],
+      "wrapper_final_exit_code": 1,
+      "failure_after_consumer": "platform.platform() requested Windows cmd-ver metadata; guard blocked write/open of \\\\.\\NUL before subprocess launch",
+      "exception": "RuntimeError: Copied source/receipt writes are forbidden: \\\\.\\NUL",
+      "wrapper_source_preserved": "run_saved_replay_metadata_failure_r1.py",
+      "consumer_or_receipt_modified": false,
+      "native_or_simulator_started": false,
+      "recovery": "Use process-local sys/os metadata for the independent analysis invocation; preserve the successful qualification outputs and failure record."
+    },
+    "analysis_import_error_record": "project/R9/work/delivery_replay_20261029_r1/analysis.execution.json",
+    "analysis_import_error_stderr": "project/R9/work/delivery_replay_20261029_r1/analysis.stderr.log",
+    "original_wrapper_sources": [
+      "project/R9/work/delivery_replay_20261029_r1/run_saved_replay_metadata_failure_r1.py",
+      "project/R9/work/delivery_replay_20261029_r1/run_saved_replay_analysis_path_failure_r1.py"
+    ],
+    "interpretation": "Local invocation/recording failures only, retained transparently; no native attempt/admission/retry and no consumer or receipt bypass."
+  },
+  "actual_results": {
+    "qualification": {
+      "variants": 9,
+      "actions": 27,
+      "locally_checked": 9,
+      "native_authorization": false,
+      "native_proof_qualified": false,
+      "admitted": false,
+      "qualification_equals_copied_frozen_table": true,
+      "catalog_equals_copied_frozen_catalog": true,
+      "retained_report_workspace_root": "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9",
+      "cycles_per_candidate": [
+        9358
+      ],
+      "known_answers_per_candidate": [
+        23
+      ],
+      "directed_wrapper_per_candidate": [
+        528
+      ],
+      "arithmetic_candidates": 4,
+      "arithmetic_samples_per_CSA": [
+        6678
+      ],
+      "retained_negative_control_detected": {
+        "top": true,
+        "arithmetic": true
+      }
+    },
+    "main": {
+      "attempt_count": 27,
+      "accepted_receipts": 27,
+      "pending_attempts": 0,
+      "warnings": [],
+      "owner_ledger_valid": true,
+      "phase_counts": {
+        "qualification": 2,
+        "baseline": 5,
+        "screen_and_refine": 16,
+        "confirmation": 4
+      },
+      "classification_counts": {
+        "diagnostic_expected_result": 2,
+        "valid_feasible": 25
+      },
+      "confirmation": {
+        "published": true,
+        "status": "complete_below_target",
+        "winner_confirmed": true,
+        "confirmed_gain_fraction": 0.001240847353417834,
+        "target_met": false,
+        "stretch_met": false,
+        "baseline_minimum": 1304.2539,
+        "winner_maximum": 1302.63552,
+        "reasons": [],
+        "winner_variant": "round_csa_t1",
+        "winner_recipe": "MMM",
+        "baseline_recipe": "MME",
+        "baseline_runs": [
+          "r9_8e380e435937_B_02",
+          "r9_8e380e435937_B_04",
+          "r9_8e380e435937_B_05",
+          "r9_8e380e435937_C_04"
+        ],
+        "winner_runs": [
+          "r9_8e380e435937_E_10",
+          "r9_8e380e435937_C_01",
+          "r9_8e380e435937_C_02",
+          "r9_8e380e435937_C_03"
+        ]
+      }
+    },
+    "physical": {
+      "status": "physical_unqualified",
+      "source_bindings_valid": true,
+      "comparison_qualified": false,
+      "terminal": true,
+      "unresolved_operations": [],
+      "attempt_count": 1,
+      "measurement": null,
+      "final_proof": null
+    },
+    "confirmed_gain_percent": "0.124084735341783400",
+    "four_result_CSVs_semantically_equal_copied_terminal_snapshot": true
+  },
+  "copied_source_resolution": {
+    "qualification_path_count": 272,
+    "analysis_path_count": 486,
+    "all_recorded_project_reads_within_copied_project": true,
+    "guard_blocked_attempts": [],
+    "subprocess_requests": [],
+    "network_requests": [],
+    "sample_paths": [
+      "project/R9/evidence/r9_2_local/rtl_regression_final.json",
+      "project/R9/golden/sha256.v",
+      "project/R9/golden/sha256_core.v",
+      "project/R9/golden/sha256_k_constants.v",
+      "project/R9/golden/sha256_w_mem.v",
+      "project/R9/control/owner_r9_2_epoch1/binding.json",
+      "project/R9/physical_r9_2/control/frozen_contract.json",
+      "project/R9/physical_r9_2/runs/remote/physical_r9_2_01_baseline_pilot_physical/innovus.stdout.log",
+      "project/R9/physical_r9_2/runs/remote/physical_r9_2_01_baseline_pilot_physical/worker_result.json",
+      "project/R9/runs/remote/r9_8e380e435937_B_01_trial/final_proof.stdout.log",
+      "project/R9/runs/remote/r9_8e380e435937_B_01_trial/leaf_areas.json",
+      "project/R9/runs/remote/r9_8e380e435937_B_01_trial/native/final.sdc",
+      "project/R9/runs/remote/r9_8e380e435937_B_01_trial/native/final.v",
+      "project/R9/runs/remote/r9_8e380e435937_B_01_trial/native/setup_worst.rpt",
+      "project/R9/runs/remote/r9_8e380e435937_B_01_trial/native_validation.json",
+      "project/R9/runs/remote/r9_8e380e435937_B_01_trial/normalized_execution.json"
+    ],
+    "limits": "Original repositories were not hidden or globally made inaccessible. Python-level invocation guard and copied path records cover the two unchanged CLI invocations; interpreter standard-library imports before hook installation were outside this path record."
+  },
+  "preserved_identity_paths": {
+    "receipt_paths_rewritten": false,
+    "bound_original_roots_retained": [
+      "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9"
+    ],
+    "new_index_source_root": "D:\\Cadence_projects\\SHA256_R9_2_PROJECT_20261029_R1\\project\\R9",
+    "retained_local_report_workspace_root": "/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9",
+    "qualification_and_catalog_match_copied_frozen_config": true,
+    "copied_source_receipts_and_contracts_modified": false,
+    "basis": "Unchanged copied CLI consumers under a write guard limited to new derived roots; no whole-package checksum audit performed."
+  },
+  "new_derived_files": [
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/action_catalog.json",
+      "bytes": 22731
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/action_catalog_r2.json",
+      "bytes": 22731
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/analysis.execution.json",
+      "bytes": 7117
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/analysis.stderr.log",
+      "bytes": 627
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/analysis.stdout.log",
+      "bytes": 0
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/analysis_r2.execution.json",
+      "bytes": 71891
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/analysis_r2.stderr.log",
+      "bytes": 0
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/analysis_r2.stdout.log",
+      "bytes": 247
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/local_qualification.json",
+      "bytes": 4008
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/local_qualification_r2.json",
+      "bytes": 4008
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/qualification.stderr.log",
+      "bytes": 0
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/qualification.stdout.log",
+      "bytes": 115
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/qualification.wrapper_metadata_failure.json",
+      "bytes": 944
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/qualification_r2.execution.json",
+      "bytes": 45509
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/qualification_r2.stderr.log",
+      "bytes": 0
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/qualification_r2.stdout.log",
+      "bytes": 115
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/replay_verification.json",
+      "bytes": 5059
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/run_saved_replay.py",
+      "bytes": 7056
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/run_saved_replay_analysis_path_failure_r1.py",
+      "bytes": 6617
+    },
+    {
+      "path": "project/R9/work/delivery_replay_20261029_r1/run_saved_replay_metadata_failure_r1.py",
+      "bytes": 6478
+    },
+    {
+      "path": "project/R9/results/r9_2_epoch1/analysis/package_replay_20261029_r1/baseline_and_confirmations.csv",
+      "bytes": 83404
+    },
+    {
+      "path": "project/R9/results/r9_2_epoch1/analysis/package_replay_20261029_r1/cost_breakdown.csv",
+      "bytes": 3141
+    },
+    {
+      "path": "project/R9/results/r9_2_epoch1/analysis/package_replay_20261029_r1/evidence_index.json",
+      "bytes": 123587
+    },
+    {
+      "path": "project/R9/results/r9_2_epoch1/analysis/package_replay_20261029_r1/mapping_classes.csv",
+      "bytes": 329437
+    },
+    {
+      "path": "project/R9/results/r9_2_epoch1/analysis/package_replay_20261029_r1/physical_results.json",
+      "bytes": 24516
+    },
+    {
+      "path": "project/R9/results/r9_2_epoch1/analysis/package_replay_20261029_r1/trial_results.csv",
+      "bytes": 228513
+    }
+  ],
+  "this_receipt": "PACKAGE_REPLAY.json",
+  "package_root_README_append": "README.md",
+  "PACKAGE_CONTENTS_modified": false,
+  "original_repository_modified": false,
+  "no_EDA": true,
+  "native_tools_launched": 0,
+  "simulators_launched": 0,
+  "owners_or_controllers_started": 0,
+  "new_admissions": 0,
+  "network_requests": 0,
+  "test_suites_run": 0,
+  "plots_or_renderers_run": 0,
+  "full_package_checksum_audit_performed": false,
+  "ZIP_created": false,
+  "git_commit_or_push_performed": false,
+  "scientific_scope": "Saved-evidence parsing/replay only. The existing published main result and unqualified physical outcome are reproduced, not remeasured or independently scientifically validated. No new scientific conclusion, source mutation, receipt rewriting or fresh native qualification is claimed.",
+  "portability_limitations": "This Windows Python replay used the copied project plus external Python standard-library/runtime files. Original repos were not hidden or made globally inaccessible; Python-level path/launch guards and observed open paths cover the unchanged CLI invocation after wrapper standard-library imports. No OS-isolation or dependency-free rerun claim."
+}

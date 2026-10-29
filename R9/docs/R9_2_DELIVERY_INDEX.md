@@ -1,6 +1,6 @@
 # R9.2 成品与交付索引
 
-本页汇总实际已存在的 R9.2 成品和保存证据。**最终课程 PDF、editable PPTX 及版本源码已完成**，root 已逐页查看 3 页 PDF 和 21 页 PPT 的预览。**主综合终态为 `complete_below_target`、`winner_confirmed=true`；物理尝试终态为 `physical_unqualified`。全部 native 工作和费用已关闭，0 unresolved operations。** 私有目标已实际确认仍为 private 且 push 已获授权，但截至本页更新，尚未 push、创建独立包或生成 ZIP。
+本页汇总实际已存在的 R9.2 成品和保存证据。**最终课程 PDF、editable PPTX 及版本源码已完成**，root 已逐页查看 3 页 PDF 和 21 页 PPT 的预览。**主综合终态为 `complete_below_target`、`winner_confirmed=true`；物理尝试终态为 `physical_unqualified`。全部 native 工作和费用已关闭，0 unresolved operations。** 源快照 `9d6c2ca0fa46845024834e674f41fb7f3c5a21f8` 已推送至 private 分支并实际回读；独立包、保存证据重放和 ZIP 必要内容回读均已完成。
 
 严格可比范围内，original/MME 的 **minB=1304.25390**，`round_csa_t1`/MMM 的 **maxW=1302.63552 library_area**，确认收益为 **0.001240847353417834（0.1240847353%）**，低于 1% 目标及 3% stretch。这是单个完整 SHA224/SHA256、单 ASAP7 LVT/TT、1 ns 合同下的综合映射单元面积结论，不是功耗测量、布线后闭合、多 corner 或物理签核结论。
 
@@ -42,18 +42,18 @@ R9.2 根据 Markdown 指导在新工作树独立重建，未收到指导文件�
 | 原始 golden、候选生成与新机制 | [golden](../golden/)、[生成器](../rtl_tools/generate.py)、[R9.2 变换](../rtl_tools/r9_2_transforms.py)。 |
 | 资格消费与确定性选点 | [资格消费者](../tools/build_r9_2_catalog.py)、[R9.2 policy](../tools/r9_2_policy.py)、[campaign planner](../tools/r9_campaign.py)。 |
 | 当前 profile、执行与正式完成门槛 | [路径/profile](../tools/r9_config.py)、[controller](../tools/r9_run_campaign.py)、[native adapter](../native/adapter.py)、[completion gate](../protocol/completion.py)。 |
-| 离线分析与私人包导出 | [分析入口](../analysis/build_results.py)、[R9.2 packager](package_delivery_r9_2.py)。源码入口存在不表示它们已经完成最终导出。 |
+| 离线分析与私人包导出 | [分析入口](../analysis/build_results.py)、[R9.2 packager](package_delivery_r9_2.py)。本次导出已完成，实际传输、复制与回读见下方交付记录。 |
 
-## 物理结果与尚未完成的传输
+## 物理结果与已完成的交付
 
 实际 baseline 匹配 **Innovus 21.16-s078_1**。import 阶段的 `write_sdc -view R9_TT` 返回 SDC-like Tcl 文本，但 helper 没有发现输出文件，报 `Expected exactly one new write_sdc output, found 0`。未验证返回文本的完整性或约束等价。native exit1，未执行 placement、CTS、route、postroute STA 或最终 physical LEC；没有 winner 比较或 retry。trial wall **280.882708297 s** 内含 native wall **198.88765834798687 s**，native CPU 为 **64.254405 s**；独立物理 owner wall **508.46864557266235 s**。这次失败不改变已确认的主综合收益，也不建立物理 PPA 或 signoff。
 
 | 项目 | 当前边界与已有入口 |
 |---|---|
 | 本地成品与源码 | **已完成**。入口见上表，旧草稿与 dated proposal 保留；最终课程结论来自明确终态 snapshot。 |
-| 私有传输 | **待执行**。private 目标和 push 授权已确认，尚未实际推送。 |
-| 最终独立包与 ZIP | **待生成**。现有入口为 [R9.2 packager](package_delivery_r9_2.py) 与 [终态后导出说明](README_REPRODUCIBILITY_R9_2.md)。本页不虚构包路径或创建成功。 |
+| 私有传输 | **源快照已推送并回读**，仓库仍为 private；分支 `work/r9-2-20261029`。源码提交 `9d6c2ca0fa46845024834e674f41fb7f3c5a21f8`，后续只补交付 metadata。 |
+| 最终独立包与 ZIP | **已完成并回读**。目录 `D:/Cadence_projects/SHA256_R9_2_PROJECT_20261029_R1`，同级 `.zip`；包内 `PACKAGE_CONTENTS.json` 绑定源码，`PACKAGE_REPLAY.json` 记录 9 个资格候选、27 个动作和主结果的保存证据重放。详见 [交付回执](../control/r9_2_development/delivery_20261029_r1/delivery_record.json)、[ZIP 实际回读](../control/r9_2_development/delivery_20261029_r1/archive_readback.json) 和 [重放副本](../control/r9_2_development/delivery_20261029_r1/package_saved_replay/)。 |
 
-源码或包内的 [State](../PROJECT_STATE_R9_2.json) 可能保留交付前的操作检查点。实际复制内容由随后生成的 `PACKAGE_CONTENTS` 及真实交付回执说明；运维 metadata 与科学终态分开，不能以 State 中较早的待交付标志推翻已绑定的结果，也不能以文档或压缩成功推断私有发布成功。
+包内 State 是源提交时的交付前检查点，当前分支的 [State](../PROJECT_STATE_R9_2.json) 已补交付状态。`PACKAGE_CONTENTS` 与 ZIP 始终绑定源提交 `9d6c2ca`，不声称包含其后的 metadata 提交；外部 `D:/Cadence_projects/6693_PROJECT/R9_2_DELIVERY_20261029_R1.json` 另记录 metadata 提交及真实远端回读。归档工具终止返回未保留，退出码为 unknown；ZIP 中央目录、必要记录和最终 PDF/PPT 内容已实际读取。未重建 ZIP 或补造 exit0。保存证据重放不等于新原生测量；仍需文档列明的外部运行时、PDK 与许可，未声称 OS 隔离或完全自包含。
 
 `qualified_revised` 的 RC 标定限制、失败与未知结果继续保留。科学结果不构成物理签核、教师批准或课程提交；本轮未代行课程提交或教师沟通。

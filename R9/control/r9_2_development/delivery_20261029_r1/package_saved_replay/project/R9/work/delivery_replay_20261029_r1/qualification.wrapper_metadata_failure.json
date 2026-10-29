@@ -1,0 +1,18 @@
+{
+  "schema": "r9_2_delivery_wrapper_metadata_failure_v1",
+  "recorded_at_utc": "2026-10-29T21:23:34.621337+00:00",
+  "unchanged_consumer_status": "success",
+  "consumer_stdout": "qualification.stdout.log",
+  "consumer_stderr": "qualification.stderr.log",
+  "consumer_outputs": [
+    "local_qualification.json",
+    "action_catalog.json"
+  ],
+  "wrapper_final_exit_code": 1,
+  "failure_after_consumer": "platform.platform() requested Windows cmd-ver metadata; guard blocked write/open of \\\\.\\NUL before subprocess launch",
+  "exception": "RuntimeError: Copied source/receipt writes are forbidden: \\\\.\\NUL",
+  "wrapper_source_preserved": "run_saved_replay_metadata_failure_r1.py",
+  "consumer_or_receipt_modified": false,
+  "native_or_simulator_started": false,
+  "recovery": "Use process-local sys/os metadata for the independent analysis invocation; preserve the successful qualification outputs and failure record."
+}
