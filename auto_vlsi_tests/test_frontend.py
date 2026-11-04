@@ -22,6 +22,9 @@ def test_original_bytes_and_complete_actual_inventory(tmp_path):
     assert {p["name"]: (p["direction"], p["width"]) for p in inventory["ports"]} == AES_PORTS
     assert sorted((r["function_hash"], len(r["sites"])) for r in inventory["regions"]) == sorted((h, 4) for h in FUNCTION_HASHES.values())
     assert len(inventory["instances"]) == 7
+    shared_forward = [s for s in inventory["shared_outputs"] if s["producer"] == "aes.core.sbox_inst"]
+    assert len(shared_forward) == 1
+    assert {c["instance"] for c in shared_forward[0]["consumers"]} == {"aes.core.enc_block", "aes.core.keymem"}
     assert inventory["unsupported_regions"] == []
     assert {p: (ROOT/p).read_bytes() for p in AES_SOURCES} == before
     manifest = snapshot_original(ROOT, tmp_path/"original", SPEC)

@@ -109,8 +109,8 @@ def build_catalog(vendor, destination, compiler):
     return manifest
 
 
-def materialize(original_root, spec, inventory, catalog_root, catalog, forward_id, inverse_id, destination):
-    """Every candidate starts from R0, with controlled, bound statement replacements."""
+def plan_materialization(original_root, spec, inventory, catalog_root, catalog, forward_id, inverse_id):
+    """Derive exact permitted bytes from R0 without trusting a worker manifest."""
     original_root, catalog_root = Path(original_root).resolve(), Path(catalog_root).resolve()
     if ElaboratedDesign(original_root, spec).inventory() != inventory:
         raise ContractError("Original elaboration changed after recognition")
@@ -144,7 +144,11 @@ def materialize(original_root, spec, inventory, catalog_root, catalog, forward_i
             # Reconcile those by exact module source content before emission.
             raw = (f"{entry['module']} {instance_name}(.data_i({site['input']['text']}), "
                    f".data_o({site['output']['text']}));").encode()
-            changes.setdefault(span["path"], {})[(span["start"], span["end"])] = raw
+            location = (span["start"], span["end"])
+            prior = changes.setdefault(span["path"], {}).get(location)
+            if prior is not None and prior != raw:
+                raise ContractError("One common definition has incompatible elaborated replacement bindings")
+            changes[span["path"]][location] = raw
             bindings.append({"instance": region["instance"], "site": i, "implementation": entry["implementation_id"],
                              "source_span": span, "input_bits": site["input_bits"], "output_bits": site["output_bits"]})
     for direction, entry in chosen.items():
@@ -159,8 +163,7 @@ def materialize(original_root, spec, inventory, catalog_root, catalog, forward_i
             unique_helpers[path] = raw
             helper_digests.add(h)
     helpers = unique_helpers
-    out = Path(destination).resolve()
-    out.mkdir(parents=True, exist_ok=False)
+    contents = {}
     for path, raw in original.items():
         edits = sorted(changes.get(path, {}).items(), reverse=True)
         last = len(raw)
@@ -169,9 +172,9 @@ def materialize(original_root, spec, inventory, catalog_root, catalog, forward_i
                 raise ContractError("Overlapping source replacements")
             raw = raw[:start] + replacement + raw[end:]
             last = start
-        durable_bytes(out/path, raw)
+        contents[path] = raw
     for path, raw in helpers.items():
-        durable_bytes(out/path, raw)
+        contents[path] = raw
     # Preserve dependency ordering inside each provider. Stable de-duplication
     # chooses exact-content dependencies once, before top-level original RTL.
     helper_order, hashes = [], set()
@@ -184,13 +187,25 @@ def materialize(original_root, spec, inventory, catalog_root, catalog, forward_i
                     helper_order.append(matching[0])
                     hashes.add(raw_hash)
     candidate_spec = replace(spec, sources=tuple(helper_order) + spec.sources)
+    return {"contents": contents, "design_spec": candidate_spec, "bindings": bindings,
+            "structure_hash": identity("auto_vlsi.target_structure.v1", {d: e["structure_hash"] for d, e in chosen.items()})}
+
+
+def materialize(original_root, spec, inventory, catalog_root, catalog, forward_id, inverse_id, destination):
+    """Every candidate starts from R0, with controlled, bound statement replacements."""
+    plan = plan_materialization(original_root, spec, inventory, catalog_root, catalog, forward_id, inverse_id)
+    out = Path(destination).resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    for path, raw in plan["contents"].items():
+        durable_bytes(out/path, raw)
+    candidate_spec = plan["design_spec"]
     candidate_inventory = ElaboratedDesign(out, candidate_spec).inventory()
     candidate_manifest = candidate_inventory["source_manifest"]
     record = {"schema_version": "auto_vlsi.candidate.v1", "emitter": "bound_statement_replace_v1",
-              "original_source_sha256": source_manifest["sha256"], "catalog_sha256": catalog["sha256"],
-              "forward_id": forward_id, "inverse_id": inverse_id, "bindings": bindings,
+              "original_source_sha256": inventory["source_manifest"]["sha256"], "catalog_sha256": catalog["sha256"],
+              "forward_id": forward_id, "inverse_id": inverse_id, "bindings": plan["bindings"],
               "design_spec": candidate_spec.record(), "source_manifest": candidate_manifest,
               "elaboration_key": candidate_inventory["elaboration_key"],
-              "structure_hash": identity("auto_vlsi.target_structure.v1", {d: e["structure_hash"] for d, e in chosen.items()})}
+              "structure_hash": plan["structure_hash"]}
     write_json(out/"candidate.json", record)
     return record

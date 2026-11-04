@@ -47,10 +47,10 @@ class CampaignClock:
         if self.boot() == self.anchor["boot_id"]:
             elapsed = max(wall_elapsed, self.boot_clock()-self.anchor["started_boottime"], self.highwater)
         else:
-            # Across boots a backwards/unestablished UTC clock cannot renew time.
-            if wall_elapsed < self.highwater or wall_elapsed < 0:
-                raise ContractError("Cross-boot deadline continuity is not established")
-            elapsed = wall_elapsed
+            # An apparently forward RTC does not prove elapsed time across a
+            # reboot. Preserve the original deadline and require reconciliation
+            # rather than granting an unverified interval to another process.
+            raise ContractError("Cross-boot deadline continuity is not established; campaign interrupted")
         self.highwater = max(self.highwater, elapsed)
         return elapsed
 

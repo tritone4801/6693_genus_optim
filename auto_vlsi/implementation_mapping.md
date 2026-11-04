@@ -1,113 +1,84 @@
 # Implementation mapping
 
 Status: implementation in progress; no formal AES campaign has started.
+The isolated `work/auto-vlsi-20261104` worktree is based on
+`e10bbac5a906d441af138636969feaef1ccb706e`. The unrelated dirty R9.3 R14
+checkout remains preserved. This is the requested implementation map.
 
-The active source is the isolated `work/auto-vlsi-20261104` worktree, created from
-commit `e10bbac5a906d441af138636969feaef1ccb706e`. The inspected R9.3 R14 worktree
-has 121 changed/untracked status entries; those changes and its historical owners
-are preserved. This document is an implementation map, not an extra audit.
+| Package | Actual implementation | Current evidence / remaining work |
+| --- | --- | --- |
+| WP0 | This map and `IMPLEMENTATION_STATE.json` | Repository reuse and connection routes resolved; no additional audit |
+| WP1 | `contracts.py`, `native.py`, `native/synthesize.tcl` | Untouched AES source identity, MHH/HHH contracts, two-CPU producer; complete recipe getter qualification pending |
+| WP2 | `frontend.py`, `combinational.py`, `catalog.py`, `providers.py`, `emitted_check.py`, `vendor/` | Six forward and three inverse entries; all 18 actual AES emissions passed producer and independent C0 |
+| WP3 | `proof.py`, `acceptance.py`, `commit.py`, `c0_job.py` | Native original-clone and Canright complete C1 passed; independent evidence rederivation and deadline-aware durable commit implemented; mapped C2 and integrated negative qualification pending |
+| WP4 | `technology_store.py`, existing `R9/native/scientific` | Content-bound source tables reused through both parser APIs; precise Decimal area; cache/mutation fixtures passed; native measurement pending |
+| WP5 | `state.py`, `runtime.py`, `resources.py`, `authority.py` | Existing exclusion inode held across controller, supervisor and child; live admission integrated; actual RHEL guard passed; integrated serial campaign controller pending |
+| WP6 | `search.py` | Rolling anchors, actual RTL/recipe contrasts, gated reference-factor ridge, exploration floor and deterministic decisions implemented/tested; controller integration pending |
+| WP7 | `tools/qualify_native_smoke.py`, `tools/install_native_dependencies.py`, tests | 65 local tests passed; controlled native qualification underway; independent entry checker and complete frozen protocol pending |
+| WP8 | Campaign controller/CLI pending | One cold 18,000-second campaign; not launched |
+| WP9 | Reporter/confirmation CLI pending | Fresh replay/2x2 and physical qualification after sealed campaign |
 
-| Package | Implementation location | Current evidence / remaining work |
-|---|---|---|
-| WP0 | This map, task pack, repository state | Current R9.3 sources inspected; isolation created |
-| WP1 | `contracts.py`, `common.py` | Generic source/elaboration contracts, exclusive byte snapshots, MHH/HHH and 12 recipes implemented; native qualification pending |
-| WP2 | `frontend.py`, `providers.py`, `catalog.py`, `leaf_check.py`, `vendor/` | Typed recognition and 18 deterministic full-design materializations pass; seven public nonidentity leaves pass actual-HDL 256-vector checks; finish static purity and emitted-target C0 before entry |
-| WP3 | `proof.py`; pending `acceptance.py` | Complete generic source/model/script binding and identity C1 implemented; native AES proof fixtures and independent durable acceptance pending |
-| WP4 | `technology_store.py` | Content-bound Liberty/LEF reuse and exact decimal area adapter implemented; cache/mutation tests pass; native replay/performance evidence pending |
-| WP5 | `state.py`, `runtime.py` | Durable writer, clocks, C1 single-flight and Linux supervisor implemented/tested; integrate global shared lease, resource/license admission and two-lane controller |
-| WP6 | `search.py` | Rolling anchors, actual pairs, fixed ridge, training filters, exploration floor and decision replay implemented; complete useful recipe-contrast preference and runtime integration |
-| WP7 | Planned qualification CLI and tests | Native proof/settings/resource profiles must be measured before freezing |
-| WP8 | Planned campaign CLI | Exactly one new cold 18,000-second campaign; not launched |
-| WP9 | Planned reporter/confirmation CLI | Fresh 2x2 and matched physical confirmation after sealing |
+## Reused infrastructure
 
-Verified source findings in R9.3 R14:
+`R9/native/scientific/metrics.py` and `technology.py` already support reusable
+source tables and precise exports. Their typed APIs remain authoritative.
+`preservation_merge.py` supplies strict full-top proof parsing. Its historical
+SHA wire labels do not select AES sources or observables: generic adapters bind
+the actual top, sources, output inventory, scripts, models and invocation.
+No SHA state relation is imported. The native producer derives from R8's exact
+exporter; `native/synthesize.derivation.json` records that derivation.
 
-- `R9/native/worker.py::decode_libraries` already parses Liberty and LEF, but
-  returns only Liberty tables. `r9_3_worker.py` omits `source_tables` and
-  `source_areas`, repeating expensive parsing.
-- `R9/native/scientific/metrics.py` already accepts both optional arguments;
-  precise decimal leaf-area accounting and final constraint exports are useful.
-- `R9/runtime/src/genus_random/remote.py` uses one active operation and hardcoded
-  cadpc12 identity. Its supervisor/ownership intent remains useful, while the
-  successor needs one controller with resumable stages and two bounded lanes.
-- `R8/flow/synthesize.tcl` has effective-setting and high-precision exports but
-  fixes eight CPUs and contains SHA environment/default-source assumptions.
-- The existing flat full-top Conformal script supplies verified command syntax;
-  its thread count and SHA-specific negative controls need new qualification.
+## Environment and authorization
 
-Current environment discovery:
+MobaXterm SSH/X11 login to `sh4801@cadpc15.ee.columbia.edu:22` was observed with
+Columbia VPN connected. The pointer and launcher remain unchanged. RTL jobs
+use the task pack's explicit `cadpc12` compute host via strict existing
+OpenSSH known-host verification. No Virtuoso/CIW, bridge daemon or Spectre
+capability is claimed. No OpenAccess library or site/PDK/license file changed.
 
-- MobaXterm SSH/X11 login to cadpc15 was observed successful before this goal.
-- Read-only WSL/OpenSSH discovery also reached the task's explicit compute host
-  cadpc12 as sh4801, with strict existing known-host verification. No connection
-  pointer was changed and no Virtuoso session was launched for RTL synthesis.
-- cadpc12 has eight physical cores/sixteen logical CPUs; IDs 0,1,2,3 are distinct
-  physical cores. Native Python is 3.11.4. Genus/Conformal/Innovus executable paths
-  exist, but existence is not capability/license qualification.
-- `/workdir` is local XFS with about 410 GB free in the observation. MemAvailable
-  was 17,444,924 KiB, only about 0.64 GiB above the mandatory 16 GiB reserve.
-  Admission must reobserve and include qualified stage future growth.
-- The initial read-only discovery failed on system Python 3.6's older subprocess
-  API. The corrected observation succeeded without remote writes or EDA starts.
-- Discovery receipt: `D:/PICO/CODEX_CADENCE_SSH_BRIDGE_GUIDE_R1/CODEX_CADENCE_SSH_BRIDGE_GUIDE_R1/runs/auto_vlsi_discovery_20261104_01/native_discovery.json`.
+cadpc12 has eight physical cores/sixteen logical CPUs. Qualification uses one
+serial native lane on CPUs 0 and 1, with helpers inside physical cores 0,1,2,3.
+Native Python is 3.11.4; actual LEC is 21.20-s200. Genus build and metrics still
+require the completed native run. The shared expensive-job exclusion inode is
+never recreated or unlinked. New work remains in the task-owned local XFS
+noquota `/workdir` domain; home is over its soft byte/inode quota.
 
-All seven original AES source Git-blob SHA-1 values match the specified upstream
-commit. Raw SHA-256 identities, not SHA-1 or module names, bind experiments.
-Current unknowns include concurrent seats, two-core proof command readbacks,
-AES timing/area, stage memory/time bounds, and the Innovus physical contract.
+The user's explicit actual-resource amendment is
+`user_actual_resources_20261104_v1`: serial execution is authorized and actual
+resources must be reported. Controlled qualification currently uses a 12 GiB
+aggregate soft limit, 6 GiB available-memory reserve, 8 GiB native-stage stop
+budget and 1 GiB helper stop budget. These are declared stop limits, not
+calibrated predictions. Main entry remains closed until actual qualification
+supports a frozen profile. Five-hour and complete correctness gates persist.
 
 ## Current qualification checkpoint
 
-The full local suite passed 26 tests in 46.96 seconds. After adding the explicit
-native-launch guard, the focused runtime suite passed five tests in 0.85 seconds.
-These are software/actual-Icarus qualification observations, not native AES C1,
-C2, PPA, resource-capability qualification, or a formal campaign.
+`evidence/local_qualification_05.xml`: 65 tests passed in 57.48 seconds.
+`work/catalog_q06/catalog.json`: catalog identity
+`6b2c61f8ecf197927622270ecb12d4d4911d1846e091a59a58881e6443cb5578`.
+`work/target_c0_q03/result.json`: all 18 emitted variants passed both producer
+C0 and independent raw-HDL C0 consumption. Each nonidentity byte function
+covers all 256 binary inputs. Typed lane separability supports use-site
+checks; this is not full whole-AES C1.
 
-Generic catalog: `work/catalog_q03/catalog.json`, SHA-256 identity
-`6ecf99b1f3aaf8d33ba49902914ff6f1b810b87cb55b6b54af47489ed1a97eb3`.
-It contains six forward and three inverse entries, including both identities.
-All seven nonidentity emitted library leaves passed complete 256-input checks.
-The 18 complete AES variants are distinct and deterministic. Original/original
-materialization retains the original source and elaboration identities.
+An AST wrapper lifetime issue found in the earlier full matrix was fixed by
+replacing recursive local closures with iterative traversals. The full matrix
+was rerun successfully; partial earlier runs are retained.
 
-The runtime now uses a fresh native child session and keeps its direct leader
-unreaped until every descendant is drained. The inherited seccomp filter blocks
-affinity widening and session/group escape. This avoids PID-reuse races without
-requiring pidfd, which the actual cadpc12 kernel lacks. Local fixtures prove the
-mechanism; remote qualification is still required. Native launch is explicitly
-disabled until admission integration is complete.
+Native deployment `AUTO_VLSI_NATIVE_20261104_05` passed the actual RHEL runtime
+guard and original-clone/Canright complete C1: 3020 EQ points each, zero failed,
+aborted or uncompared points, zero disabled-clock skipped data cones, and all
+five strict diagnostic categories zero. Proof explicitly preserves DFF
+feedback/zero obligations. C1 uses E/E existing-X correspondence; C2 uses DC/E
+defined-RTL refinement with revised-X error checking. No state, reset or input
+constraints were added. MHH synthesis and fresh mapped C2 are pending.
+All qualification data is excluded from formal target history.
 
-Updated native observations (read-only; no EDA starts or remote workload writes):
+## Remaining work
 
-- cadpc12 kernel: `4.18.0-553.179.1.el8_10.x86_64`.
-- The native Python has no pidfd wrappers; a direct self pidfd syscall returned
-  ENOSYS. No signal was sent to another process.
-- Latest MemAvailable: 16,640,404 KiB, about 15.87 GiB, below the required 16 GiB
-  system reserve even before a new stage's growth reservation.
-- Home quota observation: 85,616,404 blocks versus 83,886,080 soft, and 150,081
-  files versus 138,000 soft. Do not infer that renaming/moving on NFS fixes this.
-  `/workdir` is a separate local noquota filesystem, but all write domains and
-  current admission still need explicit qualification.
-- The existing shared expensive-job lock path and inode were located in the old
-  native request. The successor must hold that same existing exclusion inode;
-  never unlink, recreate, rewrite or bypass it to obtain two internal lanes.
-
-## Next implementation sequence
-
-1. Complete static combinational checks and actual emitted-target C0, retaining
-   binary/four-state scope limitations honestly.
-2. Integrate current topology/storage/quota/license checks and the existing
-   shared lock into a versioned host owner; qualify the supervisor on RHEL using
-   harmless processes before any EDA. Use isolated `/workdir` destinations.
-3. Implement producer-independent native evidence acceptance and deadline
-   commit/overrun/recovery tests, then the stage-aware two-lane coordinator.
-4. Finish exact policy details, CLI, independent readiness/freeze checks, reports
-   and bounded read-only-parent confirmation contexts.
-5. Run real full-top AES positive/negative C1/C2 and effort/readback/resource
-   qualification when the actual host admits it. Resolve stage caps from that
-   evidence. No target proof/PPA warm-start enters the main campaign.
-6. Only after every required entry gate passes, start the single shared
-   18,000-second cold campaign, seal its actual result and perform scoped replay.
-
-The full objective is retained. No >3% improvement, completed implementation,
-native proof qualification, formal campaign, or physical result is claimed.
+Finish mapped proof, native negative fixtures and all-effort getter
+qualification. Install and qualify task-owned offline Python/Icarus. Integrate
+the serial controller, independent entry/freeze, resume/reconciliation, full
+costs, reports and separately bounded confirmation. Run exactly one cold
+five-hour campaign, seal the result, confirm and deliver English artifacts.
+No eligible AES baseline, improvement or physical result is claimed yet.

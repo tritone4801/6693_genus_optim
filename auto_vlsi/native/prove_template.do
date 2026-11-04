@@ -4,12 +4,18 @@ set_dofile_abort exit
 set_screen_display -noprogress
 set_log_file @NATIVE_LOG@ -replace
 puts "SHA_LEC_BEGIN"
+@X_MODELING@
+# Preserve feedback DFF data/clock obligations instead of abstracting to DLAT.
+set_flatten_model -nodff_to_dlat_feedback -nodff_to_dlat_zero
+puts "SHA_LEC_REPORT_BEGIN environment"
+report_environment
+puts "SHA_LEC_REPORT_END environment"
 @READ_LIBRARIES@
 @READ_GOLDEN@
 elaborate_design -root @TOP@ -Golden
 @READ_REVISED@
 elaborate_design -root @TOP@ -Revised
-# No input constraint, reset tie, sequential-X conversion or user cut is added.
+# No input constraint, reset tie, sequential-state forcing or user cut is added.
 puts "SHA_LEC_REPORT_BEGIN setup_design"
 report_design_data -verbose -both
 puts "SHA_LEC_REPORT_END setup_design"

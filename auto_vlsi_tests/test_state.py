@@ -30,7 +30,8 @@ def test_suspend_resume_and_cross_boot_do_not_renew_clock():
     assert resumed.elapsed() == 3000 and resumed.remaining() == 15000
     t.boot = "test_boot_b"
     t.tick = 10
-    assert t.clock(anchor).remaining() == 15000
+    with pytest.raises(ContractError, match="Cross-boot"):
+        t.clock(anchor).remaining()
     t.wall = anchor["started_utc"] + 100
     with pytest.raises(ContractError):
         t.clock(anchor).remaining()

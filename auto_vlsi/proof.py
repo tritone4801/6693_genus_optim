@@ -59,13 +59,15 @@ def identity_c1(campaign_id, original, candidate, contract, profile, destination
 
 def prepare_native_proof(directory, *, campaign_id, kind, spec, golden_root, golden_sources,
                          revised_root, revised_sources, candidate_elaboration,
-                         original_elaboration, original_inventory, libraries, contract, profile):
+                         original_elaboration, original_inventory, libraries, contract, profile,
+                         _verify_existing=False):
     if spec.defines or spec.include_dirs or spec.parameters or spec.compilation_unit_policy != "single_unit":
         raise ContractError("Native preprocessing/parameter profile is not yet qualified for these fields")
     if kind not in ("C1", "C2"):
         raise ContractError("Unsupported complete proof kind")
     root = Path(directory).resolve()
-    root.mkdir(parents=True, exist_ok=False)
+    if not _verify_existing:
+        root.mkdir(parents=True, exist_ok=False)
     golden = [Path(golden_root).resolve()/p for p in golden_sources]
     revised = [Path(revised_root).resolve()/p for p in revised_sources]
     if not golden or not revised or (kind == "C2" and len(revised) != 1):
@@ -76,17 +78,29 @@ def prepare_native_proof(directory, *, campaign_id, kind, spec, golden_root, gol
         raise ContractError("Selected functional model set differs from the fixed platform")
     template = Path(__file__).parent/"native/prove_template.do"
     raw = template.read_text()
+    x_model = profile["x_handling"][kind]
+    allowed_x = {"C1": {"golden": "E", "revised": "E"}, "C2": {"golden": "DC", "revised": "E"}}
+    if x_model != allowed_x[kind]:
+        raise ContractError("Unqualified X modeling profile; revised X masking and state forcing are prohibited")
+    if profile["flatten_model"] != {"dff_to_dlat_feedback": False, "dff_to_dlat_zero": False}:
+        raise ContractError("Feedback/zero-clock DFF abstraction is outside the complete data-cone proof profile")
     replacements = {"@NATIVE_LOG@": _quote(root/"conformal.log"), "@TOP@": _quote(spec.top),
+        "@X_MODELING@": f"set_x_conversion {x_model['golden']} -golden\nset_x_conversion {x_model['revised']} -revised",
         "@READ_LIBRARIES@": "read_library " + " ".join(_quote(p) for p in libraries) + " -liberty -both",
         "@READ_GOLDEN@": "read_design " + " ".join(_quote(p) for p in golden) + " -sv09 -noelaborate -Golden",
         "@READ_REVISED@": "read_design " + " ".join(_quote(p) for p in revised) + (" -sv09" if kind == "C1" else " -verilog95") + " -noelaborate -Revised",
         "@GOLDEN_EXPORT@": _quote(root/"golden_native.v"), "@REVISED_EXPORT@": _quote(root/"revised_native.v")}
     for name, text in replacements.items():
-        if raw.count(name) != 1:
+        expected_occurrences = 2 if name == "@TOP@" else 1
+        if raw.count(name) != expected_occurrences:
             raise ContractError("Proof template substitution count differs")
         raw = raw.replace(name, text)
     script = root/"proof.do"
-    durable_bytes(script, raw.encode())
+    if _verify_existing:
+        if script.read_bytes() != raw.encode():
+            raise ContractError("Actual proof script differs from the frozen full-top derivation")
+    else:
+        durable_bytes(script, raw.encode())
     executable = profile["tool"]["executable"]
     argv = [executable, "-xl", "-nogui", "-nobanner", "-nolicwait", "-dofile", str(script), "-logfile", str(root/"cli.log")]
     # The legacy parser's positive path is generic. It validates every bound
@@ -108,8 +122,18 @@ def prepare_native_proof(directory, *, campaign_id, kind, spec, golden_root, gol
         "original_elaboration": original_elaboration, "candidate_elaboration": candidate_elaboration,
         "actual_netlist": actual_netlist, "contract": contract, "profile": profile,
         "assumptions": [], "hierarchical_blackboxes": False, "unrestricted_sequential_scope": True}
-    write_json(root/"binding.json", binding)
+    if not _verify_existing:
+        write_json(root/"binding.json", binding)
     return binding
+
+
+def validate_native_binding(binding_path, **expected):
+    """Rebuild the whole native invocation from the controller's frozen inputs."""
+    actual = read_json(binding_path)
+    derived = prepare_native_proof(Path(binding_path).parent, _verify_existing=True, **expected)
+    if actual != derived:
+        raise ContractError("Proof binding differs from complete independent derivation")
+    return derived
 
 
 def _negative_complete(log, binding, execution):
@@ -156,10 +180,36 @@ def _negative_complete(log, binding, execution):
     return {"coverage_complete": True, "failed_points": failed, "compared_points": len(points)+len(merges)}
 
 
+def effective_environment(text, kind, profile):
+    """Read actual engine settings; accepted script text alone is insufficient."""
+    environment = flat._section(text, "environment")
+    side_text = {
+        "golden": re.search(r"(?ms)^Golden:\s*\n(.*?)^Revised:", environment),
+        "revised": re.search(r"(?ms)^Revised:\s*\n(.*?)^Logfile\s*:", environment)}
+    observed = {}
+    for side, match in side_text.items():
+        if match is None:
+            raise ContractError("Native environment omits a complete Golden/Revised readback")
+        settings = {}
+        for label in ("X conversion", "Undriven signal", "Undefined cell", "Undefined port"):
+            values = re.findall(r"(?m)^\s*"+re.escape(label)+r"\s*:\s*(\S+)(?:\s+\(\*\))?\s*$", match[1])
+            if len(values) != 1:
+                raise ContractError("Ambiguous native modeling readback: "+label)
+            settings[label] = values[0]
+        if (settings["X conversion"] != profile["x_handling"][kind][side] or settings["Undriven signal"] != "TIEZ" or
+                settings["Undefined cell"] != "error" or settings["Undefined port"] != "error"):
+            raise ContractError("Actual X/undriven/undefined-object modeling differs from the frozen profile")
+        observed[side] = settings
+    for label in ("Sequential constant", "Sequential merging", "Sequential redundant", "Gated clock"):
+        if re.findall(r"(?m)^\s*"+re.escape(label)+r"\s*:\s*(\S+)\s*$", environment) != ["OFF"]:
+            raise ContractError("Unqualified native sequential abstraction: "+label)
+    return observed
+
+
 def consume_native_proof(binding_path, stage_receipt, log, *, campaign_id):
     """Independently reparse actual logs and recheck every complete input set."""
     binding = read_json(binding_path)
-    status, reasons, native = "UNKNOWN", [], None
+    status, reasons, native, settings = "UNKNOWN", [], None, None
     try:
         if binding["campaign_id"] != campaign_id:
             raise ContractError("Target proof belongs to a different campaign/qualification context")
@@ -187,6 +237,10 @@ def consume_native_proof(binding_path, stage_receipt, log, *, campaign_id):
         elif stage_receipt["state"] not in ("SUCCEEDED", "FAILED"):
             status = "INFRA_ERROR"
         else:
+            text = Path(log).read_text()
+            settings = effective_environment(text, binding["kind"], binding["profile"])
+            if re.search(r"(?i)skipped data cone comparison", text):
+                raise ContractError("Native clock abstraction skipped a required data-cone obligation")
             native = flat.parse_receipt(log, binding["legacy_binding"], execution)
             if native.get("qualified") is True:
                 status = "PASS_PROVEN"
@@ -203,5 +257,6 @@ def consume_native_proof(binding_path, stage_receipt, log, *, campaign_id):
               "binding": file_ref(binding_path), "native_validation": native, "reasons": reasons,
               "original_elaboration": binding["original_elaboration"], "candidate_elaboration": binding["candidate_elaboration"],
               "actual_netlist": binding["actual_netlist"], "validator_sha256": sha256(__file__),
+              "effective_environment": settings,
               "full_top_validator_sha256": sha256(flat.__file__)}
     return record

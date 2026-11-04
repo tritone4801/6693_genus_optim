@@ -153,15 +153,18 @@ def check_cpu_topology(topology, permitted, selected):
     return [list(selected[:2]), list(selected[2:])]
 
 
-def admit_memory(active, new_bound_bytes, available_bytes, *, soft_bytes=12*1024**3, reserve_bytes=16*1024**3, helper_bound_bytes=0):
+def admit_memory(active, new_bound_bytes, available_bytes, *, soft_bytes=12*1024**3, reserve_bytes=16*1024**3, helper_bound_bytes=0, helper_current_bytes=0):
     if not isinstance(new_bound_bytes, int) or new_bound_bytes <= 0 or any(r.get("bound_bytes", 0) <= 0 for r in active):
         raise ContractError("Stage memory bounds are not qualified")
     bounds = sum(r["bound_bytes"] for r in active)+new_bound_bytes+helper_bound_bytes
     future = sum(max(0, r["bound_bytes"]-r["current_bytes"]) for r in active)
-    required = reserve_bytes+new_bound_bytes+future+helper_bound_bytes
-    return {"admitted": bounds <= soft_bytes and available_bytes >= required,
+    helper_future = max(0, helper_bound_bytes-helper_current_bytes)
+    required = reserve_bytes+new_bound_bytes+future+helper_future
+    exceeded = helper_current_bytes > helper_bound_bytes or any(r["current_bytes"] > r["bound_bytes"] for r in active)
+    return {"admitted": not exceeded and bounds <= soft_bytes and available_bytes >= required,
             "aggregate_bound_bytes": bounds, "required_available_bytes": required,
-            "observed_available_bytes": available_bytes, "future_active_growth_bytes": future}
+            "observed_available_bytes": available_bytes, "future_active_growth_bytes": future,
+            "future_helper_growth_bytes": helper_future, "existing_bound_exceeded": exceeded}
 
 
 def _check_inputs(refs):
@@ -178,8 +181,15 @@ def supervise(specification_path):
     """Called in the detached, uniquely identified stage supervisor process."""
     spec_path = Path(specification_path).resolve()
     spec = read_json(spec_path)
-    if spec.get("synthetic_fixture") is not True:
-        raise ContractError("Native admission integration is incomplete; production/qualification EDA launch is disabled")
+    native = spec.get("synthetic_fixture") is not True
+    if native:
+        from .authority import verify_stage_authority
+        from .resources import LegacyHostLease, ResourceAdmission, collect_live_facts
+        from .state import BoundedExecutionClock, CampaignClock
+        verify_stage_authority(spec)
+        inherited_lease = LegacyHostLease(spec["resource_profile"]["shared_lock"])
+        inherited_lease.fd = spec["shared_lock_fd"]
+        inherited_lease.check()
     root = spec_path.parent
     if root.name != spec["stage_id"] or os.getpgrp() != os.getpid():
         raise ContractError("Stage path or fresh supervisor process group differs")
@@ -195,7 +205,13 @@ def supervise(specification_path):
     confinement = {"profile": "linux_x86_64_affinity_and_owned_group_seccomp_v1", "cpu_ids": sorted(spec["cpu_ids"]),
         "no_new_privileges": True, "denied_syscalls": ["sched_setaffinity", "setpgid", "setsid"],
         "cleanup": "unreaped_direct_child_session_anchor_v1", "pidfd_required": False}
-    os.nice(spec.get("nice_increment", 10))
+    if native:
+        # The controller is already low priority. Do not unintentionally add a
+        # second increment and turn the requested nice 10 into nice 19.
+        current_nice = os.getpriority(os.PRIO_PROCESS, 0)
+        os.nice(max(0, spec["nice_increment"]-current_nice))
+    else:
+        os.nice(spec.get("nice_increment", 10))
     started_utc, started_boot = time.time(), boottime()
     write_json(root/"started.json", {"schema_version": "auto_vlsi.stage_start.v1", "supervisor": own,
         "specification": file_ref(spec_path), "started_utc": started_utc, "started_boottime": started_boot,
@@ -211,14 +227,33 @@ def supervise(specification_path):
     leader = None
     launch_attempted = False
     state, diagnostics, peak, samples = "FAILED", [], 0, []
+    launch_admission = None
     before_cpu = resource.getrusage(resource.RUSAGE_CHILDREN)
     try:
         if cutoff_boot <= boottime():
+            state = "TIMEOUT"
             raise ContractError("No time remains for stage plus owned cleanup")
+        if native:
+            clock_type = CampaignClock if spec["context_kind"] == "MAIN" else BoundedExecutionClock
+            admission = ResourceAdmission(spec["resource_profile"], clock_type(spec["clock"]), inherited_lease,
+                collect=lambda p: collect_live_facts(p, cpu_mask=spec["cpu_ids"]))
+            launch_admission = admission.admit(spec["kind"], spec["lane"], spec["admission"]["active_stages"],
+                required_path_s=spec["required_path_s"], retained_growth_bytes=spec["retained_growth_bytes"],
+                retained_growth_inodes=spec["retained_growth_inodes"])
+            write_json(root/"launch_admission.json", launch_admission)
+            if not launch_admission["admitted"]:
+                state = "ADMISSION_REJECTED"
+                raise ContractError("Live native launch admission rejected: "+",".join(launch_admission["reasons"]))
+            inherited_lease.check()
+            verify_stage_authority(spec)
+        if boottime() >= cutoff_boot or time.time() >= deadline_utc-spec["cleanup_allowance_s"]:
+            state = "TIMEOUT"
+            raise ContractError("Admission/startup exhausted the original stage or global cutoff")
         with (root/"stdout.log").open("xb") as output:
             launch_attempted = True
             child = subprocess.Popen(spec["argv"], cwd=spec["cwd"], env=environment,
                 stdout=output, stderr=subprocess.STDOUT, start_new_session=True,
+                pass_fds=(spec["shared_lock_fd"],) if native else (),
                 preexec_fn=lambda: confine_native_process(spec["cpu_ids"]))
             leader = process_identity(child.pid)
             write_json(root/"child.json", {"leader": leader, "argv": spec["argv"], "confinement": confinement})
@@ -257,9 +292,12 @@ def supervise(specification_path):
                 time.sleep(spec["observation_interval_s"])
             if state == "RUNNING":
                 state = "SUCCEEDED" if outcome.si_code == os.CLD_EXITED and outcome.si_status == 0 else "FAILED"
+                if boottime() >= cutoff_boot or time.time() >= deadline_utc-spec["cleanup_allowance_s"]:
+                    state = "TIMEOUT"
     except BaseException as error:
         diagnostics.append(type(error).__name__ + ": " + str(error))
-        state = "FAILED"
+        if state not in ("ADMISSION_REJECTED", "TIMEOUT"):
+            state = "FAILED"
     finally:
         # Do not poll/wait/reap the direct leader until its entire session is
         # drained. The reserved leader PID prevents process-group reuse races.
@@ -306,22 +344,98 @@ def supervise(specification_path):
             "memory_peak_sampled_rss_sum_bytes": peak,
             "memory_scope": "sampled_process_RSS_sum_including_supervisor_may_double_count_and_miss_transients",
             "resource_samples": samples, "timeout_censored": state == "TIMEOUT", "diagnostics": diagnostics}
+        if native:
+            receipt["launch_admission"] = launch_admission
+            receipt["resource_profile_sha256"] = spec["resource_profile_sha256"]
+            receipt["execution_authority"] = spec["execution_authority"]
+            receipt["shared_lock"] = spec["resource_profile"]["shared_lock"]
         write_json(root/"receipt.json", receipt)
 
 
 class NativeStageRunner:
-    def __init__(self, campaign_root, store, *, python=sys.executable):
+    def __init__(self, campaign_root, store, *, python=sys.executable, admission=None, registry=None, execution_authority=None):
         self.root, self.store, self.python = Path(campaign_root).resolve(), store, python
         self.handles = {}
+        self.admission, self.registry, self.execution_authority = admission, registry, execution_authority
+
+    def active_resources(self):
+        """Uncertain ownership retains a bounded reservation, never a free lane."""
+        import json
+        result = []
+        terminal = {"SUCCEEDED", "FAILED", "TIMEOUT", "CANCELLED", "NOT_RUN", "RESOURCE_CANCELLED", "FAILED_INPUT_IDENTITY", "ADMISSION_REJECTED"}
+        for row in self.store.db.execute("SELECT * FROM stages ORDER BY stage_id"):
+            if row["state"] in terminal:
+                continue
+            spec = json.loads(row["specification"])
+            if spec.get("synthetic_fixture") is True:
+                continue
+            observed = self.reconcile(row["stage_id"])
+            if observed["state"] in terminal:
+                self.store.stage_update(row["stage_id"], observed["state"], receipt=observed.get("receipt_ref"))
+                continue
+            directory = self.root/"stages"/row["stage_id"]
+            members = []
+            if (directory/"started.json").is_file():
+                own = read_json(directory/"started.json")["supervisor"]
+                if same_process(own):
+                    members.append(own)
+            if (directory/"child.json").is_file():
+                members += group_members(read_json(directory/"child.json")["leader"]["pgid"])
+            result.append({"stage_id": row["stage_id"], "kind": row["kind"], "lane": spec["lane"],
+                "bound_bytes": spec["memory_watchdog_bytes"], "current_bytes": group_rss_bytes(members),
+                "state": observed["state"]})
+        return result
 
     def launch(self, specification):
         spec = dict(specification)
-        if spec.get("synthetic_fixture") is not True:
-            raise ContractError("Native admission integration is incomplete; EDA launch is disabled")
         stage = self.root/"stages"/spec["stage_id"]
         if not stage.resolve().is_relative_to(self.root/"stages"):
             raise ContractError("Stage path escapes campaign directory")
-        stage.mkdir(parents=True, exist_ok=False)
+        if stage.exists():
+            raise FileExistsError("Stage already exists; reconcile the original attempt: "+str(stage))
+        if spec.get("synthetic_fixture") is not True:
+            if self.admission is None or self.registry is None or self.execution_authority is None:
+                raise ContractError("Native admission integration requires a held host lease, registry and immutable execution authority")
+            from .authority import verify_authority, verify_stage_authority
+            from .native import unique_refs
+            meta = self.store.metadata()
+            if spec["campaign_id"] != meta["campaign_id"]:
+                raise ContractError("Stage belongs to another native context")
+            actor = self.registry.check(meta["campaign_id"])
+            profile = self.admission.profile
+            authority = verify_authority(self.execution_authority, campaign_id=meta["campaign_id"],
+                context_kind=meta["context_kind"], resource_profile=profile, registry_actor=actor)
+            active = self.active_resources()
+            spec.setdefault("retained_growth_bytes", 0)
+            spec.setdefault("retained_growth_inodes", 0)
+            admission = self.admission.admit(spec["kind"], spec["lane"], active, required_path_s=spec["required_path_s"],
+                retained_growth_bytes=spec["retained_growth_bytes"], retained_growth_inodes=spec["retained_growth_inodes"])
+            self.store.append_event("ADMISSION_OBSERVED", {"stage_id": spec["stage_id"], "admission": admission})
+            if not admission["admitted"]:
+                return {"state": "ADMISSION_WAIT", "admission": admission}
+            stage_profile = profile["stage_profiles"][spec["kind"]]
+            spec.update(self.store.clock.native_cutoffs())
+            spec.update({"context_kind": meta["context_kind"], "clock": self.store.clock.checkpoint(),
+                "resource_profile": profile, "resource_profile_sha256": self.admission.profile_id,
+                "admission": admission, "cpu_ids": profile["lane_masks"][spec["lane"]],
+                "stage_cap_s": stage_profile["cap_s"], "memory_watchdog_bytes": stage_profile["memory_bound_bytes"],
+                "system_memory_reserve_bytes": profile["system_reserve_bytes"], "nice_increment": 10,
+                "nice_policy": "at_least_10_without_double_increment",
+                "cleanup_allowance_s": profile["cleanup_allowance_s"], "observation_interval_s": profile["observation_interval_s"],
+                "registry_actor": actor, "host_registry_path": str(self.registry.path),
+                "execution_authority": self.execution_authority, "shared_lock_fd": self.admission.lease.fd})
+            spec["inputs"] = unique_refs(spec["inputs"] + authority["implementation_files"] + authority["tools"] + [self.execution_authority])
+            runtime_home = self.root/"runtime_home"
+            temporary = self.root/"stages"/spec["stage_id"]/"tmp"
+            for directory in (runtime_home, runtime_home/"cache", temporary):
+                directory.mkdir(parents=True, exist_ok=True)
+            spec["environment"] = dict(spec.get("environment", {}), HOME=str(runtime_home),
+                XDG_CACHE_HOME=str(runtime_home/"cache"), TMPDIR=str(temporary), TMP=str(temporary), TEMP=str(temporary))
+            verify_stage_authority(spec)
+        # Native temp creation above may have created just this new directory.
+        if (stage/"specification.json").exists() or (stage/"started.json").exists():
+            raise ContractError("Stage already exists; reconcile the original attempt")
+        stage.mkdir(parents=True, exist_ok=spec.get("synthetic_fixture") is not True)
         path = stage/"specification.json"
         write_json(path, spec)
         self.store.stage_intent(spec["stage_id"], spec["trial_id"], spec["kind"], spec["input_key"], spec)
@@ -329,7 +443,8 @@ class NativeStageRunner:
         # for an already registered stage or reuses this directory.
         with (stage/"supervisor.log").open("xb") as log:
             child = subprocess.Popen([self.python, "-m", "auto_vlsi.runtime", str(path)],
-                stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+                stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
+                pass_fds=(self.admission.lease.fd,) if spec.get("synthetic_fixture") is not True else ())
         self.handles[spec["stage_id"]] = child
         return self.reconcile(spec["stage_id"])
 

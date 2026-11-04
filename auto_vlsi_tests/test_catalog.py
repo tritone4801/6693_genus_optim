@@ -9,7 +9,7 @@ from auto_vlsi.frontend import ElaboratedDesign
 from auto_vlsi.leaf_check import Icarus, check_byte_hdl
 
 ROOT = Path(__file__).parents[1]/"auto_vlsi/vendor/secworks_aes"
-CATALOG = Path(__file__).parents[1]/"auto_vlsi/work/catalog_q03"
+CATALOG = Path(os.environ.get("AUTO_VLSI_TEST_CATALOG", Path(__file__).parents[1]/"auto_vlsi/work/catalog_q06"))
 SPEC = DesignSpec("aes", AES_SOURCES)
 
 

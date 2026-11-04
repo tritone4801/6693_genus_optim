@@ -47,6 +47,18 @@ def _run(argv, directory, name, timeout):
 
 def check_byte_hdl(sources, module, expected, directory, compiler, *, deadline=None):
     """A LEAF_CHECK_PASS covers all 256 byte inputs, never full-top C1."""
+    from .combinational import certify_combinational
+    from .contracts import DesignSpec
+    from .frontend import ElaboratedDesign
+    sources = [Path(p).resolve() for p in sources]
+    if not sources:
+        raise ContractError("Actual HDL sources are required")
+    source_root = Path(os.path.commonpath([str(p.parent) for p in sources]))
+    design = ElaboratedDesign(source_root, DesignSpec(module, tuple(p.relative_to(source_root).as_posix() for p in sources)))
+    interface = {p["name"]: (p["direction"], p["width"], p["signed"]) for p in design.ports()}
+    if interface != {"data_i": ("in", 8, False), "data_o": ("out", 8, False)}:
+        raise ContractError("Actual byte implementation has an unexpected typed interface")
+    purity = certify_combinational(design)
     root = Path(directory).resolve()
     root.mkdir(parents=True, exist_ok=False)
     if len(expected) != 256 or any(type(v) is not int or not 0 <= v < 256 for v in expected):
@@ -75,7 +87,6 @@ end
 endmodule
 """
     (root/"tb.sv").write_text(tb)
-    sources = [Path(p).resolve() for p in sources]
     before = [file_ref(p) for p in sources]
     args = [compiler.executable]
     if compiler.ivl_root:
@@ -101,6 +112,7 @@ endmodule
                "expected": file_ref(root/"expected.hex"), "testbench": file_ref(root/"tb.sv"),
                "compile": compile_run, "simulation": simulation, "coverage_count": len(observed),
                "unique_inputs": len({x for x, _ in observed}), "all_outputs_known": good,
+               "combinational": purity,
                "completed_before_deadline": deadline is None or time.time() <= deadline}
     if not receipt["completed_before_deadline"]:
         receipt["status"] = "LEAF_CHECK_LATE"

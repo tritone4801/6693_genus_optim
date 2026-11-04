@@ -97,3 +97,22 @@ def test_decision_replay_exact_ties_and_late_result_cannot_win():
     p.ingest(row(p.actions[2], 3, area="1", disposition="LATE", accepted_elapsed_s=18000.001))
     assert p.incumbent.event_sequence == 1
     assert 100*Decimal("97") == 97*Decimal("100")  # Exactly 3% fails strict comparison.
+
+
+def test_useful_actual_recipe_pair_precedes_static_secondary_order_without_transferring_gain():
+    policy = fixture_policy()
+    areas = ["100", "95", "200", "105"]
+    for n in range(4):
+        action = policy.propose_next(18000, lambda *args: 10)[0]
+        policy.ingest(row(action, n+1, area=areas[n], slack=-10 if n == 2 else 10))
+    mmm = Recipe("medium", "medium", "medium")
+    actual_contrast = Action(policy.original, mmm)
+    policy.reserve(actual_contrast, "synthetic_actual_recipe_contrast", 10)
+    policy.ingest(row(actual_contrast, 5, area="90", slack=12))
+    target = policy.by_pair[("forward_1", "inverse_0")]
+    action, decision = policy.propose_next(1000,
+        lambda a, *args: 10 if a.rtl == target and a.recipe in (G1, mmm) else None)
+    assert action.recipe == mmm and decision["decision_class"] == "actual_recipe_crossing"
+    assert actual_contrast.action_id in decision["supporting_parents"]
+    assert policy.baseline_action.action_id in decision["supporting_parents"]
+    assert decision["prediction"] is None  # A new measured comparison is required.

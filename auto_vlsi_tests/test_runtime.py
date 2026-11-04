@@ -85,6 +85,19 @@ def test_timeout_is_censored_and_reconcile_does_not_launch_again(tmp_path):
             runner.launch(spec)
 
 
+def test_startup_exhausted_stage_cannot_launch_a_late_child(tmp_path):
+    directory = tmp_path/"campaign"
+    with StateStore(directory, create=True, campaign_id="runtime_fixture", protocol_sha256="a"*64, clock=CampaignClock.start()) as store:
+        runner = NativeStageRunner(directory, store)
+        spec = _spec(tmp_path, "raise AssertionError('late tool must not start')", cap=.000001)
+        runner.launch(spec)
+        result = _wait(runner, spec["stage_id"])
+        assert result["state"] == "TIMEOUT"
+        assert not result["receipt"]["launch_attempted"]
+        assert result["receipt"]["remaining_owned"] == []
+        assert not (directory/"stages/test_stage/child.json").exists()
+
+
 def test_pid_reuse_and_missing_terminal_evidence_do_not_release_or_kill(tmp_path):
     own = process_identity(os.getpid())
     stale = dict(own, start_ticks=own["start_ticks"]+1)
@@ -111,6 +124,8 @@ def test_future_growth_memory_admission_and_physical_core_mapping():
     assert admit_memory(active, 2*g, 20*g, helper_bound_bytes=g)["admitted"]
     assert not admit_memory(active, 2*g, 20*g-1, helper_bound_bytes=g)["admitted"]
     assert not admit_memory(active, 10*g, 100*g)["admitted"]
+    assert not admit_memory(active, 2*g, 100*g, helper_bound_bytes=g, helper_current_bytes=g+1)["admitted"]
+    assert not admit_memory([{"bound_bytes": g, "current_bytes": g+1}], g, 100*g)["admitted"]
     topology = [{"cpu": n, "socket": 0, "core": n % 4, "online": True} for n in range(8)]
     assert check_cpu_topology(topology, range(8), [0, 1, 2, 3]) == [[0, 1], [2, 3]]
     with pytest.raises(ContractError, match="physical core"):

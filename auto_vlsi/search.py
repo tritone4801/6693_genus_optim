@@ -203,6 +203,29 @@ class SearchPolicy:
             s.slack_ps >= r.slack_ps and (Decimal(s.area_decimal) < Decimal(r.area_decimal) or s.slack_ps > r.slack_ps)
             for s in rows)]
 
+    def _preferred_recipes(self, parent, rows):
+        """Prefer an actual same-RTL recipe contrast; never transfer its gain."""
+        contrasts = {}
+        for old in rows:
+            if old.action.recipe != parent.action.recipe:
+                continue
+            for new in rows:
+                if old.action.rtl.rtl_id != new.action.rtl.rtl_id or old.action.recipe == new.action.recipe:
+                    continue
+                a_old, a_new = Decimal(old.area_decimal), Decimal(new.area_decimal)
+                useful = ((new.eligible and (not old.eligible or a_new < a_old)) or
+                          (new.slack_ps > old.slack_ps and a_new <= a_old))
+                if not useful:
+                    continue
+                rank = (not new.eligible, a_new/a_old, -(new.slack_ps-old.slack_ps),
+                        tie(self.seed, old.action.action_id), tie(self.seed, new.action.action_id))
+                code = new.action.recipe.code
+                if code not in contrasts or rank < contrasts[code][0]:
+                    contrasts[code] = (rank, [old.action.action_id, new.action.action_id])
+        ordered = sorted(contrasts, key=lambda code: (contrasts[code][0], SECONDARY_ORDER.index(code)))
+        ordered += [code for code in SECONDARY_ORDER if code not in contrasts]
+        return [(code, contrasts[code][1] if code in contrasts else []) for code in ordered if code in self.recipes]
+
     def reserve(self, action, reason, cost, *, parents=(), model=None, predicted=None, remaining=None):
         aid = action.action_id
         if aid in self.reserved or action.rtl.rtl_id in self.invalid_rtl:
@@ -278,17 +301,19 @@ class SearchPolicy:
                                 "paired_forward_inverse", [f.action.action_id, i.action.action_id]))
         for rtl_id, observed in by_rtl.items():
             parent = min(observed, key=self._parent_rank)
-            promising = parent in pareto or parent == best_family[parent.action.rtl.family]
+            preferred = self._preferred_recipes(parent, rows)
+            crossed = any(support for _, support in preferred)
+            promising = (parent in pareto or parent == self.incumbent or
+                         (len(observed) == 1 and (parent == best_family[parent.action.rtl.family] or crossed)))
             if not promising:
                 continue
-            for code in SECONDARY_ORDER:
-                if code not in self.recipes:
-                    continue
+            for code, support in preferred:
                 action = Action(parent.action.rtl, self.recipes[code])
                 if action.action_id in allowed:
-                    opportunities.append((1, self._parent_rank(parent), costs[action.action_id],
-                        tie(self.seed, action.action_id), action, "conditional_second_recipe" if len(observed) == 1 else "pareto_recipe_pair",
-                        [parent.action.action_id]))
+                    opportunities.append((0 if support else 1, self._parent_rank(parent), costs[action.action_id],
+                        tie(self.seed, action.action_id), action, "actual_recipe_crossing" if support else
+                        "conditional_second_recipe" if len(observed) == 1 else "pareto_recipe_pair",
+                        list(dict.fromkeys([parent.action.action_id]+support))))
                     break
         for parent in pareto:
             for action in available:

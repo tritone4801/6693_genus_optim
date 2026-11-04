@@ -132,11 +132,35 @@ class ElaboratedDesign:
 
     def inventory(self):
         instances, regions, unsupported = [], [], []
+        def net_binding(expr):
+            if isinstance(expr, a.AssignmentExpression):
+                expr = expr.left
+            if not isinstance(expr, (a.NamedValueExpression, a.RangeSelectExpression, a.ElementSelectExpression)):
+                return None
+            symbol = expr.getSymbolReference()
+            if symbol is None or isinstance(symbol, (a.ParameterSymbol, a.EnumValueSymbol)):
+                return None
+            selection = None
+            if isinstance(expr, a.RangeSelectExpression):
+                try:
+                    selection = [constant_int(expr.left), constant_int(expr.right)]
+                except ContractError:
+                    return None
+            elif isinstance(expr, a.ElementSelectExpression):
+                try:
+                    selection = [constant_int(expr.selector)]
+                except ContractError:
+                    return None
+            return {"symbol": symbol.hierarchicalPath, "selection": selection,
+                    "width": expr.type.bitWidth, "signed": expr.type.isSigned}
         def visit(n):
             if not isinstance(n, a.InstanceSymbol):
                 return
             instance = {"path": n.hierarchicalPath, "definition": n.definition.name,
-                        "connections": [{"port": c.port.name, "expression": str(c.expression.syntax) if c.expression else None}
+                        "connections": [{"port": c.port.name, "direction": c.port.direction.name.lower(),
+                                         "width": c.port.type.bitWidth,
+                                         "expression": str(c.expression.syntax) if c.expression else None,
+                                         "net_binding": net_binding(c.expression)}
                                         for c in n.portConnections]}
             instances.append(instance)
             try:
@@ -148,8 +172,21 @@ class ElaboratedDesign:
         self.ast.visit(visit)
         dependencies, edges = self.dependencies()
         manifest = self.spec.source_manifest(self.root, dependencies, edges)
+        shared_outputs = []
+        for producer in instances:
+            for output in producer["connections"]:
+                if output["direction"] != "out" or output["net_binding"] is None:
+                    continue
+                consumers = [{"instance": consumer["path"], "port": inp["port"]}
+                    for consumer in instances if consumer["path"] != producer["path"]
+                    for inp in consumer["connections"]
+                    if inp["direction"] == "in" and inp["net_binding"] == output["net_binding"]]
+                if len(consumers) >= 2:
+                    shared_outputs.append({"producer": producer["path"], "port": output["port"],
+                                           "net_binding": output["net_binding"], "consumers": consumers})
         return {"schema_version": "auto_vlsi.elaborated_inventory.v1", "frontend": FRONTEND,
                 "ports": self.ports(), "instances": instances, "regions": regions,
+                "shared_outputs": shared_outputs,
                 "unsupported_regions": unsupported, "source_manifest": manifest,
                 "elaboration_key": self.spec.elaboration_key(manifest, FRONTEND)}
 
