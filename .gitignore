@@ -5,6 +5,10 @@ __pycache__/
 node_modules/
 .DS_Store
 Thumbs.db
+.venv-auto-vlsi/
+.venv-auto-vlsi-linux/
+/auto_vlsi/work/
+/auto_vlsi/evidence/
 
 # Rebuildable local dependencies, isolated test sandboxes and document previews.
 /R9/work/tooling/

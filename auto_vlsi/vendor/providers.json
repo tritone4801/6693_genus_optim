@@ -1,0 +1,75 @@
+{
+  "schema_version": "auto_vlsi.provider_sources.v1",
+  "files": [
+    {
+      "repository": "lowRISC/opentitan",
+      "revision": "a0d3c3b67d0988843be7c39c447bc323dd18435c",
+      "path": "hw/ip/aes/rtl/aes_sbox_canright.sv",
+      "git_blob_sha1": "232a59f08d0df180dccb70733ed8e90f08ccc7eb",
+      "local_path": "opentitan/upstream/aes_sbox_canright.sv"
+    },
+    {
+      "repository": "lowRISC/opentitan",
+      "revision": "a0d3c3b67d0988843be7c39c447bc323dd18435c",
+      "path": "hw/ip/aes/rtl/aes_sbox_canright_pkg.sv",
+      "git_blob_sha1": "d520fc92d56177424472086117e8cbae1fe2596f",
+      "local_path": "opentitan/upstream/aes_sbox_canright_pkg.sv"
+    },
+    {
+      "repository": "lowRISC/opentitan",
+      "revision": "a0d3c3b67d0988843be7c39c447bc323dd18435c",
+      "path": "hw/ip/aes/rtl/aes_pkg.sv",
+      "git_blob_sha1": "9a18422ddb06f5afab8f250de9230006344b8bde",
+      "local_path": "opentitan/upstream/aes_pkg.sv"
+    },
+    {
+      "repository": "lowRISC/opentitan",
+      "revision": "a0d3c3b67d0988843be7c39c447bc323dd18435c",
+      "path": "LICENSE",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "local_path": "opentitan/upstream/LICENSE"
+    },
+    {
+      "repository": "usnistgov/Circuits",
+      "revision": "3cbe5499d32e2b448f0458cb5b7c96aac06fe604",
+      "path": "data/slp/aes/old-2020/aes-sbox-fwd-g113-a32-d27-ad6.slp",
+      "git_blob_sha1": "7353af07347fc3834ce50cdf4ffc3eaf587264d0",
+      "local_path": "nist/aes-sbox-fwd-g113-a32-d27-ad6.slp"
+    },
+    {
+      "repository": "usnistgov/Circuits",
+      "revision": "3cbe5499d32e2b448f0458cb5b7c96aac06fe604",
+      "path": "data/slp/aes/old-2020/aes-sbox-fwd-g128-a34-d16-ad4.slp",
+      "git_blob_sha1": "29688750b86569dc092c12a07733e11c77238948",
+      "local_path": "nist/aes-sbox-fwd-g128-a34-d16-ad4.slp"
+    },
+    {
+      "repository": "usnistgov/Circuits",
+      "revision": "3cbe5499d32e2b448f0458cb5b7c96aac06fe604",
+      "path": "data/slp/aes/old-2020/aes-sbox-rev-g127-a34-d16-ad4.slp",
+      "git_blob_sha1": "596be12952a7ebcaac3a26c1514d978be56b90dc",
+      "local_path": "nist/aes-sbox-rev-g127-a34-d16-ad4.slp"
+    },
+    {
+      "repository": "banerjeeutsav/aes_sbox_explorer",
+      "revision": "4ca5ca5efb3ce84c08bc2c3439ab336c11846871",
+      "path": "aes_sbox_modules.v",
+      "git_blob_sha1": "47db4d4ec9ccefcd672351581f5cb0b04be963fd",
+      "local_path": "explorer/aes_sbox_modules.v"
+    },
+    {
+      "repository": "banerjeeutsav/aes_sbox_explorer",
+      "revision": "4ca5ca5efb3ce84c08bc2c3439ab336c11846871",
+      "path": "AES_SBox_GF_2_4_PolyBases/AES_SBox_GF_2_4_PolyBases.v",
+      "git_blob_sha1": "f75c7caf0b97081fd1ea285f33bbd22867f6541a",
+      "local_path": "explorer/AES_SBox_GF_2_4_PolyBases/AES_SBox_GF_2_4_PolyBases.v"
+    },
+    {
+      "repository": "banerjeeutsav/aes_sbox_explorer",
+      "revision": "4ca5ca5efb3ce84c08bc2c3439ab336c11846871",
+      "path": "AES_SBox_GF_2_2_2_PolyNormMixBases/AES_SBox_GF_2_2_2_PolyNormMixBases.v",
+      "git_blob_sha1": "3e45c2ad26bb939b2ab3b5a52fb8c04a34de8660",
+      "local_path": "explorer/AES_SBox_GF_2_2_2_PolyNormMixBases/AES_SBox_GF_2_2_2_PolyNormMixBases.v"
+    }
+  ]
+}

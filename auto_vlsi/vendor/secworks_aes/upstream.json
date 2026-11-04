@@ -1,0 +1,43 @@
+{
+  "schema_version": "auto_vlsi.upstream.v1",
+  "repository": "https://github.com/secworks/aes",
+  "revision": "80dc4718e1dcbbdb4b0dd1bdb393d8f7b98981dc",
+  "files": [
+    {
+      "path": "src/rtl/aes.v",
+      "git_blob_sha1": "a2a744ce9d90564e299557075953f1a27f5c906b",
+      "expected_text_characters": 8503
+    },
+    {
+      "path": "src/rtl/aes_core.v",
+      "git_blob_sha1": "030ffc24ba3062538eb6eddfa3da7c6aa59af716",
+      "expected_text_characters": 10557
+    },
+    {
+      "path": "src/rtl/aes_encipher_block.v",
+      "git_blob_sha1": "da24c1c5b943edd03b61fc8cbdd93bf9ef06458d",
+      "expected_text_characters": 14416
+    },
+    {
+      "path": "src/rtl/aes_decipher_block.v",
+      "git_blob_sha1": "1e6745cb958d12314b2ceed1f58fe6b6c3a8600f",
+      "expected_text_characters": 15644
+    },
+    {
+      "path": "src/rtl/aes_key_mem.v",
+      "git_blob_sha1": "a6f684dbb4174697d997dca3983676218dcd4e00",
+      "expected_text_characters": 12766
+    },
+    {
+      "path": "src/rtl/aes_sbox.v",
+      "git_blob_sha1": "21bdecdfae52a85fd2eb9524277bc6305ca0fa11",
+      "expected_text_characters": 10489
+    },
+    {
+      "path": "src/rtl/aes_inv_sbox.v",
+      "git_blob_sha1": "c8a1ccc2788cc4f2bb1e23e00dd88d868fe852ad",
+      "expected_text_characters": 11471
+    }
+  ],
+  "license": "BSD-2-Clause; source notices retained"
+}

@@ -1,0 +1,207 @@
+"""Generic complete C1/C2 binding around the qualified full-top parser.
+
+The reused parser's historical wire labels do not select the design: explicit
+source, top, output inventory, model, tool and script hashes do.
+"""
+from __future__ import annotations
+from pathlib import Path
+import re
+import time
+from R9.native.scientific import preservation_merge as flat
+from .common import ContractError, file_ref, identity, read_json, sha256, write_json, durable_bytes
+
+
+def _quote(value):
+    value = str(value).replace("\\", "/")
+    if any(c in value for c in ("{", "}", "\r", "\n")):
+        raise ContractError("Unsafe native literal path")
+    return "{" + value + "}"
+
+
+def full_output_bits(inventory):
+    result = []
+    for port in inventory["ports"]:
+        if port["direction"] == "out":
+            result += [port["name"]] if port["width"] == 1 else [f"{port['name']}[{b}]" for b in range(port["width"]-1, -1, -1)]
+    if not result or len(set(result)) != len(result):
+        raise ContractError("Expected complete, nonempty observable output inventory")
+    return result
+
+
+def semantic_proof_key(kind, original_elaboration, candidate_elaboration, contract, profile, *, netlist_ref=None):
+    if kind not in ("C1", "C2") or (kind == "C2") != (netlist_ref is not None):
+        raise ContractError("C1/C2 artifact roles differ")
+    return identity("auto_vlsi." + kind.lower() + ".v1", {
+        "original_elaboration": original_elaboration if kind == "C1" else None,
+        "candidate_elaboration": candidate_elaboration, "contract": contract,
+        "profile": profile, "actual_netlist": netlist_ref if kind == "C2" else None,
+        "validator": file_ref(__file__)["sha256"], "full_top_validator": sha256(flat.__file__)})
+
+
+def identity_c1(campaign_id, original, candidate, contract, profile, destination):
+    if (original["source_manifest"] != candidate["source_manifest"] or
+            original["elaboration_key"] != candidate["elaboration_key"]):
+        raise ContractError("Source bytes and complete elaboration environment are not identical")
+    start = time.monotonic()
+    key = semantic_proof_key("C1", original["elaboration_key"], candidate["elaboration_key"], contract, profile)
+    record = {"schema_version": "auto_vlsi.proof_certificate.v1", "campaign_id": campaign_id,
+        "kind": "C1", "status": "PASS_IDENTITY", "cache_key": key,
+        "original_elaboration": original["elaboration_key"], "candidate_elaboration": candidate["elaboration_key"],
+        "original_source_sha256": original["source_manifest"]["sha256"],
+        "candidate_source_sha256": candidate["source_manifest"]["sha256"],
+        "contract_sha256": identity("auto_vlsi.equivalence_contract.v1", contract),
+        "profile_sha256": identity("auto_vlsi.proof_profile.v1", profile), "coverage_complete": True,
+        "solver_invoked": False, "cost_scope": "exact_identity_validation_not_a_measured_native_proof",
+        "validation_wall_s": time.monotonic()-start}
+    write_json(destination, record)
+    return record
+
+
+def prepare_native_proof(directory, *, campaign_id, kind, spec, golden_root, golden_sources,
+                         revised_root, revised_sources, candidate_elaboration,
+                         original_elaboration, original_inventory, libraries, contract, profile):
+    if spec.defines or spec.include_dirs or spec.parameters or spec.compilation_unit_policy != "single_unit":
+        raise ContractError("Native preprocessing/parameter profile is not yet qualified for these fields")
+    if kind not in ("C1", "C2"):
+        raise ContractError("Unsupported complete proof kind")
+    root = Path(directory).resolve()
+    root.mkdir(parents=True, exist_ok=False)
+    golden = [Path(golden_root).resolve()/p for p in golden_sources]
+    revised = [Path(revised_root).resolve()/p for p in revised_sources]
+    if not golden or not revised or (kind == "C2" and len(revised) != 1):
+        raise ContractError("Complete source sets and one actual mapped netlist are required")
+    libraries = [Path(p).resolve() for p in libraries]
+    # The current selected ASAP7 profile is five immutable Liberty sources.
+    if len(libraries) != 5 or len(set(libraries)) != 5:
+        raise ContractError("Selected functional model set differs from the fixed platform")
+    template = Path(__file__).parent/"native/prove_template.do"
+    raw = template.read_text()
+    replacements = {"@NATIVE_LOG@": _quote(root/"conformal.log"), "@TOP@": _quote(spec.top),
+        "@READ_LIBRARIES@": "read_library " + " ".join(_quote(p) for p in libraries) + " -liberty -both",
+        "@READ_GOLDEN@": "read_design " + " ".join(_quote(p) for p in golden) + " -sv09 -noelaborate -Golden",
+        "@READ_REVISED@": "read_design " + " ".join(_quote(p) for p in revised) + (" -sv09" if kind == "C1" else " -verilog95") + " -noelaborate -Revised",
+        "@GOLDEN_EXPORT@": _quote(root/"golden_native.v"), "@REVISED_EXPORT@": _quote(root/"revised_native.v")}
+    for name, text in replacements.items():
+        if raw.count(name) != 1:
+            raise ContractError("Proof template substitution count differs")
+        raw = raw.replace(name, text)
+    script = root/"proof.do"
+    durable_bytes(script, raw.encode())
+    executable = profile["tool"]["executable"]
+    argv = [executable, "-xl", "-nogui", "-nobanner", "-nolicwait", "-dofile", str(script), "-logfile", str(root/"cli.log")]
+    # The legacy parser's positive path is generic. It validates every bound
+    # file and all native comparison/coverage records, including state merges.
+    legacy = {"schema": "sha256_flat_preservation_binding_v1", "policy": flat.POLICY, "role": "production",
+        "top": spec.top, "golden_sources": [flat.bound(p) for p in golden],
+        "netlist": flat.bound(revised[0]), "libraries": [flat.bound(p) for p in libraries],
+        "template": flat.bound(template), "implementation": flat.bound(flat.__file__), "dofile": flat.bound(script),
+        "argv": argv, "tool": profile["tool"], "expected_output_bits": full_output_bits(original_inventory),
+        "known_constant_outputs": {}, "generated_evidence": {"golden_export": str(root/"golden_native.v"), "revised_export": str(root/"revised_native.v")}}
+    # For C1 with multiple revised files, the first-file legacy field is only
+    # compatibility glue. The complete ordered set is separately hashed below.
+    actual_netlist = file_ref(revised[0]) if kind == "C2" else None
+    key = semantic_proof_key(kind, original_elaboration, candidate_elaboration, contract, profile, netlist_ref=actual_netlist)
+    binding = {"schema_version": "auto_vlsi.native_proof_binding.v1", "campaign_id": campaign_id,
+        "kind": kind, "cache_key": key, "legacy_binding": legacy, "argv": argv,
+        "golden_sources": [file_ref(p) for p in golden], "revised_sources": [file_ref(p) for p in revised],
+        "models": [file_ref(p) for p in libraries], "script": file_ref(script), "template": file_ref(template),
+        "original_elaboration": original_elaboration, "candidate_elaboration": candidate_elaboration,
+        "actual_netlist": actual_netlist, "contract": contract, "profile": profile,
+        "assumptions": [], "hierarchical_blackboxes": False, "unrestricted_sequential_scope": True}
+    write_json(root/"binding.json", binding)
+    return binding
+
+
+def _negative_complete(log, binding, execution):
+    """A counterexample needs complete setup/coverage, never a PASS substring."""
+    text = Path(log).read_text()
+    legacy = binding["legacy_binding"]
+    if execution["exit_code"] not in (0, 16, 24):
+        raise ContractError("Unqualified native counterexample exit code")
+    if text.count("\nSHA_LEC_PROOF_COMPLETE\n") != 1:
+        raise ContractError("Counterexample lacks complete final reports")
+    if set(re.findall(r"(?m)^// LEC version (\S+)", text)) != {legacy["tool"]["build"]}:
+        raise ContractError("Actual native proof build changed")
+    names = ("setup_design", "outputs_golden", "outputs_revised", "blackboxes_golden", "blackboxes_revised",
+             "floating", "mapped_golden", "mapped_revised", "unmapped_golden", "unmapped_revised", "comparison", "verification")
+    sections = {n: flat._section(text, n) for n in names}
+    points, merges = flat._comparison_points(sections["comparison"])
+    failed = [p for p in points if p["status"].lower().startswith("non-equivalent")]
+    if not failed or any(not p["status"].lower().startswith(("equivalent", "non-equivalent")) for p in points+merges):
+        raise ContractError("Counterexample contains unresolved comparisons")
+    if any(p[side][3] in ("BBOX", "CUT", "BBOX_INPUT") for p in points for side in ("golden", "revised")):
+        raise ContractError("Counterexample depends on an unproved cut or blackbox")
+    for side, capital in (("golden", "Golden"), ("revised", "Revised")):
+        for section, noun, command in (("blackboxes_", r"black[- ]?box(?:es|s)?", "report_black_box -detail -class full -"),
+                                      ("unmapped_", r"unmapped(?:\s+points?)?", "report_unmapped_points -summary -")):
+            if not (flat._explicit_zero(sections[section+side], noun) or flat._empty_native_inventory(sections[section+side], command+capital)):
+                raise ContractError("Counterexample lacks zero unmapped/blackbox scope")
+        observed = {p[side][4].lstrip("/") for p in points if p[side][3] == "PO"}
+        if observed != set(legacy["expected_output_bits"]):
+            raise ContractError("Counterexample has incomplete observable output coverage")
+    verification = sections["verification"]
+    if not re.search(r"(?mi)^\s*Compare Results?\s*:\s*FAIL:NONEQ\s*$", verification):
+        raise ContractError("Native final counterexample verdict is absent")
+    counts = dict(re.findall(r"(?mi)^\s*Number of (EQ|NON-EQ|Aborted|Uncompared) compare points\s*:\s*(\d+)\s*$", verification))
+    if counts != {"EQ": str(len(points)+len(merges)-len(failed)), "NON-EQ": str(len(failed)), "Aborted": "0", "Uncompared": "0"}:
+        raise ContractError("Counterexample comparison accounting differs")
+    categories = re.findall(r"(?m)^\s*([1-5])\.\s+[^\n:]+:\s*(\d+)\s*$", verification)
+    if [int(x[0]) for x in categories] != [1, 2, 3, 4, 5] or any(int(x[1]) for x in categories):
+        raise ContractError("Counterexample diagnostic categories are incomplete/nonzero")
+    for field in ("All primary outputs are mapped", "All mapped points are added as compare points", "All compared points are compared"):
+        if not re.search(r"(?mi)^\s*" + re.escape(field) + r":\s*yes\s*$", verification):
+            raise ContractError("Counterexample lacks complete comparison closure")
+    if re.search(r"(?mi)^.*(?:\*\*\s*Error|\*F,|\*E,|Error:|Command.*not found|license (?:error|failure)).*$", text):
+        raise ContractError("Counterexample retains a native setup/tool error")
+    return {"coverage_complete": True, "failed_points": failed, "compared_points": len(points)+len(merges)}
+
+
+def consume_native_proof(binding_path, stage_receipt, log, *, campaign_id):
+    """Independently reparse actual logs and recheck every complete input set."""
+    binding = read_json(binding_path)
+    status, reasons, native = "UNKNOWN", [], None
+    try:
+        if binding["campaign_id"] != campaign_id:
+            raise ContractError("Target proof belongs to a different campaign/qualification context")
+        if stage_receipt["remaining_owned"] != [] or stage_receipt["input_key"] != binding["cache_key"]:
+            raise ContractError("Proof execution is not terminal or bound to the requested complete key")
+        spec = read_json(stage_receipt["specification"]["path"])
+        if file_ref(stage_receipt["specification"]["path"]) != stage_receipt["specification"] or spec["argv"] != binding["argv"]:
+            raise ContractError("Actual native proof invocation changed")
+        if stage_receipt["inputs_before"] != stage_receipt["inputs_after"]:
+            raise ContractError("Proof inputs changed during execution")
+        refs = binding["golden_sources"] + binding["revised_sources"] + binding["models"] + [binding["script"], binding["template"]]
+        for ref in refs:
+            if file_ref(ref["path"]) != ref or ref not in stage_receipt["inputs_before"]:
+                raise ContractError("Incomplete or changed proof input binding")
+        if file_ref(log) != stage_receipt["stdout"]:
+            raise ContractError("Actual raw proof log identity differs")
+        execution = {"argv": binding["argv"], "execution_status": "completed" if stage_receipt["exit_code"] == 0 else "tool_error",
+                     "exit_code": stage_receipt["exit_code"], "terminal": True,
+                     "remaining_owned": [], "remaining_stage_owned": [],
+                     "committed_before_deadline": stage_receipt["ended_utc"] <= spec["deadline_utc"],
+                     "started_at": stage_receipt["started_utc"], "ended_at": stage_receipt["ended_utc"],
+                     "deadline": spec["deadline_utc"]}
+        if stage_receipt["state"] == "TIMEOUT":
+            status = "TIMEOUT"
+        elif stage_receipt["state"] not in ("SUCCEEDED", "FAILED"):
+            status = "INFRA_ERROR"
+        else:
+            native = flat.parse_receipt(log, binding["legacy_binding"], execution)
+            if native.get("qualified") is True:
+                status = "PASS_PROVEN"
+            elif native.get("credible_counterexample"):
+                native = _negative_complete(log, binding, execution)
+                status = "NEQ"
+            else:
+                reasons += native.get("diagnostics", [])
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        reasons.append(str(error))
+    record = {"schema_version": "auto_vlsi.proof_certificate.v1", "campaign_id": campaign_id,
+              "kind": binding["kind"], "cache_key": binding["cache_key"], "status": status,
+              "coverage_complete": status in ("PASS_PROVEN", "NEQ"), "solver_invoked": True,
+              "binding": file_ref(binding_path), "native_validation": native, "reasons": reasons,
+              "original_elaboration": binding["original_elaboration"], "candidate_elaboration": binding["candidate_elaboration"],
+              "actual_netlist": binding["actual_netlist"], "validator_sha256": sha256(__file__),
+              "full_top_validator_sha256": sha256(flat.__file__)}
+    return record
