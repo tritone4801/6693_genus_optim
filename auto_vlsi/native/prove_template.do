@@ -7,9 +7,13 @@ puts "SHA_LEC_BEGIN"
 @X_MODELING@
 # Preserve feedback DFF data/clock obligations instead of abstracting to DLAT.
 set_flatten_model -nodff_to_dlat_feedback -nodff_to_dlat_zero
+@SEQUENTIAL_MODELING@
 puts "SHA_LEC_REPORT_BEGIN environment"
 report_environment
 puts "SHA_LEC_REPORT_END environment"
+puts "SHA_LEC_REPORT_BEGIN flatten_options"
+set_flatten_model
+puts "SHA_LEC_REPORT_END flatten_options"
 @READ_LIBRARIES@
 @READ_GOLDEN@
 elaborate_design -root @TOP@ -Golden
@@ -51,6 +55,18 @@ puts "SHA_LEC_REPORT_END unmapped_golden"
 puts "SHA_LEC_REPORT_BEGIN unmapped_revised"
 report_unmapped_points -summary -Revised
 puts "SHA_LEC_REPORT_END unmapped_revised"
+puts "SHA_LEC_REPORT_BEGIN notmapped_golden"
+report_unmapped_points -notmapped -Golden
+puts "SHA_LEC_REPORT_END notmapped_golden"
+puts "SHA_LEC_REPORT_BEGIN notmapped_revised"
+report_unmapped_points -notmapped -Revised
+puts "SHA_LEC_REPORT_END notmapped_revised"
+puts "SHA_LEC_REPORT_BEGIN unreachable_golden"
+report_unreachable_gates -unmapped -Golden
+puts "SHA_LEC_REPORT_END unreachable_golden"
+puts "SHA_LEC_REPORT_BEGIN unreachable_revised"
+report_unreachable_gates -unmapped -Revised
+puts "SHA_LEC_REPORT_END unreachable_revised"
 puts "SHA_LEC_REPORT_BEGIN comparison"
 report_compare_data -class full -verbose -long
 puts "SHA_LEC_REPORT_END comparison"

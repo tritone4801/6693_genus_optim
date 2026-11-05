@@ -186,7 +186,7 @@ def _constant_export(path,top,port,value):
     return bool(re.fullmatch(r"(?:1\s*'\s*[bhd]\s*"+str(value)+r'|'+str(value)+r')',assignments[0].strip(),re.I))
 
 
-def parse_receipt(log,binding,execution,*,path_mappings=None,verified_external=None):
+def parse_receipt(log,binding,execution,*,path_mappings=None,verified_external=None,unmapped_coverage=None):
     binding=json.loads(Path(binding).read_text()) if not isinstance(binding,dict) else binding
     result={'schema':'sha256_flat_preservation_receipt_v1','policy':POLICY,'status':'inconclusive',
         'preservation_status':'inconclusive','evidence_status':'invalid','qualified':False,
@@ -258,7 +258,12 @@ def parse_receipt(log,binding,execution,*,path_mappings=None,verified_external=N
                 raise ValueError('Native zero blackbox coverage is absent for '+side)
             if not (_explicit_zero(sections['unmapped_'+side],r'unmapped(?:\s+points?)?') or
                     _empty_native_inventory(sections['unmapped_'+side],'report_unmapped_points -summary -'+capital)):
-                raise ValueError('Unexplained native unmapped state/output scope remains for '+side)
+                if unmapped_coverage is None:
+                    raise ValueError('Unexplained native unmapped state/output scope remains for '+side)
+                # The original SHA policy remains strict by default. A generic
+                # caller may discharge only independently validated native
+                # unreachable obligations and must retain that evidence.
+                result.setdefault('unreachable_discharge',{})[side]=unmapped_coverage(sections['unmapped_'+side],side)
         required_result='FAIL:NONEQ' if expected_noneq else 'PASS'
         if not re.search(r'(?im)Compare\s+Results?\s*[:=]\s*'+re.escape(required_result)+r'\s*$',sections['verification']):
             raise ValueError('Native complete verification verdict is inconsistent')

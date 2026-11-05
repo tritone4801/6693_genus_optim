@@ -5,7 +5,7 @@ auto_vlsi_probe_pack=$1
 auto_vlsi_remote_name=$2
 auto_vlsi_entrypoint=${3:-auto_vlsi.tools.qualify_native_smoke}
 case "$auto_vlsi_entrypoint" in
-  auto_vlsi.tools.qualify_native_smoke|auto_vlsi.tools.setup_native_environment|auto_vlsi.tools.qualify_integration) ;;
+  auto_vlsi.tools.qualify_native_smoke|auto_vlsi.tools.setup_native_environment|auto_vlsi.tools.qualify_integration|auto_vlsi.tools.qualify_mapped_proof) ;;
   *) exit 2 ;;
 esac
 if [[ ! "$auto_vlsi_remote_name" =~ ^AUTO_VLSI_NATIVE_[A-Za-z0-9_]+$ ]]; then

@@ -82,10 +82,17 @@ def prepare_native_proof(directory, *, campaign_id, kind, spec, golden_root, gol
     allowed_x = {"C1": {"golden": "E", "revised": "E"}, "C2": {"golden": "DC", "revised": "E"}}
     if x_model != allowed_x[kind]:
         raise ContractError("Unqualified X modeling profile; revised X masking and state forcing are prohibited")
-    if profile["flatten_model"] != {"dff_to_dlat_feedback": False, "dff_to_dlat_zero": False}:
+    flatten = profile['flatten_model']
+    if flatten.get('dff_to_dlat_feedback') is not False or flatten.get('dff_to_dlat_zero') is not False:
         raise ContractError("Feedback/zero-clock DFF abstraction is outside the complete data-cone proof profile")
+    constant = flatten.get('sequential_constant',{}).get(kind,False)
+    if type(constant) is not bool or (kind=='C1' and constant):
+        raise ContractError('C1 retains its original complete unnormalized sequential correspondence')
+    if flatten.get('sequential_constant_x_to','NONE')!='NONE':
+        raise ContractError('Sequential X-state forcing is prohibited')
     replacements = {"@NATIVE_LOG@": _quote(root/"conformal.log"), "@TOP@": _quote(spec.top),
         "@X_MODELING@": f"set_x_conversion {x_model['golden']} -golden\nset_x_conversion {x_model['revised']} -revised",
+        '@SEQUENTIAL_MODELING@': 'set_flatten_model '+('-seq_constant' if constant else '-noseq_constant')+' -seq_constant_x_to NONE',
         "@READ_LIBRARIES@": "read_library " + " ".join(_quote(p) for p in libraries) + " -liberty -both",
         "@READ_GOLDEN@": "read_design " + " ".join(_quote(p) for p in golden) + " -sv09 -noelaborate -Golden",
         "@READ_REVISED@": "read_design " + " ".join(_quote(p) for p in revised) + (" -sv09" if kind == "C1" else " -verilog95") + " -noelaborate -Revised",
@@ -136,7 +143,79 @@ def validate_native_binding(binding_path, **expected):
     return derived
 
 
-def _negative_complete(log, binding, execution):
+def sequential_constant_coverage(text, kind, profile):
+    """Discharge only native SEQCONST state, never unresolved mapping or cuts.
+
+    Conformal 21.20's summary can print both designs even with a side option.
+    Cross-check both summaries against separately scoped detailed reports.
+    """
+    flatten = profile.get('flatten_model', {})
+    if kind != 'C2' or flatten.get('sequential_constant', {}).get(kind) is not True:
+        raise ContractError('Unreachable-state discharge requires the explicit C2 normalization profile')
+    if flatten.get('sequential_constant_x_to') != 'NONE':
+        raise ContractError('Unreachable-state discharge cannot force unknown state')
+    states, inventories = {}, {}
+    for side, tag in (('golden', 'G'), ('revised', 'R')):
+        notmapped = flat._section(text, 'notmapped_'+side)
+        if re.findall(r'(?m)^(\d+) unmapped points reported\s*$', notmapped) != ['0']:
+            raise ContractError('Native unresolved mapping remains for '+side)
+        report = flat._section(text, 'unreachable_'+side)
+        rows = re.findall(r'(?m)^\s*\(([GR])\)\s+(\d+)\s+(\S+)\s+(\S+)\s+\(([^)]+)\)\s*$', report)
+        counts = re.findall(r'(?m)^(\d+) unmapped points reported\s*$', report)
+        if len(counts) != 1 or int(counts[0]) != len(rows):
+            raise ContractError('Native unreachable inventory is incomplete for '+side)
+        if any(r[0] != tag or r[2] not in ('DFF', 'DLAT') or r[4] != 'SEQCONST' for r in rows):
+            raise ContractError('Only native sequential-constant state can be discharged')
+        if len({r[1] for r in rows}) != len(rows) or len({r[3] for r in rows}) != len(rows):
+            raise ContractError('Duplicate unreachable state identity')
+        if rows:
+            reach = dict(re.findall(r'(?m)^(\d+) (Golden|Revised) unreachable points reported\s*$', report))
+            expected = {str(len(rows)): side.capitalize(), '0': ('Revised' if side=='golden' else 'Golden')}
+            if reach != expected:
+                raise ContractError('Native side-scoped unreachable accounting differs')
+        states[side] = [{'native_id':r[1], 'type':r[2], 'path':r[3], 'class':r[4]} for r in rows]
+        inventories[side] = flat._section(text, 'unmapped_'+side)
+    seen = {}
+    for section in inventories.values():
+        if flat._explicit_zero(section, r'unmapped(?:\s+points?)?'):
+            continue
+        active, types = None, None
+        for line in section.splitlines():
+            match = re.fullmatch(r'\s*(Golden|Revised):\s*', line)
+            if match:
+                active, types = match[1].lower(), None
+                continue
+            match = re.fullmatch(r'\s*Unmapped points\s+(.+?)\s*', line)
+            if match:
+                types = match[1].split()
+                if active is None or types[-1].lower() != 'total' or any(t not in ('DFF','DLAT') for t in types[:-1]):
+                    raise ContractError('Unsupported unreachable summary state types')
+                continue
+            match = re.fullmatch(r'\s*([A-Za-z][A-Za-z -]*?)\s+((?:\d+\s+)*\d+)\s*', line)
+            if match and types:
+                label, values = match[1].strip(), [int(n) for n in match[2].split()]
+                if len(values) != len(types) or sum(values[:-1]) != values[-1]:
+                    raise ContractError('Native unreachable summary totals differ')
+                if label != 'Unreachable':
+                    if any(values):
+                        raise ContractError('Nonconstant/unresolved native unmapped category remains')
+                    continue
+                typed = {t:n for t,n in zip(types[:-1], values[:-1]) if n}
+                if active in seen and seen[active] != typed:
+                    raise ContractError('Side queries disagree about unreachable state')
+                seen[active] = typed
+    for side in ('golden', 'revised'):
+        expected = {t:sum(r['type']==t for r in states[side]) for t in ('DFF','DLAT')}
+        if seen.get(side, {}) != {t:n for t,n in expected.items() if n}:
+            raise ContractError('Unreachable summary differs from complete SEQCONST detail')
+    def discharge(section, side):
+        if section != inventories[side]:
+            raise ContractError('Unreachable summary differs from independently checked raw section')
+        return states[side]
+    return states, discharge
+
+
+def _negative_complete(log, binding, execution, *, unmapped_coverage=None):
     """A counterexample needs complete setup/coverage, never a PASS substring."""
     text = Path(log).read_text()
     legacy = binding["legacy_binding"]
@@ -159,7 +238,10 @@ def _negative_complete(log, binding, execution):
         for section, noun, command in (("blackboxes_", r"black[- ]?box(?:es|s)?", "report_black_box -detail -class full -"),
                                       ("unmapped_", r"unmapped(?:\s+points?)?", "report_unmapped_points -summary -")):
             if not (flat._explicit_zero(sections[section+side], noun) or flat._empty_native_inventory(sections[section+side], command+capital)):
-                raise ContractError("Counterexample lacks zero unmapped/blackbox scope")
+                if section == 'unmapped_' and unmapped_coverage is not None:
+                    unmapped_coverage(sections[section+side], side)
+                else:
+                    raise ContractError("Counterexample lacks zero unmapped/blackbox scope")
         observed = {p[side][4].lstrip("/") for p in points if p[side][3] == "PO"}
         if observed != set(legacy["expected_output_bits"]):
             raise ContractError("Counterexample has incomplete observable output coverage")
@@ -200,9 +282,16 @@ def effective_environment(text, kind, profile):
                 settings["Undefined cell"] != "error" or settings["Undefined port"] != "error"):
             raise ContractError("Actual X/undriven/undefined-object modeling differs from the frozen profile")
         observed[side] = settings
+    flatten=profile.get('flatten_model',{})
     for label in ("Sequential constant", "Sequential merging", "Sequential redundant", "Gated clock"):
-        if re.findall(r"(?m)^\s*"+re.escape(label)+r"\s*:\s*(\S+)\s*$", environment) != ["OFF"]:
+        wanted='ON' if label=='Sequential constant' and flatten.get('sequential_constant',{}).get(kind,False) else 'OFF'
+        if re.findall(r"(?m)^\s*"+re.escape(label)+r"\s*:\s*(\S+)(?:[ \t]+\(\*\))?[ \t]*$", environment) != [wanted]:
             raise ContractError("Unqualified native sequential abstraction: "+label)
+    if 'sequential_constant_x_to' in flatten:
+        options=flat._section(text,'flatten_options')
+        if not re.search(r'(?i)seq[_ ]+constant[_ ]+x[_ ]+to\s*[:=]?\s+NONE\b',options):
+            raise ContractError('Actual sequential constant X-to-NONE readback is absent')
+        observed['sequential_constant_x_to']='NONE'
     return observed
 
 
@@ -210,6 +299,7 @@ def consume_native_proof(binding_path, stage_receipt, log, *, campaign_id):
     """Independently reparse actual logs and recheck every complete input set."""
     binding = read_json(binding_path)
     status, reasons, native, settings = "UNKNOWN", [], None, None
+    unreachable = None
     try:
         if binding["campaign_id"] != campaign_id:
             raise ContractError("Target proof belongs to a different campaign/qualification context")
@@ -241,11 +331,14 @@ def consume_native_proof(binding_path, stage_receipt, log, *, campaign_id):
             settings = effective_environment(text, binding["kind"], binding["profile"])
             if re.search(r"(?i)skipped data cone comparison", text):
                 raise ContractError("Native clock abstraction skipped a required data-cone obligation")
-            native = flat.parse_receipt(log, binding["legacy_binding"], execution)
+            coverage = None
+            if binding['profile'].get('flatten_model',{}).get('sequential_constant',{}).get(binding['kind'],False):
+                unreachable, coverage = sequential_constant_coverage(text, binding['kind'], binding['profile'])
+            native = flat.parse_receipt(log, binding["legacy_binding"], execution, unmapped_coverage=coverage)
             if native.get("qualified") is True:
                 status = "PASS_PROVEN"
             elif native.get("credible_counterexample"):
-                native = _negative_complete(log, binding, execution)
+                native = _negative_complete(log, binding, execution, unmapped_coverage=coverage)
                 status = "NEQ"
             else:
                 reasons += native.get("diagnostics", [])
@@ -258,5 +351,6 @@ def consume_native_proof(binding_path, stage_receipt, log, *, campaign_id):
               "original_elaboration": binding["original_elaboration"], "candidate_elaboration": binding["candidate_elaboration"],
               "actual_netlist": binding["actual_netlist"], "validator_sha256": sha256(__file__),
               "effective_environment": settings,
+              "unreachable_state_discharge": unreachable,
               "full_top_validator_sha256": sha256(flat.__file__)}
     return record

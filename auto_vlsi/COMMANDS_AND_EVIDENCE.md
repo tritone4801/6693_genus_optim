@@ -26,7 +26,7 @@ Unqualified cross-boot continuity interrupts rather than renews a campaign.
 ## Qualification evidence
 
 `evidence/software_qualification_10/` contains 67 actual local tests, command,
-console, XML and exact source identities. The ESRCH thread-sampling regression passed in `software_qualification_11/`: 68 tests in 47.29 seconds. Deployment 09 then passed the full native 18-variant C0 matrix and both source C1 positives. MHH and mapped C2 remain pending.
+console, XML and exact source identities. The ESRCH thread-sampling regression passed in `software_qualification_11/`: 68 tests in 47.29 seconds. Deployment 09 then passed the full native 18-variant C0 matrix and both source C1 positives. MHH subsequently completed in deployment 10; mapped C2 independent qualification remains pending.
 `evidence/sha_infrastructure_regression_01.xml` contains nine preserved original
 SHA identity/lifecycle checks. `evidence/sha_archived_parser_regression_01.xml`
 contains four actual archived SHA parser checks, including unchanged precise
@@ -76,3 +76,5 @@ advisory query time is separately identified as a subset of admission.
 Fresh confirmation, matched physical capability/results and optional method
 comparison are reported separately. Native/physical completion is not implied
 by an archive, source commit or passing software tests.
+
+Current software snapshot: `evidence/software_qualification_14/` (85 passed in 49.12 s). Native deployment 12 is terminal with no owned descendants. Native mapped comparison passed, but the old strict consumer rejected its classified SEQCONST state. The updated consumer requires exact native classification, zero true not-mapped points, complete point accounting and X_TO NONE. A fresh full entry context must qualify this implementation before main launch.

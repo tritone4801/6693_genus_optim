@@ -41,7 +41,19 @@ def test_full_template_has_two_explicit_top_bindings_and_replays_exactly(tmp_pat
     assert "compare -threads 1,2" in script
     assert "set_x_conversion E -golden\nset_x_conversion E -revised" in script
     assert "set_flatten_model -nodff_to_dlat_feedback -nodff_to_dlat_zero" in script
+    assert 'set_flatten_model -noseq_constant -seq_constant_x_to NONE' in script
     assert validate_native_binding(tmp_path/"proof/binding.json", **arguments) == binding
+
+
+def test_c2_proven_constant_normalization_never_forces_unknown_states(tmp_path):
+    arguments=fixture(tmp_path)
+    arguments['kind']='C2'
+    arguments['profile']['flatten_model'].update(sequential_constant={'C1':False,'C2':True},sequential_constant_x_to='NONE')
+    prepare_native_proof(tmp_path/'c2_normalized',**arguments)
+    assert 'set_flatten_model -seq_constant -seq_constant_x_to NONE' in (tmp_path/'c2_normalized/proof.do').read_text()
+    arguments['profile']['flatten_model']['sequential_constant_x_to']='0'
+    with pytest.raises(ContractError,match='X-state forcing'):
+        prepare_native_proof(tmp_path/'must_reject_forcing',**arguments)
 
 
 def test_changed_native_script_or_model_cannot_reuse_a_binding(tmp_path):
@@ -123,3 +135,24 @@ def test_actual_native_environment_readbacks_reject_ignored_or_changed_settings(
             effective_environment(text, "C1", profile)
     else:
         assert effective_environment(text, "C1", profile)["golden"]["X conversion"] == "E"
+
+
+@pytest.mark.parametrize('changed_marker', ['', ' (*)'])
+@pytest.mark.parametrize('x_to', ['NONE', '0', '1'])
+def test_native_sequential_constant_changed_marker_does_not_mask_x_forcing(changed_marker, x_to):
+    text = ('\nSHA_LEC_REPORT_BEGIN environment\nGolden:\n'
+            '  X conversion : DC\n  Undriven signal : TIEZ\n'
+            '  Undefined cell : error\n  Undefined port : error\nRevised:\n'
+            '  X conversion : E\n  Undriven signal : TIEZ\n'
+            '  Undefined cell : error\n  Undefined port : error\nLogfile : native.log\n'
+            '  Sequential constant : ON'+changed_marker+'\n'
+            '  Sequential merging : OFF\n  Sequential redundant : OFF\n  Gated clock : OFF\n'
+            'SHA_LEC_REPORT_END environment\n\nSHA_LEC_REPORT_BEGIN flatten_options\n'
+            '  SEQ_CONSTANT_X_TO : '+x_to+'\nSHA_LEC_REPORT_END flatten_options\n')
+    profile = {'x_handling': {'C2': {'golden': 'DC', 'revised': 'E'}},
+               'flatten_model': {'sequential_constant': {'C1': False, 'C2': True}, 'sequential_constant_x_to': 'NONE'}}
+    if x_to == 'NONE':
+        assert effective_environment(text, 'C2', profile)['sequential_constant_x_to'] == 'NONE'
+    else:
+        with pytest.raises(ContractError, match='X-to-NONE'):
+            effective_environment(text, 'C2', profile)

@@ -220,7 +220,9 @@ def run(root,fd):
         prove('c2_corrupt','C2',corrupt.parent,[corrupt.name],original['elaboration_key'])
         empty=owner.root/'mutations/missing_models/empty.lib'
         durable_bytes(empty,b'library (empty_qualification_model) { }\n')
-        prove('missing_models','C2',actual.parent,[actual.name],original['elaboration_key'],models=[str(empty)])
+        defective_models=list(resolved['libraries'])
+        defective_models[3]=str(empty)
+        prove('missing_models','C2',actual.parent,[actual.name],original['elaboration_key'],models=defective_models)
         # Conservative serial profile is supported by the observed workload.
         final_profile=dict(owner.profile,execution_context='MAIN',unknown_license_policy='qualified_single_no_wait_attempt')
         qualified_stages={}

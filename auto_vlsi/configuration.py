@@ -31,7 +31,8 @@ def proof_profile(checkout, tool, resolved):
     return {'tool':tool,'template':file_ref(Path(checkout)/'auto_vlsi/native/prove_template.do'),
         'models':[file_ref(p) for p in resolved['libraries']],'compare_threads':'1,2',
         'x_handling':{'C1':{'golden':'E','revised':'E'},'C2':{'golden':'DC','revised':'E'}},
-        'flatten_model':{'dff_to_dlat_feedback':False,'dff_to_dlat_zero':False},
+        'flatten_model':{'dff_to_dlat_feedback':False,'dff_to_dlat_zero':False,
+            'sequential_constant':{'C1':False,'C2':True},'sequential_constant_x_to':'NONE'},
         'x_handling_scope':'C1 couples original existing undefined source choices as pseudo inputs; C2 retains standard RTL-defined-space refinement with revised-X error checking',
         'x_handling_reference':'/tools/cadence/CONFRML/21.20/doc/Conformal_Ref/LEC_Ref_commands.html: SET X CONVERSION',
         'assumptions':[],'scope':'unrestricted_full_top_sequential'}
