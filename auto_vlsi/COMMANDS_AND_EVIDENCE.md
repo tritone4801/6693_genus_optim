@@ -49,8 +49,8 @@ launched no EDA: its infeasible initial memory envelope was cooperatively
 revoked, with original authority bytes retained and zero process signals sent.
 
 The user explicitly permits serial execution and adapting validation resources.
-Current qualification uses a 12 GiB aggregate soft limit, 6 GiB available-memory
-reserve, 6 GiB native-stage controlled stop limit and 1 GiB helper budget. Final
+Current deployment 10 uses a 12 GiB aggregate soft limit, 3 GiB available-memory
+reserve, 4 GiB native-stage controlled stop limit and 1 GiB helper budget. Deployment 09 was safely resource-cancelled after MemAvailable fell below its previous 6 GiB reserve; sampled stage RSS peaked at about 1.9 GiB and no PPA was accepted. Final
 stage limits are derived conservatively from the measured representative
 workload, then checked again by the independent entry consumer. Sampled RSS is
 not a calibrated physical-memory peak. Hardware threads are chosen one per

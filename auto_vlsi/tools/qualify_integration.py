@@ -41,14 +41,14 @@ class QualificationOwner:
         request = {'schema_version':'auto_vlsi.controlled_entry_workload.v1','main_campaign_permission':False,
                    'budget_s':28800,'profile_scope':'controlled stop budgets, not calibrated target predictions'}
         write_json(checkout/'native_entry_request.json',request)
-        stages = {kind:{'cap_s':1800 if kind!='GENUS' else 3600,'memory_bound_bytes':6*GIB,
+        stages = {kind:{'cap_s':1800 if kind!='GENUS' else 3600,'memory_bound_bytes':4*GIB,
             'incremental_peak_bytes':GIB,'incremental_peak_inodes':1000,'qualification_evidence':file_ref(checkout/'native_entry_request.json'),
             'license_features':features} for kind,features in (('C1',['Conformal_Ultra','Conformal_Asic']),('C2',['Conformal_Ultra','Conformal_Asic']),('GENUS',['Genus_Synthesis']))}
         for kind,cap,memory in (('PREPARE',20,128*1024**2),('CATALOG',600,2*GIB),('TARGET_C0',600,2*GIB)):
             stages[kind] = dict(stages['C1'],cap_s=cap,memory_bound_bytes=memory,license_features=[])
         self.profile = {'schema_version':'auto_vlsi.resource_profile.v1','execution_context':'QUALIFICATION',
             'host':socket.getfqdn(),'user':getpass.getuser(),'uid':os.getuid(),'cpu_pool':[10,11,12,13],'lane_masks':[[10,11]],
-            'serial_fallback_authorized':True,'memory_soft_bytes':12*GIB,'system_reserve_bytes':6*GIB,'helper_memory_bound_bytes':GIB,
+            'serial_fallback_authorized':True,'memory_soft_bytes':12*GIB,'system_reserve_bytes':3*GIB,'helper_memory_bound_bytes':GIB,
             'user_resource_amendment':{'version':'user_actual_resources_20261104_v1','authority':'Explicit user actual-resource and serial-validation authorization.','report_actual_resources':True},
             'writable_root':str(checkout),'writable_root_identity':{'path':str(checkout),'dev':st.st_dev,'ino':st.st_ino,'uid':st.st_uid},
             'shared_lock':self.lease.binding,'stage_profiles':stages,'qualified_license_capacities':{'Genus_Synthesis':1,'Conformal_Ultra':1,'Conformal_Asic':1},

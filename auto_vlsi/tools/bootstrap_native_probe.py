@@ -41,7 +41,8 @@ if mount.returncode or "xfs" not in mount.stdout or "noquota" not in mount.stdou
     raise RuntimeError("Native local XFS/noquota write domain is not proven")
 vfs = os.statvfs(parent)
 available = next(int(x.split()[1])*1024 for x in Path("/proc/meminfo").read_text().splitlines() if x.startswith("MemAvailable:"))
-if vfs.f_bavail*vfs.f_frsize < 5*1024**3 or vfs.f_favail < 10000 or available < 6*1024**3+256*1024**2:
+bootstrap_reserve_gib = 3 if entrypoint.endswith('qualify_integration') else 6
+if vfs.f_bavail*vfs.f_frsize < 5*1024**3 or vfs.f_favail < 10000 or available < bootstrap_reserve_gib*1024**3+256*1024**2:
     raise RuntimeError("Native bootstrap storage or amended bounded-helper memory admission failed")
 raw = sys.stdin.buffer.read(32*1024**2+1)
 if len(raw) > 32*1024**2 or hashlib.sha256(raw).hexdigest() != sys.argv[2]:
