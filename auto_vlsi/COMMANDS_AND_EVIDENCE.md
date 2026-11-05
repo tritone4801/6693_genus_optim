@@ -6,6 +6,16 @@ remain separately scoped. Earlier checkpoint sections below preserve history.
 The current live pointer is `D:/Cadence_projects/6693_PROJECT/AUTO_VLSI_CURRENT.json`.
 All code and task artifacts are maintained in English; no extra audit is run.
 
+The local [delivery clients](../auto_vlsi_delivery/README.md) prepare a
+manifest-bound transfer of the completed native evidence. They refuse live
+owners and unsealed main/confirmation/physical contexts. Their archive transport
+fixtures passed a regular-file round trip and rejected an escaping path,
+symlink and corrupted transfer; these checks are not native qualification.
+`qualification_costs.sh` reads retained terminal entry/development receipts
+separately from the cold main and leaves missing CPU counters explicitly missing.
+`auto_vlsi_amendment.plot_progress` renders accepted live points with an
+unsealed-progress label; final reporting still requires sealed report data.
+
 ## Active eight-hour checkpoint
 
 Native base revision `57d238d` passed 96 software checks and full native entry 15,
