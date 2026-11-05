@@ -3,7 +3,7 @@ from decimal import Decimal
 from pathlib import Path
 import re
 from R9.physical import admission as native
-from R9.physical.settings_readback import check_settings
+from .settings_readback import check_settings
 from auto_vlsi.common import ContractError,file_ref,read_json
 from auto_vlsi.proof import consume_native_proof
 

@@ -82,24 +82,21 @@ defined-RTL refinement with revised-X error checking. No state, reset or input
 constraints were added. MHH reached its 2400-second controlled stop limit before completion; no PPA or C2 was accepted. All owned descendants were observed absent after terminal cleanup. Offline setup deployment 06 completed on CPU representatives 10,11,12,13 with serial lane 10,11; these are one hardware thread per distinct physical core, selected after actual load observation.
 All qualification data is excluded from formal target history.
 
-## Current post-campaign checkpoint
+## Final scoped completion
 
-Main SEALED: 35 attempted actions, 31 eligible, trial 0031 area 2053.08270
-library_area and exact gain 7.012909829299699541057219269%. Fresh fixed 2x2
-SUPPORTED; full deterministic policy replay PASS_SEALED_HISTORY. The original
-main and confirmation evidence is retained in the completed native export.
+Implementation COMPLETE; native entry QUALIFIED; original-start eight-hour
+main SEALED; strict >3% target PASS (7.012909829299699541057219269%). Fixed fresh
+2x2 SUPPORTED; complete deterministic proposal replay PASS_SEALED_HISTORY.
+The final raw snapshot, report, qualification appendix, source/dependency
+capsules, exact winner and reproduction entries are mapped in the delivered
+DELIVERABLES.md and HANDOFF.md. All report artifacts are English.
 
-The initial physical consumer incorrectly split a Tcl braced program name
-after a successful Innovus 21.16-s078_1 startup and two-CPU readback. The reader
-is corrected; source-bound physical recovery 01 uses a distinct evidence root
-and the original physical start/deadline. All earlier sealed records persist.
+Physical confirmation is UNAVAILABLE: actual Innovus startup/CPU checks passed,
+but the original M10 track-generation diagnostic violates the native clean
+report gate, and the completed placement run also exposed structured CTS
+getter handling. The latter has a software-checked, not-native-executed source
+repair. All earlier sealed attempts, native failures and costs persist; their
+original physical deadline was never renewed. No routed gain is claimed.
 
-## Remaining work
-
-Complete the current original-start eight-hour main, seal its already accepted
-winner, execute the finite fresh 2x2 confirmation and qualify/attempt the matched
-physical flow. Deliver English reports, raw evidence and reproduction commands.
-The accepted formal baseline is 2207.92230 library_area. No improvement target,
-completed main horizon or physical result is claimed at this running checkpoint.
-
-Native normalized mapped C2 in deployments 11/12 reported 3019 EQ points and all five diagnostic categories zero; a corrupted output was NON-EQ. Independent consumption remained UNKNOWN in those frozen contexts. Exact reports classify `/core/keymem/key_mem_ctrl_reg_reg[2]` as SEQCONST and report zero not-mapped points on both sides. The updated validator requires complete matching classified-state detail, summary counts, and X_TO NONE; no state pathname is whitelisted. Fresh full native entry qualification remains required.
+The optional multi-method study was not run. No required main-search work
+remains; physical qualification is an explicit limitation of this delivery.

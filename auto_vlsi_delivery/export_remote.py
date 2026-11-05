@@ -24,8 +24,8 @@ POST = PARENT/'AUTO_VLSI_POSTLOCK_20261104_01'
 WORKFLOW = NATIVE/'scoped_workflow_resident_20261104_01'
 MAIN = NATIVE/'AUTO_VLSI_MAIN_20261104_01'
 SKIP_DIRS = {'technology_store', '__pycache__', '.pytest_cache', 'runtime_tmp',
-             'runtime_home', 'native_environment', 'venv', 'test_tmp'}
-PROTECTED_SUFFIXES = ('.lib', '.lib.gz', '.lef', '.lef.gz', '.qrc', '.ict', '.tch')
+             'runtime_home', 'native_environment', 'venv', 'test_tmp', 'tmp'}
+PROTECTED_SUFFIXES = ('.lib', '.lib.gz', '.lef', '.lef.gz', '.qrc', '.ict', '.tch', '.tcz', '.techdata.gz')
 EMPTY_MODEL = PARENT/'AUTO_VLSI_NATIVE_20261104_13/qualification_checks/mutations/missing_models/empty.lib'
 EMPTY_MODEL_BYTES = b'library (empty_qualification_model) { }\n'
 
@@ -85,8 +85,9 @@ def plan(roots):
             keep = []
             for name in sorted(folders):
                 path = here/name
-                if path.is_symlink() or name in SKIP_DIRS:
+                if path.is_symlink() or name in SKIP_DIRS or name.endswith(('.db','.db.dat')):
                     omissions.append({'path': str(path), 'reason': 'symlink_not_followed' if path.is_symlink()
+                        else 'native_binary_database_subtree_omitted' if name.endswith(('.db','.db.dat'))
                         else 'protected_technology_or_rebuildable_runtime_directory'})
                 else:
                     keep.append(name)

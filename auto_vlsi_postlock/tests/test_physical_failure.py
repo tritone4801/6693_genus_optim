@@ -20,3 +20,13 @@ def test_native_tcl_failure_retains_raw_identity_and_diagnostic(tmp_path):
     path.write_text('changed')
     with pytest.raises(ContractError,match='stdout changed'):
         native_failure(receipt,'Matched baseline')
+
+
+def test_final_native_geometry_error_is_not_hidden_by_an_earlier_warning(tmp_path):
+    path=tmp_path/'stdout.log'
+    path.write_text('**WARN: (TCLCMD-1461): skipped set_units\n'
+                    'AV_PHYSICAL_ERROR {Fixed geometry changed: actual versus expected}\n')
+    receipt={'stage_id':'baseline','state':'FAILED','exit_code':1,'stdout':file_ref(path),'diagnostics':[]}
+    details,cause=native_failure(receipt,'Matched baseline')
+    assert 'Fixed geometry changed' in cause
+    assert details['decisive_native_lines'][-1].startswith('AV_PHYSICAL_ERROR')

@@ -13,9 +13,7 @@ The focused Linux recovery checks passed (13); retained native stdout reparses
 as Innovus 21.16-s078_1. `launch_recovery.py` deploys a unique source package
 and registers a distinct physical context while preserving the initial
 physical UTC/boottime start and six-hour deadline. It never reopens a sealed
-database, renews a clock, or repeats the main or fresh confirmation. Recovery
-01 is separately observed with `poll.sh AUTO_VLSI_POSTLOCK_20261104_01
-physical_recovery_01`; its final native outcome is still pending.
+database, renews a clock, or repeats the main or fresh confirmation. Both recorded recoveries are sealed. Physical confirmation remains UNAVAILABLE: original M10 track generation violates the native clean-report gate. The final CTS structured-getter source repair is software checked, not native executed. Final report and delivery paths are in auto_vlsi/COMMANDS_AND_EVIDENCE.md.
 
 This package prepares finite fresh confirmation, matched physical qualification
 and English reporting. It does not start another optimization campaign or alter

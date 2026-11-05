@@ -152,7 +152,7 @@ def create(workspace,bridge_runs,destination):
     lines += ['', 'Stage service sums are not total project elapsed time. These receipts include unsuccessful attempts. Software development, installation, transport and other unmeasured setup/admin/query work are not a complete measured total.','',
         'LIMITS',
         'Physical parser, geometry and failure fixtures establish software behavior only. Native Innovus qualification, matched physical measurements and their proofs require their separate actual execution records.',
-        'The formal main must be sealed and its deterministic history replay completed before final results are reported. Fixed fresh 2x2 confirmation and best-effort matched physical confirmation remain separate work.',
+        'This appendix records entry qualification. The sealed main, complete deterministic policy replay, fixed fresh 2x2 and actual best-effort matched physical outcome are reported separately in the final experiment report.',
         'No complete protected technology files, credentials, private keys or licensed tool binaries are included.','']
     (destination/'QUALIFICATION_REPORT.txt').write_text('\n'.join(lines),encoding='utf-8')
     outputs=[reference(path)|{'logical_path':str(path.relative_to(destination))} for path in sorted(destination.rglob('*')) if path.is_file()]

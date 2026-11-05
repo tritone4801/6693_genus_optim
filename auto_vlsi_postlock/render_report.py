@@ -20,7 +20,7 @@ def recipe(value):
 
 
 def render(data, contract_path, destination, *, confirmation=None, physical=None, confirmation_data=None,
-           policy_replay=None, qualification_costs=None):
+           policy_replay=None, qualification_costs=None,excluded_diagnostics=None):
     data, destination = Path(data).resolve(), Path(destination).resolve()
     destination.mkdir(parents=True, exist_ok=False)
     os.environ['MPLCONFIGDIR']=str(destination.parent/'matplotlib_cache')
@@ -233,6 +233,14 @@ def render(data, contract_path, destination, *, confirmation=None, physical=None
         'headless RTL-native computation uses the explicitly requested cadpc12. Virtuoso/CIW/daemon and Spectre '
         'were not required or qualified for this task.', '']
     excluded=[trial for trial in result['trials'] if trial['acceptance']['disposition'] not in ('ELIGIBLE','VERIFIED_INFEASIBLE')]
+    exclusion_by_id={}
+    if excluded_diagnostics is not None:
+        diagnostics=read(excluded_diagnostics)
+        if (diagnostics['campaign_id']!=result['campaign_id'] or diagnostics['new_eda_started'] is not False
+                or {r['trial_id'] for r in diagnostics['rows']}!={r['trial_id'] for r in excluded}):
+            raise ValueError('Excluded native diagnostics differ from the sealed campaign')
+        exclusion_by_id={row['trial_id']:row for row in diagnostics['rows']}
+        (destination/'main_exclusions.json').write_text(json.dumps(diagnostics,indent=2)+'\n',encoding='utf-8')
     if excluded:
         detail=['## Excluded attempts','',
             '| Trial | Disposition | C1 | C2 | Independent validation reasons |',
@@ -241,6 +249,8 @@ def render(data, contract_path, destination, *, confirmation=None, physical=None
             record=trial['record'] or {}
             proofs=record.get('proofs',{})
             reasons='; '.join(record.get('validation_reasons',[])).replace('|','\\|').replace('\n',' ')
+            if not reasons:
+                reasons=exclusion_by_id.get(trial['trial_id'],{}).get('reason_text','Proof incomplete; raw certificate retained').replace('|','\\|').replace('\n',' ')
             detail.append(f"| {trial['trial_id']} | {trial['acceptance']['disposition']} | "
                 f"{proofs.get('c1',{}).get('status','NOT_RUN')} | {proofs.get('c2',{}).get('status','NOT_RUN')} | {reasons} |")
         detail+=['','UNKNOWN, aborted, failed and late attempts retain their costs and raw evidence. '
@@ -287,6 +297,30 @@ def render(data, contract_path, destination, *, confirmation=None, physical=None
         text[insertion:insertion]=[f"Physical context budget: `{routed['clock']['budget_s']}` s; "
             f"actual elapsed: `{routed['clock']['last_elapsed_s']}` s. Physical cost record: "
             f"`{routed.get('accounting')}`.",'']
+    if routed.get('physical_attempts'):
+        insertion=text.index('## Reproduction and scope')
+        detail=['## Physical attempt history','',
+            '| Context | Native outcome | Cause |','| --- | --- | --- |']
+        for attempt in routed['physical_attempts']:
+            cause=(attempt.get('cause') or '').replace('|','\\|').replace('\n',' ')
+            detail.append(f"| {attempt['context']} | {attempt['status']} | {cause} |")
+        detail+=['','The first startup succeeded but its braced multiword program name was misparsed by the consumer. '
+            'The first repair then exposed default metal-pitch snapping of the fixed floorplan. '
+            'The documented no_snap_to_grid option preserves the planned boxes and the same M2-M7 routing range. '
+            'Each repair has its own immutable source, invocation, native receipts and sealed outcome. '
+            'All attempts retain the initial physical UTC/boottime start and deadline; the outage and repair '
+            'interval remain charged. The physical cost subtotal sums unique measured work, while elapsed '
+            'clock intervals are never added together. Full attempt records are retained in the supplied '
+            'physical outcome and raw evidence.','']
+        text[insertion:insertion]=detail
+    if routed.get('native_profile_qualification'):
+        insertion=text.index('## Reproduction and scope')
+        text[insertion:insertion]=['The unchanged independent native clean-report gate also rejects '
+            'the actual baseline M10 track-generation diagnostic (IMPTR-2101). The installed Innovus '
+            'program and two-CPU readback passed; the physical profile did not qualify. The subsequent '
+            'structured CTS getter correction passed six software checks, but prepared source 06 was '
+            'not executed natively and does not establish a qualified baseline or routed gain. No '
+            'protected technology data was edited to suppress the diagnostic.','']
     markdown = '\n'.join(text)
     (destination/'REPORT.md').write_text(markdown, encoding='utf-8')
     # The text view remains available without a Markdown renderer; standalone
@@ -302,6 +336,7 @@ def render(data, contract_path, destination, *, confirmation=None, physical=None
     inputs=[data/'data_manifest.json',Path(contract_path),Path(confirmation),Path(physical),Path(policy_replay)]
     if confirmation_data is not None:inputs.append(Path(confirmation_data)/'data_manifest.json')
     if qualification_costs is not None:inputs.append(Path(qualification_costs))
+    if excluded_diagnostics is not None:inputs.append(Path(excluded_diagnostics))
     (destination/'render_manifest.json').write_text(json.dumps({
         'schema_version':'auto_vlsi.final_render.v1','renderer':file_ref(__file__),
         'matplotlib_version':matplotlib.__version__,'inputs':[file_ref(path) for path in inputs],
@@ -316,7 +351,9 @@ if __name__ == '__main__':
     parser.add_argument('--out', required=True); parser.add_argument('--confirmation', required=True); parser.add_argument('--physical', required=True)
     parser.add_argument('--confirmation-data')
     parser.add_argument('--policy-replay',required=True);parser.add_argument('--qualification-costs')
+    parser.add_argument('--excluded-diagnostics')
     arguments = parser.parse_args()
     print(json.dumps(render(arguments.data, arguments.contract, arguments.out,
         confirmation=arguments.confirmation, physical=arguments.physical, confirmation_data=arguments.confirmation_data,
-        policy_replay=arguments.policy_replay,qualification_costs=arguments.qualification_costs), sort_keys=True))
+        policy_replay=arguments.policy_replay,qualification_costs=arguments.qualification_costs,
+        excluded_diagnostics=arguments.excluded_diagnostics), sort_keys=True))

@@ -108,7 +108,7 @@ def run(parent,confirmation,root,inherited_fd,*,clock_anchor=None,recovery=None)
         functional_cells={cell for _,cell in resolved['tables']['liberty']}
         physical_proof_profile=dict(protocol['proof_profile'],models=[file_ref(p) for p in resolved['libraries']])
         for role in ('baseline','locked_winner'):
-            plan,inputs=prepare(root/'bundles'/role,template_root=package/'prepared/templates_05',role=role,parent_refs=refs,
+            plan,inputs=prepare(root/'bundles'/role,template_root=package/'prepared/templates_06',role=role,parent_refs=refs,
                 protocol=protocol,geometry_plan=geometry,netlist=selected[role]['netlist'],common_sdc=common_sdc,
                 native_build=build,functional_cells=functional_cells)
             bundle=root/'bundles'/role
