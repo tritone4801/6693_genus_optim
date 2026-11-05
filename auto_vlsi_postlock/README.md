@@ -1,5 +1,22 @@
 # Scoped work after the main campaign seals
 
+The original eight-hour main is now sealed with 35 attempted actions, 31
+eligible records and locked trial 0031 (2053.08270 library_area; exact gain
+7.012909829299699541057219269%). The fixed fresh 2x2 is SUPPORTED and the
+complete deterministic policy replay is PASS_SEALED_HISTORY.
+
+The initial native Innovus probe completed successfully, but a Python reader
+incorrectly split its Tcl braced program name. The historical physical result
+remains sealed and unchanged. `native_capability.py` now reads the actual
+multiword marker and retains strict version, two-CPU and completion checks.
+The focused Linux recovery checks passed (13); retained native stdout reparses
+as Innovus 21.16-s078_1. `launch_recovery.py` deploys a unique source package
+and registers a distinct physical context while preserving the initial
+physical UTC/boottime start and six-hour deadline. It never reopens a sealed
+database, renews a clock, or repeats the main or fresh confirmation. Recovery
+01 is separately observed with `poll.sh AUTO_VLSI_POSTLOCK_20261104_01
+physical_recovery_01`; its final native outcome is still pending.
+
 This package prepares finite fresh confirmation, matched physical qualification
 and English reporting. It does not start another optimization campaign or alter
 the parent's eligible set. Its current software checks are not native Innovus

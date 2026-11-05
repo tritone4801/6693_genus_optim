@@ -60,6 +60,29 @@ contains the source manifest, explicit amendment, software XML, native-entry
 recheck receipt, original request and dispatch. The final main result, fresh
 2x2 confirmation and physical qualification are still pending at this checkpoint.
 
+## Current sealed checkpoint (2026-11-05)
+
+The same original-start eight-hour main is SEALED. Its 35 attempted actions
+include 31 eligible records; trial 0031 has area 2053.08270 library_area and
+exact gain 7.012909829299699541057219269%. The complete sealed policy replay
+passed, and the fixed fresh 2x2 is SUPPORTED. No replacement main was launched.
+Observation 155 and both post-lock observation 01 records are retained under
+the PICO main evidence directory. VPN and MobaXterm were restored interactively.
+
+The first Innovus startup probe completed, but the consumer misparsed its
+braced multiword program name. The original physical UNAVAILABLE record is
+retained; it is an implementation error, not evidence of tool unavailability.
+Recovery source bundle 04 fixes the reader and preserves the original physical
+clock in a new registered context. The focused Linux checks passed 13 tests;
+Windows could not collect the Linux resource module, and that failed attempt
+is retained separately. Actual physical recovery remains pending.
+
+Native evidence export 02 contains 6831 regular files (1,382,528,378 logical
+bytes; 136,199,250 compressed bytes). Its local receipt verifies all exported
+file hashes and preserves original paths. This snapshot precedes physical
+recovery. The collector uses explicit gzip for Python 3.11 compatibility;
+the extractor uses extended-length Windows IO without changing system settings.
+
 ## Commands
 
 Run native commands from the frozen remote checkout with its task-owned Python

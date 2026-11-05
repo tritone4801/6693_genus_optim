@@ -5,6 +5,7 @@ are exported. Compression uses one selected CPU at nice 10 after the finite
 workflow, all native controllers and all three scientific contexts are closed.
 """
 import hashlib
+import gzip
 import io
 import json
 import os
@@ -49,11 +50,18 @@ def require_closed():
     completion = read(WORKFLOW/'completion.json')
     if completion['phase'] != 'NATIVE_PHASES_AND_REPORT_DATA_COMPLETE':
         raise RuntimeError('The finite native workflow has not completed')
-    for path in (NATIVE/'main_resident_dispatch_8h.json', NATIVE/'scoped_workflow_dispatch.json',
-                 POST/'confirmation_dispatch.json', POST/'physical_dispatch.json'):
+    recovery_dispatches=sorted(POST.glob('physical_recovery_[0-9]*/dispatch.json'))
+    for path in [NATIVE/'main_resident_dispatch_8h.json', NATIVE/'scoped_workflow_dispatch.json',
+                 POST/'confirmation_dispatch.json', POST/'physical_dispatch.json']+recovery_dispatches:
         if process_live(read(path)['controller']):
             raise RuntimeError('Evidence owner is still live: '+str(path))
-    for context in (MAIN, POST/'confirmation', POST/'physical'):
+    contexts=[MAIN, POST/'confirmation', POST/'physical']
+    for path in recovery_dispatches:
+        context=Path(read(path)['output_root']).resolve()
+        if context.parent!=POST or not context.name.startswith('physical_recovery_'):
+            raise RuntimeError('Unexpected physical recovery context')
+        contexts.append(context)
+    for context in contexts:
         wal = context/'campaign.sqlite3-wal'
         if wal.exists() and wal.stat().st_size:
             raise RuntimeError('A nonempty SQLite WAL must be reconciled by its owner before collection')
@@ -125,7 +133,10 @@ def export():
     roots = [PARENT/'AUTO_VLSI_NATIVE_20261104_13', NATIVE, POST]
     files, omissions = plan(roots)
     records = []
-    with tarfile.open(fileobj=sys.stdout.buffer, mode='w|gz', compresslevel=3, format=tarfile.PAX_FORMAT) as archive:
+    # Python 3.11 streaming TarFile does not accept a compresslevel argument.
+    # Keep compression explicit so the native interpreter uses the same bound.
+    with gzip.GzipFile(fileobj=sys.stdout.buffer, mode='wb', compresslevel=3, mtime=0) as compressed, \
+            tarfile.open(fileobj=compressed, mode='w|', format=tarfile.PAX_FORMAT) as archive:
         for path, before in files:
             logical = 'remote/'+str(path.relative_to(PARENT))
             with path.open('rb') as source:

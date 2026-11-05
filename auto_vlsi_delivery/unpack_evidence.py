@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import tarfile
 
@@ -46,8 +47,11 @@ def unpack(source, destination):
                 member.name for member in members if member.name != 'export_manifest.json'}:
             raise ValueError('The exported file inventory differs from archive members')
         destination.mkdir(parents=True, exist_ok=False)
+        # Extended-length IO avoids MAX_PATH failures in the preserved native
+        # hierarchy without changing Windows settings or archive logical paths.
+        io_root = Path('\\\\?\\'+str(destination)) if os.name == 'nt' else destination
         for member in members:
-            target = destination.joinpath(*PurePosixPath(member.name).parts)
+            target = io_root.joinpath(*PurePosixPath(member.name).parts)
             target.parent.mkdir(parents=True, exist_ok=True)
             digest = hashlib.sha256()
             with archive.extractfile(member) as incoming, target.open('xb') as outgoing:

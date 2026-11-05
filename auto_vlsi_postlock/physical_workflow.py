@@ -13,6 +13,7 @@ from auto_vlsi.technology_store import TechnologyStore
 from .consume_physical import consume
 from .owner import PhysicalOwner
 from .physical_plan import derive_geometry,prepare
+from .native_capability import capability_build
 
 
 def native_failure(receipt, label):
@@ -23,7 +24,7 @@ def native_failure(receipt, label):
             raise ContractError('Physical failure stdout changed')
         raw=Path(reference['path']).read_text(errors='replace')
     decisive=[line for line in raw.splitlines() if re.search(
-        r'(?i)(?:\*\*\s*ERROR|FATAL|TCLCMD-|AV_PHYSICAL_CAPABILITY_ERROR|AV_ERROR|license.*(?:fail|denied|unavailable)|checkout.*(?:fail|denied))',line)]
+        r'(?i)(?:\*\*\s*ERROR|FATAL|TCLCMD-|AV_PHYSICAL_(?:CAPABILITY_)?ERROR|AV_ERROR|license.*(?:fail|denied|unavailable)|checkout.*(?:fail|denied))',line)]
     admission=receipt.get('launch_admission') or {}
     details={'stage_id':receipt['stage_id'],'state':receipt['state'],'exit_code':receipt.get('exit_code'),
         'stdout':reference,'decisive_native_lines':decisive[-20:],
@@ -33,7 +34,7 @@ def native_failure(receipt, label):
     return details, f"{label}: state={details['state']}, exit={details['exit_code']}; {explanation}"
 
 
-def run(parent,confirmation,root,inherited_fd):
+def run(parent,confirmation,root,inherited_fd,*,clock_anchor=None,recovery=None):
     parent,confirmation,root=Path(parent).resolve(),Path(confirmation).resolve(),Path(root).resolve()
     metadata,_,locked=read_sealed(parent)
     _,_,confirmed=read_sealed(confirmation)
@@ -44,16 +45,22 @@ def run(parent,confirmation,root,inherited_fd):
         raise ContractError('Physical confirmation requires the exact sealed parent and locked winner')
     refs=[file_ref(p) for p in (parent/'campaign.sqlite3',parent/'protocol.json',parent/'sealed_result.json',
         confirmation/'campaign.sqlite3',confirmation/'sealed_result.json',confirmation/'confirmation_report.json')]
+    if recovery:
+        if file_ref(recovery['prior_result']['path']) != recovery['prior_result']:
+            raise ContractError('Historical physical failure changed before recovery')
+        refs.append(recovery['prior_result'])
     package=Path(__file__).parent
     implementation=protocol['implementation_files']+[file_ref(p) for p in package.rglob('*')
         if p.is_file() and '__pycache__' not in p.parts and p.suffix in ('.py','.tcl','.json')]
     for name in ('admission.py','settings_readback.py'):
         from R9.physical import admission
         implementation.append(file_ref(Path(admission.__file__).parent/name))
-    owner=PhysicalOwner(root,protocol,inherited_fd,implementation)
+    owner=PhysicalOwner(root,protocol,inherited_fd,implementation,clock_anchor=clock_anchor)
     result={'schema_version':'auto_vlsi.physical_confirmation.v1','status':'UNAVAILABLE','parent_references':refs,
             'locked_winner_trial_id':locked['winner_trial_id'],'main_history_modified':False,'winner_reselected':False,
             'roles':{},'area_gain_percent':None,'cause':None}
+    if recovery:
+        result['recovery'] = recovery
     try:
         winner=next(t for t in locked['trials'] if t['trial_id']==locked['winner_trial_id'])
         selected={}
@@ -83,11 +90,7 @@ def run(parent,confirmation,root,inherited_fd):
         if receipt['state']!='SUCCEEDED' or receipt['exit_code']!=0 or raw.count('\nAV_PHYSICAL_CAPABILITY_COMPLETE\n')!=1:
             result['native_failure'],cause=native_failure(receipt,'Actual Innovus startup/command qualification')
             raise ContractError(cause)
-        programs=[line.split() for line in raw.splitlines() if line.startswith('AV_PHYSICAL_PROGRAM ')]
-        if (len(programs)!=1 or len(programs[0])!=4 or not re.fullmatch(r'21\.16-s[0-9]+(?:_[0-9]+)?',programs[0][2]) or
-                re.findall(r'(?m)^AV_PHYSICAL_CPU_GETTER\s+(\d+)\s*$',raw)!=['2']):
-            raise ContractError('Actual physical version or two-CPU getter is unsupported')
-        build=programs[0][2]
+        build=capability_build(raw)
         result['native_capability']={'receipt':file_ref(root/'stages/innovus_capability/receipt.json'),'build':build,'native_cpus':2}
         resolved=TechnologyStore(root/'technology_store').resolve([r['path'] for r in protocol['platform']['libraries']],
             [r['path'] for r in protocol['platform']['lefs']],protocol['technology_interpretation'])
@@ -105,7 +108,7 @@ def run(parent,confirmation,root,inherited_fd):
         functional_cells={cell for _,cell in resolved['tables']['liberty']}
         physical_proof_profile=dict(protocol['proof_profile'],models=[file_ref(p) for p in resolved['libraries']])
         for role in ('baseline','locked_winner'):
-            plan,inputs=prepare(root/'bundles'/role,template_root=package/'prepared/templates_04',role=role,parent_refs=refs,
+            plan,inputs=prepare(root/'bundles'/role,template_root=package/'prepared/templates_05',role=role,parent_refs=refs,
                 protocol=protocol,geometry_plan=geometry,netlist=selected[role]['netlist'],common_sdc=common_sdc,
                 native_build=build,functional_cells=functional_cells)
             bundle=root/'bundles'/role

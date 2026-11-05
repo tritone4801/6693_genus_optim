@@ -13,14 +13,16 @@ from auto_vlsi.state import BoundedExecutionClock, StateStore
 
 
 class PhysicalOwner:
-    def __init__(self, root, protocol, inherited_fd, implementation):
+    def __init__(self, root, protocol, inherited_fd, implementation,*,clock_anchor=None):
         self.root=Path(root).resolve()
         self.lease=LegacyHostLease(protocol['resource_profile']['shared_lock'])
         self.lease.fd=inherited_fd
         self.lease.check()
         self.cpu_started=resource.getrusage(resource.RUSAGE_SELF)
-        self.clock=BoundedExecutionClock.start_bounded(21600)
-        self.context_id=self.root.parent.name+'_physical'
+        self.clock=BoundedExecutionClock(clock_anchor) if clock_anchor is not None else BoundedExecutionClock.start_bounded(21600)
+        if self.clock.BUDGET != 21600:
+            raise ContractError('Physical recovery must retain the original six-hour envelope')
+        self.context_id=self.root.parent.name+'_'+self.root.name
         self.store=StateStore(self.root,create=True,campaign_id=self.context_id,
             protocol_sha256=identity('auto_vlsi.postlock_physical.v1',{'parent_protocol':protocol,'budget_s':21600}),
             clock=self.clock,context_kind='QUALIFICATION')
@@ -31,6 +33,8 @@ class PhysicalOwner:
         request={'schema_version':'auto_vlsi.physical_execution_request.v1','budget_s':21600,'main_campaign_permission':False,
                  'bounds_are_calibrated_predictions':False,'native_cpu_ceiling':2,'project_cpu_ceiling':4,
                  'license_policy':'one serialized Innovus process, -wait 0, bounded actual checkout; no advance seat availability claim'}
+        if clock_anchor is not None:
+            request.update(original_clock_preserved=True,clock=self.clock.checkpoint())
         write_json(self.root/'request.json',request)
         def stage(cap,memory):
             return {'cap_s':cap,'memory_bound_bytes':memory,'incremental_peak_bytes':2*GIB,'incremental_peak_inodes':5000,

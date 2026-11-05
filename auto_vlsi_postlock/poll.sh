@@ -4,7 +4,7 @@ auto_vlsi_postlock=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 auto_vlsi_root=$1
 auto_vlsi_phase=$2
 [[ "$auto_vlsi_root" =~ ^AUTO_VLSI_POSTLOCK_[A-Za-z0-9_]+$ ]]
-[[ "$auto_vlsi_phase" =~ ^(confirmation|physical)$ ]]
+[[ "$auto_vlsi_phase" =~ ^(confirmation|physical|physical_recovery_[0-9]+)$ ]]
 auto_vlsi_b64=$(base64 -w0 "$auto_vlsi_postlock/poll.py")
 auto_vlsi_code="import base64;exec(compile(base64.b64decode(\"$auto_vlsi_b64\"),\"<read_only_postlock_observation>\",\"exec\"))"
 ssh -F /mnt/d/PICO/CODEX_CADENCE_SSH_BRIDGE_GUIDE_R1/CODEX_CADENCE_SSH_BRIDGE_GUIDE_R1/config/cadence_ssh.conf \

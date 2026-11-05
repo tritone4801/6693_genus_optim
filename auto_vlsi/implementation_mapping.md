@@ -82,6 +82,18 @@ defined-RTL refinement with revised-X error checking. No state, reset or input
 constraints were added. MHH reached its 2400-second controlled stop limit before completion; no PPA or C2 was accepted. All owned descendants were observed absent after terminal cleanup. Offline setup deployment 06 completed on CPU representatives 10,11,12,13 with serial lane 10,11; these are one hardware thread per distinct physical core, selected after actual load observation.
 All qualification data is excluded from formal target history.
 
+## Current post-campaign checkpoint
+
+Main SEALED: 35 attempted actions, 31 eligible, trial 0031 area 2053.08270
+library_area and exact gain 7.012909829299699541057219269%. Fresh fixed 2x2
+SUPPORTED; full deterministic policy replay PASS_SEALED_HISTORY. The original
+main and confirmation evidence is retained in the completed native export.
+
+The initial physical consumer incorrectly split a Tcl braced program name
+after a successful Innovus 21.16-s078_1 startup and two-CPU readback. The reader
+is corrected; source-bound physical recovery 01 uses a distinct evidence root
+and the original physical start/deadline. All earlier sealed records persist.
+
 ## Remaining work
 
 Complete the current original-start eight-hour main, seal its already accepted

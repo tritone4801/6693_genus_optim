@@ -14,8 +14,8 @@ def build(out):
         files['auto_vlsi_postlock/'+p.name]=p
     for name in ('capability.tcl','confirmation_derivation.json'):
         files['auto_vlsi_postlock/'+name]=package/name
-    for p in (package/'prepared/templates_04').iterdir():
-        if p.is_file(): files['auto_vlsi_postlock/prepared/templates_04/'+p.name]=p
+    for p in (package/'prepared').rglob('*'):
+        if p.is_file(): files[str(p.relative_to(checkout)).replace('\\','/')]=p
     for name in ('admission.py','settings_readback.py'):
         files['R9/physical/'+name]=checkout/'R9/physical'/name
     out=Path(out).resolve();out.mkdir(parents=True,exist_ok=False)
