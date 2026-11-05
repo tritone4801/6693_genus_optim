@@ -3,6 +3,7 @@ import json
 from decimal import Decimal
 from pathlib import Path
 import sys
+import subprocess
 
 workspace = Path(__file__).parents[1]
 observation = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8-sig'))
@@ -33,6 +34,13 @@ if eligible and baseline:
         accepted_trial_count=len(eligible),observed_campaign_elapsed_s=observation['elapsed_s'])
 if observation.get('scoped_workflow'):
     updates['scoped_workflow']=observation['scoped_workflow']
+contract_path=Path(sys.argv[1]).parent/'contract_description01.json'
+if contract_path.exists():
+    contract=json.loads(contract_path.read_text(encoding='utf-8-sig'))['protocol']
+    updates['native_catalog_sha256']=contract['catalog']['sha256']
+updates.update(qualified_native_base_revision='57d238d',runtime_supplement_revision='828d228',
+    postlock_source_bundle_sha256='289646495769e851fe7fe272de2ab6b15d7ba054ed186e65743465a72a1e524e',
+    code_revision=subprocess.check_output(['git','rev-parse','--short','HEAD'],cwd=workspace,text=True).strip())
 pointer_path = Path('D:/Cadence_projects/6693_PROJECT/AUTO_VLSI_CURRENT.json')
 pointer = json.loads(pointer_path.read_bytes()); pointer.update(updates)
 pointer_path.write_text(json.dumps(pointer, sort_keys=True, separators=(',', ':'))+'\n', encoding='utf-8')
