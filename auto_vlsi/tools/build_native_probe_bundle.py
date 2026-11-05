@@ -9,7 +9,7 @@ from auto_vlsi.contracts import AES_SOURCES, DesignSpec, snapshot_original
 from auto_vlsi.frontend import ElaboratedDesign
 
 
-def build(out, catalog_root, dependencies=None, software_qualification=None, native_environment=None, mapped_fixture=None):
+def build(out, catalog_root, dependencies=None, software_qualification=None, native_environment=None, mapped_fixture=None, retained_native_cases=None):
     checkout = Path(__file__).parents[2]
     out, catalog_root = Path(out).resolve(), Path(catalog_root).resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -43,6 +43,8 @@ def build(out, catalog_root, dependencies=None, software_qualification=None, nat
         files['native_environment_pointer.json'] = Path(native_environment).resolve()
     if mapped_fixture:
         files['mapped_fixture.json'] = Path(mapped_fixture).resolve()
+    if retained_native_cases:
+        files['retained_native_cases.json'] = Path(retained_native_cases).resolve()
     for directory in ('auto_vlsi/vendor','auto_vlsi_tests'):
         for p in (checkout/directory).rglob('*'):
             if p.is_file() and '__pycache__' not in p.parts:
@@ -77,5 +79,6 @@ if __name__ == "__main__":
     parser.add_argument("--software-qualification")
     parser.add_argument("--native-environment")
     parser.add_argument("--mapped-fixture")
+    parser.add_argument("--retained-native-cases")
     args = parser.parse_args()
-    build(args.out, args.catalog, args.dependencies, args.software_qualification, args.native_environment, args.mapped_fixture)
+    build(args.out, args.catalog, args.dependencies, args.software_qualification, args.native_environment, args.mapped_fixture, args.retained_native_cases)

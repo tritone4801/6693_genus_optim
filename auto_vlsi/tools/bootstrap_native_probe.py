@@ -18,7 +18,7 @@ import tarfile
 parent = Path("/workdir/sh4801_codex_EECS6693_DA1_20261016_R2")
 root = parent/sys.argv[1]
 entrypoint = sys.argv[3] if len(sys.argv)>3 else 'auto_vlsi.tools.qualify_native_smoke'
-if entrypoint not in ('auto_vlsi.tools.qualify_native_smoke','auto_vlsi.tools.setup_native_environment','auto_vlsi.tools.qualify_integration','auto_vlsi.tools.qualify_mapped_proof'):
+if entrypoint not in ('auto_vlsi.tools.qualify_native_smoke','auto_vlsi.tools.setup_native_environment','auto_vlsi.tools.qualify_integration','auto_vlsi.tools.qualify_mapped_proof','auto_vlsi.tools.qualify_reentry'):
     raise RuntimeError('Unregistered native controller entrypoint')
 if (socket.getfqdn() != "cadpc12.ee.columbia.edu" or os.getuid() != 35234 or
         not sys.argv[1].startswith("AUTO_VLSI_NATIVE_") or "/" in sys.argv[1] or ".." in sys.argv[1] or
@@ -41,7 +41,7 @@ if mount.returncode or "xfs" not in mount.stdout or "noquota" not in mount.stdou
     raise RuntimeError("Native local XFS/noquota write domain is not proven")
 vfs = os.statvfs(parent)
 available = next(int(x.split()[1])*1024 for x in Path("/proc/meminfo").read_text().splitlines() if x.startswith("MemAvailable:"))
-bootstrap_reserve_gib = 3 if entrypoint.endswith(('qualify_integration','qualify_mapped_proof')) else 6
+bootstrap_reserve_gib = 3 if entrypoint.endswith(('qualify_integration','qualify_mapped_proof','qualify_reentry')) else 6
 if vfs.f_bavail*vfs.f_frsize < 5*1024**3 or vfs.f_favail < 10000 or available < bootstrap_reserve_gib*1024**3+256*1024**2:
     raise RuntimeError("Native bootstrap storage or amended bounded-helper memory admission failed")
 raw = sys.stdin.buffer.read(32*1024**2+1)
@@ -77,7 +77,7 @@ for path in (root/"runtime_home", root/"runtime_tmp"):
 environment = dict(os.environ, HOME=str(root/"runtime_home"), TMPDIR=str(root/"runtime_tmp"),
     OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", PYTHONPATH=str(root))
 native_python = sys.executable
-if entrypoint.endswith(('qualify_integration','qualify_mapped_proof')):
+if entrypoint.endswith(('qualify_integration','qualify_mapped_proof','qualify_reentry')):
     pointer = json.loads((root/'native_environment_pointer.json').read_text())
     reference = pointer['installation']
     installed_path = Path(reference['path'])

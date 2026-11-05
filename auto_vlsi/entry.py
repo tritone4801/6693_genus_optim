@@ -123,12 +123,16 @@ def verify_qualification(request_path, out):
     if set(proof_cases) != POSITIVE_CASES|NEGATIVE_CASES or len(proof_cases)!=len(request['native_proofs']):
         raise ContractError("Required native positive/negative cases are missing or duplicated")
     verdicts, observed = {}, {}
+    qualified_original = ElaboratedDesign(protocol['original_source_root'],DesignSpec(**protocol['design_spec'])).inventory()
     for name, case in proof_cases.items():
         binding = read_json(checked(case["binding"]))
         spec, receipt = verify_terminal_stage(case["receipt"])
         if spec["argv"] != binding["argv"]:
             raise ContractError("Native proof did not run its declared invocation")
         p = binding["profile"]
+        from .qualification_replay import verify_case_binding
+        replay = verify_case_binding(case['binding']['path'],case=name,original_inventory=qualified_original,protocol=protocol)
+        write_json(out/(name+'_command_rederivation.json'),replay)
         if (p["x_handling"] != protocol["proof_profile"]["x_handling"] or p["flatten_model"] != protocol["proof_profile"]["flatten_model"] or
                 p["tool"] != protocol["proof_profile"]["tool"] or p["assumptions"] or binding["contract"] != protocol["equivalence_contract"]):
             raise ContractError("Native qualification used a different proof scope/model")

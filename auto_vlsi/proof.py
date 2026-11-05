@@ -215,6 +215,11 @@ def sequential_constant_coverage(text, kind, profile):
     return states, discharge
 
 
+def require_counterexample_verdict(verification):
+    if re.findall(r"(?mi)^\s*(?:6\.[ \t]+)?Compare Results?\s*:\s*(\S+)[ \t]*$", verification) != ['FAIL:NONEQ']:
+        raise ContractError("Native final counterexample verdict is absent")
+
+
 def _negative_complete(log, binding, execution, *, unmapped_coverage=None):
     """A counterexample needs complete setup/coverage, never a PASS substring."""
     text = Path(log).read_text()
@@ -246,8 +251,7 @@ def _negative_complete(log, binding, execution, *, unmapped_coverage=None):
         if observed != set(legacy["expected_output_bits"]):
             raise ContractError("Counterexample has incomplete observable output coverage")
     verification = sections["verification"]
-    if not re.search(r"(?mi)^\s*Compare Results?\s*:\s*FAIL:NONEQ\s*$", verification):
-        raise ContractError("Native final counterexample verdict is absent")
+    require_counterexample_verdict(verification)
     counts = dict(re.findall(r"(?mi)^\s*Number of (EQ|NON-EQ|Aborted|Uncompared) compare points\s*:\s*(\d+)\s*$", verification))
     if counts != {"EQ": str(len(points)+len(merges)-len(failed)), "NON-EQ": str(len(failed)), "Aborted": "0", "Uncompared": "0"}:
         raise ContractError("Counterexample comparison accounting differs")
