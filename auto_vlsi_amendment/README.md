@@ -1,0 +1,11 @@
+# User-authorized eight-hour runtime amendment
+
+This supplement applies the user's mid-campaign budget change to the existing `auto_vlsi_main_20261104_01`. It preserves the original UTC/boottime start, database, accepted baseline, pending action, native inputs, and cache lineage. The effective deadline is original start plus 28,800 seconds. Amendment preparation and waiting count against that same clock.
+
+`fence_main.py` records the exact active controller, original protocol/context, existing stage specifications and post-commit observations, then fences only its durable writer generation. The already launched native stage finishes with its original immutable inputs and cutoff. No process signal, source rewrite, qualification-data import, or target-history reset occurs.
+
+After that writer and every owned stage drain, `deploy.py` acquires the existing project exclusion and campaign controller lock, verifies the base source bundle, runs budget-specific software checks, and repeats the original full native entry evidence verification without launching new EDA. Only then does one explicit administrative transaction replace the effective clock checkpoint. The original protocol and context files remain unchanged and are supplemented by `amendment.json`, `runtime_manifest.json`, and `qualification_receipt.json`.
+
+`runtime_patch.py` derives narrowly scoped methods from the exact checked base source. It extends the main clock, registry continuity check, search eligibility horizon and C0 helper cutoff. Old stage deadlines are allowed only for exact specifications frozen in the amendment request. Old accepted observations are reconciled using their exact frozen bytes and original deadline; new observations bind the supplemental runtime identity. New native authorities include the unchanged qualified implementation plus the supplemental sources, amendment, manifest and qualification receipt. The fresh Python `-m` C0 namespace receives the same sole deadline substitution.
+
+Run `observe.sh` for read-only status. Resume an existing amended invocation only from its original root and effective clock; do not invoke the original new-main launcher again. Qualification failures and prior deployment attempts remain in their original files.
