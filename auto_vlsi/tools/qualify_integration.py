@@ -41,7 +41,7 @@ class QualificationOwner:
         request = {'schema_version':'auto_vlsi.controlled_entry_workload.v1','main_campaign_permission':False,
                    'budget_s':28800,'profile_scope':'controlled stop budgets, not calibrated target predictions'}
         write_json(checkout/'native_entry_request.json',request)
-        stages = {kind:{'cap_s':1800 if kind!='GENUS' else 3600,'memory_bound_bytes':8*GIB,
+        stages = {kind:{'cap_s':1800 if kind!='GENUS' else 3600,'memory_bound_bytes':6*GIB,
             'incremental_peak_bytes':GIB,'incremental_peak_inodes':1000,'qualification_evidence':file_ref(checkout/'native_entry_request.json'),
             'license_features':features} for kind,features in (('C1',['Conformal_Ultra','Conformal_Asic']),('C2',['Conformal_Ultra','Conformal_Asic']),('GENUS',['Genus_Synthesis']))}
         for kind,cap,memory in (('PREPARE',20,128*1024**2),('CATALOG',600,2*GIB),('TARGET_C0',600,2*GIB)):

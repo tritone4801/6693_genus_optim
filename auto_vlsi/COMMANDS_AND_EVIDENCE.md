@@ -1,0 +1,78 @@
+# AUTO_VLSI command and evidence guide
+
+This implementation is in progress. No formal five-hour AES optimization clock
+has started. Native qualification and the future experiment are distinct.
+The current live pointer is `D:/Cadence_projects/6693_PROJECT/AUTO_VLSI_CURRENT.json`.
+All code and task artifacts are maintained in English; no extra audit is run.
+
+## Commands
+
+Run native commands from the frozen remote checkout with its task-owned Python
+3.11 environment. MobaXterm remains the human-facing remote entry. The RTL
+compute route is the task pack's explicit cadpc12 host. No OpenAccess, Virtuoso,
+CIW or Spectre operation is part of this RTL flow.
+
+- `python -m auto_vlsi qualify --evidence <entry_evidence.json> --out <new-output>` independently reparses actual qualification artifacts.
+- `python -m auto_vlsi freeze --config <resolved_protocol.json> --qualification <entry_evidence.json> --out <new-output>` creates a frozen protocol only after all required gates pass.
+- `python -m auto_vlsi run --protocol <frozen-protocol.json> --out <new-campaign> --campaign-id <id>` creates the single cold main campaign, with exactly 18,000 seconds and no target history import.
+- `python -m auto_vlsi resume --campaign <original-campaign>` retains the original clock, source contract and completed native stages. It cannot reopen a sealed result.
+- `python -m auto_vlsi report --campaign <sealed-campaign> --out <new-report>` creates CSV/JSON/Markdown and standalone plots while reading the parent without mutation. Plotting uses Matplotlib on the reporting machine; `--no-plots` supports data-only inspection.
+- `python -m auto_vlsi confirm --campaign <sealed-main> --out <new-confirmation>` evaluates each distinct locked 2x2 corner in its separately declared bounded context and never selects a replacement winner.
+
+The existing host-wide exclusion inode and project registry govern every native
+launch. A second main ID is refused. Resume never accepts a new duration.
+Unqualified cross-boot continuity interrupts rather than renews a campaign.
+
+## Qualification evidence
+
+`evidence/software_qualification_10/` contains 67 actual local tests, command,
+console, XML and exact source identities. The ESRCH thread-sampling regression passed in `software_qualification_11/`: 68 tests in 47.29 seconds. Deployment 09 then passed the full native 18-variant C0 matrix and both source C1 positives. MHH and mapped C2 remain pending.
+`evidence/sha_infrastructure_regression_01.xml` contains nine preserved original
+SHA identity/lifecycle checks. `evidence/sha_archived_parser_regression_01.xml`
+contains four actual archived SHA parser checks, including unchanged precise
+area/proof interpretation. These historical records do not provide AES PPA or
+formal proof warm starts.
+
+`work/target_c0_q03/result.json` records all 18 actual emitted AES variants passing
+both local C0 producer and independent consumption. Native deployment 08 also
+qualified all 12 effort getter combinations and the complete 9-entry native
+catalog. Its target C0 helper was conservatively terminated by a supervisor
+thread-observation race, now fixed with a focused disappearing-thread fixture.
+No measurement or full proof was accepted from that interrupted helper.
+
+Native deployment 05 previously passed complete original-clone and Canright C1
+(3020 EQ points each; zero failed/aborted/uncompared/skipped obligations). Its
+MHH stopped at the declared 2400-second cap before completion. No PPA or C2 was
+accepted. Deployment 06 built the offline native environment and passed actual
+confinement/cleanup on CPU representatives 10,11,12,13, lane 10,11. Deployment 07
+launched no EDA: its infeasible initial memory envelope was cooperatively
+revoked, with original authority bytes retained and zero process signals sent.
+
+The user explicitly permits serial execution and adapting validation resources.
+Current qualification uses a 12 GiB aggregate soft limit, 6 GiB available-memory
+reserve, 6 GiB native-stage controlled stop limit and 1 GiB helper budget. Final
+stage limits are derived conservatively from the measured representative
+workload, then checked again by the independent entry consumer. Sampled RSS is
+not a calibrated physical-memory peak. Hardware threads are chosen one per
+selected distinct physical core; the shared host is not exclusively reserved.
+
+## Acceptance and scientific scope
+
+Actual-HDL C0 covers binary byte functions and typed lane wiring. Complete native
+C1 and source-to-actual-fresh-netlist C2 remain separate obligations. Unknown,
+partial, late, setup-error, truncated and unresolved results never train quality
+labels or win. Valid proof-complete timing misses can train area/slack ranking.
+
+Every native run starts a fresh process and verifies two CPUs, fixed timing,
+selected LVT TT technology and fixed transformation/cell policy. Qualification
+area, timing and complete target proof results do not enter main history.
+Immutable technology interpretation and generic public circuit knowledge may
+be shared. The strict target uses exact Decimal arithmetic: `100*A_best < 97*A0`.
+
+Reports separate native process wall/CPU, supervisor work, resource/advisory
+license admission, semantic validation, durable commit and remaining controller
+or idle work. Native process wall includes tool startup/internal license wait;
+advisory query time is separately identified as a subset of admission.
+Fresh confirmation, matched physical capability/results and optional method
+comparison are reported separately. Native/physical completion is not implied
+by an archive, source commit or passing software tests.

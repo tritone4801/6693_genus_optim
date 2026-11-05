@@ -144,6 +144,26 @@ def group_rss_bytes(members):
     return total
 
 
+def observe_thread_affinities(members, cpu_ids, *, proc_root=Path('/proc')):
+    """A thread may disappear after directory enumeration; ESRCH is benign.
+
+    Permission failures and observed wider masks remain hard failures. The
+    inherited seccomp filter independently prevents affinity widening.
+    """
+    disappeared = 0
+    for member in members:
+        try:
+            for task in (proc_root/str(member['pid'])/'task').iterdir():
+                try:
+                    if not os.sched_getaffinity(int(task.name)) <= set(cpu_ids):
+                        raise ContractError('A stage thread escaped its qualified core mask')
+                except (FileNotFoundError,ProcessLookupError):
+                    disappeared += 1
+        except (FileNotFoundError,ProcessLookupError):
+            disappeared += 1
+    return disappeared
+
+
 def check_cpu_topology(topology, permitted, selected):
     if len(selected) != 4 or len(set(selected)) != 4 or not set(selected) <= set(permitted):
         raise ContractError("Select exactly four permitted physical-core representatives")
@@ -230,6 +250,7 @@ def supervise(specification_path):
     launch_admission = None
     native_started_utc = native_ended_utc = None
     launch_admission_wall_s = 0.
+    disappeared_thread_samples = 0
     before_cpu = resource.getrusage(resource.RUSAGE_CHILDREN)
     try:
         if cutoff_boot <= boottime():
@@ -287,13 +308,7 @@ def supervise(specification_path):
                         break
                 # seccomp prevents widening; observe thread-level masks as an
                 # independent qualification/telemetry check too.
-                for member in members:
-                    try:
-                        for task in (Path("/proc")/str(member["pid"])/"task").iterdir():
-                            if not os.sched_getaffinity(int(task.name)) <= set(spec["cpu_ids"]):
-                                raise ContractError("A stage thread escaped its qualified core mask")
-                    except FileNotFoundError:
-                        pass
+                disappeared_thread_samples += observe_thread_affinities(members,spec['cpu_ids'])
                 time.sleep(spec["observation_interval_s"])
             if state == "RUNNING":
                 state = "SUCCEEDED" if outcome.si_code == os.CLD_EXITED and outcome.si_status == 0 else "FAILED"
@@ -349,6 +364,7 @@ def supervise(specification_path):
             "native_process_wall_s": max(0.,native_ended_utc-native_started_utc) if native_started_utc is not None else 0.,
             "native_wall_scope": "process launch through observed exit/cancellation decision; includes native startup and any internal license waiting",
             "launch_admission_wall_s": launch_admission_wall_s,
+            "disappeared_thread_samples": disappeared_thread_samples,
             "exit_code": child.returncode if child else None, "remaining_owned": remaining,
             "inputs_before": before, "inputs_after": after, "stdout": file_ref(root/"stdout.log") if (root/"stdout.log").is_file() else None,
             "cpu_seconds": cpu.ru_utime+cpu.ru_stime-before_cpu.ru_utime-before_cpu.ru_stime,
