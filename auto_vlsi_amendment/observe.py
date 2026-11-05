@@ -41,6 +41,15 @@ try:
             item.update(area_decimal=record['measurement'].get('area_decimal'),
                 setup_wns_ps=record['measurement'].get('setup_wns_ps'),
                 c1_status=record['proofs']['c1']['status'], c2_status=record['proofs']['c2']['status'])
+            item['validation_reasons']=record.get('validation_reasons',[])
+            for kind in ('c1','c2'):
+                proof=record['proofs'][kind]
+                if proof['status'] not in ('PASS_PROVEN','PASS_IDENTITY'):
+                    for reference in proof.get('certificate_refs',[]):
+                        path=(root/reference).resolve()
+                        if path.is_relative_to(root) and path.is_file():
+                            certificate=read_json(path)
+                            item[kind+'_reasons']=certificate.get('reasons',[])
         trials.append(item)
     events = [dict(r) for r in db.execute('SELECT sequence,kind,elapsed_s FROM events ORDER BY sequence DESC LIMIT 5')]
 finally:
@@ -59,6 +68,17 @@ result = {'observed_utc': time.time(), 'controller_live': live, 'dispatch': disp
     'latest_events': events, 'active_stages': stages,
     'status': read_json(root/'status.json') if (root/'status.json').exists() else None,
     'controller_log_tail': Path(dispatch['log']).read_text(errors='replace')[-3000:]}
+if '--failures' in sys.argv:
+    failures=[]
+    for path in sorted((root/'stages').glob('*/receipt.json')):
+        receipt=read_json(path)
+        if receipt['state']!='SUCCEEDED':
+            details={key:receipt.get(key) for key in ('stage_id','state','exit_code','diagnostics','service_wall_s','native_process_wall_s')}
+            reference=receipt.get('stdout')
+            if reference and Path(reference['path']).resolve().is_relative_to(root):
+                details.update(stdout=reference,stdout_tail=Path(reference['path']).read_text(errors='replace')[-6000:])
+            failures.append(details)
+    result['failed_stage_details']=failures[-5:]
 if package.exists():
     result['amendment_files'] = sorted(p.name for p in package.iterdir())
     for name in ('software_tests.log', 'native_entry_recheck.log', 'controller_failure.json'):

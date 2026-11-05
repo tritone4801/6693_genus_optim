@@ -31,7 +31,8 @@ congestion gates are required for a COMPLETE physical result.
 `make_report_data.py` reads a sealed context, verifies its evidence, exports
 CSV/JSON with exact anytime statistics and scoped costs, and leaves the parent
 unchanged. It corrects only the base report's historical recovery-command prose
-for the eight-hour main. `render_report.py` requires sealed MAIN data plus
+for the eight-hour main. The local `render_report.py` requires sealed MAIN data,
+the complete matching sealed-policy replay (`--policy-replay`) and
 explicit confirmation/physical outcomes and produces English Markdown/text,
 PNG/SVG plots and a compact status record. It cannot use qualification data as
 the final main result. Licensed native replay still requires the recorded

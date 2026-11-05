@@ -19,10 +19,13 @@ def recipe(value):
     return ''.join({'medium': 'M', 'high': 'H', 'extreme': 'E'}[value[key]] for key in ('generic', 'map', 'opt'))
 
 
-def render(data, contract_path, destination, *, confirmation=None, physical=None, confirmation_data=None):
+def render(data, contract_path, destination, *, confirmation=None, physical=None, confirmation_data=None,
+           policy_replay=None, qualification_costs=None):
     data, destination = Path(data).resolve(), Path(destination).resolve()
     destination.mkdir(parents=True, exist_ok=False)
     os.environ['MPLCONFIGDIR']=str(destination.parent/'matplotlib_cache')
+    for name in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):
+        os.environ[name]='1'
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -34,6 +37,16 @@ def render(data, contract_path, destination, *, confirmation=None, physical=None
     for reference in read(data/'data_manifest.json')['outputs']:
         check_ref(data, reference)
     statistics, accounting = read(data/'anytime_statistics.json'), read(data/'core/resource_accounting.json')
+    if policy_replay is None:
+        raise ValueError('Final reporting needs the completed deterministic sealed-policy replay')
+    replay=read(policy_replay)
+    protocol_reference=next(reference for reference in read(data/'data_manifest.json')['parent_references']
+        if Path(reference['path']).name=='protocol.json')
+    if (replay['status']!='PASS_SEALED_HISTORY' or replay['campaign_id']!=result['campaign_id']
+            or replay['budget_s']!=result['clock']['budget_s'] or replay['source_protocol']!=protocol_reference
+            or replay['matched_proposal_count']!=len(result['trials'])
+            or replay['new_eda_started'] is not False or replay['parent_history_modified'] is not False):
+        raise ValueError('The supplied policy replay does not match the complete sealed campaign')
     contract = read(contract_path)['protocol']
     if confirmation is None or physical is None:
         raise ValueError('Final reporting needs explicit fresh-confirmation and physical outcome records')
@@ -156,6 +169,9 @@ def render(data, contract_path, destination, *, confirmation=None, physical=None
         f"`{statistics['unique_proposed_rtls']}`. Dispositions: `{statistics['dispositions']}`. "
         f"C1 dependency events: `{statistics['c1_dependencies']}`. "
         f"Decision classes: `{statistics['decision_classes']}`.", '',
+        f"Deterministic sealed-history replay: `{replay['status']}`; all `{replay['matched_proposal_count']}` "
+        'proposals matched their recorded actions and full decision records using only preceding observations '
+        'and the recorded remaining-time inputs. Replay launched no EDA and changed no parent history.', '',
         f"Actual native process starts by stage: `{statistics['actual_started_native_processes']}`. "
         f"Registered stage terminal states: `{statistics['registered_stage_terminal_states']}`. "
         f"In-budget verified measurements: `{statistics['in_budget_verified_measurements']}`. "
@@ -216,6 +232,38 @@ def render(data, contract_path, destination, *, confirmation=None, physical=None
         'runtime caches are not distributed. MobaXterm remains the human-facing SSH entry at cadpc15; '
         'headless RTL-native computation uses the explicitly requested cadpc12. Virtuoso/CIW/daemon and Spectre '
         'were not required or qualified for this task.', '']
+    excluded=[trial for trial in result['trials'] if trial['acceptance']['disposition'] not in ('ELIGIBLE','VERIFIED_INFEASIBLE')]
+    if excluded:
+        detail=['## Excluded attempts','',
+            '| Trial | Disposition | C1 | C2 | Independent validation reasons |',
+            '| --- | --- | --- | --- | --- |']
+        for trial in excluded:
+            record=trial['record'] or {}
+            proofs=record.get('proofs',{})
+            reasons='; '.join(record.get('validation_reasons',[])).replace('|','\\|').replace('\n',' ')
+            detail.append(f"| {trial['trial_id']} | {trial['acceptance']['disposition']} | "
+                f"{proofs.get('c1',{}).get('status','NOT_RUN')} | {proofs.get('c2',{}).get('status','NOT_RUN')} | {reasons} |")
+        detail+=['','UNKNOWN, aborted, failed and late attempts retain their costs and raw evidence. '
+            'They cannot train area/slack quality or update the winner. An UNKNOWN certificate is not a NEQ claim. '
+            'Native receipt/log details are retained under the original stage and consumption paths.','']
+        text[text.index('## Reproduction and scope'):text.index('## Reproduction and scope')]=detail
+    if qualification_costs is not None:
+        costs=read(qualification_costs)
+        if costs['schema_version']!='auto_vlsi.qualification_cost_ledger.v1':
+            raise ValueError('Unsupported qualification cost ledger')
+        detail=['## Additional implementation qualification costs','',
+            f"The retained qualification ledger contains `{len(costs['stages'])}` terminal stages. "
+            f"Terminal states: `{costs['terminal_state_counts']}`. These are outside the cold eight-hour main.",'',
+            '| Counter | Measured subtotal (s) | Rows without counter |', '| --- | ---: | ---: |']
+        for name,value in costs['totals'].items():
+            detail.append(f"| {name} | {value['measured_sum']:.6f} | {value['missing_counter_rows']} |")
+        detail+=['','These are retained supervised-stage subtotals, including unsuccessful attempts. '
+            'Service sums are not elapsed project time. Missing counters remain unknown. Software development, '
+            'dependency installation, setup, administrative/transport helpers and advisory-query CPU are not '
+            'a complete measured project total. Full receipt records and source identities are supplied in '
+            '[qualification_costs.json](qualification_costs.json).','']
+        text[text.index('## Reproduction and scope'):text.index('## Reproduction and scope')]=detail
+        (destination/'qualification_costs.json').write_text(json.dumps(costs,indent=2)+'\n',encoding='utf-8')
     if fresh_result is not None:
         fresh_by_id={trial['trial_id']:trial for trial in fresh_result['trials']}
         detail=['## Fresh corner measurements and additional cost','',
@@ -248,8 +296,17 @@ def render(data, contract_path, destination, *, confirmation=None, physical=None
         'campaign': result['campaign_status'], 'main_target': result['main_target'],
         'exact_gain_percent': result['exact_gain_percent'], 'fresh_confirmation': confirmed['status'],
         'physical_confirmation': routed['status'], 'method_comparison': 'NOT_RUN',
-        'winner_trial_id': result['winner_trial_id'], 'budget_s': horizon}
+        'winner_trial_id': result['winner_trial_id'], 'budget_s': horizon,'sealed_policy_replay':replay['status']}
     (destination/'summary.json').write_text(json.dumps(summary, indent=2)+'\n', encoding='utf-8')
+    from auto_vlsi.common import file_ref
+    inputs=[data/'data_manifest.json',Path(contract_path),Path(confirmation),Path(physical),Path(policy_replay)]
+    if confirmation_data is not None:inputs.append(Path(confirmation_data)/'data_manifest.json')
+    if qualification_costs is not None:inputs.append(Path(qualification_costs))
+    (destination/'render_manifest.json').write_text(json.dumps({
+        'schema_version':'auto_vlsi.final_render.v1','renderer':file_ref(__file__),
+        'matplotlib_version':matplotlib.__version__,'inputs':[file_ref(path) for path in inputs],
+        'outputs':[file_ref(path,logical_path=path.name) for path in sorted(destination.iterdir()) if path.is_file()],
+        'native_tools_run':0,'sealed_parent_modified':False},indent=2)+'\n',encoding='utf-8')
     return summary
 
 
@@ -258,6 +315,8 @@ if __name__ == '__main__':
     parser.add_argument('--data', required=True); parser.add_argument('--contract', required=True)
     parser.add_argument('--out', required=True); parser.add_argument('--confirmation', required=True); parser.add_argument('--physical', required=True)
     parser.add_argument('--confirmation-data')
+    parser.add_argument('--policy-replay',required=True);parser.add_argument('--qualification-costs')
     arguments = parser.parse_args()
     print(json.dumps(render(arguments.data, arguments.contract, arguments.out,
-        confirmation=arguments.confirmation, physical=arguments.physical, confirmation_data=arguments.confirmation_data), sort_keys=True))
+        confirmation=arguments.confirmation, physical=arguments.physical, confirmation_data=arguments.confirmation_data,
+        policy_replay=arguments.policy_replay,qualification_costs=arguments.qualification_costs), sort_keys=True))
