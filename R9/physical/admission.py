@@ -113,7 +113,7 @@ def flatten_numbers(value, count, label):
     return [numeric(x,label) for x in words]
 
 
-def parse_geometry(text, plan):
+def parse_geometry(text, plan, *, public_ports=None):
     lines=[x for x in text.splitlines() if x.strip()]
     require(lines,'Missing geometry and pin readback')
     header=split_tcl_list(lines[0]); require(len(header)==4 and header[::2]==['die_bbox','core_bbox'],'Unknown geometry readback format')
@@ -128,12 +128,13 @@ def parse_geometry(text, plan):
         name,xy,layer,status=row; require(name not in actual,'Duplicate public pin readback')
         actual[name]={'xy':flatten_numbers(xy,2,name),'layer':layer,'status':status}
     expected={p['name']:p for p in plan['pins']}
-    require(set(expected)==set(actual)==INPUTS|OUTPUTS,'Public pin readback must contain exactly 77 fixed bits')
+    public_ports=INPUTS|OUTPUTS if public_ports is None else set(public_ports)
+    require(set(expected)==set(actual)==public_ports,'Public pin readback must contain exactly the complete fixed interface')
     for name,pin in expected.items():
         value=actual[name]
         require(value['layer']==pin['layer'] and value['status']=='fixed',name+': layer/status changed')
         require(all(abs(a-numeric(b))<=1e-6 for a,b in zip(value['xy'],[pin['x'],pin['y']])),name+': fixed pin moved')
-    geometry.update(public_pins=77,core_area=(geometry['core_bbox'][2]-geometry['core_bbox'][0])*(geometry['core_bbox'][3]-geometry['core_bbox'][1]),
+    geometry.update(public_pins=len(public_ports),core_area=(geometry['core_bbox'][2]-geometry['core_bbox'][0])*(geometry['core_bbox'][3]-geometry['core_bbox'][1]),
                     die_area=(geometry['die_bbox'][2]-geometry['die_bbox'][0])*(geometry['die_bbox'][3]-geometry['die_bbox'][1]))
     return geometry
 
@@ -167,7 +168,7 @@ def parse_instances(text, facts):
             'physical_only_coordinate_area':math.fsum(physical_area)}
 
 
-def parse_coverage(text, reset_exception_pins=()):
+def parse_coverage(text, reset_exception_pins=(), *, constant_outputs=('error',)):
     clean_report(text,'analysis coverage'); rows={}; in_summary=False
     for line in text.splitlines():
         line=re.sub(r'\(\s*'+FLOAT+r'\s*%\s*\)','',line).replace('|',' ').strip()
@@ -197,8 +198,8 @@ def parse_coverage(text, reset_exception_pins=()):
             cells=[c.strip() for c in line.strip().strip('|').split('|')]
             parts=line.replace('|',' ').split()
             check=cells[2].lower().replace(' ','') if len(cells)==5 else ''
-            if parts and parts[0].lstrip('/')=='error' and check in ('externaldelay(early)','externaldelay(late)') and cells[-1]=='const':
-                untested.append({'line':line,'reason':'const','output':'error'})
+            if parts and parts[0].lstrip('/') in constant_outputs and check in ('externaldelay(early)','externaldelay(late)') and cells[-1]=='const':
+                untested.append({'line':line,'reason':'const','output':parts[0].lstrip('/')})
             elif (len(cells)==5 and cells[0].split()[0].lstrip('/') in reset_exception_pins
                   and check in ('recovery','removal') and cells[-1] in ('false_path','disable','user_disable','const')):
                 untested.append({'line':line,'reason':cells[-1],'basis':'exact reset_n exception in original emitted SDC'})
@@ -231,14 +232,16 @@ def parse_clocks(text, propagated, clock_name='clk'):
     return {'name':name,'source':source,'period_ps':1000,'generated':False,'propagated':actual.lower()=='y'}
 
 
-def parse_ports(text, output_load_ff=2.573, clock_name='clk'):
+def parse_ports(text, output_load_ff=2.573, clock_name='clk', *, expected_inputs=None, expected_outputs=None):
+    inputs=INPUTS if expected_inputs is None else set(expected_inputs)
+    outputs=OUTPUTS if expected_outputs is None else set(expected_outputs)
     clean_report(text,'ports'); directions={}; delays={}; loads={}
     for line in text.splitlines():
         match=re.match(r'^\s*(\S+)\s+(IN|OUT)\b(?:\s+(\S+)\s+(.*))?$',line)
         if not match: continue
         name,direction,assertion,value=match.groups()
-        require(name in INPUTS|OUTPUTS,'Unexpected public port: '+name)
-        require(direction==('IN' if name in INPUTS else 'OUT'),'Port direction changed: '+name)
+        require(name in inputs|outputs,'Unexpected public port: '+name)
+        require(direction==('IN' if name in inputs else 'OUT'),'Port direction changed: '+name)
         require(name not in directions or directions[name]==direction,'Conflicting port direction')
         directions[name]=direction
         if assertion in ('external','input'):
@@ -249,21 +252,21 @@ def parse_ports(text, output_load_ff=2.573, clock_name='clk'):
             require(re.search(r'\b'+re.escape(clock_name)+r'(?:\(|\s)',value or ''),'Delay no longer bound to original clock: '+name)
             require(name not in delays,'Duplicate external delay row: '+name)
             delays[name]=delay
-        if assertion in ('port_cap','port_wire_cap') and name in OUTPUTS:
+        if assertion in ('port_cap','port_wire_cap') and name in outputs:
             values=[numeric(x) for x in re.findall(FLOAT,value or '')]
             # Installed reports round to three decimals; retain the exact bound
             # source value separately and accept only that rounding interval.
             require(values and all(abs(x-output_load_ff)<=.000500001 for x in values),'Output load changed or ambiguous: '+name)
             loads[name]=values
-    require(set(directions)==INPUTS|OUTPUTS,'Port report lacks full 77-bit interface')
-    require(set(delays)==(INPUTS-{'clk'})|OUTPUTS,'External delay coverage is incomplete')
-    require(set(loads)==OUTPUTS,'Output load coverage is incomplete')
-    return {'ports':77,'outputs':33,'delay_ports':len(delays),'bound_output_load_ff':output_load_ff,'report_load_resolution_ff':.001}
+    require(set(directions)==inputs|outputs,'Port report lacks the complete expected interface')
+    require(set(delays)==(inputs-{'clk'})|outputs,'External delay coverage is incomplete')
+    require(set(loads)==outputs,'Output load coverage is incomplete')
+    return {'ports':len(inputs|outputs),'outputs':len(outputs),'delay_ports':len(delays),'bound_output_load_ff':output_load_ff,'report_load_resolution_ff':.001}
 
 
-def parse_operating_conditions(text):
+def parse_operating_conditions(text, *, top='sha256'):
     clean_report(text,'operating conditions')
-    require(re.search(r'(?im)^\s*Design\s+Name\s+sha256\s*$',text),'Operating condition report top differs')
+    require(re.search(r'(?im)^\s*Design\s+Name\s+'+re.escape(top)+r'\s*$',text),'Operating condition report top differs')
     found={}
     for label,expected in [('Process',1),('Voltage',.7),('Temperature',25)]:
         match=re.search(r'(?im)^\s*'+label+r'\s+('+FLOAT+r')(?:\s+('+FLOAT+r'))?\s*$',text)
@@ -417,8 +420,8 @@ def parse_route_summary(text):
             'length_unit':'um in bound 4x LEF coordinate space'}
 
 
-def parse_units(stdout):
-    rows=re.findall(r'(?m)^R9_UNITS\s+time\s+(\S+)\s+capacitance\s+(\S+)\s*$',stdout)
+def parse_units(stdout, *, prefix='R9'):
+    rows=re.findall(r'(?m)^'+re.escape(prefix)+r'_UNITS\s+time\s+(\S+)\s+capacitance\s+(\S+)\s*$',stdout)
     require(len(rows)==1,'Unique native units readback missing')
     observed={}
     for kind,token,scale,expected in [('time',rows[0][0],{'ps':1e-12,'ns':1e-9,'s':1},1e-12),
@@ -431,9 +434,9 @@ def parse_units(stdout):
     return observed
 
 
-def parse_propagation(raw_return, raw_report):
+def parse_propagation(raw_return, raw_report, *, prefix='R9'):
     words=split_tcl_list(raw_return.strip())
-    require(words==['R9_PROPAGATED_RETURN','propagated'],'Documented native clock mode is not propagated')
+    require(words==[prefix+'_PROPAGATED_RETURN','propagated'],'Documented native clock mode is not propagated')
     require(not re.search(r'(?i)\bideal\b',raw_report),'Clock propagation report contradicts return')
     return {'propagated':True,'basis':'actual get_propagated_clock return with independently verified single clk'}
 
@@ -478,10 +481,10 @@ def sdc_reset_exception_pins(text):
     return result
 
 
-def parse_def_layers(text, facts):
+def parse_def_layers(text, facts, *, top='sha256'):
     """Resolve actual routed layers and via layers from final DEF and source LEF."""
     clean_report(text,'final DEF')
-    require(re.search(r'\bDESIGN\s+sha256\s*;',text),'Final DEF top changed')
+    require(re.search(r'\bDESIGN\s+'+re.escape(top)+r'\s*;',text),'Final DEF top changed')
     require(re.search(r'\bUNITS\s+DISTANCE\s+MICRONS\s+4000\s*;',text),'Final DEF coordinate units changed')
     via_layers={k:set(v) for k,v in facts.get('via_layers',{}).items()}
     local=re.search(r'\bVIAS\s+(\d+)\s*;(.*?)\bEND\s+VIAS\b',text,re.S)

@@ -1,9 +1,41 @@
 # AUTO_VLSI command and evidence guide
 
-This implementation is in progress. No formal five-hour AES optimization clock
-has started. Native qualification and the future experiment are distinct.
+The serial native core is qualified and one cold eight-hour AES campaign is
+running from its original start. Native qualification and post-lock confirmation
+remain separately scoped. Earlier checkpoint sections below preserve history.
 The current live pointer is `D:/Cadence_projects/6693_PROJECT/AUTO_VLSI_CURRENT.json`.
 All code and task artifacts are maintained in English; no extra audit is run.
+
+## Active eight-hour checkpoint
+
+Native base revision `57d238d` passed 96 software checks and full native entry 15,
+including actual positive/negative equivalence cases, all 12 effort getters,
+all 18 emitted C0 variants and both fresh integrated synthesis/C2 trials.
+The formal main started at UTC epoch `1793846042.588757`. The user's explicit
+budget amendment changes its deadline to `1793874842.588757` (28,800 seconds)
+without a new start, target-history import or source/PDK rewrite.
+
+Runtime supplement revision `828d228` preserves the already accepted baseline
+and pending action. Its 24 software checks and repeated unchanged full native
+entry verification passed. The old native stage finished without cancellation;
+the next C2 ran under the amended authority, was independently accepted, and
+the same main continued to trial 3. The baseline is `2207.92230 library_area`,
+setup WNS `16.9 ps`, C1 `PASS_IDENTITY`, C2 `PASS_PROVEN`.
+
+Observe or recover only this existing campaign from PowerShell:
+
+```powershell
+wsl --exec bash /mnt/d/Cadence_projects/6693_genus_optim_AUTO_VLSI/auto_vlsi_amendment/observe.sh
+wsl --exec bash /mnt/d/Cadence_projects/6693_genus_optim_AUTO_VLSI/auto_vlsi_amendment/resume_existing.sh
+```
+
+Recovery refuses a live owner, retains the original amended clock, and refuses
+to reopen a sealed result. Do not use the old new-main launcher or the bare
+five-hour base CLI for this amended campaign. Evidence is under the bridge
+authority's `runs/auto_vlsi_main_20261104_01/`; its amendment evidence archive
+contains the source manifest, explicit amendment, software XML, native-entry
+recheck receipt, original request and dispatch. The final main result, fresh
+2x2 confirmation and physical qualification are still pending at this checkpoint.
 
 ## Commands
 

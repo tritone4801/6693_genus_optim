@@ -31,7 +31,9 @@ try:
     meta = {r['key']: json.loads(r['value']) for r in db.execute('SELECT * FROM metadata')}
     trials = []
     for row in db.execute('SELECT * FROM trials ORDER BY trial_id'):
-        item = {'trial_id': row['trial_id'], 'state': row['state']}
+        request = json.loads(row['specification'])
+        item = {'trial_id': row['trial_id'], 'state': row['state'],
+            'forward_id': request['forward_id'], 'inverse_id': request['inverse_id'], 'recipe': request['recipe']}
         if row['acceptance']:
             accepted = json.loads(row['acceptance'])
             item.update(disposition=accepted['disposition'], accepted_elapsed_s=accepted.get('accepted_elapsed_s'))

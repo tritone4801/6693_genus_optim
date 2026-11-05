@@ -1,6 +1,9 @@
 # Implementation mapping
 
-Status: implementation in progress; no formal AES campaign has started.
+Status: the serial native core passed full entry qualification and the one cold
+AES campaign is running. The user's explicit amendment changed its total budget
+to 28,800 seconds while preserving its original start, database and history.
+Post-lock confirmation, physical qualification and final delivery remain pending.
 The isolated `work/auto-vlsi-20261104` worktree is based on
 `e10bbac5a906d441af138636969feaef1ccb706e`. The unrelated dirty R9.3 R14
 checkout remains preserved. This is the requested implementation map.
@@ -10,13 +13,13 @@ checkout remains preserved. This is the requested implementation map.
 | WP0 | This map and `IMPLEMENTATION_STATE.json` | Repository reuse and connection routes resolved; no additional audit |
 | WP1 | `contracts.py`, `native.py`, `native/synthesize.tcl` | Untouched AES source identity, MHH/HHH contracts, two-CPU producer; all 12 actual recipe getter combinations passed |
 | WP2 | `frontend.py`, `combinational.py`, `catalog.py`, `providers.py`, `emitted_check.py`, `vendor/` | Six forward and three inverse entries; all 18 actual AES emissions passed producer and independent C0 |
-| WP3 | `proof.py`, `acceptance.py`, `commit.py`, `c0_job.py` | Native original-clone and Canright complete C1 passed; independent evidence rederivation and deadline-aware durable commit implemented; mapped C2 and integrated negative qualification pending |
-| WP4 | `technology_store.py`, existing `R9/native/scientific` | Content-bound source tables reused through both parser APIs; precise Decimal area; cache/mutation fixtures passed; original MHH qualification area 2207.92230 library_area and WNS 16.9 ps; no formal baseline |
-| WP5 | `state.py`, `runtime.py`, `resources.py`, `authority.py` | Existing exclusion inode held across controller, supervisor and child; live admission integrated; actual RHEL guard passed; serial controller implemented and recovery tested; full native integration pending |
-| WP6 | `search.py` | Rolling anchors, actual RTL/recipe contrasts, gated reference-factor ridge, exploration floor and deterministic decisions implemented/tested; controller integration pending |
-| WP7 | `tools/qualify_native_smoke.py`, `tools/install_native_dependencies.py`, tests | 85 local software/fault tests passed; controlled native qualification underway; independent entry/freeze implemented; actual qualification and freezing pending |
-| WP8 | `controller.py`, `__main__.py` | One cold 18,000-second campaign; not launched |
-| WP9 | `report.py`, `confirmation.py` | Fresh replay/2x2 and physical qualification after sealed campaign |
+| WP3 | `proof.py`, `acceptance.py`, `commit.py`, `c0_job.py` | Complete native positives, deliberately corrupted/changed designs and conservative setup/coverage rejection qualified; fresh integrated C1/C2 and independent durable acceptance passed |
+| WP4 | `technology_store.py`, existing `R9/native/scientific` | Content-bound source tables and precise Decimal area; fresh formal original-MHH baseline accepted at 2207.92230 library_area, WNS 16.9 ps |
+| WP5 | `state.py`, `runtime.py`, `resources.py`, `authority.py`, `../auto_vlsi_amendment/` | Qualified inherited exclusion, live admission and process supervision; recorded generation-fenced handoff preserves original native work and clock |
+| WP6 | `search.py` | Rolling anchors, actual RTL/recipe contrasts, gated reference-factor ridge, exploration floor and deterministic decisions run in the same serial main history |
+| WP7 | `entry.py`, qualification/install tools, tests | 96 core software checks; full native entry 15 and freeze; 24 additional budget checks plus repeated unchanged native-entry evidence verification |
+| WP8 | `controller.py`, `../auto_vlsi_amendment/` | One cold 28,800-second main from UTC epoch 1793846042.588757; amended deadline 1793874842.588757; no new start or qualification-history import |
+| WP9 | `report.py`, `confirmation.py`, `../auto_vlsi_postlock/` | Finite fresh 2x2 and matched physical source prepared; native post-lock execution pending the sealed main; report edge-case checks passed |
 
 ## Reused infrastructure
 
@@ -47,10 +50,16 @@ The user's explicit actual-resource amendment is
 resources must be reported. Controlled qualification currently uses a 12 GiB
 aggregate soft limit, 3 GiB available-memory reserve, 4 GiB native-stage stop
 budget and 1 GiB helper stop budget. These are declared stop limits, not
-calibrated predictions. Main entry remains closed until actual qualification
-supports a frozen profile. Five-hour and complete correctness gates persist.
+calibrated predictions. The final frozen main profile uses 2 GiB stop limits
+for C0/C1/C2 and 4,956,299,264 bytes for Genus, with caps of 180/300/300/2065
+seconds respectively. The total main budget is now eight hours under the
+explicit content-bound amendment; complete correctness gates persist.
 
-## Current qualification checkpoint
+## Retained earlier qualification evidence
+
+The following notes preserve the earlier qualification chronology. Current
+authority is native entry 15, the frozen protocol and the eight-hour runtime
+supplement recorded in `IMPLEMENTATION_STATE.json` and the current pointer.
 
 `evidence/software_qualification_14/`: 85 tests passed in 49.12 seconds, with actual command, XML, console and portable source identities.
 `work/catalog_q06/catalog.json`: catalog identity
@@ -75,9 +84,10 @@ All qualification data is excluded from formal target history.
 
 ## Remaining work
 
-Finish mapped proof, native negative fixtures and all-effort getter
-qualification. Task-owned offline Python/Icarus is installed and qualified. Complete native integration qualification of the implemented serial controller, independent entry/freeze, resume/reconciliation, costs, reports and separately bounded confirmation. Run exactly one cold
-five-hour campaign, seal the result, confirm and deliver English artifacts.
-No eligible AES baseline, improvement or physical result is claimed yet.
+Complete the current original-start eight-hour main, seal its already accepted
+winner, execute the finite fresh 2x2 confirmation and qualify/attempt the matched
+physical flow. Deliver English reports, raw evidence and reproduction commands.
+The accepted formal baseline is 2207.92230 library_area. No improvement target,
+completed main horizon or physical result is claimed at this running checkpoint.
 
 Native normalized mapped C2 in deployments 11/12 reported 3019 EQ points and all five diagnostic categories zero; a corrupted output was NON-EQ. Independent consumption remained UNKNOWN in those frozen contexts. Exact reports classify `/core/keymem/key_mem_ctrl_reg_reg[2]` as SEQCONST and report zero not-mapped points on both sides. The updated validator requires complete matching classified-state detail, summary counts, and X_TO NONE; no state pathname is whitelisted. Fresh full native entry qualification remains required.
