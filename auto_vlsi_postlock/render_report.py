@@ -19,7 +19,7 @@ def recipe(value):
     return ''.join({'medium': 'M', 'high': 'H', 'extreme': 'E'}[value[key]] for key in ('generic', 'map', 'opt'))
 
 
-def render(data, contract_path, destination, *, confirmation=None, physical=None):
+def render(data, contract_path, destination, *, confirmation=None, physical=None, confirmation_data=None):
     data, destination = Path(data).resolve(), Path(destination).resolve()
     destination.mkdir(parents=True, exist_ok=False)
     os.environ['MPLCONFIGDIR']=str(destination.parent/'matplotlib_cache')
@@ -38,6 +38,19 @@ def render(data, contract_path, destination, *, confirmation=None, physical=None
     if confirmation is None or physical is None:
         raise ValueError('Final reporting needs explicit fresh-confirmation and physical outcome records')
     confirmed, routed = read(confirmation), read(physical)
+    fresh_result=fresh_accounting=None
+    if confirmed['status'] in ('SUPPORTED','DISCREPANT'):
+        if confirmation_data is None:
+            raise ValueError('Completed confirmation needs its sealed replay data and scoped costs')
+        confirmation_data=Path(confirmation_data).resolve()
+        for reference in read(confirmation_data/'data_manifest.json')['outputs']:
+            check_ref(confirmation_data,reference)
+        fresh_result=read(confirmation_data/'sealed_result.json')
+        fresh_metadata=read(confirmation_data/'metadata.json')
+        if (fresh_metadata.get('sealed') is not True or fresh_metadata['context_kind']!='CONFIRMATION'
+                or fresh_result['campaign_id']!=confirmed['confirmation_run_id']):
+            raise ValueError('Fresh confirmation data does not match the recorded fixed replay')
+        fresh_accounting=read(confirmation_data/'core/resource_accounting.json')
     trials = {trial['trial_id']: trial for trial in result['trials']}
     baseline = trials.get(result['baseline_trial_id'])
     winner = trials.get(result['winner_trial_id'])
@@ -203,6 +216,29 @@ def render(data, contract_path, destination, *, confirmation=None, physical=None
         'runtime caches are not distributed. MobaXterm remains the human-facing SSH entry at cadpc15; '
         'headless RTL-native computation uses the explicitly requested cadpc12. Virtuoso/CIW/daemon and Spectre '
         'were not required or qualified for this task.', '']
+    if fresh_result is not None:
+        fresh_by_id={trial['trial_id']:trial for trial in fresh_result['trials']}
+        detail=['## Fresh corner measurements and additional cost','',
+            '| Corner | Fresh trial / alias | Forward / inverse | Recipe | Area | Setup WNS / TNS (ps) | Disposition |',
+            '| --- | --- | --- | --- | ---: | ---: | --- |']
+        for corner in ('A00','A01','A10','A11'):
+            trial=fresh_by_id[confirmed['corners'][corner]['trial_id']]
+            measurement=trial['record']['measurement'] if trial['record'] else {}
+            request=trial['request']
+            detail.append(f"| {corner} | {trial['trial_id']} | {request['forward_id']} / {request['inverse_id']} | "
+                f"{recipe(request['recipe'])} | {measurement.get('area_decimal')} | "
+                f"{measurement.get('setup_wns_ps')} / {measurement.get('setup_tns_ps')} | {trial['acceptance']['disposition']} |")
+        detail+=['',f"Fresh context budget: `{fresh_result['clock']['budget_s']}` s; "
+            f"actual elapsed: `{fresh_result['clock']['last_elapsed_s']}` s. Measured native CPU: "
+            f"`{fresh_accounting['native_cpu_seconds']}` s; reserved stage core-seconds: "
+            f"`{fresh_accounting['reserved_core_seconds']}`. This work is additional to the sealed eight-hour search.",'']
+        insertion=text.index('## Reproduction and scope')
+        text[insertion:insertion]=detail
+    if routed.get('clock'):
+        insertion=text.index('## Reproduction and scope')
+        text[insertion:insertion]=[f"Physical context budget: `{routed['clock']['budget_s']}` s; "
+            f"actual elapsed: `{routed['clock']['last_elapsed_s']}` s. Physical cost record: "
+            f"`{routed.get('accounting')}`.",'']
     markdown = '\n'.join(text)
     (destination/'REPORT.md').write_text(markdown, encoding='utf-8')
     # The text view remains available without a Markdown renderer; standalone
@@ -221,6 +257,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--data', required=True); parser.add_argument('--contract', required=True)
     parser.add_argument('--out', required=True); parser.add_argument('--confirmation', required=True); parser.add_argument('--physical', required=True)
+    parser.add_argument('--confirmation-data')
     arguments = parser.parse_args()
     print(json.dumps(render(arguments.data, arguments.contract, arguments.out,
-        confirmation=arguments.confirmation, physical=arguments.physical), sort_keys=True))
+        confirmation=arguments.confirmation, physical=arguments.physical, confirmation_data=arguments.confirmation_data), sort_keys=True))

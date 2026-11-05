@@ -36,3 +36,10 @@ explicit confirmation/physical outcomes and produces English Markdown/text,
 PNG/SVG plots and a compact status record. It cannot use qualification data as
 the final main result. Licensed native replay still requires the recorded
 remote tools and protected technology paths.
+
+`replay_policy.py` reproduces every recorded proposal using only its preceding
+accepted observations, the original manifest/seed, frozen cost limits and the
+recorded remaining time. It neither launches EDA nor alters a clock, proof,
+trial, label or incumbent. A snapshot of a running campaign is explicitly
+partial; the final replay must cover the sealed event history. The operational
+entry is `auto_vlsi_amendment/run_policy_replay.sh <unique-replay-tag>`.

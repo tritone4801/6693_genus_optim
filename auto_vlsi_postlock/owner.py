@@ -1,10 +1,11 @@
 """Separately bounded post-lock singleton owner using the qualified supervisor."""
 from copy import deepcopy
 import os
+import resource
 from pathlib import Path
 import sys
 import time
-from auto_vlsi.common import ContractError, file_ref, identity, write_json
+from auto_vlsi.common import ContractError, file_ref, identity, read_json, write_json
 from auto_vlsi.controller import prior_context_terminal
 from auto_vlsi.resources import GIB, HostRegistry, LegacyHostLease, ResourceAdmission
 from auto_vlsi.runtime import NativeStageRunner
@@ -17,6 +18,7 @@ class PhysicalOwner:
         self.lease=LegacyHostLease(protocol['resource_profile']['shared_lock'])
         self.lease.fd=inherited_fd
         self.lease.check()
+        self.cpu_started=resource.getrusage(resource.RUSAGE_SELF)
         self.clock=BoundedExecutionClock.start_bounded(21600)
         self.context_id=self.root.parent.name+'_physical'
         self.store=StateStore(self.root,create=True,campaign_id=self.context_id,
@@ -86,7 +88,22 @@ class PhysicalOwner:
     def finish(self,result):
         if self.runner.active_resources():
             raise ContractError('Physical descendants remain unresolved')
+        if self.clock.elapsed()>self.clock.BUDGET:
+            result.update(status='UNAVAILABLE',cause='Physical execution/consumption exceeded its original separately declared deadline',
+                area_gain_percent=None,positive_area_gain_persists=None,strict_3_percent_persists=None,
+                completed_within_declared_budget=False)
+        else:
+            result['completed_within_declared_budget']=True
         self.publish(status=result['status'],current_state='TERMINAL')
+        receipts=[read_json(path) for path in sorted((self.root/'stages').glob('*/receipt.json'))]
+        usage=resource.getrusage(resource.RUSAGE_SELF)
+        accounting={name:sum(receipt.get(name,0.) for receipt in receipts) for name in
+            ('service_wall_s','native_process_wall_s','cpu_seconds','supervisor_cpu_seconds','reserved_core_seconds')}
+        accounting.update(controller_cpu_seconds=usage.ru_utime+usage.ru_stime-self.cpu_started.ru_utime-self.cpu_started.ru_stime,
+            controller_peak_rusage_rss_bytes=usage.ru_maxrss*1024,
+            stage_peak_sampled_rss_sum_bytes=max((r['memory_peak_sampled_rss_sum_bytes'] for r in receipts),default=0),
+            scope='Unique native/supervisor stage receipts and physical resident RUSAGE_SELF through pre-seal sample; RSS sums are sampled')
+        result['accounting']=accounting
         result.update(clock=self.clock.checkpoint(),resource_profile=file_ref(self.root/'resource_profile.json'),stages=self.report['stages'])
         self.store.seal(result)
         self.store.export_events(self.root/'events.jsonl')
