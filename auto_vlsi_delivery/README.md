@@ -1,5 +1,16 @@
 # Completed evidence collection
 
+`qualification_summary.py` packages the retained local gate records into an
+English text report, JSON summary, per-run test-name CSV and source-bound copies.
+It records the WSL software environment separately from the native cadpc12
+profile, preserves UNKNOWN versus complete NEQ, and does not rerun tests/EDA or
+claim a sealed main or qualified physical result. The current prepared appendix
+is `auto_vlsi/work/delivery_preparation_01/qualification_02/`.
+
+```powershell
+.\.venv-auto-vlsi\Scripts\python.exe -m auto_vlsi_delivery.qualification_summary --workspace . --bridge-runs D:/PICO/CODEX_CADENCE_SSH_BRIDGE_GUIDE_R1/CODEX_CADENCE_SSH_BRIDGE_GUIDE_R1/runs --out auto_vlsi/work/qualification_handoff_new
+```
+
 These clients collect results after the running eight-hour main and its finite
 fresh/physical continuation finish. They do not launch EDA, renew any clock,
 repair acceptance, change an incumbent or qualify a physical implementation.

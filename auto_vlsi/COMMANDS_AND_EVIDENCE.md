@@ -1,7 +1,20 @@
 # AUTO_VLSI command and evidence guide
 
-The serial native core is qualified and one cold eight-hour AES campaign is
-running from its original start. Native qualification and post-lock confirmation
+Current connectivity checkpoint: the Columbia VPN gateway terminated its
+maximum session and the original MobaXterm tab closed. Remote observation needs
+interactive VPN authentication. The last successful main snapshot is
+`amendment_observation154.json` at elapsed 17,864.556 seconds. The detached main
+and finite continuation were live then; their current health is unverified.
+Keep the original campaign and clocks. The local pointer records this transport
+gap separately from the last observed campaign state.
+
+The prepared qualification appendix is
+`work/delivery_preparation_01/qualification_02/QUALIFICATION_REPORT.txt`, with
+copied source records, JSON summary and test-name CSV. It documents existing
+gate evidence only; it is not the final optimization/confirmation/physical report.
+
+The serial native core is qualified. The last successful observation showed
+one cold eight-hour AES campaign running from its original start. Native qualification and post-lock confirmation
 remain separately scoped. Earlier checkpoint sections below preserve history.
 The current live pointer is `D:/Cadence_projects/6693_PROJECT/AUTO_VLSI_CURRENT.json`.
 All code and task artifacts are maintained in English; no extra audit is run.
