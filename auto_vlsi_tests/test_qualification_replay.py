@@ -71,3 +71,15 @@ def test_retained_case_with_changed_x_scope_cannot_requalify(tmp_path):
     changed=deepcopy(protocol);changed['proof_profile']['x_handling']['C1']['revised']='DC'
     with pytest.raises(ContractError,match='scope differs'):
         verify_case_binding(directory/'binding.json',case='c1_original_clone',original_inventory=inventory,protocol=changed)
+
+
+@pytest.mark.parametrize('missing_module',[False,True])
+def test_native_source_root_uses_top_anchor_not_package_or_missing_leaf_order(tmp_path,missing_module):
+    directory,args,inventory,protocol=native_command_fixture(tmp_path)
+    package=args['revised_root']/'auto_vlsi_lib/package.sv'
+    package.parent.mkdir();package.write_text('// synthetic dependency preceding original source files\n')
+    args['revised_sources']=['auto_vlsi_lib/package.sv']+list(AES_SOURCES[1:] if missing_module else AES_SOURCES)
+    second=tmp_path/'dependency_first'
+    prepare_native_proof(second,**args)
+    assert verify_case_binding(second/'binding.json',case='missing_module' if missing_module else 'c1_canright',
+        original_inventory=inventory,protocol=protocol)['native_script_rederived']

@@ -50,9 +50,12 @@ def verify_case_binding(binding_path, *, case, original_inventory, protocol):
             raise ContractError('Retained native golden raw bytes differ')
     revised_first=Path(binding['revised_sources'][0]['path'])
     if binding['kind']=='C1':
-        if not revised_first.as_posix().endswith('/'+suffix):
-            raise ContractError('Retained C1 source root differs')
-        revised=Path(revised_first.as_posix()[:-len(suffix)].rstrip('/'))
+        anchor='src/rtl/aes.v'
+        anchors=[Path(r['path']).as_posix() for r in binding['revised_sources']
+                 if Path(r['path']).as_posix().endswith('/'+anchor)]
+        if len(anchors)!=1:
+            raise ContractError('Retained C1 lacks one complete original top source anchor')
+        revised=Path(anchors[0][:-len(anchor)].rstrip('/'))
     else:
         revised=revised_first.parent
     revised_sources=[str(Path(r['path']).relative_to(revised)) for r in binding['revised_sources']]

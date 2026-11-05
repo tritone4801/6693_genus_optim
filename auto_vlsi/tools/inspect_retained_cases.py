@@ -19,4 +19,7 @@ result={'schema_version':'auto_vlsi.retained_native_cases.v1','source_root':str(
         'measurement':file_ref(root/'qualification_checks/jobs/g0_original/independent_measurement.json'),
         'synthesis_binding':file_ref(root/'qualification_checks/jobs/g0_original/binding.json'),
         'case_count':len(report['native_proofs']),'scope':'qualification evidence only; no formal target history import'}
+result['case_source_orders']=[{'case':case['case_id'],
+    'revised_sources':[r['path'] for r in read_json(case['binding']['path'])['revised_sources']]}
+    for case in report['native_proofs']]
 print(json.dumps(result,sort_keys=True))
