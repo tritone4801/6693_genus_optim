@@ -15,6 +15,13 @@ counter counts. Those measured stage subtotals exclude software development,
 installation and other unmeasured setup; they are not total project elapsed
 time and never become formal-main quality observations.
 
+`model_helpers.sh` collects only the two small task-owned model-loading inputs
+referenced by the frozen protocol: `loader.tcl` and the identity layer map.
+It checks their exact paths, ownership, byte counts and protocol SHA-256 values.
+Their historical comments are preserved; the actual native qualification is
+established by the current frozen entry evidence, not those comments. Complete
+timing/extraction technology contents remain external.
+
 After the finite workflow reports `NATIVE_PHASES_AND_REPORT_DATA_COMPLETE` and
 its controllers have exited, run from PowerShell:
 
