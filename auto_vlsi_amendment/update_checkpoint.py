@@ -1,5 +1,6 @@
 """Refresh local handoff pointers from one saved live observation."""
 import json
+from decimal import Decimal
 from pathlib import Path
 import sys
 
@@ -17,6 +18,21 @@ updates = {'campaign_status': 'RUNNING_8H' if amended and live else 'BUDGET_AMEN
     'latest_main_observation': str(Path(sys.argv[1]).resolve()),
     'native_constraints': 'One serial native lane 10,11; helper pool 10,11,12,13; nice at least 10; 12 GiB aggregate soft / 3 GiB MemAvailable reserve; stage bounds from the frozen native profile; shared host.',
     'next_work': 'Complete the same eight-hour campaign from its original start, then fresh locked 2x2 confirmation, native physical capability/confirmation and English delivery.'}
+if meta.get('sealed'):
+    updates.update(campaign_status=observation.get('sealed_result',{}).get('campaign_status','SEALED'),
+        main_target=observation.get('sealed_result',{}).get('main_target','NOT_EVALUABLE'))
+else:
+    updates['main_target']='PENDING_SEAL'
+eligible=[row for row in observation.get('trials',[]) if row.get('disposition')=='ELIGIBLE' and row.get('area_decimal')]
+baseline=next((row for row in eligible if row['trial_id']=='trial_0001'),None)
+if eligible and baseline:
+    best=min(eligible,key=lambda row:(Decimal(row['area_decimal']),row['accepted_elapsed_s']))
+    a0,astar=Decimal(baseline['area_decimal']),Decimal(best['area_decimal'])
+    updates.update(current_best_trial_id=best['trial_id'],current_best_area_decimal=str(astar),
+        current_gain_percent=str(100*(a0-astar)/a0),current_strict_3_percent_pass=100*astar<97*a0,
+        accepted_trial_count=len(eligible),observed_campaign_elapsed_s=observation['elapsed_s'])
+if observation.get('scoped_workflow'):
+    updates['scoped_workflow']=observation['scoped_workflow']
 pointer_path = Path('D:/Cadence_projects/6693_PROJECT/AUTO_VLSI_CURRENT.json')
 pointer = json.loads(pointer_path.read_bytes()); pointer.update(updates)
 pointer_path.write_text(json.dumps(pointer, sort_keys=True, separators=(',', ':'))+'\n', encoding='utf-8')

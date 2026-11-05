@@ -67,4 +67,11 @@ if package.exists():
 if (root/'sealed_result.json').exists():
     sealed = read_json(root/'sealed_result.json')
     result['sealed_result'] = {k: sealed[k] for k in ('campaign_status', 'main_target', 'baseline_trial_id', 'winner_trial_id', 'exact_gain_percent')}
+workflow_dispatch=checkout/'scoped_workflow_dispatch.json'
+if workflow_dispatch.exists():
+    workflow=read_json(workflow_dispatch)
+    workflow_root=Path(workflow['workflow_root'])
+    result['scoped_workflow']={'dispatch':workflow,'controller_identity_live':same_process(workflow['controller']),
+        'status':read_json(workflow_root/'status.json') if (workflow_root/'status.json').exists() else None,
+        'log_tail':Path(workflow['log']).read_text(errors='replace')[-1500:]}
 print(json.dumps(result, sort_keys=True))
