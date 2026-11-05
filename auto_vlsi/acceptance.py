@@ -8,6 +8,7 @@ from __future__ import annotations
 from dataclasses import replace
 import json
 import os
+import resource
 from pathlib import Path, PurePosixPath
 from . import emitted_check, proof
 from .catalog import plan_materialization
@@ -102,7 +103,9 @@ def verify_admission(record, spec, profile):
         seats = profile["qualified_license_capacities"].get(feature, 0)
         used = sum(feature in profile["stage_profiles"][a["kind"]].get("license_features", []) for a in active)
         observed = f["licenses"].get(feature, {}).get("available")
-        if used >= seats or observed == 0 or (observed is None and profile["unknown_license_policy"] != "qualified_single_no_wait_attempt"):
+        permitted_unknown = profile["unknown_license_policy"] == "qualified_single_no_wait_attempt" or (
+            profile["unknown_license_policy"] == "bounded_single_checkout_probe" and profile.get("execution_context") == "QUALIFICATION")
+        if used >= seats or observed == 0 or (observed is None and not permitted_unknown):
             raise ContractError("Admission lacks the required qualified license capacity")
     if (record["remaining_s"] < record["required_remaining_path_s"] or
             not 0 <= record["observed_utc"]-f["observed_utc"] <= profile["observation_max_age_s"]):
@@ -313,7 +316,8 @@ class EvidenceConsumer:
         c2 = self._proof("C2", c2_dir, request["c2_stage_id"], spec=spec, original_root=original_root, original=original,
             candidate_root=candidate_root, candidate=candidate, libraries=resolved["libraries"], netlist=netlist)
         record["proofs"]["c2"] = {"status": c2["status"], "coverage_complete": c2["coverage_complete"], "cache_key": c2["cache_key"],
-            "certificate_refs": [(self.consumption/"c2.json").relative_to(self.root).as_posix()],
+            "certificate_refs": [(self.consumption/"c2.json").relative_to(self.root).as_posix() if self.consumption.is_relative_to(self.root)
+                                 else str(self.consumption/"c2.json")],
             "producer_stage_id": request["c2_stage_id"], "reused": False, "backend": "native_full_top"}
         if c2["actual_netlist"] != file_ref(netlist) or c2["candidate_elaboration"] != candidate["elaboration_key"]:
             raise ContractError("C2 does not compose with the exact C1-covered candidate and actual Genus netlist")
@@ -324,6 +328,7 @@ class EvidenceConsumer:
             check_ref(candidate_root, ref)
 
     def validate_and_commit(self, trial_id):
+        cpu_started = resource.getrusage(resource.RUSAGE_SELF)
         row = self.store.db.execute("SELECT * FROM trials WHERE trial_id=?", (trial_id,)).fetchone()
         if row is None:
             raise ContractError("Trial was never registered by the controller")
@@ -359,6 +364,20 @@ class EvidenceConsumer:
             if not record["measurement"]["valid"]:
                 record["measurement"]["validation_reasons"] = record["validation_reasons"][:]
         origin = self.store.clock.anchor["started_utc"]
+        # Failed native attempts are cost observations too. They need not be
+        # valid measurements, and cannot disappear merely because an earlier
+        # semantic check stopped quality consumption before reaching them.
+        for row in self.store.db.execute("SELECT * FROM stages WHERE trial_id=?", (trial_id,)):
+            if row["stage_id"] in self.stage_receipts:
+                continue
+            directory = owned_path(self.root, "stages/"+row["stage_id"])
+            self.paths.add(directory)
+            if (directory/"receipt.json").is_file():
+                spec = json.loads(row["specification"])
+                try:
+                    self._stage(row["stage_id"], row["kind"], row["input_key"], spec["inputs"], argv=spec["argv"])
+                except (OSError, ValueError, KeyError, TypeError) as exc:
+                    record["validation_reasons"].append("Unresolved stage cost provenance: "+str(exc))
         for stage_id, r in self.stage_receipts.items():
             state = r["state"] if r["state"] in ("SUCCEEDED", "FAILED", "TIMEOUT", "CANCELLED", "OWNERSHIP_PENDING") else "FAILED"
             record["stage_attempts"].append({"stage_id": stage_id, "kind": r["kind"], "state": state,
@@ -371,6 +390,9 @@ class EvidenceConsumer:
             "accounted_stage_ids": [r["stage_id"] for r in own], "shared_cost_references": shared,
             "reserved_core_seconds": sum(r["reserved_core_seconds"] for r in own),
             "cpu_seconds": sum(r["cpu_seconds"] for r in own), "cpu_scope": "sum_of_unique_owned_native_stage_receipts"}
+        cpu_now = resource.getrusage(resource.RUSAGE_SELF)
+        record["cost"]["independent_validation_cpu_seconds"] = cpu_now.ru_utime+cpu_now.ru_stime-cpu_started.ru_utime-cpu_started.ru_stime
+        record["cost"]["helper_cost_scope"] = "validation_subset_of_campaign_controller_CPU_segment; do_not_add_twice"
         record["acceptance"] = {"disposition": "NOT_CONSUMED", "eligible_for_incumbent": False,
             "independent_consumer_id": self.consumer_id, "accepted_elapsed_s": None, "evidence_durable": False, "reasons": []}
         write_json(self.consumption/"record_before_acceptance.json", record)

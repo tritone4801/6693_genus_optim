@@ -9,7 +9,7 @@ from auto_vlsi.contracts import AES_SOURCES, DesignSpec, snapshot_original
 from auto_vlsi.frontend import ElaboratedDesign
 
 
-def build(out, catalog_root):
+def build(out, catalog_root, dependencies=None, software_qualification=None, native_environment=None):
     checkout = Path(__file__).parents[2]
     out, catalog_root = Path(out).resolve(), Path(catalog_root).resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -31,6 +31,20 @@ def build(out, catalog_root):
     for p in prepared.rglob("*"):
         if p.is_file():
             files["qualification_inputs/"+p.relative_to(prepared).as_posix()] = p
+    if dependencies:
+        dependencies = Path(dependencies).resolve()
+        for p in dependencies.rglob('*'):
+            if p.is_file():
+                files['dependency_inputs/'+p.relative_to(dependencies).as_posix()] = p
+    if software_qualification:
+        for name in ('execution.json','local_software_tests.xml','pytest.log'):
+            files['software_qualification/'+name] = Path(software_qualification).resolve()/name
+    if native_environment:
+        files['native_environment_pointer.json'] = Path(native_environment).resolve()
+    for directory in ('auto_vlsi/vendor','auto_vlsi_tests'):
+        for p in (checkout/directory).rglob('*'):
+            if p.is_file() and '__pycache__' not in p.parts:
+                files[p.relative_to(checkout).as_posix()] = p
     refs = [file_ref(p, logical_path=logical) for logical, p in sorted(files.items())]
     manifest = {"schema_version": "auto_vlsi.native_probe_deployment.v1", "files": refs,
         "scope": "public implementation and exact qualification inputs; no proprietary model copies"}
@@ -57,5 +71,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
     parser.add_argument("--catalog", required=True)
+    parser.add_argument("--dependencies")
+    parser.add_argument("--software-qualification")
+    parser.add_argument("--native-environment")
     args = parser.parse_args()
-    build(args.out, args.catalog)
+    build(args.out, args.catalog, args.dependencies, args.software_qualification, args.native_environment)

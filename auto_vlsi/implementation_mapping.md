@@ -12,11 +12,11 @@ checkout remains preserved. This is the requested implementation map.
 | WP2 | `frontend.py`, `combinational.py`, `catalog.py`, `providers.py`, `emitted_check.py`, `vendor/` | Six forward and three inverse entries; all 18 actual AES emissions passed producer and independent C0 |
 | WP3 | `proof.py`, `acceptance.py`, `commit.py`, `c0_job.py` | Native original-clone and Canright complete C1 passed; independent evidence rederivation and deadline-aware durable commit implemented; mapped C2 and integrated negative qualification pending |
 | WP4 | `technology_store.py`, existing `R9/native/scientific` | Content-bound source tables reused through both parser APIs; precise Decimal area; cache/mutation fixtures passed; native measurement pending |
-| WP5 | `state.py`, `runtime.py`, `resources.py`, `authority.py` | Existing exclusion inode held across controller, supervisor and child; live admission integrated; actual RHEL guard passed; integrated serial campaign controller pending |
+| WP5 | `state.py`, `runtime.py`, `resources.py`, `authority.py` | Existing exclusion inode held across controller, supervisor and child; live admission integrated; actual RHEL guard passed; serial controller implemented and recovery tested; full native integration pending |
 | WP6 | `search.py` | Rolling anchors, actual RTL/recipe contrasts, gated reference-factor ridge, exploration floor and deterministic decisions implemented/tested; controller integration pending |
-| WP7 | `tools/qualify_native_smoke.py`, `tools/install_native_dependencies.py`, tests | 65 local tests passed; controlled native qualification underway; independent entry checker and complete frozen protocol pending |
-| WP8 | Campaign controller/CLI pending | One cold 18,000-second campaign; not launched |
-| WP9 | Reporter/confirmation CLI pending | Fresh replay/2x2 and physical qualification after sealed campaign |
+| WP7 | `tools/qualify_native_smoke.py`, `tools/install_native_dependencies.py`, tests | 67 local tests passed; controlled native qualification underway; independent entry/freeze implemented; actual qualification and freezing pending |
+| WP8 | `controller.py`, `__main__.py` | One cold 18,000-second campaign; not launched |
+| WP9 | `report.py`, `confirmation.py` | Fresh replay/2x2 and physical qualification after sealed campaign |
 
 ## Reused infrastructure
 
@@ -53,7 +53,7 @@ supports a frozen profile. Five-hour and complete correctness gates persist.
 
 ## Current qualification checkpoint
 
-`evidence/local_qualification_05.xml`: 65 tests passed in 57.48 seconds.
+`evidence/software_qualification_07/`: 67 tests passed in 47.87 seconds, with actual command, XML, console and portable source identities.
 `work/catalog_q06/catalog.json`: catalog identity
 `6b2c61f8ecf197927622270ecb12d4d4911d1846e091a59a58881e6443cb5578`.
 `work/target_c0_q03/result.json`: all 18 emitted variants passed both producer
@@ -71,14 +71,12 @@ aborted or uncompared points, zero disabled-clock skipped data cones, and all
 five strict diagnostic categories zero. Proof explicitly preserves DFF
 feedback/zero obligations. C1 uses E/E existing-X correspondence; C2 uses DC/E
 defined-RTL refinement with revised-X error checking. No state, reset or input
-constraints were added. MHH synthesis and fresh mapped C2 are pending.
+constraints were added. MHH reached its 2400-second controlled stop limit before completion; no PPA or C2 was accepted. All owned descendants were observed absent after terminal cleanup. Offline setup deployment 06 is now running on CPU representatives 10,11,12,13 with serial lane 10,11; these are one hardware thread per distinct physical core, selected after actual load observation.
 All qualification data is excluded from formal target history.
 
 ## Remaining work
 
 Finish mapped proof, native negative fixtures and all-effort getter
-qualification. Install and qualify task-owned offline Python/Icarus. Integrate
-the serial controller, independent entry/freeze, resume/reconciliation, full
-costs, reports and separately bounded confirmation. Run exactly one cold
+qualification. Install and qualify task-owned offline Python/Icarus. Complete native integration qualification of the implemented serial controller, independent entry/freeze, resume/reconciliation, costs, reports and separately bounded confirmation. Run exactly one cold
 five-hour campaign, seal the result, confirm and deliver English artifacts.
 No eligible AES baseline, improvement or physical result is claimed yet.

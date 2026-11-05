@@ -17,11 +17,15 @@ import tarfile
 
 parent = Path("/workdir/sh4801_codex_EECS6693_DA1_20261016_R2")
 root = parent/sys.argv[1]
+entrypoint = sys.argv[3] if len(sys.argv)>3 else 'auto_vlsi.tools.qualify_native_smoke'
+if entrypoint not in ('auto_vlsi.tools.qualify_native_smoke','auto_vlsi.tools.setup_native_environment','auto_vlsi.tools.qualify_integration'):
+    raise RuntimeError('Unregistered native controller entrypoint')
 if (socket.getfqdn() != "cadpc12.ee.columbia.edu" or os.getuid() != 35234 or
         not sys.argv[1].startswith("AUTO_VLSI_NATIVE_") or "/" in sys.argv[1] or ".." in sys.argv[1] or
         parent.resolve() != parent or not parent.is_dir() or parent.stat().st_uid != os.getuid()):
     raise RuntimeError("Native host/user/unique write-root identity differs")
-os.sched_setaffinity(0, {0, 1, 2, 3})
+pool = {0,1,2,3} if entrypoint.endswith('qualify_native_smoke') else {10,11,12,13}
+os.sched_setaffinity(0,pool)
 lock_path = Path("/user/stud/fall25/sh4801/codex-runs/GENUS_ASAP7_SHA256_RANDOM_V1_20261023_R1/.expensive_job.lock")
 before = lock_path.lstat()
 if not stat.S_ISREG(before.st_mode) or before.st_uid != os.getuid():
@@ -71,8 +75,22 @@ for path in (root/"runtime_home", root/"runtime_tmp"):
     path.mkdir()
 environment = dict(os.environ, HOME=str(root/"runtime_home"), TMPDIR=str(root/"runtime_tmp"),
     OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", PYTHONPATH=str(root))
+native_python = sys.executable
+if entrypoint.endswith('qualify_integration'):
+    pointer = json.loads((root/'native_environment_pointer.json').read_text())
+    reference = pointer['installation']
+    installed_path = Path(reference['path'])
+    if (not installed_path.resolve().is_relative_to(parent) or not installed_path.parent.name=='native_environment' or
+            installed_path.stat().st_size!=reference['bytes'] or hashlib.sha256(installed_path.read_bytes()).hexdigest()!=reference['sha256']):
+        raise RuntimeError('The task-owned offline environment pointer changed')
+    installed = json.loads(installed_path.read_text())
+    native_python = installed['python_file']['path']
+    if (Path(native_python).stat().st_size!=installed['python_file']['bytes'] or
+            hashlib.sha256(Path(native_python).read_bytes()).hexdigest()!=installed['python_file']['sha256']):
+        raise RuntimeError('The qualified offline interpreter identity changed')
+os.nice(max(0,10-os.getpriority(os.PRIO_PROCESS,0)))
 with (root/"controller.log").open("xb") as output:
-    child = subprocess.Popen([sys.executable, "-m", "auto_vlsi.tools.qualify_native_smoke", "--root", str(root/"qualification"),
+    child = subprocess.Popen([native_python, "-m", entrypoint, "--root", str(root/"qualification"),
         "--inherited-lock-fd", str(fd)], cwd=root, env=environment, stdout=output, stderr=subprocess.STDOUT,
         start_new_session=True, pass_fds=(fd,))
 sys.path.insert(0, str(root))

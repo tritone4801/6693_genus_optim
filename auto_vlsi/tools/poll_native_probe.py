@@ -18,7 +18,13 @@ try:
     state = fields[0]
 except FileNotFoundError:
     alive, state = False, "MISSING"
-status = json.loads((root/"qualification/status.json").read_text()) if (root/"qualification/status.json").is_file() else None
+context_root = root/'qualification'
+if (root/'observation_context.json').is_file():
+    selected = Path(json.loads((root/'observation_context.json').read_text())['campaign_root']).resolve()
+    if not selected.is_relative_to(root.resolve()):
+        raise RuntimeError('Observation context escaped its dispatched task')
+    context_root = selected
+status = json.loads((context_root/"status.json").read_text()) if (context_root/"status.json").is_file() else None
 controller_runtime = {}
 if alive:
     process = Path("/proc")/str(bound["pid"])
@@ -34,7 +40,7 @@ if alive:
         except OSError:
             pass
 stages = []
-for path in sorted((root/"qualification/stages").glob("*/specification.json")):
+for path in sorted((context_root/"stages").glob("*/specification.json")):
     directory = path.parent
     started = json.loads((directory/"started.json").read_text()) if (directory/"started.json").is_file() else None
     child = json.loads((directory/"child.json").read_text()) if (directory/"child.json").is_file() else None
@@ -48,6 +54,7 @@ for path in sorted((root/"qualification/stages").glob("*/specification.json")):
                 f = (p/"stat").read_text().rsplit(")", 1)[1].split()
                 if int(f[2]) == child["leader"]["pgid"] and f[0] != "Z":
                     members.append({"pid": int(p.name), "start_ticks": int(f[19]), "state": f[0],
+                        "nice": int(f[16]),
                         "cpu_seconds": (int(f[11])+int(f[12]))/os.sysconf("SC_CLK_TCK"),
                         "rss_bytes": int(f[21])*os.sysconf("SC_PAGE_SIZE"), "comm": (p/"comm").read_text().strip(),
                         "affinity": sorted(os.sched_getaffinity(int(p.name)))})

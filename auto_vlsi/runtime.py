@@ -330,6 +330,7 @@ def supervise(specification_path):
             if state == "SUCCEEDED":
                 state = "FAILED_INPUT_IDENTITY"
         cpu = resource.getrusage(resource.RUSAGE_CHILDREN)
+        supervisor_cpu = resource.getrusage(resource.RUSAGE_SELF)
         receipt = {"schema_version": "auto_vlsi.stage_receipt.v1", "campaign_id": spec["campaign_id"],
             "trial_id": spec["trial_id"], "stage_id": spec["stage_id"], "kind": spec["kind"],
             "input_key": spec["input_key"], "specification": file_ref(spec_path), "supervisor": own,
@@ -341,6 +342,8 @@ def supervise(specification_path):
             "inputs_before": before, "inputs_after": after, "stdout": file_ref(root/"stdout.log") if (root/"stdout.log").is_file() else None,
             "cpu_seconds": cpu.ru_utime+cpu.ru_stime-before_cpu.ru_utime-before_cpu.ru_stime,
             "cpu_scope": "RUSAGE_CHILDREN_of_one_stage_supervisor", "reserved_core_seconds": len(spec["cpu_ids"])*(boottime()-started_boot),
+            "supervisor_cpu_seconds": supervisor_cpu.ru_utime+supervisor_cpu.ru_stime,
+            "supervisor_cpu_scope": "RUSAGE_SELF_entire_fresh_supervisor_process",
             "memory_peak_sampled_rss_sum_bytes": peak,
             "memory_scope": "sampled_process_RSS_sum_including_supervisor_may_double_count_and_miss_transients",
             "resource_samples": samples, "timeout_censored": state == "TIMEOUT", "diagnostics": diagnostics}

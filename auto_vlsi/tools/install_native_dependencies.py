@@ -19,7 +19,8 @@ from auto_vlsi.common import ContractError, check_ref, file_ref, read_json, writ
 def install(inputs, destination):
     inputs, destination = Path(inputs).resolve(), Path(destination).resolve()
     manifest = read_json(inputs/"dependency_inputs.json")
-    refs = manifest["wheels"]+[manifest["icarus_source"], manifest["gperf_source"]]
+    refs = [{k: r[k] for k in ("path", "bytes", "sha256")} for r in
+            manifest["wheels"]+[manifest["icarus_source"], manifest["gperf_source"]]]
     for ref in refs:
         check_ref(inputs, ref)
     tools = {}
@@ -45,7 +46,8 @@ def install(inputs, destination):
 
     def extract(ref, target):
         target.mkdir()
-        with tarfile.open(check_ref(inputs, ref), "r:gz") as archive:
+        bare = {k: ref[k] for k in ("path", "bytes", "sha256")}
+        with tarfile.open(check_ref(inputs, bare), "r:gz") as archive:
             for member in archive.getmembers():
                 p = PurePosixPath(member.name)
                 if p.is_absolute() or ".." in p.parts or not (member.isfile() or member.isdir()):

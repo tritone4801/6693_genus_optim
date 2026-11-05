@@ -312,6 +312,8 @@ class HostRegistry:
             if (previous["protocol_sha256"] != protocol_sha256 or
                     previous["campaign_root"] != str(Path(campaign_root).resolve())):
                 raise ContractError("Resume changed protocol or evidence root")
+            if previous["parent_campaign"] != parent_campaign:
+                raise ContractError("Resume changed the sealed-parent provenance")
         prior = value["active_context"]
         if prior:
             if prior["context_id"] != context_id:
