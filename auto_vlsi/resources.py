@@ -22,12 +22,14 @@ GIB = 1024**3
 
 
 def _command(argv):
+    started_utc, started = time.time(), time.monotonic()
     try:
         r = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                            text=True, timeout=15)
-        return {"argv": argv, "exit_code": r.returncode, "stdout": r.stdout, "stderr": r.stderr}
+        result = {"argv": argv, "exit_code": r.returncode, "stdout": r.stdout, "stderr": r.stderr}
     except (OSError, subprocess.TimeoutExpired) as exc:
-        return {"argv": argv, "exit_code": None, "stdout": "", "stderr": str(exc)}
+        result = {"argv": argv, "exit_code": None, "stdout": "", "stderr": str(exc)}
+    return dict(result, started_utc=started_utc, ended_utc=time.time(), wall_s=time.monotonic()-started)
 
 
 def parse_topology(text):

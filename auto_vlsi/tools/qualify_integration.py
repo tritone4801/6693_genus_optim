@@ -228,8 +228,9 @@ def run(root,fd):
             samples=[read_json(s['receipt']['path']) for s in owner.report['stages'] if s['kind']==kind]
             cap=max(300 if kind!='GENUS' else 600,math.ceil(max(r['service_wall_s'] for r in samples)*3+60))
             qualified_stages[kind]=dict(owner.profile['stage_profiles'][kind],cap_s=cap,
+                memory_bound_bytes=max(2*GIB,math.ceil(max(r['memory_peak_sampled_rss_sum_bytes'] for r in samples)*2+256*1024**2)),
                 qualification_evidence={'observed_receipts':[s['receipt'] for s in owner.report['stages'] if s['kind']==kind],
-                'method':'3x observed wall plus 60s; >=8GiB controlled memory envelope; representative qualification, no probabilistic guarantee'})
+                'method':'3x observed wall plus 60s; max(2GiB,2x sampled RSS sum plus 256MiB); representative conservative engineering envelope, no probabilistic guarantee'})
         qualified_stages['C0']=dict(qualified_stages['C1'],cap_s=180,memory_bound_bytes=2*GIB,license_features=[])
         final_profile['stage_profiles']=qualified_stages
         protocol=resolved_protocol(checkout,catalog_root=catalog_root,original=original,platform=tech,resolved=resolved,

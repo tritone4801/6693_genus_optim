@@ -94,6 +94,17 @@ def build_registry(root, protocol, original, spec):
 
 
 class Session:
+    def timed(self,kind,work):
+        started = time.monotonic()
+        cpu = resource.getrusage(resource.RUSAGE_SELF)
+        try:
+            return work()
+        finally:
+            ended = resource.getrusage(resource.RUSAGE_SELF)
+            self.store.append_event('CONTROLLER_PHASE_COMPLETE',{'phase':kind,'wall_s':time.monotonic()-started,
+                'cpu_seconds':ended.ru_utime+ended.ru_stime-cpu.ru_utime-cpu.ru_stime,
+                'scope':'disjoint synchronous controller phase; CPU is a subset of the process segment'})
+
     def __init__(self, root, protocol_path=None, *, create=False, campaign_id=None, context_kind="MAIN",
                  bounded_seconds=None, inherited_lock_fd=None, parent_campaign=None):
         self.root = Path(root).resolve()
@@ -291,7 +302,7 @@ class Session:
             candidate_elaboration=candidate["elaboration_key"], original_elaboration=self.original["elaboration_key"],
             original_inventory=self.original, libraries=self.resolved["libraries"], contract=self.protocol["equivalence_contract"], profile=self.protocol["proof_profile"])
         path = directory/"binding.json"
-        b = validate_native_binding(path, **args) if path.exists() else prepare_native_proof(directory, **args)
+        b = self.timed('proof_binding_preparation',lambda:validate_native_binding(path, **args) if path.exists() else prepare_native_proof(directory, **args))
         b = dict(b, binding_path=str(path), inputs=b["golden_sources"]+b["revised_sources"]+b["models"]+[b["script"], b["template"]])
         r = self.execute(stage_id, trial_id, kind, b, remaining_path=remaining_path)
         result = consume_native_proof(path, r, r["stdout"]["path"], campaign_id=self.store.metadata()["campaign_id"])
@@ -317,7 +328,7 @@ class Session:
             c0args = dict(campaign_root=self.root, protocol_ref=self.protocol_ref, context_ref=self.context_ref,
                           candidate_root=candidate_root, candidate=candidate)
             path = self.root/request["c0_directory"]/"binding.json"
-            b = validate_c0_binding(path, **c0args) if path.exists() else prepare_c0(path.parent, **c0args)
+            b = self.timed('target_C0_preparation',lambda:validate_c0_binding(path, **c0args) if path.exists() else prepare_c0(path.parent, **c0args))
             r = self.execute(request["c0_stage_id"], trial_id, "C0", dict(b, binding_path=str(path)), remaining_path=self.required_path(action))
             if r["state"] != "SUCCEEDED":
                 raise ContractError("C0 helper did not complete")
@@ -351,7 +362,7 @@ class Session:
             path = self.root/request["genus_directory"]/"binding.json"
             args = dict(campaign_id=self.store.metadata()["campaign_id"], candidate_root=candidate_root, candidate=candidate,
                         recipe=request["recipe"], protocol=self.protocol)
-            b = validate_synthesis_binding(path, **args) if path.exists() else prepare_synthesis(path.parent, **args)
+            b = self.timed('synthesis_binding_preparation',lambda:validate_synthesis_binding(path, **args) if path.exists() else prepare_synthesis(path.parent, **args))
             r = self.execute(request["genus_stage_id"], trial_id, "GENUS", dict(b, binding_path=str(path)),
                 remaining_path=profiles["GENUS"]["cap_s"]+profiles["C2"]["cap_s"]+allowance)
             if r["state"] != "SUCCEEDED":
@@ -360,7 +371,7 @@ class Session:
                         profiles["C2"]["cap_s"]+allowance, Path(b["actual_netlist_path"]))
         except (OSError, ValueError, KeyError, TypeError) as error:
             self.store.append_event("TRIAL_PRODUCER_STOPPED", {"trial_id": trial_id, "error": type(error).__name__+": "+str(error)})
-        accepted = self.consumer.validate_and_commit(trial_id)
+        accepted = self.timed('independent_validation_and_durable_acceptance',lambda:self.consumer.validate_and_commit(trial_id))
         event = self.store.db.execute("SELECT sequence FROM events WHERE kind='ACCEPTANCE_OBSERVED' ORDER BY sequence DESC LIMIT 1").fetchone()
         self._ingest(trial_id, accepted, event[0])
         self.publish("TRIAL_CONSUMED", trial_id=trial_id, disposition=accepted["disposition"])
@@ -389,6 +400,7 @@ class Session:
 
     def run_search(self, *, maximum_trials=None):
         attempted = 0
+        budget_wait_start = None
         for row in self.store.db.execute("SELECT trial_id FROM trials WHERE acceptance IS NULL ORDER BY trial_id").fetchall():
             self.run_trial(row[0])
         while self.store.clock.remaining() > 0:
@@ -397,9 +409,15 @@ class Session:
                 finite_space_remaining = any(a.action_id not in self.policy.reserved and a.rtl.rtl_id not in self.policy.invalid_rtl for a in self.policy.actions)
                 if not finite_space_remaining:
                     return "EXHAUSTED_SPACE"
+                if budget_wait_start is None:
+                    budget_wait_start = self.store.clock.elapsed()
+                    self.store.append_event('NO_ADMISSIBLE_PATH_WAIT_STARTED',{'started_elapsed_s':budget_wait_start})
                 self.publish("NO_ADMISSIBLE_PATH_WAITING_FOR_ORIGINAL_HORIZON")
                 time.sleep(min(1., self.store.clock.remaining()))
                 continue
+            if budget_wait_start is not None:
+                self.store.append_event('NO_ADMISSIBLE_PATH_WAIT_ENDED',{'wall_s':self.store.clock.elapsed()-budget_wait_start})
+                budget_wait_start = None
             action, decision = proposed
             self.run_trial(self.reserve(action, decision))
             attempted += 1
@@ -407,6 +425,8 @@ class Session:
                 if self.store.metadata()["context_kind"] == "MAIN":
                     raise ContractError("A formal main campaign has no trial-count early stop")
                 return "BOUNDED_QUALIFICATION_COMPLETE"
+        if budget_wait_start is not None:
+            self.store.append_event('NO_ADMISSIBLE_PATH_WAIT_ENDED',{'wall_s':self.store.clock.elapsed()-budget_wait_start})
         return "SEALED"
 
     def close(self):

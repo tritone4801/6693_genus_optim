@@ -9,6 +9,7 @@ from dataclasses import replace
 import json
 import os
 import resource
+import time
 from pathlib import Path, PurePosixPath
 from . import emitted_check, proof
 from .catalog import plan_materialization
@@ -353,6 +354,7 @@ class EvidenceConsumer:
                 "platform_sha256": identity("auto_vlsi.platform.v1", self.protocol["platform"]),
                 "resource_profile_sha256": identity("auto_vlsi.resource_profile.v1", self.protocol["resource_profile"])},
             "measurement": empty_measurement(), "stage_attempts": [], "validation_reasons": []}
+        semantic_started = time.monotonic()
         try:
             self._validate(request, record)
             record["semantic_validation_complete"] = True
@@ -363,6 +365,9 @@ class EvidenceConsumer:
             # but incomplete proof never becomes a trainable quality label.
             if not record["measurement"]["valid"]:
                 record["measurement"]["validation_reasons"] = record["validation_reasons"][:]
+        semantic_wall_s = time.monotonic()-semantic_started
+        self.store.append_event('INDEPENDENT_SEMANTIC_VALIDATION_COMPLETE',{'trial_id':trial_id,'wall_s':semantic_wall_s,
+            'complete':record['semantic_validation_complete']})
         origin = self.store.clock.anchor["started_utc"]
         # Failed native attempts are cost observations too. They need not be
         # valid measurements, and cannot disappear merely because an earlier
@@ -393,10 +398,16 @@ class EvidenceConsumer:
         cpu_now = resource.getrusage(resource.RUSAGE_SELF)
         record["cost"]["independent_validation_cpu_seconds"] = cpu_now.ru_utime+cpu_now.ru_stime-cpu_started.ru_utime-cpu_started.ru_stime
         record["cost"]["helper_cost_scope"] = "validation_subset_of_campaign_controller_CPU_segment; do_not_add_twice"
+        record["cost"]["independent_semantic_validation_wall_s"] = semantic_wall_s
         record["acceptance"] = {"disposition": "NOT_CONSUMED", "eligible_for_incumbent": False,
             "independent_consumer_id": self.consumer_id, "accepted_elapsed_s": None, "evidence_durable": False, "reasons": []}
         write_json(self.consumption/"record_before_acceptance.json", record)
         refs = owned_refs(self.root, self.paths)
         record["artifacts"] = [dict(r, role="retained_trial_evidence") for r in refs]
-        result = self.committer.commit(trial_id, record, refs)
+        commit_started = time.monotonic()
+        try:
+            result = self.committer.commit(trial_id, record, refs)
+        finally:
+            self.store.append_event('DURABLE_ACCEPTANCE_COST',{'trial_id':trial_id,'wall_s':time.monotonic()-commit_started,
+                'scope':'raw evidence fsync, validation persistence, authoritative commit and immutable observation'})
         return dict(result, record=record)

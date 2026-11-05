@@ -228,6 +228,8 @@ def supervise(specification_path):
     launch_attempted = False
     state, diagnostics, peak, samples = "FAILED", [], 0, []
     launch_admission = None
+    native_started_utc = native_ended_utc = None
+    launch_admission_wall_s = 0.
     before_cpu = resource.getrusage(resource.RUSAGE_CHILDREN)
     try:
         if cutoff_boot <= boottime():
@@ -237,9 +239,11 @@ def supervise(specification_path):
             clock_type = CampaignClock if spec["context_kind"] == "MAIN" else BoundedExecutionClock
             admission = ResourceAdmission(spec["resource_profile"], clock_type(spec["clock"]), inherited_lease,
                 collect=lambda p: collect_live_facts(p, cpu_mask=spec["cpu_ids"]))
+            admission_started = time.monotonic()
             launch_admission = admission.admit(spec["kind"], spec["lane"], spec["admission"]["active_stages"],
                 required_path_s=spec["required_path_s"], retained_growth_bytes=spec["retained_growth_bytes"],
                 retained_growth_inodes=spec["retained_growth_inodes"])
+            launch_admission_wall_s = time.monotonic()-admission_started
             write_json(root/"launch_admission.json", launch_admission)
             if not launch_admission["admitted"]:
                 state = "ADMISSION_REJECTED"
@@ -251,6 +255,7 @@ def supervise(specification_path):
             raise ContractError("Admission/startup exhausted the original stage or global cutoff")
         with (root/"stdout.log").open("xb") as output:
             launch_attempted = True
+            native_started_utc = time.time()
             child = subprocess.Popen(spec["argv"], cwd=spec["cwd"], env=environment,
                 stdout=output, stderr=subprocess.STDOUT, start_new_session=True,
                 pass_fds=(spec["shared_lock_fd"],) if native else (),
@@ -299,6 +304,8 @@ def supervise(specification_path):
         if state not in ("ADMISSION_REJECTED", "TIMEOUT"):
             state = "FAILED"
     finally:
+        if native_started_utc is not None:
+            native_ended_utc = time.time()
         # Do not poll/wait/reap the direct leader until its entire session is
         # drained. The reserved leader PID prevents process-group reuse races.
         cleanup_start = boottime()
@@ -338,6 +345,10 @@ def supervise(specification_path):
             "confinement": confinement, "state": state, "started_utc": started_utc, "ended_utc": time.time(),
             "observed_nice": os.getpriority(os.PRIO_PROCESS, 0),
             "service_wall_s": boottime()-started_boot, "cleanup_wall_s": boottime()-cleanup_start,
+            "native_started_utc": native_started_utc, "native_exit_or_stop_observed_utc": native_ended_utc,
+            "native_process_wall_s": max(0.,native_ended_utc-native_started_utc) if native_started_utc is not None else 0.,
+            "native_wall_scope": "process launch through observed exit/cancellation decision; includes native startup and any internal license waiting",
+            "launch_admission_wall_s": launch_admission_wall_s,
             "exit_code": child.returncode if child else None, "remaining_owned": remaining,
             "inputs_before": before, "inputs_after": after, "stdout": file_ref(root/"stdout.log") if (root/"stdout.log").is_file() else None,
             "cpu_seconds": cpu.ru_utime+cpu.ru_stime-before_cpu.ru_utime-before_cpu.ru_stime,
@@ -411,9 +422,11 @@ class NativeStageRunner:
             active = self.active_resources()
             spec.setdefault("retained_growth_bytes", 0)
             spec.setdefault("retained_growth_inodes", 0)
+            admission_started = time.monotonic()
             admission = self.admission.admit(spec["kind"], spec["lane"], active, required_path_s=spec["required_path_s"],
                 retained_growth_bytes=spec["retained_growth_bytes"], retained_growth_inodes=spec["retained_growth_inodes"])
-            self.store.append_event("ADMISSION_OBSERVED", {"stage_id": spec["stage_id"], "admission": admission})
+            self.store.append_event("ADMISSION_OBSERVED", {"stage_id": spec["stage_id"], "admission": admission,
+                "controller_admission_wall_s":time.monotonic()-admission_started})
             if not admission["admitted"]:
                 return {"state": "ADMISSION_WAIT", "admission": admission}
             stage_profile = profile["stage_profiles"][spec["kind"]]

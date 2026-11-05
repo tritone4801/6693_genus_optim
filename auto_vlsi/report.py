@@ -144,6 +144,42 @@ def report(root, out, *, plots=True):
     accounting["cpu_scope"] = "unique native RUSAGE_CHILDREN plus each supervisor RUSAGE_SELF and controller process segments; independent validation is a subset of controller work"
     accounting["memory_scope"] = "sampled process RSS sum; shared pages may be counted twice and transients may be missed"
     accounting["resource_profile"] = protocol["resource_profile"]
+    costs = {'native_processes_including_tool_startup':0.,'supervisor_admission':0.,'cleanup_and_postrun_hashing':0.,
+             'controller_admission':0.,'cold_target_preparation':0.,'controller_binding_preparation':0.,
+             'independent_validation_and_acceptance':0.,'no_admissible_path_wait':0.}
+    licensing_query_s = 0.
+    semantic_validation_s = durable_acceptance_s = 0.
+    for path in sorted((root/'stages').glob('*/receipt.json')):
+        r=read_json(path)
+        costs['native_processes_including_tool_startup']+=r.get('native_process_wall_s',0.)
+        costs['supervisor_admission']+=r.get('launch_admission_wall_s',0.)
+        costs['cleanup_and_postrun_hashing']+=r.get('cleanup_wall_s',0.)
+        a=r.get('launch_admission') or {}
+        licensing_query_s+=sum(v.get('raw',{}).get('wall_s',0.) for v in a.get('facts',{}).get('licenses',{}).values())
+    for e in events:
+        p=e['payload']
+        if e['kind']=='ADMISSION_OBSERVED':
+            costs['controller_admission']+=p.get('controller_admission_wall_s',0.)
+            licensing_query_s+=sum(v.get('raw',{}).get('wall_s',0.) for v in p['admission']['facts']['licenses'].values())
+        elif e['kind']=='COLD_TARGET_PREPARATION_COMPLETE':
+            costs['cold_target_preparation']+=p['wall_s']
+        elif e['kind']=='CONTROLLER_PHASE_COMPLETE':
+            category='independent_validation_and_acceptance' if p['phase']=='independent_validation_and_durable_acceptance' else 'controller_binding_preparation'
+            costs[category]+=p['wall_s']
+        elif e['kind']=='NO_ADMISSIBLE_PATH_WAIT_ENDED':
+            costs['no_admissible_path_wait']+=p['wall_s']
+        elif e['kind']=='INDEPENDENT_SEMANTIC_VALIDATION_COMPLETE':
+            semantic_validation_s+=p['wall_s']
+        elif e['kind']=='DURABLE_ACCEPTANCE_COST':
+            durable_acceptance_s+=p['wall_s']
+    combined_validation=costs.pop('independent_validation_and_acceptance')
+    costs['independent_semantic_validation']=semantic_validation_s
+    costs['durable_acceptance']=durable_acceptance_s
+    costs['validation_record_preparation']=max(0.,combined_validation-semantic_validation_s-durable_acceptance_s)
+    costs['other_controller_supervisor_and_IO']=max(0.,accounting['campaign_elapsed_s']-sum(costs.values()))
+    accounting['serial_wall_costs_s']=costs
+    accounting['advisory_license_query_wall_s_subset_of_admission']=licensing_query_s
+    accounting['cost_breakdown_scope']='serial disjoint wall phases; advisory license queries are a subset of admission, native internal license waiting remains included in native process wall'
     write_json(out/"resource_accounting.json", accounting)
     if stages:
         _csv(out/"stages.csv", list(stages[0]), stages)
@@ -172,6 +208,14 @@ def report(root, out, *, plots=True):
         fig.tight_layout()
         fig.savefig(out/"synthesis_results.png", dpi=180)
         fig.savefig(out/"synthesis_results.svg")
+        plt.close(fig)
+        fig, ax = plt.subplots(figsize=(9,4.5))
+        items=[(k,v/60) for k,v in costs.items() if v>0]
+        ax.barh([k.replace('_',' ') for k,v in items],[v for k,v in items],color='#146b80')
+        ax.set(xlabel='Charged serial wall time (min)',title='Campaign wall cost accounting')
+        fig.tight_layout()
+        fig.savefig(out/'wall_costs.png',dpi=180)
+        fig.savefig(out/'wall_costs.svg')
         plt.close(fig)
         plot_status = "GENERATED_FROM_SEALED_VERIFIED_DATA"
     text = ["# AUTO_VLSI result", "", f"Campaign: **{result['campaign_status']}**. Main target: **{result['main_target']}**.", "",
