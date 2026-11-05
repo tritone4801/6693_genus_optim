@@ -34,10 +34,10 @@ def plot(snapshot,destination):
     axis.scatter(x,y,color='#155d77',s=28)
     for instant,gain,name in curve[1:]:
         at_right=instant>.85*elapsed/60
-        axis.annotate(f'{name}\n{gain:.4f}%',(instant,gain),xytext=(-8 if at_right else 6,10 if at_right else -6),
-            ha='right' if at_right else 'left',va='bottom' if at_right else 'top',textcoords='offset points',fontsize=8,
+        axis.annotate(f'{name}\n{gain:.4f}%',(instant,gain),xytext=(-8 if at_right else 6,10),
+            ha='right' if at_right else 'left',va='bottom',textcoords='offset points',fontsize=8,
             bbox={'facecolor':'white','edgecolor':'none','alpha':.9,'pad':1.5})
-    axis.set(xlim=(0,max(1,elapsed/60)),ylim=(-.2,max(4.3,max(y)+.6)),xlabel='Elapsed from original start (min)',
+    axis.set(xlim=(0,max(1,elapsed/60*1.04)),ylim=(-.2,max(4.5,max(y)+max(.8,.15*max(y)))),xlabel='Elapsed from original start (min)',
         ylabel='Verified mapped-cell area improvement (%)',
         title='Live accepted results — eight-hour main is still running')
     axis.legend(loc='lower right',fontsize=8)
