@@ -53,7 +53,7 @@ def classify(text, stage, *, status, reasons, binding_verified, setup_verified, 
         cause = "LICENSE_FAILURE"
     elif not binding_verified:
         cause = "IDENTITY_MISMATCH" if diagnostics else "UNCLASSIFIED"
-    elif re.search(r"(?im)undefined (?:module|cells?)|cannot find (?:cell|module)|unresolved (?:module|cell)|"
+    elif re.search(r"(?im)undefined (?:module|cells?)\b(?!\s*:)|cannot find (?:cell|module)|unresolved (?:module|cell)|"
                    r"black box due to undefined cells:\s*yes", native_failures):
         cause = "MISSING_MODEL"
     elif (setup_verified and inventory["inventory_complete"] and inventory["native_verdict"] == "ABORT"

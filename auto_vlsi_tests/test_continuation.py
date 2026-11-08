@@ -129,6 +129,7 @@ def test_explicit_zero_cannot_be_opened_into_permission(tmp_path):
 
 def test_complete_solver_abort_diagnostic_never_promotes_or_enables_retry():
     text = """Compare effort : low
+  Undefined cell          : error
 SHA_LEC_REPORT_BEGIN comparison
 Compared points are: Abort (reachable)
   (G) + 12 DFF /original
