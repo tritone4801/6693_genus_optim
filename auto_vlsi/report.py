@@ -48,8 +48,11 @@ def outcome(store, terminal_state):
             best = Decimal(winner["record"]["measurement"]["area_decimal"])
             target = "PASS_STRICTLY_ABOVE_3_PERCENT" if 100*best < 97*a0 else "NOT_REACHED"
             gain = str(100*(a0-best)/a0)
-    elif store.metadata()["context_kind"] == "MAIN":
-        terminal_state = "BASELINE_INFEASIBLE" if baseline and baseline["record"] and baseline["record"]["measurement"]["valid"] else "BASELINE_INVALID"
+    elif store.metadata()["context_kind"] in ("MAIN", "COMPARISON"):
+        if store.metadata()["context_kind"] == "MAIN":
+            terminal_state = "BASELINE_INFEASIBLE" if baseline and baseline["record"] and baseline["record"]["measurement"]["valid"] else "BASELINE_INVALID"
+        else:
+            winner = None
     return {"schema_version": "auto_vlsi.sealed_result.v1", "campaign_id": store.metadata()["campaign_id"],
         "context_kind": store.metadata()["context_kind"], "campaign_status": terminal_state,
         "clock": store.clock.checkpoint(), "protocol_sha256": store.metadata()["protocol_sha256"],
@@ -155,12 +158,14 @@ def report(root, out, *, plots=True):
         costs['supervisor_admission']+=r.get('launch_admission_wall_s',0.)
         costs['cleanup_and_postrun_hashing']+=r.get('cleanup_wall_s',0.)
         a=r.get('launch_admission') or {}
-        licensing_query_s+=sum(v.get('raw',{}).get('wall_s',0.) for v in a.get('facts',{}).get('licenses',{}).values())
+        licensing_query_s+=a.get('license_probe_wall_s',
+            sum(v.get('raw',{}).get('wall_s',0.) for v in a.get('facts',{}).get('licenses',{}).values()))
     for e in events:
         p=e['payload']
         if e['kind']=='ADMISSION_OBSERVED':
             costs['controller_admission']+=p.get('controller_admission_wall_s',0.)
-            licensing_query_s+=sum(v.get('raw',{}).get('wall_s',0.) for v in p['admission']['facts']['licenses'].values())
+            licensing_query_s+=p['admission'].get('license_probe_wall_s',
+                sum(v.get('raw',{}).get('wall_s',0.) for v in p['admission']['facts']['licenses'].values()))
         elif e['kind']=='COLD_TARGET_PREPARATION_COMPLETE':
             costs['cold_target_preparation']+=p['wall_s']
         elif e['kind']=='CONTROLLER_PHASE_COMPLETE':

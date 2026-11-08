@@ -25,6 +25,11 @@ def verify_authority(reference, *, campaign_id, context_kind, resource_profile, 
                 value["main_campaign_permission"] is not False or value["bounds_are_calibrated_predictions"] is not False or
                 not value["qualification_purpose"] or not 0 < value["execution_budget_s"] < 7*86400):
             raise ContractError("Controlled qualification authority is incomplete")
+    elif context_kind in ("COMPARISON", "COMPARISON_CONFIRMATION"):
+        if value["scope"] != "QUALIFIED_COMPARISON" or value["comparison"] != registry_actor["comparison"]:
+            raise ContractError("Comparison authority differs from its precommitted context")
+        from .study import verify_authorized_stage
+        verify_authorized_stage(value)
     else:
         if value["scope"] != "QUALIFIED_EXPERIMENT" or not value.get("entry_receipt"):
             raise ContractError("Main/confirmation needs independent native entry qualification")

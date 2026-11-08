@@ -13,24 +13,25 @@ from auto_vlsi.state import BoundedExecutionClock, StateStore
 
 
 class PhysicalOwner:
-    def __init__(self, root, protocol, inherited_fd, implementation,*,clock_anchor=None):
+    def __init__(self, root, protocol, inherited_fd, implementation,*,clock_anchor=None,prequalification=False):
         self.root=Path(root).resolve()
         self.lease=LegacyHostLease(protocol['resource_profile']['shared_lock'])
         self.lease.fd=inherited_fd
         self.lease.check()
         self.cpu_started=resource.getrusage(resource.RUSAGE_SELF)
-        self.clock=BoundedExecutionClock(clock_anchor) if clock_anchor is not None else BoundedExecutionClock.start_bounded(21600)
-        if self.clock.BUDGET != 21600:
-            raise ContractError('Physical recovery must retain the original six-hour envelope')
+        budget=7200 if prequalification else 21600
+        self.clock=BoundedExecutionClock(clock_anchor) if clock_anchor is not None else BoundedExecutionClock.start_bounded(budget)
+        if self.clock.BUDGET != budget:
+            raise ContractError('Physical context must retain its declared original envelope')
         self.context_id=self.root.parent.name+'_'+self.root.name
         self.store=StateStore(self.root,create=True,campaign_id=self.context_id,
-            protocol_sha256=identity('auto_vlsi.postlock_physical.v1',{'parent_protocol':protocol,'budget_s':21600}),
+            protocol_sha256=identity('auto_vlsi.postlock_physical.v1',{'parent_protocol':protocol,'budget_s':budget}),
             clock=self.clock,context_kind='QUALIFICATION')
         self.profile=deepcopy(protocol['resource_profile'])
         st=self.root.parent.stat()
         self.profile.update(execution_context='QUALIFICATION',unknown_license_policy='bounded_single_checkout_probe',
             writable_root=str(self.root.parent),writable_root_identity={'path':str(self.root.parent),'dev':st.st_dev,'ino':st.st_ino,'uid':st.st_uid})
-        request={'schema_version':'auto_vlsi.physical_execution_request.v1','budget_s':21600,'main_campaign_permission':False,
+        request={'schema_version':'auto_vlsi.physical_execution_request.v1','budget_s':budget,'main_campaign_permission':False,
                  'bounds_are_calibrated_predictions':False,'native_cpu_ceiling':2,'project_cpu_ceiling':4,
                  'license_policy':'one serialized Innovus process, -wait 0, bounded actual checkout; no advance seat availability claim'}
         if clock_anchor is not None:
@@ -40,6 +41,9 @@ class PhysicalOwner:
             return {'cap_s':cap,'memory_bound_bytes':memory,'incremental_peak_bytes':2*GIB,'incremental_peak_inodes':5000,
                     'license_features':[],'qualification_evidence':file_ref(self.root/'request.json')}
         self.profile['stage_profiles']={'INNOVUS_CHECK':stage(180,2*GIB),'INNOVUS':stage(5400,6*GIB),'C2':stage(1800,4*GIB)}
+        if prequalification:
+            self.profile['stage_profiles']={'INNOVUS_CHECK':stage(180,2*GIB),
+                'FLOORPLAN_CHECK':stage(1800,6*GIB),'PLACE_CTS_CHECK':stage(3600,6*GIB)}
         self.registry=HostRegistry(protocol['host_registry_path'],self.lease,project_id=protocol['project_id'])
         actor=self.registry.claim(context_id=self.context_id,context_kind='QUALIFICATION',campaign_root=self.root,
             clock_anchor=self.clock.checkpoint(),protocol_sha256=self.store.metadata()['protocol_sha256'],prior_terminal=prior_context_terminal)
@@ -49,7 +53,7 @@ class PhysicalOwner:
             'resource_profile_sha256':identity('auto_vlsi.resource_profile.v1',self.profile),'registry_actor':actor,
             'scope':'CONTROLLED_QUALIFICATION_ONLY','main_campaign_permission':False,'bounds_are_calibrated_predictions':False,
             'qualification_purpose':'Post-lock matched physical qualification and confirmation; parent read only',
-            'execution_budget_s':21600,'implementation_files':implementation,'tools':list(self.tools.values()),'allowed_python_modules':[]}
+            'execution_budget_s':budget,'implementation_files':implementation,'tools':list(self.tools.values()),'allowed_python_modules':[]}
         write_json(self.root/'execution_authority.json',authority)
         write_json(self.root/'resource_profile.json',self.profile)
         self.runner=NativeStageRunner(self.root,self.store,python=sys.executable,
@@ -62,7 +66,7 @@ class PhysicalOwner:
         write_json(self.root/'status.json',self.report,replace=(self.root/'status.json').exists())
         print(fields,flush=True)
 
-    def execute(self,stage_id,kind,argv,refs,*,cwd=None,environment=None,key=None,remaining_path_s=None):
+    def execute(self,stage_id,kind,argv,refs,*,cwd=None,environment=None,key=None,remaining_path_s=None,phase_end_elapsed_s=None):
         unique={}
         for ref in refs:
             if ref['path'] in unique and ref!=unique[ref['path']]:
@@ -73,7 +77,8 @@ class PhysicalOwner:
               'argv':argv,'inputs':list(unique.values()),'cwd':str(cwd or self.root.parent),'environment':environment or {},'lane':0,
               'required_path_s':remaining_path_s or self.profile['stage_profiles'][kind]['cap_s']+30}
         while True:
-            if self.clock.remaining()<spec['required_path_s']:
+            if (self.clock.remaining()<spec['required_path_s'] or
+                    phase_end_elapsed_s is not None and self.clock.elapsed()>=phase_end_elapsed_s):
                 raise ContractError('The declared physical workload no longer fits its original finite deadline')
             observed=self.runner.launch(spec)
             if observed['state']!='ADMISSION_WAIT':
@@ -81,7 +86,12 @@ class PhysicalOwner:
             self.publish(current_state='ADMISSION_WAIT',stage_id=stage_id,reasons=observed['admission']['reasons'])
             time.sleep(1)
         self.publish(current_state='STAGE_RUNNING',stage_id=stage_id)
+        cancelled = False
         while observed['state'] in ('RUNNING','OWNERSHIP_PENDING'):
+            if (phase_end_elapsed_s is not None and self.clock.elapsed()>=phase_end_elapsed_s and
+                    not cancelled and (self.root/'stages'/stage_id/'started.json').is_file()):
+                self.runner.cancel(stage_id,'Declared physical qualification milestone expired')
+                cancelled = True
             time.sleep(.25)
             observed=self.runner.reconcile(stage_id)
         self.store.stage_update(stage_id,observed['state'],receipt=observed.get('receipt_ref'))

@@ -105,10 +105,13 @@ def _local_filesystem(path):
 class StateStore:
     """The owner holds a process lock; every transaction also fences generation."""
     def __init__(self, directory, *, campaign_id=None, protocol_sha256=None, clock=None, create=False, context_kind="MAIN"):
-        if context_kind not in ("MAIN", "QUALIFICATION", "CONFIRMATION"):
+        if context_kind not in ("MAIN", "QUALIFICATION", "CONFIRMATION", "COMPARISON", "COMPARISON_CONFIRMATION"):
             raise ContractError("Unknown bounded execution context")
-        if create and context_kind == "MAIN" and type(clock) is not CampaignClock:
-            raise ContractError("Main search requires exactly the immutable five-hour clock")
+        if create and context_kind in ("MAIN", "COMPARISON") and type(clock) is not CampaignClock:
+            raise ContractError("Formal search requires exactly the immutable five-hour clock")
+        if create and context_kind == "COMPARISON_CONFIRMATION" and (
+                type(clock) is not BoundedExecutionClock or clock.BUDGET != 7200):
+            raise ContractError("Continuation attribution requires its immutable two-hour clock")
         self.root = Path(directory).resolve()
         if create:
             self.root.mkdir(parents=True, exist_ok=False)
@@ -180,7 +183,8 @@ class StateStore:
             if protocol_sha256 and protocol_sha256 != metadata["protocol_sha256"]:
                 self.close()
                 raise ContractError("Resume protocol identity changed")
-            self.clock = clock or (CampaignClock(metadata["clock"]) if metadata["context_kind"] == "MAIN" else BoundedExecutionClock(metadata["clock"]))
+            self.clock = clock or (CampaignClock(metadata["clock"]) if metadata["context_kind"] in ("MAIN", "COMPARISON")
+                                   else BoundedExecutionClock(metadata["clock"]))
             if self.clock.anchor["started_utc"] != metadata["clock"]["started_utc"] or self.clock.anchor["deadline_utc"] != metadata["clock"]["deadline_utc"]:
                 self.close()
                 raise ContractError("Resume attempted to replace the original clock")

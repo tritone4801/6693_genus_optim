@@ -9,6 +9,7 @@ import re
 import time
 from R9.native.scientific import preservation_merge as flat
 from .common import ContractError, file_ref, identity, read_json, sha256, write_json, durable_bytes
+from .proof_diagnostics import classify
 
 
 def _quote(value):
@@ -304,6 +305,7 @@ def consume_native_proof(binding_path, stage_receipt, log, *, campaign_id):
     binding = read_json(binding_path)
     status, reasons, native, settings = "UNKNOWN", [], None, None
     unreachable = None
+    text, bound, setup, global_limited = "", False, False, False
     try:
         if binding["campaign_id"] != campaign_id:
             raise ContractError("Target proof belongs to a different campaign/qualification context")
@@ -318,8 +320,13 @@ def consume_native_proof(binding_path, stage_receipt, log, *, campaign_id):
         for ref in refs:
             if file_ref(ref["path"]) != ref or ref not in stage_receipt["inputs_before"]:
                 raise ContractError("Incomplete or changed proof input binding")
-        if file_ref(log) != stage_receipt["stdout"]:
-            raise ContractError("Actual raw proof log identity differs")
+        if stage_receipt["stdout"] is not None:
+            if file_ref(log) != stage_receipt["stdout"]:
+                raise ContractError("Actual raw proof log identity differs")
+            text = Path(log).read_text()
+        elif stage_receipt["state"] in ("SUCCEEDED", "FAILED") and stage_receipt.get("launch_attempted"):
+            raise ContractError("Native proof has no bound raw log")
+        bound = True
         execution = {"argv": binding["argv"], "execution_status": "completed" if stage_receipt["exit_code"] == 0 else "tool_error",
                      "exit_code": stage_receipt["exit_code"], "terminal": True,
                      "remaining_owned": [], "remaining_stage_owned": [],
@@ -328,16 +335,17 @@ def consume_native_proof(binding_path, stage_receipt, log, *, campaign_id):
                      "deadline": spec["deadline_utc"]}
         if stage_receipt["state"] == "TIMEOUT":
             status = "TIMEOUT"
+            global_limited = spec["deadline_utc"]-spec.get("cleanup_allowance_s", 0) <= stage_receipt["started_utc"]+spec.get("stage_cap_s", 0)
         elif stage_receipt["state"] not in ("SUCCEEDED", "FAILED"):
             status = "INFRA_ERROR"
         else:
-            text = Path(log).read_text()
             settings = effective_environment(text, binding["kind"], binding["profile"])
             if re.search(r"(?i)skipped data cone comparison", text):
                 raise ContractError("Native clock abstraction skipped a required data-cone obligation")
             coverage = None
             if binding['profile'].get('flatten_model',{}).get('sequential_constant',{}).get(binding['kind'],False):
                 unreachable, coverage = sequential_constant_coverage(text, binding['kind'], binding['profile'])
+            setup = True
             native = flat.parse_receipt(log, binding["legacy_binding"], execution, unmapped_coverage=coverage)
             if native.get("qualified") is True:
                 status = "PASS_PROVEN"
@@ -356,5 +364,13 @@ def consume_native_proof(binding_path, stage_receipt, log, *, campaign_id):
               "actual_netlist": binding["actual_netlist"], "validator_sha256": sha256(__file__),
               "effective_environment": settings,
               "unreachable_state_discharge": unreachable,
-              "full_top_validator_sha256": sha256(flat.__file__)}
+              "full_top_validator_sha256": sha256(flat.__file__),
+              "diagnostic": classify(text, stage_receipt, status=status, reasons=reasons,
+                                     binding_verified=bound, setup_verified=setup, global_limited=global_limited),
+              "attempt": {"obligation_id": binding["cache_key"], "attempt_number": 1,
+                          "attempt_id": identity("auto_vlsi.proof_attempt.v1",
+                              {"obligation": binding["cache_key"], "specification": stage_receipt.get("specification"),
+                               "proof_profile": binding["profile"]}),
+                          "stage_specification": stage_receipt.get("specification"),
+                          "selection": "initial_only", "proof_profile": binding["profile"]}}
     return record

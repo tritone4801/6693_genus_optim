@@ -104,6 +104,9 @@ def verify_admission(record, spec, profile):
         seats = profile["qualified_license_capacities"].get(feature, 0)
         used = sum(feature in profile["stage_profiles"][a["kind"]].get("license_features", []) for a in active)
         observed = f["licenses"].get(feature, {}).get("available")
+        if "license_probe" in profile:
+            from .license_probe import verify_observation
+            verify_observation(f["licenses"][feature], profile["license_probe"], feature, f["observed_utc"])
         permitted_unknown = profile["unknown_license_policy"] == "qualified_single_no_wait_attempt" or (
             profile["unknown_license_policy"] == "bounded_single_checkout_probe" and profile.get("execution_context") == "QUALIFICATION")
         if used >= seats or observed == 0 or (observed is None and not permitted_unknown):
@@ -225,7 +228,7 @@ class EvidenceConsumer:
             original_inventory=original, libraries=libraries, contract=self.protocol["equivalence_contract"], profile=self.protocol["proof_profile"])
         inputs = binding["golden_sources"]+binding["revised_sources"]+binding["models"]+[binding["script"], binding["template"]]
         stage = self._stage(stage_id, kind, binding["cache_key"], inputs, argv=binding["argv"])
-        result = proof.consume_native_proof(binding_path, stage, stage["stdout"]["path"], campaign_id=self.meta["campaign_id"])
+        result = proof.consume_native_proof(binding_path, stage, (stage.get("stdout") or {}).get("path"), campaign_id=self.meta["campaign_id"])
         self.paths.add(directory)
         write_json(self.consumption/(kind.lower()+".json"), result)
         return result
@@ -320,6 +323,8 @@ class EvidenceConsumer:
             "certificate_refs": [(self.consumption/"c2.json").relative_to(self.root).as_posix() if self.consumption.is_relative_to(self.root)
                                  else str(self.consumption/"c2.json")],
             "producer_stage_id": request["c2_stage_id"], "reused": False, "backend": "native_full_top"}
+        if "comparison" in self.protocol:
+            record["proofs"]["c2"].update(diagnostic=c2["diagnostic"], attempt=c2["attempt"])
         if c2["actual_netlist"] != file_ref(netlist) or c2["candidate_elaboration"] != candidate["elaboration_key"]:
             raise ContractError("C2 does not compose with the exact C1-covered candidate and actual Genus netlist")
         if self.stage_receipts[request["c2_stage_id"]]["trial_id"] != request["trial_id"]:

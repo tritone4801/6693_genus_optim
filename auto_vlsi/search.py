@@ -125,7 +125,7 @@ def tie(seed, action_id):
 
 
 class SearchPolicy:
-    def __init__(self, rtls, recipes, catalog, *, seed=20261104, clock_period_ps=1000):
+    def __init__(self, rtls, recipes, catalog, *, seed=20261104, clock_period_ps=1000, opportunity_scoped=False):
         self.rtls = {r.rtl_id: r for r in rtls}
         if len(self.rtls) != len(rtls):
             raise ContractError("Duplicate emitted RTL identities in search registry")
@@ -133,6 +133,7 @@ class SearchPolicy:
         if "MHH" not in self.recipes:
             raise ContractError("Mandatory qualified MHH baseline is absent")
         self.seed, self.period = seed, clock_period_ps
+        self.opportunity_scoped = opportunity_scoped
         entries = catalog["entries"]
         identity_entries = {d: next(e for e in entries if e["direction"] == d and e["identity"]) for d in ("forward", "inverse")}
         self.original_pair = tuple(identity_entries[d]["implementation_id"] for d in ("forward", "inverse"))
@@ -320,7 +321,14 @@ class SearchPolicy:
                 if sum(a != b for a, b in zip(action.coordinates, parent.action.coordinates)) == 1:
                     opportunities.append((2, self._parent_rank(parent), costs[action.action_id],
                         tie(self.seed, action.action_id), action, "measured_pareto_neighbor", [parent.action.action_id]))
-        if self.model_assistance_enabled():
+        evidence_by_action = {}
+        if self.opportunity_scoped:
+            for _, _, _, _, action, reason, parents in opportunities:
+                evidence_by_action.setdefault(action.action_id, []).append(
+                    {"reason": reason, "parents": parents})
+        ranking_pool = [self.by_id[aid] for aid in evidence_by_action] if self.opportunity_scoped else available
+        fallback = "MODEL_GATE_NOT_MET"
+        if ranking_pool and self.model_assistance_enabled():
             baseline = self.observations[self.baseline_action.action_id]
             try:
                 ranker = FactorRanker(self.actions, rows, baseline, self.period, self.seed)
@@ -328,22 +336,37 @@ class SearchPolicy:
                 a0 = float(Decimal(baseline.area_decimal))
                 best = float(Decimal(incumbent.area_decimal))
                 ranked = []
-                for action in available:
+                for action in ranking_pool:
                     area, slack, parent = ranker.predict(action)
                     gain = (best-area)/a0
                     bucket = math.floor(gain/0.01)
                     ranked.append(((slack < 0, -bucket, costs[action.action_id], -gain, tie(self.seed, action.action_id)),
                                    action, {"area": area, "slack_ps": slack, "gain": gain, "gain_bucket": bucket, "parent": parent}))
                 _, action, prediction = min(ranked, key=lambda x: x[0])
-                return self.reserve(action, "factor_rank_assist", costs[action.action_id],
+                selection = self.reserve(action, "factor_rank_assist", costs[action.action_id],
                     parents=[prediction["parent"]], model=ranker.record, predicted=prediction, remaining=remaining_time)
+                if self.opportunity_scoped:
+                    selection[1].update(opportunity_pool=evidence_by_action,
+                        supporting_parents=list(dict.fromkeys(
+                            [p for evidence in evidence_by_action[action.action_id] for p in evidence["parents"]]
+                            + [prediction["parent"]])))
+                return selection
             except (ContractError, FloatingPointError, OverflowError, np.linalg.LinAlgError):
-                pass
+                fallback = "MODEL_NUMERIC_FAILURE"
         if opportunities:
             item = min(opportunities, key=lambda x: x[:4])
-            return self.reserve(item[4], item[5], costs[item[4].action_id], parents=item[6], remaining=remaining_time)
+            selection = self.reserve(item[4], item[5], costs[item[4].action_id], parents=item[6], remaining=remaining_time)
+            if self.opportunity_scoped:
+                selection[1].update(opportunity_pool=evidence_by_action, model_fallback=fallback,
+                    supporting_parents=list(dict.fromkeys(
+                        p for evidence in evidence_by_action[item[4].action_id] for p in evidence["parents"])))
+            return selection
         if unseen:
             action = exploration()
-            return self.reserve(action, "static_structural_exploration", costs[action.action_id], remaining=remaining_time)
-        action = min(available, key=lambda a: (costs[a.action_id], tie(self.seed, a.action_id)))
-        return self.reserve(action, "remaining_legal_action", costs[action.action_id], remaining=remaining_time)
+            selection = self.reserve(action, "static_structural_exploration", costs[action.action_id], remaining=remaining_time)
+        else:
+            action = min(available, key=lambda a: (costs[a.action_id], tie(self.seed, a.action_id)))
+            selection = self.reserve(action, "remaining_legal_action", costs[action.action_id], remaining=remaining_time)
+        if self.opportunity_scoped:
+            selection[1].update(opportunity_pool={}, model_fallback="EMPTY_OPPORTUNITY_POOL")
+        return selection

@@ -92,12 +92,14 @@ def collect_live_facts(profile, *, cpu_mask=None):
             raise ContractError("A native launch observer may not widen its inherited lane")
     # Explicit helpers remain inside the declared project pool/lane too.
     os.sched_setaffinity(0, set(selected))
-    licenses = {}
+    licenses = profile.get("bound_license_observations")
     features = profile.get("observation_license_features",
         sorted({f for p in profile.get("stage_profiles", {}).values() for f in p.get("license_features", [])}))
-    for feature in features:
-        raw = _command([profile["lmutil"], "lmstat", "-f", feature])
-        licenses[feature] = dict(parse_license(raw["stdout"], feature), raw=raw)
+    if licenses is None:
+        licenses = {}
+        for feature in features:
+            raw = _command([profile["lmutil"], "lmstat", "-f", feature])
+            licenses[feature] = dict(parse_license(raw["stdout"], feature), raw=raw)
     # Potentially slow advisory license queries precede live memory/storage
     # sampling, so a freshly stamped receipt never hides an old memory sample.
     root = Path(profile["writable_root"]).resolve(strict=True)
@@ -211,11 +213,13 @@ def validate_profile(profile):
 
 
 class ResourceAdmission:
-    def __init__(self, profile, clock, lease, *, collect=collect_live_facts):
+    def __init__(self, profile, clock, lease, *, collect=collect_live_facts, license_manager=None):
         self.profile, self.clock, self.lease, self.collect = profile, clock, lease, collect
         self.profile_id = validate_profile(profile)
+        self.license_manager = license_manager
 
-    def admit(self, kind, lane, active, *, required_path_s, retained_growth_bytes=0, retained_growth_inodes=0):
+    def admit(self, kind, lane, active, *, required_path_s, retained_growth_bytes=0, retained_growth_inodes=0,
+              forwarded_licenses=None):
         if finite(required_path_s, "complete remaining path") < 0:
             raise ContractError("Negative remaining path estimate")
         if any(type(v) is not int or v < 0 for v in (retained_growth_bytes, retained_growth_inodes)):
@@ -225,7 +229,21 @@ class ResourceAdmission:
         if kind not in p["stage_profiles"]:
             raise ContractError("No qualified stage profile for " + kind)
         stage = p["stage_profiles"][kind]
-        facts = self.collect(dict(p, observation_license_features=stage.get("license_features", [])))
+        features = stage.get("license_features", [])
+        request = dict(p, observation_license_features=features)
+        if "license_probe" in p:
+            if forwarded_licenses is not None:
+                if set(forwarded_licenses) != set(features):
+                    raise ContractError("Supervisor license scope differs from controller admission")
+                request["bound_license_observations"] = {f: dict(forwarded_licenses[f],
+                    source="CONTROLLER_FORWARDED", probe_wall_s=0) for f in features}
+            elif self.license_manager:
+                request["bound_license_observations"] = {f: self.license_manager.observe(f) for f in features}
+            elif features:
+                raise ContractError("Advisory license policy has no bound observer")
+            else:
+                request["bound_license_observations"] = {}
+        facts = self.collect(request)
         self.lease.check()
         reasons = []
         if (facts["host"], facts["user"], facts["uid"]) != (p["host"], p["user"], p["uid"]):
@@ -260,6 +278,12 @@ class ResourceAdmission:
             reasons.append("STORAGE_HEADROOM")
         for feature in stage.get("license_features", []):
             observation = facts["licenses"].get(feature, {"available": None})
+            if "license_probe" in p:
+                from .license_probe import verify_observation
+                try:
+                    verify_observation(observation, p["license_probe"], feature, facts["observed_utc"])
+                except (ContractError, KeyError, TypeError):
+                    reasons.append("LICENSE_OBSERVATION_STALE_OR_INVALID:" + feature)
             in_flight = sum(feature in p["stage_profiles"][a["kind"]].get("license_features", []) for a in active)
             capacity = p["qualified_license_capacities"].get(feature, 0)
             if in_flight >= capacity or observation["available"] == 0:
@@ -280,6 +304,8 @@ class ResourceAdmission:
             "required_free_bytes": needed_bytes, "required_free_inodes": needed_inodes,
             "shared_lock": self.lease.binding, "active_stages": active,
             "observed_utc": time.time(), "observed_boottime": boottime()}
+        if "license_probe" in p:
+            receipt["license_probe_wall_s"] = sum(o["probe_wall_s"] for o in facts["licenses"].values())
         return dict(receipt, sha256=identity("auto_vlsi.admission.v1", receipt))
 
 
@@ -290,12 +316,15 @@ class HostRegistry:
         self.generation = None
 
     def claim(self, *, context_id, context_kind, campaign_root, clock_anchor, protocol_sha256,
-              prior_terminal, parent_campaign=None):
+              prior_terminal, parent_campaign=None, comparison=None):
         self.lease.check()
-        if context_kind not in ("MAIN", "QUALIFICATION", "CONFIRMATION"):
+        if context_kind not in ("MAIN", "QUALIFICATION", "CONFIRMATION", "COMPARISON", "COMPARISON_CONFIRMATION"):
             raise ContractError("Unknown host-owner context")
-        if context_kind == "MAIN" and clock_anchor["budget_s"] != 18000:
-            raise ContractError("A main campaign has exactly one five-hour clock")
+        if context_kind in ("MAIN", "COMPARISON") and clock_anchor["budget_s"] != 18000:
+            raise ContractError("A formal search has exactly one five-hour clock")
+        if context_kind in ("COMPARISON", "COMPARISON_CONFIRMATION"):
+            from .study import verify_registration
+            verify_registration(comparison, campaign_root, context_id, context_kind, clock_anchor["budget_s"])
         value = read_json(self.path) if self.path.exists() else {
             "schema_version": "auto_vlsi.host_registry.v1", "project_id": self.project_id,
             "generation": 0, "main_campaign_id": None, "active_context": None, "contexts": []}
@@ -316,6 +345,8 @@ class HostRegistry:
                 raise ContractError("Resume changed protocol or evidence root")
             if previous["parent_campaign"] != parent_campaign:
                 raise ContractError("Resume changed the sealed-parent provenance")
+            if previous.get("comparison") != comparison:
+                raise ContractError("Resume changed the precommitted comparison role")
         prior = value["active_context"]
         if prior:
             if prior["context_id"] != context_id:
@@ -334,6 +365,12 @@ class HostRegistry:
         if context_kind == "CONFIRMATION":
             if not parent_campaign or parent_campaign["campaign_id"] != value["main_campaign_id"] or parent_campaign.get("sealed") is not True:
                 raise ContractError("Confirmation needs the read-only sealed main campaign")
+        if context_kind == "COMPARISON_CONFIRMATION":
+            guided = next((a for a in value["contexts"] if a.get("comparison", {}).get("manifest") ==
+                           comparison["manifest"] and a["context_kind"] == "COMPARISON" and
+                           a["comparison"]["method"] == "JOINT_GUIDED"), None)
+            if not guided or not parent_campaign or parent_campaign["campaign_id"] != guided["context_id"] or not prior_terminal(guided):
+                raise ContractError("Attribution needs the sealed new guided arm")
         value["generation"] += 1
         self.generation = value["generation"]
         actor = {"context_id": context_id, "context_kind": context_kind,
@@ -341,6 +378,8 @@ class HostRegistry:
                  "protocol_sha256": protocol_sha256, "generation": self.generation,
                  "owner_process": process_identity(os.getpid()), "parent_campaign": parent_campaign,
                  "shared_lock": self.lease.binding}
+        if comparison is not None:
+            actor["comparison"] = comparison
         value["active_context"] = actor
         value["contexts"].append(actor)
         write_json(self.path, value, replace=self.path.exists())

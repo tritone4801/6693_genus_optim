@@ -34,17 +34,26 @@ def native_failure(receipt, label):
     return details, f"{label}: state={details['state']}, exit={details['exit_code']}; {explanation}"
 
 
-def run(parent,confirmation,root,inherited_fd,*,clock_anchor=None,recovery=None):
+def run(parent,confirmation,root,inherited_fd,*,clock_anchor=None,recovery=None,prequalification=None):
     parent,confirmation,root=Path(parent).resolve(),Path(confirmation).resolve(),Path(root).resolve()
     metadata,_,locked=read_sealed(parent)
     _,_,confirmed=read_sealed(confirmation)
     report=read_json(confirmation/'confirmation_report.json')
     protocol=read_json(parent/'protocol.json')
-    if (metadata['context_kind']!='MAIN' or not locked['winner_trial_id'] or
+    expected_kind = 'COMPARISON' if prequalification else 'MAIN'
+    if (metadata['context_kind']!=expected_kind or not locked['winner_trial_id'] or
             report['parent_campaign_id']!=metadata['campaign_id'] or report['locked_winner_trial_id']!=locked['winner_trial_id']):
         raise ContractError('Physical confirmation requires the exact sealed parent and locked winner')
     refs=[file_ref(p) for p in (parent/'campaign.sqlite3',parent/'protocol.json',parent/'sealed_result.json',
         confirmation/'campaign.sqlite3',confirmation/'sealed_result.json',confirmation/'confirmation_report.json')]
+    if prequalification:
+        if file_ref(prequalification['path']) != prequalification:
+            raise ContractError('Physical qualification receipt changed')
+        qualified = read_json(prequalification['path'])
+        if (protocol['search']['method'] != 'JOINT_GUIDED' or not report['all_corners_feasible'] or
+                qualified['status'] != 'QUALIFIED_API_AND_TECHNOLOGY' or qualified['platform'] != protocol['platform']):
+            raise ContractError('Matched physical execution requires the qualified platform and fresh guided diagonals')
+        refs.append(prequalification)
     if recovery:
         if file_ref(recovery['prior_result']['path']) != recovery['prior_result']:
             raise ContractError('Historical physical failure changed before recovery')

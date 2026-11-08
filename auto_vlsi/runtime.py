@@ -257,13 +257,19 @@ def supervise(specification_path):
             state = "TIMEOUT"
             raise ContractError("No time remains for stage plus owned cleanup")
         if native:
-            clock_type = CampaignClock if spec["context_kind"] == "MAIN" else BoundedExecutionClock
+            clock_type = CampaignClock if spec["context_kind"] in ("MAIN", "COMPARISON") else BoundedExecutionClock
+            profile = spec["resource_profile"]
+            forwarded = None
+            if "license_probe" in profile:
+                from .acceptance import verify_admission
+                verify_admission(spec["admission"], spec, profile)
+                forwarded = spec["admission"]["facts"]["licenses"]
             admission = ResourceAdmission(spec["resource_profile"], clock_type(spec["clock"]), inherited_lease,
                 collect=lambda p: collect_live_facts(p, cpu_mask=spec["cpu_ids"]))
             admission_started = time.monotonic()
             launch_admission = admission.admit(spec["kind"], spec["lane"], spec["admission"]["active_stages"],
                 required_path_s=spec["required_path_s"], retained_growth_bytes=spec["retained_growth_bytes"],
-                retained_growth_inodes=spec["retained_growth_inodes"])
+                retained_growth_inodes=spec["retained_growth_inodes"], forwarded_licenses=forwarded)
             launch_admission_wall_s = time.monotonic()-admission_started
             write_json(root/"launch_admission.json", launch_admission)
             if not launch_admission["admitted"]:
@@ -501,6 +507,16 @@ class NativeStageRunner:
             return {"state": "OWNERSHIP_PENDING", "remaining_owned": remaining, "receipt": receipt}
         if receipt["specification"] != file_ref(stage/"specification.json") or receipt["supervisor"] != start["supervisor"]:
             raise ContractError("Terminal stage binding differs from its start")
+        manager = self.admission.license_manager if self.admission is not None else None
+        if manager and receipt["state"] == "FAILED" and receipt.get("stdout"):
+            from .license_probe import checkout_failed
+            reference = receipt["stdout"]
+            if (file_ref(reference["path"]) == reference and
+                    checkout_failed(Path(reference["path"]).read_text(errors="replace"))):
+                features = self.admission.profile["stage_profiles"][receipt["kind"]]["license_features"]
+                if manager.record_checkout_failure(features, stage_id):
+                    self.store.append_event("NATIVE_LICENSE_CHECKOUT_FAILED", {"stage_id": stage_id,
+                        "features": features, "raw_log": reference, "native_exit": receipt["exit_code"]})
         return {"state": receipt["state"], "receipt": receipt, "receipt_ref": file_ref(stage/"receipt.json")}
 
     def cancel(self, stage_id, reason):
