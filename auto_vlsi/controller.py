@@ -187,6 +187,8 @@ class Session:
         self.technology = TechnologyStore(protocol["technology_store_path"])
         self.resolved = self.technology.resolve([r["path"] for r in protocol["platform"]["libraries"]],
             [r["path"] for r in protocol["platform"]["lefs"]], protocol["technology_interpretation"])
+        if self.estimator and [file_ref(p) for p in self.resolved["libraries"]] != protocol["proof_profile"]["models"]:
+            raise ContractError("Resolved proof libraries differ before any target native stage")
         self.consumer = EvidenceConsumer(self.store, self.protocol_ref, self.context_ref, self.technology)
         self._replay()
         if create and context_kind == "COMPARISON":

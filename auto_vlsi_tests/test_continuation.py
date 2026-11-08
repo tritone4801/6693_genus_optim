@@ -4,9 +4,9 @@ from subprocess import CompletedProcess
 
 import pytest
 
-from auto_vlsi.common import ContractError
+from auto_vlsi.common import ContractError, file_ref
 from auto_vlsi.completion import CompletionEstimator
-from auto_vlsi.continuation_qualification import CAPS, estimator_settings
+from auto_vlsi.continuation_qualification import CAPS, bind_decoded_models, estimator_settings
 from auto_vlsi.contracts import G0, G1
 from auto_vlsi.license_probe import LicenseProbeManager, frozen_query, verify_observation
 from auto_vlsi.policies import GUIDED_POLICY, METHODS, REFERENCE_POLICY, STUDY_SEED, method_order, select_policy
@@ -150,3 +150,21 @@ SHA_LEC_REPORT_END verification
     assert result["inventory_complete"] and not result["same_obligation_solver_retry_enabled"]
     assert classify(text, stage, status="UNKNOWN", reasons=["changed"], binding_verified=False,
                     setup_verified=False)["cause"] == "IDENTITY_MISMATCH"
+
+
+def test_proof_model_binding_survives_cache_relocation_and_rejects_changed_order(tmp_path):
+    def models(directory):
+        directory.mkdir()
+        paths = [directory/(str(i)+".lib") for i in range(5)]
+        for i, path in enumerate(paths):
+            path.write_text("Decoded Liberty model "+str(i))
+        return paths
+    old = models(tmp_path/"old_store")
+    new = models(tmp_path/"new_store")
+    profile = {"models": [file_ref(p) for p in old], "compare_threads": "1,2"}
+    assert bind_decoded_models(profile, new) == {"models": [file_ref(p) for p in new], "compare_threads": "1,2"}
+    with pytest.raises(ContractError, match="ordered Liberty"):
+        bind_decoded_models(profile, new[::-1])
+    new[0].write_text("Different contents")
+    with pytest.raises(ContractError, match="ordered Liberty"):
+        bind_decoded_models(profile, new)

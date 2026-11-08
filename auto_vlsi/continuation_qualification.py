@@ -20,11 +20,13 @@ from .report import read_sealed, seal
 from .resources import LegacyHostLease, lock_identity, validate_profile
 from .search import Action
 from .state import BoundedExecutionClock
+from .technology_store import TechnologyStore
 
 BUDGET_S = 7200
 HISTORICAL_PROTOCOL_SHA256 = "83e19bb338fbe225264d2dcd96275c4896b177d8008d4e546ba1447adcce0e65"
 CAPS = {"C0": 180, "C1": 300, "GENUS": 2065, "C2": 300}
 QUALIFICATION_ID = "AUTO_VLSI_CONTINUATION_COMMON_20261108_R1"
+CORRECTIVE_ID = QUALIFICATION_ID+"_CORRECTION_01"
 
 
 def software_suite(reference):
@@ -89,6 +91,29 @@ def resolve_base(checkout, root, historical):
     return base
 
 
+def bind_decoded_models(profile, libraries):
+    """Rebind identical decoded Liberty bytes in their selected ordered store."""
+    current = [file_ref(path) for path in libraries]
+    previous = profile["models"]
+    if len(current) != len(previous) or any(not same_content(a, b) for a, b in zip(current, previous)):
+        raise ContractError("Resolved proof libraries changed ordered Liberty content")
+    return dict(profile, models=current)
+
+
+def original_failed_attempt(root):
+    """A single corrective attempt can share the initial two-hour anchor."""
+    prior = Path(root)/"common_qualification"
+    meta, _, result = read_sealed(prior)
+    if (meta["campaign_id"] != QUALIFICATION_ID or meta["context_kind"] != "QUALIFICATION" or
+            meta["clock"]["budget_s"] != BUDGET_S or result["campaign_status"] != "COMMON_NATIVE_QUALIFICATION_FAILED"
+            or len(result["trials"]) != 1 or result["trials"][0]["record"]["validation_reasons"] !=
+            ["ContractError: C1/C2 functional models differ from the selected source technology"]):
+        raise ContractError("The recorded common failure is outside the declared binding correction")
+    return {"result": file_ref(prior/"sealed_result.json"), "clock": meta["clock"],
+            "failed_elapsed_s": result["clock"]["last_elapsed_s"],
+            "scope": "same original common-qualification clock with prior failed evidence sealed"}
+
+
 def retained_proofs(historical, protocol, original, directory):
     prior_entry = read_json(checked(historical["entry_receipt"]))
     prior = read_json(checked(prior_entry["request"]))
@@ -128,7 +153,7 @@ def _check_guard(reference, profile):
     return guard
 
 
-def run(checkout, root, historical_protocol, software_xml, revision, *, inherited_lock_fd=None):
+def run(checkout, root, historical_protocol, software_xml, revision, *, inherited_lock_fd=None, correction=False):
     from .controller import Session
     checkout, root = Path(checkout).resolve(), Path(root).resolve()
     historical_protocol = Path(historical_protocol).resolve()
@@ -144,11 +169,20 @@ def run(checkout, root, historical_protocol, software_xml, revision, *, inherite
         lease.check()
     session = None
     try:
-        clock = BoundedExecutionClock.start_bounded(BUDGET_S)
+        previous = original_failed_attempt(root) if correction else None
+        clock = BoundedExecutionClock(previous["clock"]) if correction else BoundedExecutionClock.start_bounded(BUDGET_S)
+        if clock.remaining() <= 0:
+            raise ContractError("The original qualification envelope already ended")
         protocol = resolve_base(checkout, root, historical)
-        path = root/"qualification_protocol.json"
+        platform = protocol["platform"]
+        resolved = TechnologyStore(protocol["technology_store_path"]).resolve(
+            [r["path"] for r in platform["libraries"]], [r["path"] for r in platform["lefs"]],
+            protocol["technology_interpretation"])
+        protocol["proof_profile"] = bind_decoded_models(protocol["proof_profile"], resolved["libraries"])
+        path = root/("qualification_protocol_correction_01.json" if correction else "qualification_protocol.json")
         write_json(path, protocol)
-        session = Session(root/"common_qualification", path, create=True, campaign_id=QUALIFICATION_ID,
+        context = root/("common_qualification_correction_01" if correction else "common_qualification")
+        session = Session(context, path, create=True, campaign_id=CORRECTIVE_ID if correction else QUALIFICATION_ID,
             context_kind="QUALIFICATION", bounded_seconds=BUDGET_S, inherited_lock_fd=os.dup(lease.fd),
             qualification_clock=clock)
         work = session.root
@@ -186,7 +220,7 @@ def run(checkout, root, historical_protocol, software_xml, revision, *, inherite
             "revision": revision, "software_xml": file_ref(software_xml), "guard": guard, "settings": settings,
             "retained_proofs": retained, "historical_protocol": file_ref(historical_protocol),
             "qualification_root": str(work), "qualification_protocol": file_ref(path),
-            "study_output_root": str(root/"study")}
+            "study_output_root": str(root/"study"), "previous_failed_attempt": previous}
         target = root/"common_qualification_request.json"
         write_json(target, request)
         return target
@@ -211,7 +245,14 @@ def verify_common(request_path):
     profile = protocol["resource_profile"]
     meta, events, result = read_sealed(root)
     seal_event = events[-1]
-    if (meta["campaign_id"] != QUALIFICATION_ID or meta["context_kind"] != "QUALIFICATION" or
+    previous = request.get("previous_failed_attempt")
+    expected_id = CORRECTIVE_ID if previous else QUALIFICATION_ID
+    if previous:
+        if (previous != original_failed_attempt(root.parent) or
+                any(meta["clock"][k] != previous["clock"][k] for k in
+                    ("started_utc", "deadline_utc", "started_boottime", "boot_id", "budget_s"))):
+            raise ContractError("The corrective attempt did not share the sealed failure's original clock")
+    if (meta["campaign_id"] != expected_id or meta["context_kind"] != "QUALIFICATION" or
             meta["clock"]["budget_s"] != BUDGET_S or result["campaign_status"] != "COMMON_NATIVE_QUALIFICATION_COMPLETE" or
             seal_event["kind"] != "CAMPAIGN_SEALED" or seal_event["elapsed_s"] > BUDGET_S or
             read_json(root/"protocol.json") != protocol or
@@ -238,7 +279,7 @@ def verify_common(request_path):
                         ref = file_ref(root/"stages"/sample["sample_id"]/"receipt.json")
                         spec, receipt = verify_terminal_stage(ref)
                         limit = profile["stage_profiles"][kind]
-                        if (spec["resource_profile"] != profile or receipt["campaign_id"] != QUALIFICATION_ID or
+                        if (spec["resource_profile"] != profile or receipt["campaign_id"] != expected_id or
                                 receipt["service_wall_s"] != sample["seconds"] or receipt["state"] != "SUCCEEDED" or
                                 receipt["memory_peak_sampled_rss_sum_bytes"] > limit["memory_bound_bytes"]):
                             raise ContractError("Calibrating sample disagrees with its native receipt")
@@ -264,4 +305,5 @@ def verify_common(request_path):
         "consumed_wall_s": seal_event["elapsed_s"], "study_output_root": request["study_output_root"],
         "resource_profile_sha256": validate_profile(profile), "successful_stage_receipts": stage_receipts,
         "successful_timings_s": timings, "frozen_priors_s": priors, "software_test_count": tests,
-        "solver_retry": protocol["c2_retry"], "mode": "native_headless_serial_two_core"}
+        "solver_retry": protocol["c2_retry"], "previous_failed_attempt": previous,
+        "mode": "native_headless_serial_two_core"}
