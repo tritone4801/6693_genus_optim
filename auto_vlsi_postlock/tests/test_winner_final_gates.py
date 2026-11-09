@@ -12,7 +12,8 @@ from auto_vlsi_postlock.winner_constraints import parse_sdc, parity
 from auto_vlsi_postlock.winner_final import verify_final_obligation
 from auto_vlsi_postlock.winner_input import LOCKED
 from auto_vlsi_postlock.winner_rc import native_state, rc_coverage, timing_metric
-from auto_vlsi_postlock.winner_validation import prerequisite
+from auto_vlsi_postlock.winner_tracks import LAYER_COLUMNS
+from auto_vlsi_postlock.winner_validation import prerequisite, runtime_pad_pitch_evidence
 
 SOURCE = """current_design aes
 create_clock -name primary -period 1000.0 -waveform {0.0 500.0} [get_ports clk]
@@ -173,3 +174,25 @@ def test_native_zero_geometry_sentence_remains_subject_to_details():
     assert parse_zero_check(summary, "geometry")["violations"] == 0
     with pytest.raises(ValueError, match="contradicts"):
         parse_zero_check(summary + "OFFGRID: ( Off Grid or Wrong Way ) Special Wire of Net DVDD\n", "geometry")
+
+
+def test_nominal_pitch_readback_preserves_other_routing_fields(tmp_path):
+    output = tmp_path/"output"
+    output.mkdir()
+    header = " ".join(LAYER_COLUMNS) + "\n"
+    metal = "layer:M1 M1 routing vertical 1 -1 0.12 0.12 0 0 0.04 0.04 0.04 0.004 {}\n"
+    pad = "layer:Pad Pad routing horizontal 10 -1 0.32 0.32 0.16 0.16 0.16 0.16 8.0 0.004 {}\n"
+    (output/"routing_layers.tcllist").write_text(header + metal + pad)
+    effective = output/"routing_layers_effective.tcllist"
+    effective.write_text(header + metal + pad.replace("0.32 0.32", "8.16 8.16"))
+    plan = {"phase": "pdn", "runtime_pad_pitch": {"layer": "Pad", "source_pitch": "0.32",
+            "target_pitch": "8.16", "source_pitch_dbu": 1280, "target_pitch_dbu": 32640}}
+    raw = ("AV_PAD_NOMINAL_PITCH_BEFORE 1280 0.32 0.32\n"
+           "AV_PAD_NOMINAL_PITCH_AFTER 32640 8.16 8.16\n"
+           "AV_PAD_NOMINAL_PITCH_AT import 32640\n"
+           "AV_PAD_NOMINAL_PITCH_AT pin_assignment 32640\n"
+           "AV_PAD_NOMINAL_PITCH_AT floorplan 32640\n")
+    assert runtime_pad_pitch_evidence(tmp_path, plan, raw)["status"] == "PASS"
+    effective.write_text(header + metal.replace("0.12", "0.16") + pad)
+    with pytest.raises(ContractError, match="other than the Pad"):
+        runtime_pad_pitch_evidence(tmp_path, plan, raw)

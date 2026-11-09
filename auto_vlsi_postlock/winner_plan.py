@@ -17,7 +17,7 @@ from .winner_input import (
 
 PLAN_SCHEMA = "auto_vlsi.single_winner_physical_plan.v1"
 PACKAGE = Path(__file__).resolve().parent
-TEMPLATE_VERSION = "winner_08"
+TEMPLATE_VERSION = "winner_09"
 BASE_TEMPLATES = PACKAGE/"prepared/templates_06"
 OVERLAY = PACKAGE/"prepared/winner_templates_01"
 SYNTHESIS = f"jobs/{TRIAL}/genus/native"
@@ -38,6 +38,23 @@ def innovus_install(release):
     return {"build": NATIVE_BUILDS[release], "launcher": root/"bin/innovus",
             "engine": root/"tools.lnx86/innovus/bin/64bit/innovus",
             "environment": environment}
+
+
+def nominal_pad_pitch_policy(track_policy):
+    pad = track_policy["native_layer_inventory"]["Pad"]
+    dbu = track_policy["def_dbu_per_coordinate_micron"]
+    original = Decimal(pad["pitch_x"])
+    target = Decimal(track_policy["replacement"][0]["step"])
+    require(original == Decimal(pad["pitch_y"])
+            and target == Decimal(track_policy["replacement"][1]["step"])
+            and target > original and original * dbu == int(original * dbu)
+            and target * dbu == int(target * dbu), "Pad nominal pitch is not bound to both axes and native DBU")
+    docs = Path("/tools/cadence/INNOVUS/21.18/doc")
+    sources = ("innovusDBAref/dbGetLayerByName.html", "innovusDBAref/dbLayerWirePitch.html",
+               "innovusDBAref/dbSetLayerWirePitch.html", "TCRcom/eval_legacy.html")
+    return {"layer": "Pad", "source_pitch": str(original), "target_pitch": str(target),
+            "dbu_per_coordinate_micron": dbu, "source_pitch_dbu": int(original * dbu),
+            "target_pitch_dbu": int(target * dbu), "installed_interfaces": [file_ref(docs/name) for name in sources]}
 
 
 def verified(reference):
@@ -145,7 +162,11 @@ def native_template(phase="final"):
         ("source [file join $av_bundle inputs.tcl]",
          "source [file join $av_bundle inputs.tcl]\nsource [file join $av_bundle winner_observe.tcl]"),
         ("        write_db [file join $av(out) import.db]",
-         "        av_winner_semantics import\n        av_layer_inventory\n        write_db [file join $av(out) import.db]"),
+         "        av_winner_semantics import\n        av_layer_inventory\n        av_set_pad_nominal_pitch\n        write_db [file join $av(out) import.db]"),
+        ("    uplevel 1 $body\n    foreach binding",
+         "    uplevel 1 $body\n    av_verify_pad_nominal_pitch $stage\n    foreach binding"),
+        ("        check_pin_assignment -out_file",
+         "        av_verify_pad_nominal_pitch pin_assignment\n        check_pin_assignment -out_file"),
         ("        av_set generate_special_via_ignore_rule_enclosure false\n        if",
          "        av_track_table original\n        av_set generate_special_via_ignore_rule_enclosure false\n        if"),
         ('        if {$av(power_grid_mode) eq "bound_def"} {\n'
@@ -229,7 +250,7 @@ def qualification_contract(plan):
               "sdc_translation", "geometry", "platform", "cts_buffers", "cts_inverters", "track_policy",
               "signal_route_layers", "power_route_layers", "via_cut_layers", "required_supplies", "view",
               "rc_corner", "native_build", "native_release", "native_cpus", "template_version", "track_policy_command",
-              "bound_power_grid")
+              "bound_power_grid", "runtime_pad_pitch")
     frozen = {field: plan[field] for field in fields}
     for field in ("netlist", "source_sdc"):
         frozen[field] = {k: plan[field][k] for k in ("bytes", "sha256")}
@@ -243,7 +264,7 @@ def qualification_contract(plan):
 
 
 def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolved, phase, track_policy=None,
-              *, innovus_release="21.16", power_grid_context=None):
+              *, innovus_release="21.16", power_grid_context=None, nominal_pad_pitch=False):
     source_sdc = file_ref(staged/"final.sdc")
     functional = {name for _, name in resolved["tables"]["liberty"]}
     cts = {role: sorted(cell for cell in functional if re.fullmatch(rule, cell))
@@ -273,7 +294,7 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
         "power_grid_policy": "Grid-snapped rings/stripes; row rail targets are M3 stripes, separately connected to rings.",
         "track_policy_command": "Incremental add_tracks with a preferred Pad width/pitch pattern and orthogonal explicit pitch",
         "site_units": "Original LEF coordinate microns", "original_physical_run": "NOT_REQUESTED",
-        "bound_power_grid": None,
+        "bound_power_grid": None, "runtime_pad_pitch": None,
     }
     if track_policy:
         from .winner_tracks import verify_policy
@@ -290,6 +311,13 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
         plan["bound_power_grid"] = binding
         plan["source_inputs"] = unique_refs(refs + [binding["def"]] + binding["evidence"])
         plan["power_grid_policy"] = "Read the exact same-winner supply geometry and independently recheck it."
+    if nominal_pad_pitch:
+        require(innovus_release == "21.18" and phase != "geometry" and track_policy
+                and track_policy.get("variant", "width_pitch") == "width_pitch",
+                "Nominal Pad pitch requires the documented 21.18 interface and verified replacement tracks")
+        pad_pitch = nominal_pad_pitch_policy(track_policy)
+        plan["runtime_pad_pitch"] = pad_pitch
+        plan["source_inputs"] = unique_refs(plan["source_inputs"] + pad_pitch["installed_interfaces"])
     return plan
 
 
@@ -307,6 +335,7 @@ def materialize_bundle(directory, plan):
     plan_sha = identity(PLAN_SCHEMA, plan)
     geometry = plan["geometry"]
     power_grid = plan["bound_power_grid"]
+    pad_pitch = plan["runtime_pad_pitch"] or {}
     scalar = {
         "top": "aes", "port_count": len(geometry["pins"]), "expected_version": plan["native_build"],
         "innovus_release": plan["native_release"],
@@ -317,6 +346,10 @@ def materialize_bundle(directory, plan):
         "mapped_netlist": plan["netlist"]["path"], "emitted_sdc": emitted,
         "QRC": plan["platform"]["qrc"]["path"], "rc_corner": plan["rc_corner"],
         "pad_rule_width": (plan["track_policy"] or {}).get("min_width", ""),
+        "pad_pitch_target": pad_pitch.get("target_pitch", ""),
+        "pad_pitch_source_dbu": pad_pitch.get("source_pitch_dbu", ""),
+        "pad_pitch_target_dbu": pad_pitch.get("target_pitch_dbu", ""),
+        "pad_pitch_dbu_per_micron": pad_pitch.get("dbu_per_coordinate_micron", ""),
         "track_variant": (plan["track_policy"] or {}).get("variant", "width_pitch"),
     }
     lists = {key: geometry["geometry"][key] for key in ("die_box", "io_box", "core_box")}

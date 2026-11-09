@@ -1,8 +1,8 @@
 # Winner physical readbacks. Database fields use the installed 21.16 DB schema.
-proc av_layer_inventory {} {
+proc av_layer_inventory {{filename routing_layers.tcllist}} {
     global av
     set fields {name type direction route_index cut_index pitch_x pitch_y offset_x offset_y width min_width min_spacing mfg_grid spacing_tables}
-    set f [open [file join $av(out) routing_layers.tcllist] {WRONLY CREAT EXCL}]
+    set f [open [file join $av(out) $filename] {WRONLY CREAT EXCL}]
     puts $f [list object {*}$fields]
     foreach layer [get_db layers] {
         set row [list $layer]
@@ -10,6 +10,45 @@ proc av_layer_inventory {} {
         puts $f $row
     }
     close $f
+}
+
+proc av_pad_wire_pitch {} {
+    return [eval_legacy {dbLayerWirePitch [dbGetLayerByName Pad]}]
+}
+
+proc av_set_pad_nominal_pitch {} {
+    global av
+    if {$av(pad_pitch_target) eq ""} {return}
+    foreach name {get_common_ui_map eval_legacy} {
+        av_require {[llength [info commands $name]] == 1} "Missing documented interface: $name"
+    }
+    set mapping_status [catch {get_common_ui_map dbSetLayerWirePitch} mapping]
+    puts [list AV_PAD_PITCH_COMMON_UI_MAP $mapping_status $mapping]
+    set available [eval_legacy {list [llength [info commands dbGetLayerByName]] \
+        [llength [info commands dbLayerWirePitch]] [llength [info commands dbSetLayerWirePitch]]}]
+    av_require {$available eq {1 1 1}} "Documented Legacy pitch API is unavailable"
+    av_require {[get_db layer:Pad .route_index] == 10 && [get_db tech_db_units] == $av(pad_pitch_dbu_per_micron)} \
+        "Pad route index or native coordinate scale differs"
+    set before [av_pad_wire_pitch]
+    puts [list AV_PAD_NOMINAL_PITCH_BEFORE $before [get_db layer:Pad .pitch_x] [get_db layer:Pad .pitch_y]]
+    av_require {[string is integer -strict $before] && $before == $av(pad_pitch_source_dbu)} \
+        "Legacy getter does not match the source Pad nominal pitch in DBU"
+    av_require {[string is double -strict $av(pad_pitch_target)]} "Invalid derived Pad pitch"
+    eval_legacy [format {dbSetLayerWirePitch [dbGetLayerByName Pad] %s} $av(pad_pitch_target)]
+    set after [av_pad_wire_pitch]
+    puts [list AV_PAD_NOMINAL_PITCH_AFTER $after [get_db layer:Pad .pitch_x] [get_db layer:Pad .pitch_y]]
+    av_require {[string is integer -strict $after] && $after == $av(pad_pitch_target_dbu)} \
+        "Documented setter did not establish the rule-derived Pad nominal pitch"
+    av_layer_inventory routing_layers_effective.tcllist
+}
+
+proc av_verify_pad_nominal_pitch {stage} {
+    global av
+    if {$av(pad_pitch_target) eq ""} {return}
+    set actual [av_pad_wire_pitch]
+    puts [list AV_PAD_NOMINAL_PITCH_AT $stage $actual]
+    av_require {[string is integer -strict $actual] && $actual == $av(pad_pitch_target_dbu)} \
+        "Pad nominal pitch changed during $stage"
 }
 
 proc av_track_table {tag} {

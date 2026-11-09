@@ -16,7 +16,7 @@ from .winner_input import AREA, require
 from .winner_owner import StageTimeout, acceptance_record, consumption_clock
 from .winner_plan import SYNTHESIS, platform_refs, verified
 from .winner_rc import native_state, rc_coverage, timing_metric
-from .winner_validation import scope_source_vias, stage_constraints, supply_connectivity
+from .winner_validation import runtime_pad_pitch_evidence, scope_source_vias, stage_constraints, supply_connectivity
 
 
 def cts_evidence(bundle, plan, protocol):
@@ -190,6 +190,8 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
             return {"status": result["status"], "evidence": base["rc_evidence"]}
 
         gate("constraint_parity", semantic)
+        if plan.get("runtime_pad_pitch"):
+            gate("runtime_pad_pitch", lambda: runtime_pad_pitch_evidence(bundle, plan, raw))
         gate("extracted_timing", extraction)
         gate("cts_native_coverage", lambda: cts_evidence(bundle, plan, protocol))
 

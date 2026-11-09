@@ -1,6 +1,7 @@
 """Independent gate consumers for the staged single-winner physical flow."""
 
 import csv
+from decimal import Decimal
 from pathlib import Path
 import re
 
@@ -175,6 +176,40 @@ def floorplan_checks(bundle, plan):
     return result
 
 
+def runtime_pad_pitch_evidence(bundle, plan, raw):
+    policy = plan["runtime_pad_pitch"]
+    output = bundle/"output"
+    source_path = output/"routing_layers.tcllist"
+    effective_path = output/"routing_layers_effective.tcllist"
+    source = layer_rows(source_path.read_text())
+    effective = layer_rows(effective_path.read_text())
+    pitch_fields = {"pitch_x", "pitch_y"}
+    require(source.keys() == effective.keys(), "The native routing layer inventory changed")
+    for name, row in source.items():
+        allowed = pitch_fields if name == policy["layer"] else set()
+        require(all(value == effective[name][key] for key, value in row.items() if key not in allowed),
+                "A routing technology field other than the Pad nominal pitch changed")
+    original = Decimal(policy["source_pitch"])
+    target = Decimal(policy["target_pitch"])
+    name = policy["layer"]
+    require(all(Decimal(source[name][key]) == original and Decimal(effective[name][key]) in (original, target)
+                for key in pitch_fields), "Pad coordinate readback is outside the original and derived pitches")
+    before = re.findall(r"(?m)^AV_PAD_NOMINAL_PITCH_BEFORE (\d+)\s", raw)
+    after = re.findall(r"(?m)^AV_PAD_NOMINAL_PITCH_AFTER (\d+)\s", raw)
+    require(before == [str(policy["source_pitch_dbu"])] and after == [str(policy["target_pitch_dbu"])],
+            "The legacy layer pitch setter/readback is incomplete or differs from the plan")
+    expected = ["import", "pin_assignment", "floorplan"]
+    if plan["phase"] in ("qualify", "final"):
+        expected.extend(("place", "cts"))
+    if plan["phase"] == "final":
+        expected.append("route")
+    stage_values = re.findall(r"(?m)^AV_PAD_NOMINAL_PITCH_AT (\S+) (\d+)\s*$", raw)
+    require(stage_values == [(stage, after[0]) for stage in expected],
+            "The Pad nominal pitch was not retained at all native stage boundaries")
+    return {"status": "PASS", "policy": policy, "source_layers": file_ref(source_path),
+            "effective_layers": file_ref(effective_path), "observations_dbu": dict(stage_values)}
+
+
 def supply_connectivity(directory):
     path = directory/"pg_connectivity.rpt"
     check = native.parse_zero_check(path.read_text(), "connectivity")
@@ -208,6 +243,8 @@ def finish_phase(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
     from .winner_owner import consumption_clock
     with consumption_clock(owner.store, owner.limits["consume_s"]):
         measured = floorplan_checks(bundle, plan)
+        if plan.get("runtime_pad_pitch"):
+            base["gates"]["runtime_pad_pitch"] = runtime_pad_pitch_evidence(bundle, plan, raw)
         stages = ("import",) if phase == "pdn" else ("import", "place", "cts")
         semantic = stage_constraints(bundle, plan, protocol, stages)
         path = owner.root/"CONSTRAINT_PARITY.json"
