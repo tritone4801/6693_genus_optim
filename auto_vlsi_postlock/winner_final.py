@@ -16,7 +16,7 @@ from .winner_input import AREA, require
 from .winner_owner import StageTimeout, acceptance_record, consumption_clock
 from .winner_plan import SYNTHESIS, platform_refs, verified
 from .winner_rc import native_state, rc_coverage, timing_metric
-from .winner_validation import scope_source_vias, stage_constraints
+from .winner_validation import scope_source_vias, stage_constraints, supply_connectivity
 
 
 def cts_evidence(bundle, plan, protocol):
@@ -227,32 +227,6 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
             result = native.parse_def_layers((output/"postroute.def").read_text(), {"via_layers": vias}, top="aes")
             return {"status": "PASS", "actual_geometry": result, "source_via_definition_sources": definitions}
 
-        def power():
-            path = directory/"pg_connectivity.rpt"
-            check = native.parse_zero_check(path.read_text(), "connectivity")
-            table = directory/"pg_pins.tcllist"
-            rows = [native.split_tcl_list(line) for line in table.read_text().splitlines() if line]
-            cells = set()
-            pins = set()
-            unresolved = []
-            expected = {"power": "DVDD", "ground": "DVSS"}
-            for inst, pin, kind, net in rows:
-                require(pin not in pins and kind in expected, "Native PG pin inventory is ambiguous")
-                pins.add(pin)
-                cells.add((inst, kind))
-                if net != expected[kind]:
-                    unresolved.append({"instance": inst, "pin": pin, "kind": kind, "actual": net})
-            with (directory/"instances.tcllist").open(newline="") as stream:
-                from csv import DictReader
-                actual_instances = list(DictReader(stream, delimiter="\t"))
-            functional = {row["instance"] for row in actual_instances if row["is_physical"] in ("false", "0")}
-            missing = sorted({(inst, kind) for inst in functional for kind in expected}-cells)
-            require(functional and pins, "No complete actual supply connection inventory")
-            return {"status": "FAILED" if check["violations"] or missing or unresolved else "PASS",
-                    "report": file_ref(path), "check": check, "typed_pg_pins": len(pins),
-                    "pin_inventory": file_ref(table), "missing_instance_supplies": missing,
-                    "wrong_or_unresolved_pg_pin_nets": unresolved}
-
         def area():
             measured = area_and_cells(directory, plan, resolved)
             geometry = native.parse_geometry((directory/"geometry_and_pins.tcllist").read_text(),
@@ -263,7 +237,8 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
             return {"status": "PASS", "instance_table": measured["cell_table"]}
 
         for name, action in (("timing", timing), ("electrical", electrical), ("placement_and_routing", physical),
-                             ("actual_routing_layers", actual_layers), ("power_connectivity", power), ("area", area)):
+                             ("actual_routing_layers", actual_layers),
+                             ("power_connectivity", lambda: supply_connectivity(directory)), ("area", area)):
             gate(name, action)
         for ref in platform_refs(protocol):
             verified(ref)

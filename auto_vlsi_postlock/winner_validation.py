@@ -112,6 +112,46 @@ def scope_source_vias(lefs):
     return vias, definitions
 
 
+def power_grid_layers(path, plan):
+    vias, _ = scope_source_vias(plan["platform"]["lefs"])
+    return native.parse_def_layers(path.read_text(), {"via_layers": vias}, top="aes",
+                                   require_signal_routing=False)
+
+
+def bind_power_grid(context, plan):
+    from .winner_owner import sealed_result
+    result = sealed_result(context)
+    require(result and result["phase"] == "pdn"
+            and result["input_netlist_sha256"] == LOCKED["mapped_netlist.v"][1],
+            "The power-grid source is not a sealed probe of this exact winner")
+    protocol = verified(result["physical_protocol"])
+    require(protocol == context/"PHYSICAL_PROTOCOL.json", "Power-grid source protocol does not belong to the probe")
+    source_plan = read_json(protocol)["physical_plan"]
+    require(all(source_plan[k] == plan[k] for k in ("geometry", "platform", "native_build", "track_policy")),
+            "Power-grid source used a different floorplan, platform, build or track policy")
+    reference = result["stages"]["winner_innovus"]["receipt_ref"]
+    receipt_path = verified(reference)
+    require(receipt_path == context/"stages/winner_innovus/receipt.json", "Power-grid source receipt differs")
+    receipt = read_json(receipt_path)
+    require(receipt["exit_code"] == 0 and receipt["inputs_before"] == receipt["inputs_after"]
+            and not receipt["remaining_owned"], "The source probe lacks a complete native process receipt")
+    log = verified(receipt["stdout"])
+    raw = log.read_text()
+    require(raw.splitlines().count("AV_WINNER_PDN_PROBE_COMPLETE") == 1, "Power-grid source phase did not finish")
+    errors = re.findall(r"(?m)^\s*\*\*(?:ERROR|FATAL):[^\n]+", raw)
+    require(all("IMPTR-2101" in line for line in errors),
+            "An unrelated native error makes the source geometry unsuitable for replay")
+    output = context/"winner/output"
+    geometry = [output/name for name in ("power_grid_geometry.rpt", "floorplan_geometry.rpt")]
+    require(all(native.parse_zero_check(p.read_text(), "geometry")["violations"] == 0 for p in geometry),
+            "Power-grid source has unresolved pre-placement geometry violations")
+    power = output/"power_grid.def"
+    layers = power_grid_layers(power, plan)
+    return {"context_id": context.name, "context_path": str(context), "def": file_ref(power), "layers": layers,
+            "evidence": [file_ref(context/"FINAL_PHYSICAL_RESULT.json"), file_ref(protocol), reference, file_ref(log)]
+                        + [file_ref(path) for path in geometry]}
+
+
 def floorplan_checks(bundle, plan):
     output = bundle/"output"
     layers = layer_rows((output/"routing_layers.tcllist").read_text())
@@ -123,10 +163,40 @@ def floorplan_checks(bundle, plan):
     pins = pin_legality(output/"floorplan_pin_check.rpt")
     reports = [output/name for name in ("power_grid_geometry.rpt", "floorplan_geometry.rpt")]
     geometry = [native.parse_zero_check(path.read_text(), "geometry")["violations"] for path in reports]
-    return {"tracks": dict(tracks, evidence=file_ref(corrected)), "pins": pins,
+    result = {"tracks": dict(tracks, evidence=file_ref(corrected)), "pins": pins,
             "pad_database_layer": pad, "geometry_report_counts": geometry,
             "geometry_reports": [file_ref(path) for path in reports],
             "scope": "Floorplan and PG geometry probe; complete connectivity is a later placed/final gate."}
+    if bound := plan.get("bound_power_grid"):
+        path = output/"power_grid.def"
+        layers = power_grid_layers(path, plan)
+        require(layers == bound["layers"], "The new database did not retain the bound supply routing scope")
+        result["replayed_power_grid"] = {"def": file_ref(path), "source": bound, "layers": layers}
+    return result
+
+
+def supply_connectivity(directory):
+    path = directory/"pg_connectivity.rpt"
+    check = native.parse_zero_check(path.read_text(), "connectivity")
+    table = directory/"pg_pins.tcllist"
+    rows = [native.split_tcl_list(line) for line in table.read_text().splitlines() if line]
+    cells, pins, unresolved = set(), set(), []
+    expected = {"power": "DVDD", "ground": "DVSS"}
+    for inst, pin, kind, net in rows:
+        require(pin not in pins and kind in expected, "Native PG pin inventory is ambiguous")
+        pins.add(pin)
+        cells.add((inst, kind))
+        if net != expected[kind]:
+            unresolved.append({"instance": inst, "pin": pin, "kind": kind, "actual": net})
+    with (directory/"instances.tcllist").open(newline="") as stream:
+        functional = {row["instance"] for row in csv.DictReader(stream, delimiter="\t")
+                      if row["is_physical"] in ("false", "0")}
+    missing = sorted({(inst, kind) for inst in functional for kind in expected}-cells)
+    require(functional and pins, "No complete actual supply connection inventory")
+    return {"status": "FAILED" if check["violations"] or missing or unresolved else "PASS",
+            "report": file_ref(path), "check": check, "typed_pg_pins": len(pins),
+            "pin_inventory": file_ref(table), "missing_instance_supplies": missing,
+            "wrong_or_unresolved_pg_pin_nets": unresolved}
 
 
 def finish_phase(owner, base, bundle, plan, protocol, resolved, receipt, raw, lock, phase):
@@ -161,11 +231,15 @@ def finish_phase(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
             base["flow_status"] = "PDN_QUALIFIED"
         else:
             settings = check_settings(raw, bundle/"run.tcl", {
-                "power_grid_mode": "original_rules_ring_stripe_core_pin_v1",
+                "power_grid_mode": "bound_def" if plan.get("bound_power_grid") else "original_rules_ring_stripe_core_pin_v1",
                 "settings": {"cts_buffers": plan["cts_buffers"], "cts_inverters": plan["cts_inverters"]}}, prefix="av")
             base["gates"]["cts_native_settings"] = {"status": "PASS", "settings": settings}
             # Full native CTS sink/readback validation is required before final execution.
             from .winner_final import cts_evidence
             base["gates"]["cts_native_coverage"] = cts_evidence(bundle, plan, protocol)
-            if base["gates"]["cts_native_coverage"]["status"] == "PASS":
+            supply = {stage: supply_connectivity(bundle/"output/reports"/stage) for stage in ("place", "cts")}
+            supply_ok = all(row["status"] == "PASS" for row in supply.values())
+            base["gates"]["placed_power_connectivity"] = {"status": "PASS" if supply_ok else "FAILED",
+                                                         "readbacks": supply}
+            if supply_ok and base["gates"]["cts_native_coverage"]["status"] == "PASS":
                 base["flow_status"] = "CTS_QUALIFIED"

@@ -54,6 +54,26 @@ proc av_cts_api_probe {} {
     puts "AV_WINNER_CTS_API_COMPLETE"
 }
 
+proc av_bind_supply_pins {} {
+    connect_global_net DVDD -type pg_pin -pin_base_name VDD -inst *
+    connect_global_net DVSS -type pg_pin -pin_base_name VSS -inst *
+    connect_global_net DVDD -type tiehi
+    connect_global_net DVSS -type tielo
+}
+
+proc av_replay_power_grid {} {
+    global av
+    puts "AV_WINNER_POWER_GRID_REPLAY_BEGIN"
+    read_def $av(power_grid_def) -special_nets
+    av_bind_supply_pins
+    foreach direction {horiz vert} {
+        check_tracks -layer Pad -direction $direction -grid $av(manufacturing_grid)
+    }
+    write_def [file join $av(out) power_grid.def] -routing
+    check_drc -check_only special -out_file [file join $av(out) power_grid_geometry.rpt]
+    puts "AV_WINNER_POWER_GRID_REPLAY_COMPLETE"
+}
+
 proc av_winner_semantics {stage} {
     global av
     set target [file join $av(out) semantics $stage]

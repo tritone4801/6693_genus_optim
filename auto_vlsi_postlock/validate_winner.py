@@ -122,6 +122,7 @@ def run_native(args, *, create):
         staged = args.staged.resolve()
         policy_ref = file_ref(args.track_policy.resolve()) if args.track_policy else None
         qualification = args.qualification.resolve() if args.qualification else None
+        power_grid_context = args.power_grid_from.resolve() if args.power_grid_from else None
     else:
         sealed = sealed_result(root)
         if sealed:
@@ -133,6 +134,8 @@ def run_native(args, *, create):
         staged = Path(frozen["staged_root"])
         policy_ref = frozen["track_policy_reference"]
         qualification = Path(frozen["qualification_reference"]["path"]) if frozen["qualification_reference"] else None
+        bound_grid = frozen["physical_plan"]["bound_power_grid"]
+        power_grid_context = Path(bound_grid["context_path"]) if bound_grid else None
         verified(frozen["winner_input_lock"])
     limits = PHASES[phase]
     require(os.name == "posix" and len(os.sched_getaffinity(0)) == 4 and os.getpriority(os.PRIO_PROCESS, 0) >= 10,
@@ -155,7 +158,7 @@ def run_native(args, *, create):
     resolved = liberty_tables(protocol)
     track_policy = read_json(verified(policy_ref)) if policy_ref else None
     plan = make_plan(lock, protocol, native, original, parent_refs, staged, resolved, phase, track_policy,
-                     innovus_release=innovus_release)
+                     innovus_release=innovus_release, power_grid_context=power_grid_context)
     contract_sha256 = qualification_contract(plan)
     qualification_ref = prerequisite(qualification, phase, policy_ref, contract_sha256)
     candidate_protocol = {
@@ -262,6 +265,7 @@ def main(argv=None):
     create.add_argument("--track-policy", type=Path)
     create.add_argument("--qualification", type=Path)
     create.add_argument("--innovus-release", choices=tuple(NATIVE_BUILDS), default="21.16")
+    create.add_argument("--power-grid-from", type=Path)
     modes.add_parser("resume").add_argument("--root", type=Path, required=True)
     modes.add_parser("readback").add_argument("--root", type=Path, required=True)
     args = cli.parse_args(argv)

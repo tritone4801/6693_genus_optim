@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from R9.physical.admission import parse_def_layers
 from auto_vlsi.common import ContractError, file_ref, write_json
 from auto_vlsi_postlock.settings_readback import canonical_setting
 from auto_vlsi_postlock.validate_winner import stage_ok
@@ -141,3 +142,27 @@ def test_qualification_requires_sealed_matching_physical_contract(tmp_path, monk
     monkeypatch.setattr(winner_owner, "sealed_result", lambda _: None)
     with pytest.raises(ContractError, match="same winner"):
         prerequisite(path, "final", file_ref(policy), "qualified")
+
+
+def test_replayed_pdn_scope_requires_both_supplies_but_does_not_count_as_final_routing():
+    text = """DESIGN aes ;
+UNITS DISTANCE MICRONS 4000 ;
+NETS 1 ;
+- clk + USE CLOCK ;
+END NETS
+SPECIALNETS 2 ;
+- DVDD ( * VDD )
+  + ROUTED M1 64 + SHAPE FOLLOWPIN ( 0 0 ) ( 16 * ) VIA12
+  + USE POWER ;
+- DVSS ( * VSS )
+  + ROUTED M1 64 + SHAPE FOLLOWPIN ( 0 32 ) ( 16 * ) VIA12
+  + USE GROUND ;
+END SPECIALNETS
+"""
+    facts = {"via_layers": {"VIA12": ["M1", "V1", "M2"]}}
+    assert parse_def_layers(text, facts, top="aes", require_signal_routing=False)["sections"]["SPECIALNETS"] == {
+        "nets": 2, "routed_nets": 2}
+    with pytest.raises(ValueError, match="Missing actual signal"):
+        parse_def_layers(text, facts, top="aes")
+    with pytest.raises(ValueError, match="unmapped layer"):
+        parse_def_layers(text, {"via_layers": {"VIA12": ["M1", "Pad"]}}, top="aes", require_signal_routing=False)

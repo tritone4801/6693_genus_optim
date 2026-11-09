@@ -484,7 +484,7 @@ def sdc_reset_exception_pins(text):
     return result
 
 
-def parse_def_layers(text, facts, *, top='sha256'):
+def parse_def_layers(text, facts, *, top='sha256', require_signal_routing=True):
     """Resolve actual routed layers and via layers from final DEF and source LEF."""
     clean_report(text,'final DEF')
     require(re.search(r'\bDESIGN\s+'+re.escape(top)+r'\s*;',text),'Final DEF top changed')
@@ -519,6 +519,7 @@ def parse_def_layers(text, facts, *, top='sha256'):
                 require(layer in allowed,'Routed layer outside frozen scope: '+layer)
                 routed_layers.add(layer)
                 # Remove DEF coordinates, numeric fields, routing modifiers and orientations.
+                path=re.split(r'\+\s+USE\s+(?:SIGNAL|CLOCK|POWER|GROUND|TIEOFF|ANALOG|RESET|SCAN)\b',path,maxsplit=1)[0]
                 path=re.sub(r'\([^)]*\)',' ',path)
                 tokens=path.replace('+',' ').split()
                 keywords={'MASK','SHAPE','STRIPE','RING','FOLLOWPIN','WIDTH','STYLE','TAPER','TAPERRULE',
@@ -530,7 +531,8 @@ def parse_def_layers(text, facts, *, top='sha256'):
                     require(layers and layers.issubset({f'M{i}' for i in range(1,8)}|{f'V{i}' for i in range(1,7)}),'Via reaches forbidden/unmapped layer: '+token)
                     actual_vias.add(token); routed_layers.update(layers)
         counts[section]={'nets':len(nets),'routed_nets':routed}
-    require(counts['NETS']['routed_nets']>0 and counts['SPECIALNETS']['routed_nets']==2,'Missing actual signal or DVDD/DVSS routing')
+    require((not require_signal_routing or counts['NETS']['routed_nets']>0)
+            and counts['SPECIALNETS']['routed_nets']==2,'Missing actual signal or DVDD/DVSS routing')
     return {'sections':counts,'used_layers':sorted(routed_layers),'used_vias':sorted(actual_vias),
             'scope':'Actual exported route geometry only; antenna, fill and foundry sign-off not established'}
 

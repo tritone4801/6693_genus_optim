@@ -17,7 +17,7 @@ from .winner_input import (
 
 PLAN_SCHEMA = "auto_vlsi.single_winner_physical_plan.v1"
 PACKAGE = Path(__file__).resolve().parent
-TEMPLATE_VERSION = "winner_06"
+TEMPLATE_VERSION = "winner_07"
 BASE_TEMPLATES = PACKAGE/"prepared/templates_06"
 OVERLAY = PACKAGE/"prepared/winner_templates_01"
 SYNTHESIS = f"jobs/{TRIAL}/genus/native"
@@ -147,8 +147,19 @@ def native_template(phase="final"):
          '        }',
          '        if {$av(phase) ne "geometry"} {\n'
          '            av_apply_track_policy\n'
-         '            source [file join $av_bundle power_grid.tcl]\n'
+         '            if {$av(power_grid_mode) eq "bound_def"} {\n'
+         '                av_replay_power_grid\n'
+         '            } else {\n'
+         '                source [file join $av_bundle power_grid.tcl]\n'
+         '            }\n'
          '        }'),
+        ('proc av_connect_power {} {\n    route_special',
+         'proc av_connect_power {} {\n    global av\n'
+         '    if {$av(power_grid_mode) eq "bound_def"} {\n'
+         '        av_bind_supply_pins\n'
+         '        return\n'
+         '    }\n'
+         '    route_special'),
         ('        create_basic_path_groups -expanded\n    }\n    av_stage place',
          '        create_basic_path_groups -expanded\n'
          '        write_def [file join $av(out) floorplan.def] -routing\n    }\n'
@@ -209,7 +220,8 @@ def qualification_contract(plan):
     fields = ("parent_campaign", "winner_trial_id", "rtl_identity", "netlist", "source_sdc",
               "sdc_translation", "geometry", "platform", "cts_buffers", "cts_inverters", "track_policy",
               "signal_route_layers", "power_route_layers", "via_cut_layers", "required_supplies", "view",
-              "rc_corner", "native_build", "native_cpus", "template_version", "track_policy_command")
+              "rc_corner", "native_build", "native_cpus", "template_version", "track_policy_command",
+              "bound_power_grid")
     frozen = {field: plan[field] for field in fields}
     for field in ("netlist", "source_sdc"):
         frozen[field] = {k: plan[field][k] for k in ("bytes", "sha256")}
@@ -223,7 +235,7 @@ def qualification_contract(plan):
 
 
 def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolved, phase, track_policy=None,
-              *, innovus_release="21.16"):
+              *, innovus_release="21.16", power_grid_context=None):
     source_sdc = file_ref(staged/"final.sdc")
     functional = {name for _, name in resolved["tables"]["liberty"]}
     cts = {role: sorted(cell for cell in functional if re.fullmatch(rule, cell))
@@ -252,12 +264,21 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
         "power_grid_policy": "Grid-snapped rings/stripes; row rail targets are M3 stripes, separately connected to rings.",
         "track_policy_command": "Incremental add_tracks with a preferred Pad width/pitch pattern and orthogonal explicit pitch",
         "site_units": "Original LEF coordinate microns", "original_physical_run": "NOT_REQUESTED",
+        "bound_power_grid": None,
     }
     if track_policy:
         from .winner_tracks import verify_policy
         verify_policy(track_policy, plan)
         if track_policy.get("variant") == "restrict_unused_pad":
             plan["track_policy_command"] = "Delete only generated Pad tracks. Retain the source layer and lower tracks."
+    if power_grid_context is not None:
+        require(phase != "geometry" and track_policy and track_policy.get("variant", "width_pitch") == "width_pitch",
+                "A supply replay requires the retained rule-derived legal Pad tracks")
+        from .winner_validation import bind_power_grid
+        binding = bind_power_grid(power_grid_context, plan)
+        plan["bound_power_grid"] = binding
+        plan["source_inputs"] = unique_refs(refs + [binding["def"]] + binding["evidence"])
+        plan["power_grid_policy"] = "Read the exact same-winner supply geometry and independently recheck it."
     return plan
 
 
@@ -274,10 +295,13 @@ def materialize_bundle(directory, plan):
     durable_bytes(emitted, compatibility_sdc(plan["source_sdc"]["path"]))
     plan_sha = identity(PLAN_SCHEMA, plan)
     geometry = plan["geometry"]
+    power_grid = plan["bound_power_grid"]
     scalar = {
         "top": "aes", "port_count": len(geometry["pins"]), "expected_version": plan["native_build"],
         "plan_sha256": plan_sha, "site": geometry["geometry"]["site"],
-        "phase": plan["phase"], "power_grid_mode": "original_rules_ring_stripe_core_pin_v1",
+        "phase": plan["phase"], "power_grid_mode": "bound_def" if power_grid else "original_rules_ring_stripe_core_pin_v1",
+        "power_grid_def": power_grid["def"]["path"] if power_grid else "",
+        "manufacturing_grid": geometry["basis"]["grid"],
         "mapped_netlist": plan["netlist"]["path"], "emitted_sdc": emitted,
         "QRC": plan["platform"]["qrc"]["path"], "rc_corner": plan["rc_corner"],
         "pad_rule_width": (plan["track_policy"] or {}).get("min_width", ""),
@@ -295,7 +319,10 @@ def materialize_bundle(directory, plan):
     lines.append("set av(input_bindings) {}")
     # Tcl stage checks read only the actual native design/technology contract.
     # Full parent/proof provenance is separately bound by the native supervisor.
-    for ref in [plan["netlist"], plan["source_sdc"], file_ref(emitted)] + plan["platform"]["lefs"] + plan["platform"]["libraries"] + [plan["platform"]["qrc"]]:
+    input_bindings = [plan["netlist"], plan["source_sdc"], file_ref(emitted)] + plan["platform"]["lefs"] + plan["platform"]["libraries"] + [plan["platform"]["qrc"]]
+    if power_grid:
+        input_bindings.append(power_grid["def"])
+    for ref in input_bindings:
         lines.append("lappend av(input_bindings) [list "+" ".join(_quote(ref[k]) for k in ("path", "sha256", "bytes"))+"]")
     lines.append("set av(track_replacement) {}")
     for row in (plan["track_policy"] or {}).get("replacement", []):
