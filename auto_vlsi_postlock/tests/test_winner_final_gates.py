@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from R9.physical.admission import parse_def_layers
+from R9.physical.admission import parse_def_layers, parse_zero_check
 from auto_vlsi.common import ContractError, file_ref, write_json
 from auto_vlsi_postlock.settings_readback import canonical_setting
 from auto_vlsi_postlock.validate_winner import stage_ok
@@ -166,3 +166,10 @@ END SPECIALNETS
         parse_def_layers(text, facts, top="aes")
     with pytest.raises(ValueError, match="unmapped layer"):
         parse_def_layers(text, {"via_layers": {"VIA12": ["M1", "Pad"]}}, top="aes", require_signal_routing=False)
+
+
+def test_native_zero_geometry_sentence_remains_subject_to_details():
+    summary = "No DRC violations were found\n"
+    assert parse_zero_check(summary, "geometry")["violations"] == 0
+    with pytest.raises(ValueError, match="contradicts"):
+        parse_zero_check(summary + "OFFGRID: ( Off Grid or Wrong Way ) Special Wire of Net DVDD\n", "geometry")

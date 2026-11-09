@@ -374,7 +374,7 @@ def parse_electrical_with_scope(text, violators, kind, source_scope):
 def parse_zero_check(text, kind):
     clean_report(text,kind)
     patterns={
-      'geometry':[r'(?i)\bTotal\s+(?:DRC\s+)?Violations\s*[:=]\s*(\d+)',r'(?i)\bVerification\s+Complete\s*:\s*(\d+)\s+Viols?\b',r'(?i)\bNo\s+(?:DRC\s+)?violations\s+(?:found|detected)\b'],
+      'geometry':[r'(?i)\bTotal\s+(?:DRC\s+)?Violations\s*[:=]\s*(\d+)',r'(?i)\bVerification\s+Complete\s*:\s*(\d+)\s+Viols?\b',r'(?i)\bNo\s+(?:DRC\s+)?violations\s+(?:were\s+)?(?:found|detected)\b'],
       'connectivity':[r'(?i)\bTotal\s+(?:connectivity\s+)?(?:violations|errors)\s*[:=]\s*(\d+)',r'(?i)\b(\d+)\s+(?:connectivity\s+)?(?:problems|violations|errors)\s+(?:found|detected)\b',r'(?i)\bNo\s+connectivity\s+(?:violations|errors|problems)\s+(?:found|detected)\b'],
       'placement':[r'(?i)\bTotal\s+(?:placement\s+)?(?:violations|errors)\s*[:=]\s*(\d+)',r'(?i)\bNo\s+(?:placement\s+)?(?:violations|errors)\s+(?:found|detected)\b'],
       'timing_coverage':[r'(?i)\b(\d+)\s+timing\s+(?:problems|warnings)\s+(?:found|detected)\b',r'(?i)\bNo\s+timing\s+(?:problems|warnings)\s+(?:found|detected)\b'],
