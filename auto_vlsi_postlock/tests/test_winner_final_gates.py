@@ -103,6 +103,16 @@ group_path -name reg2reg -from [get_pins u/CLK] -to [get_pins {u/D u/SETN v/RESE
     assert parity_with(changed, "place")["status"] == "MISMATCH_OR_INCOMPLETE"
 
 
+def test_post_cts_port_propagation_keeps_frozen_source_latency():
+    propagated = SOURCE + "set_propagated_clock [get_clocks {primary}]\nset_propagated_clock [get_ports {clk}]\n"
+    command = "set_clock_latency -source -early -min -rise -192.095 [get_ports {clk}] -clock primary\n"
+    assert parity_with(propagated, "cts", True)["status"] == "PASS"
+    altered = parity_with(propagated + command, "cts", True)
+    assert not altered["checks"]["frozen_clock_source_latency"]
+    assert altered["clock_source_latency_readback_ps"] == {"early min rise": "-192.095"}
+    assert parity_with(propagated + command.replace("-192.095", "0"), "cts", True)["status"] == "PASS"
+
+
 def test_native_sta_coverage_keeps_actual_io_and_async_scope():
     report = """TIMING CHECK COVERAGE SUMMARY (Analysis View:  AV_TT)
     Setup 1 1 (100%) 0 (0%) 0 (0%)

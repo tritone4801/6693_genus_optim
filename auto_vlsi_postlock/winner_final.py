@@ -214,24 +214,31 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
             sinks = {native.split_tcl_list(row)[0] for row in
                      (directory/"cts_sinks.tcllist").read_text().splitlines() if row}
             data = {pin.rsplit("/", 1)[0] + "/D" for pin in sinks}
-            coverage = analysis_coverage((directory/"analysis_coverage.rpt").read_text(), reset,
-                                         outputs=outputs, data_pins=data)
+            modes = [native.split_tcl_list(line) for line in (directory/"analysis_modes.tcllist").read_text().splitlines()]
+            require(len(modes) == 2 and [row[:2] for row in modes] == [["setup", "setup"], ["hold", "hold"]]
+                    and all(len(row) == 3 and row[2].lower() in ("0.001ns", "0.001000ns", "1ps") for row in modes),
+                    "Native per-mode timing coverage was not acquired in the frozen units")
+            coverage = {mode: analysis_coverage((directory/f"analysis_coverage_{mode}.rpt").read_text(),
+                                                reset, mode=mode, outputs=outputs, data_pins=data)
+                        for mode in ("setup", "hold")}
             warnings = timing_warnings((directory/"timing_coverage.rpt").read_text(), inputs, reset)
+            constants = {pin for result in coverage.values() for pin in result["constant_async_pins"]}
             unconstrained = unconstrained_paths((directory/"unconstrained_paths.rpt").read_text(), reset,
-                                                set(coverage["constant_async_pins"]), sinks)
+                                                constants, sinks)
             precision = dict(native.split_tcl_list(row) for row in
                              (directory/"full_precision_wns.tcllist").read_text().splitlines() if row)
             results = {}
             for check, edge in (("setup", "late"), ("hold", "early")):
-                internal = coverage["checks"][check]
-                io = coverage["checks"]["external_delay_"+edge]
+                internal = coverage[check]["checks"][check]
+                io = coverage[check]["checks"]["external_delay_"+edge]
                 count = {key: internal[key] + io[key] for key in ("total", "met", "violated", "untested")}
                 results[check] = timing_metric((directory/(check+"_summary.rpt")).read_text(),
                                                precision[check], check, count)
             base["metrics"]["timing"] = results
+            coverage_failed = any(result["unresolved_untested"] or any(row["violated"] for row in result["checks"].values())
+                                  for result in coverage.values())
             failed = (any(row["status"] == "FAILED" for row in results.values()) or warnings["violations"]
-                      or unconstrained["violations"] or coverage["unresolved_untested"]
-                      or any(row["violated"] for row in coverage["checks"].values()))
+                      or unconstrained["violations"] or coverage_failed)
             return {"status": "FAILED" if failed else "PASS", "timing": results, "coverage": coverage,
                     "native_assertion_checks": warnings, "unconstrained_paths": unconstrained}
 

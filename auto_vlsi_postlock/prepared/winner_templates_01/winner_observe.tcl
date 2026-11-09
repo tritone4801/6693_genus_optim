@@ -90,9 +90,11 @@ proc av_apply_track_policy {} {
 
 proc av_cts_api_probe {} {
     global av
+    av_require {[llength [info commands reset_clock_latency]] == 1} "Unsupported native source latency reset"
     if {$av(trim_power_ends)} {
         av_require {[llength [info commands edit_trim_routes]] == 1} "Unsupported M1 supply trim interface"
         puts "AV_PG_TRIM_INTERFACE_AVAILABLE"
+        av_analysis_coverage [file join $av(out) coverage_api]
     }
     av_require {[av_setting_number cts_target_skew [get_time_unit]] == 1.0} "Unverified CTS time unit"
     av_require {[av_setting_number cts_target_max_capacitance [get_capacitance_unit]] == 1.0} "Unverified CTS capacitance unit"
@@ -104,6 +106,25 @@ proc av_cts_api_probe {} {
     av_set cts_buffer_cells $av(cts_buffers)
     av_set cts_inverter_cells $av(cts_inverters)
     puts "AV_WINNER_CTS_API_COMPLETE"
+}
+
+proc av_restore_clock_source_latency {} {
+    global av
+    set clock [get_clocks primary]
+    set root [get_ports clk]
+    av_require {[sizeof_collection $clock] == 1 && [sizeof_collection $root] == 1} "Ambiguous physical clock source"
+    set directory [file join $av(out) clock_source_latency]
+    file mkdir $directory
+    write_sdc -view AV_TT > [file join $directory before.sdc]
+    # Remove the source-only assertion added by CCOpt on the exact root.
+    reset_clock_latency -source -clock $clock $root
+    set after [file join $directory after.sdc]
+    write_sdc -view AV_TT > $after
+    set stream [open $after RDONLY]
+    set contents [read $stream]
+    close $stream
+    av_require {![regexp -line {^[ \t]*set_clock_latency[ \t]} $contents]} "Native clock latency assertion remains after the scoped reset"
+    puts [list AV_CLOCK_SOURCE_LATENCY_RESTORED primary clk]
 }
 
 proc av_bind_supply_pins {} {
@@ -197,6 +218,29 @@ proc av_final_rc_readback {} {
             [get_db $net .wire_capacitance_max]]
     }
     close $f
+}
+
+proc av_analysis_coverage {directory} {
+    file mkdir $directory
+    set original [get_db timing_analysis_check_type]
+    set simultaneous [get_db timing_enable_simultaneous_setup_hold_mode]
+    av_require {$original in {setup hold} && [string is boolean -strict $simultaneous]} "Unknown native STA report mode"
+    set f [open [file join $directory analysis_modes.tcllist] {WRONLY CREAT EXCL}]
+    if {$simultaneous} {set_db timing_enable_simultaneous_setup_hold_mode false}
+    set status [catch {
+        foreach check {setup hold} {
+            set_db timing_analysis_check_type $check
+            av_require {[get_db timing_analysis_check_type] eq $check} "Native analysis check type did not select $check"
+            puts $f [list $check [get_db timing_analysis_check_type] [get_time_unit]]
+            set report [file join $directory analysis_coverage_${check}.rpt]
+            report_analysis_coverage -view AV_TT -verbose {met violated untested} > $report
+        }
+    } message options]
+    set_db timing_analysis_check_type $original
+    if {$simultaneous} {set_db timing_enable_simultaneous_setup_hold_mode true}
+    close $f
+    if {$status} {return -options $options $message}
+    av_require {[get_db timing_analysis_check_type] eq $original && [get_db timing_enable_simultaneous_setup_hold_mode] eq $simultaneous} "Native analysis mode was not restored"
 }
 
 proc av_final_timing {directory} {

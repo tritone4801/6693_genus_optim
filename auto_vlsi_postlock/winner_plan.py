@@ -17,7 +17,7 @@ from .winner_input import (
 
 PLAN_SCHEMA = "auto_vlsi.single_winner_physical_plan.v1"
 PACKAGE = Path(__file__).resolve().parent
-TEMPLATE_VERSION = "winner_12"
+TEMPLATE_VERSION = "winner_13"
 BASE_TEMPLATES = PACKAGE/"prepared/templates_06"
 OVERLAY = PACKAGE/"prepared/winner_templates_01"
 SYNTHESIS = f"jobs/{TRIAL}/genus/native"
@@ -198,6 +198,7 @@ def native_template(phase="final"):
          '    av_stage place'),
         ('        set_propagated_clock [all_clocks]',
          '        set_interactive_constraint_modes [list AV_FUNCTIONAL]\n'
+         '        av_restore_clock_source_latency\n'
          '        set_propagated_clock [all_clocks]'),
         ('        av_reports cts -post_cts\n    }\n    av_stage route',
          '        av_reports cts -post_cts\n        av_cts_sinks [file join $av(out) cts_sinks.tcllist]\n'
@@ -206,6 +207,12 @@ def native_template(phase="final"):
          '    av_stage route'),
         ('    av_geometry\n    write_sdc -view AV_TT',
          '    av_geometry\n    av_winner_semantics $stage\n    write_sdc -view AV_TT'),
+        ('    report_analysis_coverage -view AV_TT -verbose {met violated untested} > [file join $directory analysis_coverage.rpt]',
+         '    if {$stage eq "place"} {\n'
+         '        report_analysis_coverage -view AV_TT -verbose {met violated untested} > [file join $directory analysis_coverage.rpt]\n'
+         '    } else {\n'
+         '        av_analysis_coverage $directory\n'
+         '    }'),
         ('        av_reports route -post_route',
          '        av_trim_power_ends route\n        av_extract_final\n        av_reports route -post_route\n'
          '        av_cts_sinks [file join $av(out) reports route cts_sinks.tcllist]'),
@@ -269,7 +276,7 @@ def qualification_contract(plan):
               "sdc_translation", "geometry", "platform", "cts_buffers", "cts_inverters", "track_policy",
               "signal_route_layers", "power_route_layers", "via_cut_layers", "required_supplies", "view",
               "rc_corner", "native_build", "native_release", "native_cpus", "template_version", "track_policy_command",
-              "bound_power_grid", "runtime_pad_pitch", "power_end_trim")
+              "bound_power_grid", "runtime_pad_pitch", "power_end_trim", "clock_source_latency_policy")
     frozen = {field: plan[field] for field in fields}
     for field in ("netlist", "source_sdc"):
         frozen[field] = {k: plan[field][k] for k in ("bytes", "sha256")}
@@ -349,7 +356,8 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
         interfaces = [file_ref(docs/name) for name in (
             "edit_trim_routes.html", "check_connectivity.html", "check_drc.html", "group_path.html",
             "write_netlist.html", "write_parasitics.html", "read_parasitics.html", "extract_rc.html",
-            "report_annotated_parasitics.html", "report_timing_summary.html")]
+            "report_annotated_parasitics.html", "report_timing_summary.html",
+            "report_analysis_coverage.html", "timing_Category_Attributes.html", "reset_clock_latency.html")]
         plan["power_end_trim"] = {
             "command": "edit_trim_routes -nets {DVDD DVSS} -layers {M1}",
             "stages": ["place", "cts", "route"],
@@ -357,6 +365,12 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
             "installed_interfaces": interfaces,
         }
         plan["source_inputs"] = unique_refs(plan["source_inputs"] + interfaces)
+    plan["clock_source_latency_policy"] = {
+        "source_latency_ps": 0,
+        "clock": "primary", "root_port": "clk",
+        "action": "Reset the exact CCOpt-generated source assertion before post-CTS timing optimization.",
+        "preserve_propagation": True,
+    }
     return plan
 
 

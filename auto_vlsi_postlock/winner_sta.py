@@ -8,7 +8,7 @@ from .winner_input import require
 from .winner_rc import NUMBER, value
 
 
-def analysis_coverage(text, reset_endpoints, *, require_hold=True, outputs=None, data_pins=None):
+def analysis_coverage(text, reset_endpoints, *, mode="both", outputs=None, data_pins=None):
     native.clean_report(text, "AES analysis coverage")
     summary, marker, details = text.partition("TIMING CHECK COVERAGE DETAILS")
     require(marker and re.search(r"TIMING CHECK COVERAGE SUMMARY \(Analysis View:\s+AV_TT\)", summary),
@@ -31,9 +31,8 @@ def analysis_coverage(text, reset_endpoints, *, require_hold=True, outputs=None,
         total, met, violated, untested = map(int, (total, met, violated, untested))
         require(total == met + violated + untested, "Native coverage counts disagree for " + name)
         checks[name] = {"total": total, "met": met, "violated": violated, "untested": untested}
-    required = {"setup", "external_delay_late"}
-    if require_hold:
-        required |= {"hold", "external_delay_early"}
+    required = {"setup": {"setup", "external_delay_late"}, "hold": {"hold", "external_delay_early"},
+                "both": {"setup", "hold", "external_delay_late", "external_delay_early"}}[mode]
     require(all(name in checks and checks[name]["total"] > 0 for name in required),
             "Missing mandatory native setup/hold or I/O coverage")
 

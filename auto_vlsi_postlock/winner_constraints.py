@@ -119,6 +119,7 @@ class Intent:
     propagated: set = field(default_factory=set)
     units: dict = field(default_factory=dict)
     path_groups: dict = field(default_factory=dict)
+    source_latencies: dict = field(default_factory=dict)
 
     def put(self, kind, axes, number):
         row = (kind, *axes)
@@ -175,6 +176,20 @@ def parse_sdc(text, top="aes"):
         elif command == "set_propagated_clock":
             require(len(args) == 1, "Unresolved clock propagation scope")
             out.propagated.update(obj(args[0]))
+        elif command == "set_clock_latency":
+            flags, extra = options(args, flags=("-source", "-early", "-late", "-min", "-max", "-rise", "-fall"),
+                                   values=("-clock",))
+            require(out.clock and len(extra) == 2 and "-source" in flags and "-clock" in flags
+                    and scalar(flags["-clock"]) == out.clock["name"]
+                    and tuple(obj(extra[1])) == out.clock["target"], "Unqualified source clock latency assertion")
+            for sense in axes(flags, ("early", "late")):
+                for limit in axes(flags, LIMITS):
+                    for edge in axes(flags, EDGES):
+                        key = (sense, limit, edge)
+                        latency = decimal(extra[0])
+                        require(key not in out.source_latencies or out.source_latencies[key] == latency,
+                                "Conflicting native source latency assertions")
+                        out.source_latencies[key] = latency
         elif command == "group_path":
             flags, extra = options(args, values=("-name", "-from", "-to"))
             require(not extra and set(flags) == {"-name", "-from", "-to"},
@@ -242,7 +257,7 @@ def verify_source(intent, protocol, native_reset_endpoints):
     input_data = all_ports - output - {"clk", "reset_n"}
     checks = protocol["timing"]
     require(intent.units == {"-time": "1ps", "-capacitance": "1ff"} and not intent.propagated
-            and not intent.path_groups
+            and not intent.path_groups and not intent.source_latencies
             and intent.clock == {"name": "primary", "period": Decimal(1000),
                                  "waveform": (Decimal(0), Decimal(500)), "target": (("port", "clk"),)},
             "Winner SDC conflicts with the frozen clock or units")
@@ -312,7 +327,7 @@ def parity(source, effective, *, stage, objects, public_ports, propagated_native
     ports = [row[1] for row in objects if row[0] == "port"]
     clocks = [row[1:] for row in objects if row[0] == "clock"]
     stage_propagated = stage in ("cts", "route")
-    allowed_clock = {("clock", source.clock["name"])}
+    allowed_clock = {("clock", source.clock["name"]), *source.clock["target"]}
     effective_values = effective.values
     expected_values = source.values
     if stage_propagated and not any(k[0] == "set_clock_transition" for k in effective_values):
@@ -328,7 +343,8 @@ def parity(source, effective, *, stage, objects, public_ports, propagated_native
     checks = {"units": units_ok and (not effective.units or effective.units == source.units),
               "resolved_public_ports": set(ports) == public_ports and len(ports) == len(public_ports),
               "clock_definition": clock_ok, "stage_clock_propagation": propagated_native == stage_propagated
-                  and effective.propagated in (set(), allowed_clock if stage_propagated else set()),
+                  and effective.propagated <= (allowed_clock if stage_propagated else set()),
+              "frozen_clock_source_latency": all(latency == 0 for latency in effective.source_latencies.values()),
               "effective_numeric_and_port_scope": not mismatches, "exact_reset_exceptions": endpoint_ok,
               "native_reset_endpoint_objects": objects_ok,
               "qualified_optimization_path_groups": (not effective.path_groups or stage != "import")
@@ -339,6 +355,8 @@ def parity(source, effective, *, stage, objects, public_ports, propagated_native
         "native_clock_objects": clocks, "analysis_view": view,
         "period_ps": str(source.clock["period"]), "waveform_ps": [str(x) for x in source.clock["waveform"]],
         "expected_propagation": "propagated" if stage_propagated else "ideal", "observed_propagation": propagated_native,
+        "clock_source_latency_readback_ps": {" ".join(key): str(latency)
+                                             for key, latency in effective.source_latencies.items()},
         "effective_values_count": len(effective_values), "mismatches": mismatches,
         "optimization_path_groups": {name: {"from_count": len(sides[0]), "to_count": len(sides[1])}
                                      for name, sides in effective.path_groups.items()},
