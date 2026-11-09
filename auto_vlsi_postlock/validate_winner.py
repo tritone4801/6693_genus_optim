@@ -105,7 +105,8 @@ def run_native(args, *, create):
     from .native_capability import capability_build
     from .winner_owner import (PHASES, PROTOCOL_SCHEMA, OwnershipUnresolved, StageTimeout,
                                WinnerOwner, new_clock, recovered_acceptance, sealed_result)
-    from .winner_plan import BUILD, INNOVUS, PACKAGE, bind_native, liberty_tables, make_plan, materialize_bundle, verified
+    from .winner_plan import (BUILD, INNOVUS, PACKAGE, bind_native, liberty_tables, make_plan,
+                              materialize_bundle, qualification_contract, verified)
 
     root = args.root.resolve()
     if create:
@@ -136,7 +137,6 @@ def run_native(args, *, create):
             "Use the verified Linux four-core CPU pool and low-priority wrapper")
     require(phase == "geometry" or policy_ref, "This phase needs the exact reviewed winner track policy")
     from .winner_validation import prerequisite
-    qualification_ref = prerequisite(qualification, phase, policy_ref)
     lock_path = staged/LOCK_NAME
     lock = read_json(lock_path)
     guard_qual = guard_qualification(staged)
@@ -149,12 +149,15 @@ def run_native(args, *, create):
     resolved = liberty_tables(protocol)
     track_policy = read_json(verified(policy_ref)) if policy_ref else None
     plan = make_plan(lock, protocol, native, original, parent_refs, staged, resolved, phase, track_policy)
+    contract_sha256 = qualification_contract(plan)
+    qualification_ref = prerequisite(qualification, phase, policy_ref, contract_sha256)
     candidate_protocol = {
         "schema_version": PROTOCOL_SCHEMA, "context_id": root.name, "phase": phase,
         "clock": clock, "limits": limits, "implementation_revision": lock["implementation_revision"],
         "evidence_revision": lock["evidence_revision"], "winner_input_lock": file_ref(lock_path),
         "staged_root": str(staged), "track_policy_reference": policy_ref,
         "qualification_reference": qualification_ref, "physical_plan": plan,
+        "qualification_contract_sha256": contract_sha256,
         "parent": {"campaign_id": PARENT, "sealed": True, "protocol_sha256": lock["parent_protocol_identity"]},
         "native_tools": tools, "guard_qualification": guard_qual, "cpu_pool": protocol["resource_profile"]["cpu_pool"],
         "native_lane": protocol["resource_profile"]["lane_masks"][0],
@@ -172,6 +175,7 @@ def run_native(args, *, create):
     with acquire_lease(protocol["resource_profile"]["shared_lock"], BoundedExecutionClock(clock), not create) as lease:
         owner = WinnerOwner(root, protocol, frozen, implementation, tools, create=create, lease=lease)
         try:
+            base["physical_protocol"] = file_ref(owner.frozen_path)
             if not create:
                 recovered = recovered_acceptance(owner.store)
                 if recovered:

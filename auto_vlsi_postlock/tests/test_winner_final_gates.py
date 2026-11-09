@@ -4,12 +4,14 @@ from pathlib import Path
 
 import pytest
 
-from auto_vlsi.common import ContractError, file_ref
+from auto_vlsi.common import ContractError, file_ref, write_json
 from auto_vlsi_postlock.settings_readback import canonical_setting
 from auto_vlsi_postlock.validate_winner import stage_ok
 from auto_vlsi_postlock.winner_constraints import parse_sdc, parity
 from auto_vlsi_postlock.winner_final import verify_final_obligation
+from auto_vlsi_postlock.winner_input import LOCKED
 from auto_vlsi_postlock.winner_rc import native_state, rc_coverage, timing_metric
+from auto_vlsi_postlock.winner_validation import prerequisite
 
 SOURCE = """current_design aes
 create_clock -name primary -period 1000.0 -waveform {0.0 500.0} [get_ports clk]
@@ -99,7 +101,7 @@ def test_missing_required_native_rc_cannot_pass(tmp_path):
         "postroute.v": "module aes; endmodule\n",
         "postroute.def": "NETS 2 ;\n- clk + ROUTED M3 ( 0 0 ) ( 1 1 ) ;\n"
                          "- d + ROUTED M2 ( 0 0 ) ( 2 0 ) ;\nEND NETS\n",
-        "final_rc/extraction.tcllist": f"rc aes AV_TT AV_RC /bound/QRC true true 1ps 1ff {spef} post_route\n",
+        "final_rc/extraction.tcllist": f"rc aes AV_TT AV_RC /bound/QRC true true 1ps 1ff {spef} post_route medium\n",
         "final_rc/nets.tcllist": "name is_power is_ground drivers loads is_clock wire_capacitance_max\n"
                                 "clk false false 1 3 true 0.1\n"
                                 "d false false 1 1 false 0.1\n",
@@ -115,3 +117,27 @@ def test_missing_required_native_rc_cannot_pass(tmp_path):
     plan = {"view": "AV_TT", "rc_corner": "AV_RC", "platform": {"qrc": {"path": "/bound/QRC"}}}
     result = rc_coverage(tmp_path, state, plan)
     assert result["status"] == "INCOMPLETE_EVIDENCE" and result["missing_required_nets"] == ["d"]
+
+
+def test_qualification_requires_sealed_matching_physical_contract(tmp_path, monkeypatch):
+    path = tmp_path/"FINAL_PHYSICAL_RESULT.json"
+    policy = tmp_path/"tracks.json"
+    protocol = tmp_path/"PHYSICAL_PROTOCOL.json"
+    write_json(policy, {"variant": "width_pitch"})
+    write_json(protocol, {"qualification_contract_sha256": "qualified"})
+    value = {
+        "schema_version": "auto_vlsi.winner_physical_validation.v1",
+        "flow_status": "CTS_QUALIFIED",
+        "input_netlist_sha256": LOCKED["mapped_netlist.v"][1],
+        "track_policy_reference": file_ref(policy),
+        "physical_protocol": file_ref(protocol),
+    }
+    write_json(path, value)
+    from auto_vlsi_postlock import winner_owner
+    monkeypatch.setattr(winner_owner, "sealed_result", lambda _: value)
+    assert prerequisite(path, "final", file_ref(policy), "qualified") == file_ref(path)
+    with pytest.raises(ContractError, match="exact native templates"):
+        prerequisite(path, "final", file_ref(policy), "changed")
+    monkeypatch.setattr(winner_owner, "sealed_result", lambda _: None)
+    with pytest.raises(ContractError, match="same winner"):
+        prerequisite(path, "final", file_ref(policy), "qualified")

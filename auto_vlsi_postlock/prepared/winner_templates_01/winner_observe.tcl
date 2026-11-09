@@ -93,6 +93,7 @@ proc av_extract_final {} {
     set qrc [file normalize [get_db $corner .qrc_tech_file]]
     av_require {$qrc eq [file normalize $av(QRC)]} "Native RC corner uses another QRC file"
     av_set extract_rc_engine post_route
+    av_set extract_rc_effort_level medium
     extract_rc
     av_require {[get_db $design .is_rc_extracted]} "Native database does not report final RC extraction"
     write_parasitics -spef_file [file join $target route.spef] -rc_corner $av(rc_corner) -cap_unit ff
@@ -103,7 +104,8 @@ proc av_extract_final {} {
     set f [open [file join $target extraction.tcllist] {WRONLY CREAT EXCL}]
     puts $f [list rc [get_db $design .name] AV_TT [get_db $corner .name] $qrc \
         [get_db $design .is_detail_routed] [get_db $design .is_rc_extracted] \
-        [get_time_unit] [get_capacitance_unit] $av(final_spef) [get_db extract_rc_engine]]
+        [get_time_unit] [get_capacitance_unit] $av(final_spef) \
+        [get_db extract_rc_engine] [get_db extract_rc_effort_level]]
     close $f
 }
 

@@ -1,6 +1,7 @@
 """Plan and materialize an exact single-winner native bundle."""
 
 from decimal import Decimal
+from hashlib import sha256
 from pathlib import Path
 import re
 
@@ -16,7 +17,7 @@ from .winner_input import (
 
 PLAN_SCHEMA = "auto_vlsi.single_winner_physical_plan.v1"
 PACKAGE = Path(__file__).resolve().parent
-TEMPLATE_VERSION = "winner_05"
+TEMPLATE_VERSION = "winner_06"
 BASE_TEMPLATES = PACKAGE/"prepared/templates_06"
 OVERLAY = PACKAGE/"prepared/winner_templates_01"
 SYNTHESIS = f"jobs/{TRIAL}/genus/native"
@@ -196,6 +197,23 @@ def native_power_grid():
 route_special -nets {DVDD DVSS} -connect {floating_stripe} -allow_jogging 1 -allow_layer_change 1 -floating_stripe_target {ring stripe} -layer_change_range {M3 M5} -crossover_via_layer_range {M3 M5} -target_via_layer_range {M3 M5}"""
     text = replace_once(text, old, new)
     return text.encode("utf-8")
+
+
+def qualification_contract(plan):
+    fields = ("parent_campaign", "winner_trial_id", "rtl_identity", "netlist", "source_sdc",
+              "sdc_translation", "geometry", "platform", "cts_buffers", "cts_inverters", "track_policy",
+              "signal_route_layers", "power_route_layers", "via_cut_layers", "required_supplies", "view",
+              "rc_corner", "native_build", "native_cpus", "template_version", "track_policy_command")
+    frozen = {field: plan[field] for field in fields}
+    for field in ("netlist", "source_sdc"):
+        frozen[field] = {k: plan[field][k] for k in ("bytes", "sha256")}
+    frozen["templates"] = {
+        "flow": sha256(native_template("final")).hexdigest(),
+        "power": sha256(native_power_grid()).hexdigest(),
+        "mmmc": file_ref(BASE_TEMPLATES/"mmmc.tcl")["sha256"],
+        "overlay": plan["overlay"]["sha256"],
+    }
+    return identity("auto_vlsi.winner_qualification_contract.v1", frozen)
 
 
 def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolved, phase, track_policy=None):

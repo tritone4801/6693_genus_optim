@@ -13,26 +13,28 @@ from .winner_plan import SYNTHESIS, verified
 from .winner_tracks import layer_rows, verify_tracks
 
 
-def prerequisite(path, phase, policy_ref):
+def prerequisite(path, phase, policy_ref, contract_sha256):
     if phase in ("geometry", "pdn"):
         require(path is None, "This probe does not consume an unrelated qualification")
         return None
     require(path is not None, "A separately qualified winner-only phase is required")
     path = Path(path)
     value = read_json(path)
+    from .winner_owner import sealed_result
     expected = "PDN_QUALIFIED" if phase == "qualify" else "CTS_QUALIFIED"
     require(value["schema_version"] == "auto_vlsi.winner_physical_validation.v1"
             and value["flow_status"] == expected
             and value["input_netlist_sha256"] == LOCKED["mapped_netlist.v"][1]
             and value["track_policy_reference"] and policy_ref
-            and same_bytes(value["track_policy_reference"], policy_ref),
+            and same_bytes(value["track_policy_reference"], policy_ref)
+            and value == sealed_result(path.parent),
             "Qualification evidence is not the same winner and corrected physical policy")
     verified(value["track_policy_reference"])
+    protocol = verified(value["physical_protocol"])
+    require(protocol == path.parent/"PHYSICAL_PROTOCOL.json"
+            and read_json(protocol)["qualification_contract_sha256"] == contract_sha256,
+            "Qualification does not cover the frozen geometry, settings and exact native templates")
     return file_ref(path)
-
-
-def checked_prerequisite(ref, phase, policy_ref):
-    return prerequisite(verified(ref) if ref else None, phase, policy_ref)
 
 
 def stage_constraints(bundle, plan, protocol, stages):
@@ -62,6 +64,8 @@ def stage_constraints(bundle, plan, protocol, stages):
             require(name not in reset, "Duplicate native asynchronous pin")
             reset[name] = {"pin_kind": row[2], "connected_net": row[3]}
         actual = set(reset) & source.exceptions
+        if stage == "import":
+            actual = {name for name in actual if reset[name]["connected_net"] == "reset_n"}
         effective = parse_sdc((path/"effective.sdc").read_text())
         reports[stage] = parity(source, effective, stage=stage, objects=objects, public_ports=public,
                                 propagated_native=propagation[0] == "propagated", endpoint_readback=actual,
