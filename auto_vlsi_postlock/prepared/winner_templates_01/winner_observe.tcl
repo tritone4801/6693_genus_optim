@@ -32,6 +32,15 @@ proc av_apply_track_policy {} {
         av_track_table corrected
         return
     }
+    if {$av(innovus_release) eq "19.10"} {
+        delete_tracks -layer Pad
+        foreach track $av(track_replacement) {
+            lassign $track layer axis count start step
+            create_tracks -layer $layer -direction $axis -num $count -start $start -step $step
+        }
+        av_track_table corrected
+        return
+    }
     set preferred_offset [format %.3f [expr {$ystart-[lindex $av(core_box) 1]}]]
     set pattern [list Pad offset $preferred_offset width $av(pad_rule_width) pitch $ystep]
     add_tracks -mode replace -offsets [list Pad vert die_box $xstart] -pitches [list Pad vert $xstep] \
@@ -133,7 +142,8 @@ proc av_final_rc_readback {} {
     global av
     set target [file join $av(out) final_rc]
     report_annotated_parasitics -view AV_TT > [file join $target annotation_summary.rpt]
-    report_annotated_parasitics -view AV_TT -list_not_annotated -max_missing 200000 > [file join $target unannotated.rpt]
+    set missing_switch [expr {$av(innovus_release) eq "19.10" ? "-not_annotated_nets" : "-list_not_annotated"}]
+    report_annotated_parasitics -view AV_TT $missing_switch -max_missing 200000 > [file join $target unannotated.rpt]
     set f [open [file join $target nets.tcllist] {WRONLY CREAT EXCL}]
     puts $f [list name is_power is_ground drivers loads is_clock wire_capacitance_max]
     foreach net [get_db nets] {

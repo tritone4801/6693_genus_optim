@@ -23,6 +23,14 @@ def test_alternate_build_is_bound_to_its_own_engine_and_explicit_release():
         capability_build(raw, release='21.18', executable=engine.replace('21.18', '21.16'))
 
 
+def test_legacy_patch_requires_its_specific_installation_and_suffix():
+    engine = '/tools/cadence/INNOVUS191/tools.lnx86/innovus/bin/64bit/innovus'
+    raw = RAW.replace('21.16-s078_1', '19.10-p002_1').replace('/INNOVUS/21.16/', '/INNOVUS191/')
+    assert capability_build(raw, release='19.10', executable=engine) == '19.10-p002_1'
+    with pytest.raises(ContractError):
+        capability_build(raw.replace('-p002_1', '-s002_1'), release='19.10', executable=engine)
+
+
 @pytest.mark.parametrize('raw', [RAW.replace('GETTER 2','GETTER 8'),
     RAW.replace('21.16-s078_1','22.10-s001'),RAW+RAW,
     RAW.replace('AV_PHYSICAL_CAPABILITY_COMPLETE\n',''),

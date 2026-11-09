@@ -17,16 +17,16 @@ from .winner_input import (
 
 PLAN_SCHEMA = "auto_vlsi.single_winner_physical_plan.v1"
 PACKAGE = Path(__file__).resolve().parent
-TEMPLATE_VERSION = "winner_07"
+TEMPLATE_VERSION = "winner_08"
 BASE_TEMPLATES = PACKAGE/"prepared/templates_06"
 OVERLAY = PACKAGE/"prepared/winner_templates_01"
 SYNTHESIS = f"jobs/{TRIAL}/genus/native"
 CLOCK_CELL = {"buffer": r"BUFx[\w.]+_ASAP7_75t_L", "inverter": r"CKINVDCx[\w.]+_ASAP7_75t_L"}
-NATIVE_BUILDS = {"21.16": "21.16-s078_1", "21.18": "21.18-s099_1"}
+NATIVE_BUILDS = {"21.16": "21.16-s078_1", "21.18": "21.18-s099_1", "19.10": "19.10-p002_1"}
 
 
 def innovus_install(release):
-    root = Path("/tools/cadence/INNOVUS")/release
+    root = Path("/tools/cadence/INNOVUS191") if release == "19.10" else Path("/tools/cadence/INNOVUS")/release
     return {"build": NATIVE_BUILDS[release], "launcher": root/"bin/innovus",
             "engine": root/"tools.lnx86/innovus/bin/64bit/innovus",
             "environment": {"OA_HOME": str(root/"oa_v22.60.087")} if release == "21.18" else {}}
@@ -220,7 +220,7 @@ def qualification_contract(plan):
     fields = ("parent_campaign", "winner_trial_id", "rtl_identity", "netlist", "source_sdc",
               "sdc_translation", "geometry", "platform", "cts_buffers", "cts_inverters", "track_policy",
               "signal_route_layers", "power_route_layers", "via_cut_layers", "required_supplies", "view",
-              "rc_corner", "native_build", "native_cpus", "template_version", "track_policy_command",
+              "rc_corner", "native_build", "native_release", "native_cpus", "template_version", "track_policy_command",
               "bound_power_grid")
     frozen = {field: plan[field] for field in fields}
     for field in ("netlist", "source_sdc"):
@@ -259,6 +259,7 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
         "signal_route_layers": ["M2", "M7"], "power_route_layers": ["M1", "M7"],
         "via_cut_layers": ["V1", "V6"], "required_supplies": ["DVDD", "DVSS"],
         "view": "AV_TT", "rc_corner": "AV_RC_TYP_4X", "native_build": NATIVE_BUILDS[innovus_release],
+        "native_release": innovus_release,
         "native_cpus": 2, "source_inputs": refs, "template_version": TEMPLATE_VERSION,
         "base_template": file_ref(BASE_TEMPLATES/"run.tcl"), "overlay": file_ref(OVERLAY/"winner_observe.tcl"),
         "power_grid_policy": "Grid-snapped rings/stripes; row rail targets are M3 stripes, separately connected to rings.",
@@ -271,6 +272,8 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
         verify_policy(track_policy, plan)
         if track_policy.get("variant") == "restrict_unused_pad":
             plan["track_policy_command"] = "Delete only generated Pad tracks. Retain the source layer and lower tracks."
+        elif innovus_release == "19.10":
+            plan["track_policy_command"] = "Replace only the two generated Pad track sets using explicit create_tracks."
     if power_grid_context is not None:
         require(phase != "geometry" and track_policy and track_policy.get("variant", "width_pitch") == "width_pitch",
                 "A supply replay requires the retained rule-derived legal Pad tracks")
@@ -298,6 +301,7 @@ def materialize_bundle(directory, plan):
     power_grid = plan["bound_power_grid"]
     scalar = {
         "top": "aes", "port_count": len(geometry["pins"]), "expected_version": plan["native_build"],
+        "innovus_release": plan["native_release"],
         "plan_sha256": plan_sha, "site": geometry["geometry"]["site"],
         "phase": plan["phase"], "power_grid_mode": "bound_def" if power_grid else "original_rules_ring_stripe_core_pin_v1",
         "power_grid_def": power_grid["def"]["path"] if power_grid else "",
