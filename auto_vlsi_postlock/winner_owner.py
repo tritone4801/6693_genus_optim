@@ -25,6 +25,8 @@ PHASES = {
     # Finite stop guards. No runtime estimate is implied.
     "geometry": {"context_s": 1500, "capability_s": 180, "innovus_s": 900, "proof_s": 0,
                  "consume_s": 180, "cleanup_s": 30},
+    "pdn": {"context_s": 1700, "capability_s": 180, "innovus_s": 1000, "proof_s": 0,
+            "consume_s": 240, "cleanup_s": 30},
     "qualify": {"context_s": 5300, "capability_s": 180, "innovus_s": 4300, "proof_s": 0,
                 "consume_s": 300, "cleanup_s": 30},
     "final": {"context_s": 9000, "capability_s": 180, "innovus_s": 5400, "proof_s": 1800,
@@ -63,9 +65,11 @@ def recorded_resource_profile(parent, root, limits, qualification_ref):
                 "license_features": list(features), "qualification_evidence": qualification_ref}
 
     original = profile["stage_profiles"]
+    # This feature name was read from the geometry probe's actual license summary.
+    profile["qualified_license_capacities"]["Innovus_Impl_System"] = 1
     profile["stage_profiles"] = {
-        "INNOVUS_CHECK": stage(limits["capability_s"], 2),
-        "INNOVUS": stage(limits["innovus_s"], 6),
+        "INNOVUS_CHECK": stage(limits["capability_s"], 2, ("Innovus_Impl_System",)),
+        "INNOVUS": stage(limits["innovus_s"], 6, ("Innovus_Impl_System",)),
     }
     if limits["proof_s"]:
         profile["stage_profiles"]["C2"] = stage(limits["proof_s"], 4, original["C2"]["license_features"])

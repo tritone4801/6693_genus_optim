@@ -158,7 +158,7 @@ def select(evidence, archive, implementation_revision):
     native = genus + "/native"
     names = [f"{genus}/binding.json"] + [f"{native}/{n}" for n in (
         "final.v", "final.sdc", "settings.tsv", "effective_settings.tsv", "leaf_cells.tsv",
-        "ports.tsv", "reset_exceptions_final.tsv")]
+        "ports.tsv", "delays.tsv", "scalars.tsv", "reset_exceptions_final.tsv")]
     names += [request[k+"_directory"]+"/binding.json" for k in ("c1", "c2")]
     names += [f"consumption/{TRIAL}/0001/{k}.json" for k in ("c1", "c2")]
     selected = {name: check_ref(parent, refs[name]) for name in names}

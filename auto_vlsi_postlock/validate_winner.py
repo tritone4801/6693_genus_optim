@@ -81,7 +81,11 @@ def stage_ok(state, label):
             label + ": changed inputs or unresolved ownership")
     raw = Path(receipt["stdout"]["path"]).read_text(errors="replace")
     require(file_ref(receipt["stdout"]["path"]) == receipt["stdout"], label + ": changed native log")
-    clean_report(raw, label)
+    try:
+        clean_report(raw, label)
+    except ValueError as error:
+        _, diagnostic = native_failure(receipt, label)
+        raise ContractError(diagnostic) from error
     return receipt, raw
 
 
@@ -99,6 +103,7 @@ def run_native(args, *, create):
         clock = new_clock(phase)
         staged = args.staged.resolve()
         policy_ref = file_ref(args.track_policy.resolve()) if args.track_policy else None
+        qualification = args.qualification.resolve() if args.qualification else None
     else:
         if (root/"FINAL_PHYSICAL_RESULT.json").is_file():
             return read_json(root/"FINAL_PHYSICAL_RESULT.json")
@@ -107,15 +112,14 @@ def run_native(args, *, create):
         clock = frozen["clock"]
         staged = Path(frozen["staged_root"])
         policy_ref = frozen["track_policy_reference"]
+        qualification = Path(frozen["qualification_reference"]["path"]) if frozen["qualification_reference"] else None
         verified(frozen["winner_input_lock"])
     limits = PHASES[phase]
     require(os.name == "posix" and len(os.sched_getaffinity(0)) == 4 and os.getpriority(os.PRIO_PROCESS, 0) >= 10,
             "Use the verified Linux four-core CPU pool and low-priority wrapper")
     require(phase == "geometry" or policy_ref, "This phase needs the exact reviewed winner track policy")
-    # Later phases consume their distinct typed qualification/acceptance checks.
-    if phase != "geometry":
-        from .winner_validation import check_phase_entry
-        check_phase_entry(args, root, phase, create)
+    from .winner_validation import prerequisite
+    qualification_ref = prerequisite(qualification, phase, policy_ref)
     lock_path = staged/LOCK_NAME
     lock = read_json(lock_path)
     implementation = source_refs(lock)
@@ -131,7 +135,8 @@ def run_native(args, *, create):
         "schema_version": PROTOCOL_SCHEMA, "context_id": root.name, "phase": phase,
         "clock": clock, "limits": limits, "implementation_revision": lock["implementation_revision"],
         "evidence_revision": lock["evidence_revision"], "winner_input_lock": file_ref(lock_path),
-        "staged_root": str(staged), "track_policy_reference": policy_ref, "physical_plan": plan,
+        "staged_root": str(staged), "track_policy_reference": policy_ref,
+        "qualification_reference": qualification_ref, "physical_plan": plan,
         "parent": {"campaign_id": PARENT, "sealed": True, "protocol_sha256": lock["parent_protocol_identity"]},
         "native_tools": tools, "cpu_pool": protocol["resource_profile"]["cpu_pool"],
         "native_lane": protocol["resource_profile"]["lane_masks"][0],
@@ -144,13 +149,14 @@ def run_native(args, *, create):
     else:
         require(frozen == candidate_protocol, "Native inputs or execution plan changed on resume")
     base = result_base(root.name, phase)
+    base["track_policy_reference"] = policy_ref
     base["gates"]["input_identity"] = {"status": "PASS", "winner_input_lock": file_ref(lock_path)}
     with acquire_lease(protocol["resource_profile"]["shared_lock"], BoundedExecutionClock(clock), not create) as lease:
         owner = WinnerOwner(root, protocol, frozen, implementation, tools, create=create, lease=lease)
         try:
             capability = PACKAGE/"capability.tcl"
             base_argv = [tools["innovus"]["path"], "-stylus", "-no_gui", "-batch", "-abort_on_error", "-wait", "0"]
-            common_refs = [file_ref(owner.frozen_path), file_ref(lock_path)]
+            common_refs = [file_ref(owner.frozen_path), file_ref(lock_path)] + ([qualification_ref] if qualification_ref else [])
             receipt, raw = stage_ok(owner.execute("innovus_capability", "INNOVUS_CHECK",
                 base_argv + ["-files", str(capability), "-log", str(root/"innovus_capability")],
                 [file_ref(capability)] + common_refs, cwd=root,
@@ -206,7 +212,7 @@ def main(argv=None):
     create = modes.add_parser("create")
     create.add_argument("--root", type=Path, required=True)
     create.add_argument("--staged", type=Path, required=True)
-    create.add_argument("--phase", choices=("geometry", "qualify", "final"), required=True)
+    create.add_argument("--phase", choices=("geometry", "pdn", "qualify", "final"), required=True)
     create.add_argument("--track-policy", type=Path)
     create.add_argument("--qualification", type=Path)
     modes.add_parser("resume").add_argument("--root", type=Path, required=True)

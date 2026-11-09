@@ -16,7 +16,7 @@ from .winner_input import (
 
 PLAN_SCHEMA = "auto_vlsi.single_winner_physical_plan.v1"
 PACKAGE = Path(__file__).resolve().parent
-TEMPLATE_VERSION = "winner_01"
+TEMPLATE_VERSION = "winner_02"
 BASE_TEMPLATES = PACKAGE/"prepared/templates_06"
 OVERLAY = PACKAGE/"prepared/winner_templates_01"
 SYNTHESIS = f"jobs/{TRIAL}/genus/native"
@@ -146,6 +146,7 @@ def native_template():
          '        create_basic_path_groups -expanded\n'
          '        write_def [file join $av(out) floorplan.def] -routing\n    }\n'
          '    if {$av(phase) eq "geometry"} {puts "AV_WINNER_GEOMETRY_COMPLETE"; return}\n'
+         '    if {$av(phase) eq "pdn"} {puts "AV_WINNER_PDN_PROBE_COMPLETE"; return}\n'
          '    av_stage place'),
         ('        set_propagated_clock [all_clocks]',
          '        set_interactive_constraint_modes [list AV_FUNCTIONAL]\n'
@@ -164,6 +165,15 @@ def native_template():
     return text.encode("utf-8")
 
 
+def native_power_grid():
+    text = (BASE_TEMPLATES/"power_grid.tcl").read_text()
+    # The documented grid option snaps the centerlines without a DRC waiver.
+    text = replace_once(text, "-offset 1.728 -center 0", "-offset 1.728 -center 0 -snap_wire_center_to_grid grid")
+    text = replace_once(text, "-start_from left -start_offset 1.908", "-start_from left -start_offset 1.908 -snap_wire_center_to_grid grid")
+    text = replace_once(text, "-start_from bottom -start_offset 2.46", "-start_from bottom -start_offset 2.46 -snap_wire_center_to_grid grid")
+    return text.encode("utf-8")
+
+
 def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolved, phase, track_policy=None):
     source_sdc = file_ref(staged/"final.sdc")
     functional = {name for _, name in resolved["tables"]["liberty"]}
@@ -175,7 +185,7 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
     require(len(geometry["pins"]) == lock["public_signal_bits"], "Physical plan has the wrong public interface")
     refs = unique_refs(parent_refs + original_refs + list(native.values()) + platform_refs(protocol) +
                        [source_sdc, file_ref(staged/"mapped_netlist.v")])
-    return {
+    plan = {
         "schema_version": PLAN_SCHEMA, "role": "locked_winner", "designs": 1, "phase": phase,
         "parent_campaign": PARENT, "winner_trial_id": TRIAL, "recipe_code": RECIPE_CODE,
         "rtl_identity": RTL_ID, "implementation_revision": lock["implementation_revision"],
@@ -190,8 +200,13 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
         "view": "AV_TT", "rc_corner": "AV_RC_TYP_4X", "native_build": BUILD,
         "native_cpus": 2, "source_inputs": refs, "template_version": TEMPLATE_VERSION,
         "base_template": file_ref(BASE_TEMPLATES/"run.tcl"), "overlay": file_ref(OVERLAY/"winner_observe.tcl"),
+        "power_grid_policy": "Original ring/stripe dimensions with documented centerline routing-grid snap",
         "site_units": "Original LEF coordinate microns", "original_physical_run": "NOT_REQUESTED",
     }
+    if track_policy:
+        from .winner_tracks import verify_policy
+        verify_policy(track_policy, plan)
+    return plan
 
 
 def materialize_bundle(directory, plan):
@@ -233,10 +248,8 @@ def materialize_bundle(directory, plan):
         lines.append("lappend av(track_replacement) [list "+" ".join(_quote(row[k]) for k in ("layer", "direction", "count", "start", "step"))+"]")
     durable_bytes(directory/"inputs.tcl", ("\n".join(lines)+"\n").encode("utf-8"))
     durable_bytes(directory/"run.tcl", native_template())
-    for name in ("power_grid.tcl", "mmmc.tcl"):
-        overlay = OVERLAY/name
-        source = overlay if overlay.is_file() else BASE_TEMPLATES/name
-        durable_bytes(directory/name, source.read_bytes())
+    durable_bytes(directory/"power_grid.tcl", native_power_grid())
+    durable_bytes(directory/"mmmc.tcl", (BASE_TEMPLATES/"mmmc.tcl").read_bytes())
     durable_bytes(directory/"winner_observe.tcl", (OVERLAY/"winner_observe.tcl").read_bytes())
     files = [file_ref(directory/name) for name in (
         "inputs.tcl", "run.tcl", "power_grid.tcl", "mmmc.tcl", "winner_observe.tcl", "winner_compat.sdc")]

@@ -46,6 +46,13 @@ proc av_winner_semantics {stage} {
     foreach clock [get_db clocks] {
         puts $f [list clock [get_db $clock .name] [get_db $clock .period]]
     }
+    puts $f [list propagation [get_propagated_clock -clock {*}]]
+    foreach pin [get_db pins] {
+        set base [get_db $pin .base_pin.name]
+        if {$base in {SETN RESETN}} {
+            puts $f [list asynchronous_pin [get_db $pin .name] $base [get_db $pin .net.name]]
+        }
+    }
     close $f
 }
 
