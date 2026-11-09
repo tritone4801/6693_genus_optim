@@ -22,8 +22,14 @@ BASE_TEMPLATES = PACKAGE/"prepared/templates_06"
 OVERLAY = PACKAGE/"prepared/winner_templates_01"
 SYNTHESIS = f"jobs/{TRIAL}/genus/native"
 CLOCK_CELL = {"buffer": r"BUFx[\w.]+_ASAP7_75t_L", "inverter": r"CKINVDCx[\w.]+_ASAP7_75t_L"}
-INNOVUS = "/tools/cadence/INNOVUS/21.16/bin/innovus"
-BUILD = "21.16-s078_1"
+NATIVE_BUILDS = {"21.16": "21.16-s078_1", "21.18": "21.18-s099_1"}
+
+
+def innovus_install(release):
+    root = Path("/tools/cadence/INNOVUS")/release
+    return {"build": NATIVE_BUILDS[release], "launcher": root/"bin/innovus",
+            "engine": root/"tools.lnx86/innovus/bin/64bit/innovus",
+            "environment": {"OA_HOME": str(root/"oa_v22.60.087")} if release == "21.18" else {}}
 
 
 def verified(reference):
@@ -216,7 +222,8 @@ def qualification_contract(plan):
     return identity("auto_vlsi.winner_qualification_contract.v1", frozen)
 
 
-def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolved, phase, track_policy=None):
+def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolved, phase, track_policy=None,
+              *, innovus_release="21.16"):
     source_sdc = file_ref(staged/"final.sdc")
     functional = {name for _, name in resolved["tables"]["liberty"]}
     cts = {role: sorted(cell for cell in functional if re.fullmatch(rule, cell))
@@ -239,7 +246,7 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
         "cts_inverters": cts["inverter"], "track_policy": track_policy,
         "signal_route_layers": ["M2", "M7"], "power_route_layers": ["M1", "M7"],
         "via_cut_layers": ["V1", "V6"], "required_supplies": ["DVDD", "DVSS"],
-        "view": "AV_TT", "rc_corner": "AV_RC_TYP_4X", "native_build": BUILD,
+        "view": "AV_TT", "rc_corner": "AV_RC_TYP_4X", "native_build": NATIVE_BUILDS[innovus_release],
         "native_cpus": 2, "source_inputs": refs, "template_version": TEMPLATE_VERSION,
         "base_template": file_ref(BASE_TEMPLATES/"run.tcl"), "overlay": file_ref(OVERLAY/"winner_observe.tcl"),
         "power_grid_policy": "Grid-snapped rings/stripes; row rail targets are M3 stripes, separately connected to rings.",

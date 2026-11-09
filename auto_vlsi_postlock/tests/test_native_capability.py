@@ -13,6 +13,16 @@ def test_native_braced_program_name_is_one_tcl_word():
     assert capability_build(RAW) == '21.16-s078_1'
 
 
+def test_alternate_build_is_bound_to_its_own_engine_and_explicit_release():
+    engine = '/tools/cadence/INNOVUS/21.18/tools.lnx86/innovus/bin/64bit/innovus'
+    raw = RAW.replace('21.16', '21.18').replace('s078_1', 's099_1')
+    assert capability_build(raw, release='21.18', executable=engine) == '21.18-s099_1'
+    with pytest.raises(ContractError):
+        capability_build(raw)
+    with pytest.raises(ContractError):
+        capability_build(raw, release='21.18', executable=engine.replace('21.18', '21.16'))
+
+
 @pytest.mark.parametrize('raw', [RAW.replace('GETTER 2','GETTER 8'),
     RAW.replace('21.16-s078_1','22.10-s001'),RAW+RAW,
     RAW.replace('AV_PHYSICAL_CAPABILITY_COMPLETE\n',''),

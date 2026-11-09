@@ -105,18 +105,19 @@ def run_native(args, *, create):
     from .native_capability import capability_build
     from .winner_owner import (PHASES, PROTOCOL_SCHEMA, OwnershipUnresolved, StageTimeout,
                                WinnerOwner, new_clock, recovered_acceptance, sealed_result)
-    from .winner_plan import (BUILD, INNOVUS, PACKAGE, bind_native, liberty_tables, make_plan,
+    from .winner_plan import (PACKAGE, bind_native, innovus_install, liberty_tables, make_plan,
                               materialize_bundle, qualification_contract, verified)
 
     root = args.root.resolve()
     if create:
         phase = args.phase
+        innovus_release = args.innovus_release
         if root.exists():
             raise FileExistsError(root)
         clock = new_clock(phase)
         write_json(root.parent/(root.name+"_entry.json"), {
             "schema_version": "auto_vlsi.winner_physical_entry.v1", "context_id": root.name,
-            "phase": phase, "clock": clock, "limits": PHASES[phase],
+            "phase": phase, "clock": clock, "limits": PHASES[phase], "innovus_release": innovus_release,
         })
         staged = args.staged.resolve()
         policy_ref = file_ref(args.track_policy.resolve()) if args.track_policy else None
@@ -127,6 +128,7 @@ def run_native(args, *, create):
             return sealed
         frozen = read_json(root/"PHYSICAL_PROTOCOL.json")
         phase = frozen["phase"]
+        innovus_release = frozen["innovus_release"]
         clock = frozen["clock"]
         staged = Path(frozen["staged_root"])
         policy_ref = frozen["track_policy_reference"]
@@ -142,13 +144,18 @@ def run_native(args, *, create):
     guard_qual = guard_qualification(staged)
     implementation = source_refs(lock) + [guard_qual]
     protocol, native, original, parent_refs = bind_native(lock, staged)
-    tools = {"innovus": file_ref(INNOVUS), "lec": protocol["proof_profile"]["tool"]["file"],
+    install = innovus_install(innovus_release)
+    for runtime_path in install["environment"].values():
+        require(Path(runtime_path).is_dir(), "Selected Innovus runtime is unavailable: " + runtime_path)
+    tools = {"innovus": file_ref(install["launcher"]), "innovus_engine": file_ref(install["engine"]),
+             "lec": protocol["proof_profile"]["tool"]["file"],
              "python": file_ref(sys.executable)}
     for ref in tools.values():
         verified(ref)
     resolved = liberty_tables(protocol)
     track_policy = read_json(verified(policy_ref)) if policy_ref else None
-    plan = make_plan(lock, protocol, native, original, parent_refs, staged, resolved, phase, track_policy)
+    plan = make_plan(lock, protocol, native, original, parent_refs, staged, resolved, phase, track_policy,
+                     innovus_release=innovus_release)
     contract_sha256 = qualification_contract(plan)
     qualification_ref = prerequisite(qualification, phase, policy_ref, contract_sha256)
     candidate_protocol = {
@@ -159,7 +166,8 @@ def run_native(args, *, create):
         "qualification_reference": qualification_ref, "physical_plan": plan,
         "qualification_contract_sha256": contract_sha256,
         "parent": {"campaign_id": PARENT, "sealed": True, "protocol_sha256": lock["parent_protocol_identity"]},
-        "native_tools": tools, "guard_qualification": guard_qual, "cpu_pool": protocol["resource_profile"]["cpu_pool"],
+        "native_tools": tools, "innovus_release": innovus_release, "innovus_environment": install["environment"],
+        "guard_qualification": guard_qual, "cpu_pool": protocol["resource_profile"]["cpu_pool"],
         "native_lane": protocol["resource_profile"]["lane_masks"][0],
         "memory_soft_bytes": 12*1024**3, "helper_memory_bound_bytes": 1024**3,
         "system_reserve_bytes": 3*1024**3, "clock_units": protocol["timing"],
@@ -189,18 +197,21 @@ def run_native(args, *, create):
                     return result
             capability = PACKAGE/"capability.tcl"
             base_argv = [tools["innovus"]["path"], "-stylus", "-no_gui", "-batch", "-abort_on_error", "-wait", "0"]
-            common_refs = [file_ref(owner.frozen_path), file_ref(lock_path)] + ([qualification_ref] if qualification_ref else [])
+            common_refs = [file_ref(owner.frozen_path), file_ref(lock_path), tools["innovus_engine"]]
+            common_refs += [qualification_ref] if qualification_ref else []
             receipt, raw = stage_ok(owner.execute("innovus_capability", "INNOVUS_CHECK",
                 base_argv + ["-files", str(capability), "-log", str(root/"innovus_capability")],
-                [file_ref(capability)] + common_refs, cwd=root,
+                [file_ref(capability)] + common_refs, cwd=root, environment=install["environment"],
                 downstream_s=limits["innovus_s"]+limits["proof_s"]+limits["consume_s"]),
                 "Innovus capability")
-            require(capability_build(raw) == BUILD, "Native Innovus build differs from the frozen installed build")
-            base["gates"]["native_capability"] = {"status": "PASS", "build": BUILD, "cpus": 2,
+            observed_build = capability_build(raw, release=innovus_release, executable=tools["innovus_engine"]["path"])
+            require(observed_build == install["build"], "Native Innovus build differs from the frozen installed build")
+            base["gates"]["native_capability"] = {"status": "PASS", "build": observed_build, "cpus": 2,
                                                  "stage_receipt": file_ref(root/"stages/innovus_capability/receipt.json")}
             bundle = root/"winner"
             plan_sha, bundle_refs = materialize_bundle(bundle, plan)
             environment = {
+                **install["environment"],
                 "AV_PHYSICAL_RUNTIME_READY": "1", "AV_PHYSICAL_OWNER_ID": root.name,
                 "AV_PHYSICAL_PLAN_SHA256": plan_sha,
                 "AV_PHYSICAL_EXECUTION_DEADLINE": str(int(clock["deadline_utc"]-limits["proof_s"]-limits["consume_s"])),
@@ -236,6 +247,8 @@ def run_native(args, *, create):
 
 
 def main(argv=None):
+    from .winner_plan import NATIVE_BUILDS
+
     cli = argparse.ArgumentParser(description=__doc__)
     modes = cli.add_subparsers(dest="mode", required=True)
     pin = modes.add_parser("lock")
@@ -248,6 +261,7 @@ def main(argv=None):
     create.add_argument("--phase", choices=("geometry", "pdn", "qualify", "final"), required=True)
     create.add_argument("--track-policy", type=Path)
     create.add_argument("--qualification", type=Path)
+    create.add_argument("--innovus-release", choices=tuple(NATIVE_BUILDS), default="21.16")
     modes.add_parser("resume").add_argument("--root", type=Path, required=True)
     modes.add_parser("readback").add_argument("--root", type=Path, required=True)
     args = cli.parse_args(argv)
