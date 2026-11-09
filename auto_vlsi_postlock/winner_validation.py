@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from R9.physical import admission as native
-from auto_vlsi.common import ContractError, file_ref, read_json, write_json
+from auto_vlsi.common import ContractError, check_ref, file_ref, read_json, write_json
 from .settings_readback import check_settings
 from .winner_constraints import parse_sdc, parity, verify_source
 from .winner_input import LOCKED, require, same_bytes
@@ -32,9 +32,38 @@ def prerequisite(path, phase, policy_ref, contract_sha256):
             "Qualification evidence is not the same winner and corrected physical policy")
     verified(value["track_policy_reference"])
     protocol = verified(value["physical_protocol"])
+    frozen = read_json(protocol)
     require(protocol == path.parent/"PHYSICAL_PROTOCOL.json"
-            and read_json(protocol)["qualification_contract_sha256"] == contract_sha256,
+            and frozen["qualification_contract_sha256"] == contract_sha256,
             "Qualification does not cover the frozen geometry, settings and exact native templates")
+    if ref := value.get("qualification_source"):
+        manifest_path = verified(ref)
+        require(manifest_path == path.parent/"QUALIFICATION_SOURCE.json", "Readback manifest belongs to another context")
+        manifest = read_json(manifest_path)
+        require(value.get("native_launches") == 0 and manifest["native_launches"] == 0,
+                "Readback is not bound to the retained native invocation")
+        source = verified(manifest["source_result"])
+        prior = sealed_result(source.parent)
+        require(prior and prior == read_json(source)
+                and prior["input_netlist_sha256"] == value["input_netlist_sha256"],
+                "Original qualification seal or identity differs")
+        verified(manifest["source_protocol"])
+        receipt = read_json(verified(manifest["native_receipt"]))
+        require(receipt["exit_code"] == 0 and not receipt["remaining_owned"]
+                and receipt["inputs_before"] == receipt["inputs_after"],
+                "Original qualification native receipt is incomplete")
+        verified(receipt["stdout"])
+        for native_ref in manifest["native_output"]:
+            check_ref(source.parent, native_ref)
+        acceptance = value["acceptance"]
+        post_commit = read_json(check_ref(path.parent, acceptance["observation"]))
+        require(acceptance["within_cutoff"] and post_commit["commit_sequence"] == acceptance["commit_sequence"]
+                and post_commit["clock"]["deadline_utc"] == prior["clock"]["deadline_utc"]
+                and post_commit["elapsed_after_durable_commit_s"] < post_commit["cutoff_s"] <= prior["clock"]["budget_s"],
+                "Readback has no durable acceptance under the original cutoff")
+        validation = read_json(check_ref(path.parent, acceptance["validation"]))
+        require(validation["validated_result"]["qualification_source"] == ref,
+                "Readback acceptance does not cover the native source manifest")
     return file_ref(path)
 
 
@@ -221,6 +250,10 @@ def connectivity_check(text, *, power_only=False):
     if not summaries:
         return native.parse_zero_check(text, "connectivity")
     require(len(summaries) == 1, "Ambiguous native connectivity summaries")
+    if summaries[0].strip() == "Found no problems or warnings.":
+        require(not re.search(r"(?m)^\s*Net\s+\S+[:,]", text),
+                "Zero connectivity findings contradict native detail")
+        return {"violations": 0, "native_summary_observed": True, "categories": {}, "totals": {}}
     categories = {}
     totals = {}
     for line in summaries[0].splitlines():
@@ -300,47 +333,53 @@ def finish_phase(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
     if phase == "final":
         from .winner_final import finish_final
         return finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lock)
-    marker = "AV_WINNER_PDN_PROBE_COMPLETE" if phase == "pdn" else "AV_WINNER_CTS_PROBE_COMPLETE"
-    require(raw.splitlines().count(marker) == 1, "Winner qualification marker is missing")
     from .winner_owner import consumption_clock
     with consumption_clock(owner.store, owner.limits["consume_s"]):
-        measured = floorplan_checks(bundle, plan)
-        if plan.get("runtime_pad_pitch"):
-            base["gates"]["runtime_pad_pitch"] = runtime_pad_pitch_evidence(bundle, plan, raw)
-        stages = ("import",) if phase == "pdn" else ("import", "place", "cts")
-        semantic = stage_constraints(bundle, plan, protocol, stages)
-        path = owner.root/"CONSTRAINT_PARITY.json"
-        if path.is_file():
-            require(read_json(path) == semantic, "Resumed constraint readback differs")
-        else:
-            write_json(path, semantic)
-        base.update(flow_status="PDN_PROBED" if phase == "pdn" else "CTS_PROBED",
-                    metrics={"floorplan": measured}, constraint_parity=file_ref(path))
-        geometry_ok = not any(measured["geometry_report_counts"])
-        base["gates"]["floorplan_and_pdn_geometry"] = {"status": "PASS" if geometry_ok else "FAILED",
-                                                       "metrics": measured}
-        base["gates"]["constraint_parity"] = {"status": semantic["status"], "evidence": file_ref(path)}
-        if not geometry_ok:
-            base.update(validation_status="BLOCKED_TECHNOLOGY_CONTRACT",
-                        cause="Native corrected flow retains nonzero floorplan/PG geometry findings")
-        elif semantic["status"] != "PASS":
-            base.update(validation_status="BLOCKED_CONSTRAINT_PARITY",
-                        cause="Effective winner constraints did not match at all required probe stages")
-        elif phase == "pdn":
-            base["flow_status"] = "PDN_QUALIFIED"
-        else:
-            settings = check_settings(raw, bundle/"run.tcl", {
-                "power_grid_mode": "bound_def" if plan.get("bound_power_grid") else "original_rules_ring_stripe_core_pin_v1",
-                "settings": {"cts_buffers": plan["cts_buffers"], "cts_inverters": plan["cts_inverters"]}}, prefix="av")
-            base["gates"]["cts_native_settings"] = {"status": "PASS", "settings": settings}
-            # Full native CTS sink/readback validation is required before final execution.
-            from .winner_final import cts_evidence
-            base["gates"]["cts_native_coverage"] = cts_evidence(bundle, plan, protocol)
-            supply = {stage: supply_connectivity(bundle/"output/reports"/stage,
-                                                 trim_expected=bool(plan.get("power_end_trim")))
-                      for stage in ("place", "cts")}
-            supply_ok = all(row["status"] == "PASS" for row in supply.values())
-            base["gates"]["placed_power_connectivity"] = {"status": "PASS" if supply_ok else "FAILED",
-                                                         "readbacks": supply}
-            if supply_ok and base["gates"]["cts_native_coverage"]["status"] == "PASS":
-                base["flow_status"] = "CTS_QUALIFIED"
+        consume_qualification(owner.root, base, bundle, plan, protocol, raw, phase)
+
+
+def consume_qualification(root, base, bundle, plan, protocol, raw, phase):
+    marker = "AV_WINNER_PDN_PROBE_COMPLETE" if phase == "pdn" else "AV_WINNER_CTS_PROBE_COMPLETE"
+    require(raw.splitlines().count(marker) == 1, "Winner qualification marker is missing")
+    measured = floorplan_checks(bundle, plan)
+    if plan.get("runtime_pad_pitch"):
+        base["gates"]["runtime_pad_pitch"] = runtime_pad_pitch_evidence(bundle, plan, raw)
+    stages = ("import",) if phase == "pdn" else ("import", "place", "cts")
+    semantic = stage_constraints(bundle, plan, protocol, stages)
+    path = root/"CONSTRAINT_PARITY.json"
+    if path.is_file():
+        require(read_json(path) == semantic, "Resumed constraint readback differs")
+    else:
+        write_json(path, semantic)
+    base.update(flow_status="PDN_PROBED" if phase == "pdn" else "CTS_PROBED",
+                metrics={"floorplan": measured}, constraint_parity=file_ref(path))
+    geometry_ok = not any(measured["geometry_report_counts"])
+    base["gates"]["floorplan_and_pdn_geometry"] = {"status": "PASS" if geometry_ok else "FAILED",
+                                                   "metrics": measured}
+    base["gates"]["constraint_parity"] = {"status": semantic["status"], "evidence": file_ref(path)}
+    if not geometry_ok:
+        base.update(validation_status="BLOCKED_TECHNOLOGY_CONTRACT",
+                    cause="Native corrected flow retains nonzero floorplan/PG geometry findings")
+    elif semantic["status"] != "PASS":
+        base.update(validation_status="BLOCKED_CONSTRAINT_PARITY",
+                    cause="Effective winner constraints did not match at all required probe stages")
+    elif phase == "pdn":
+        base["flow_status"] = "PDN_QUALIFIED"
+    else:
+        settings = check_settings(raw, bundle/"run.tcl", {
+            "power_grid_mode": "bound_def" if plan.get("bound_power_grid") else "original_rules_ring_stripe_core_pin_v1",
+            "settings": {"cts_buffers": plan["cts_buffers"], "cts_inverters": plan["cts_inverters"]}}, prefix="av")
+        base["gates"]["cts_native_settings"] = {"status": "PASS", "settings": settings}
+        from .winner_final import cts_evidence
+        base["gates"]["cts_native_coverage"] = cts_evidence(bundle, plan, protocol)
+        if plan.get("power_end_trim"):
+            require(all(raw.splitlines().count(f"AV_PG_TRIM {stage} M1 {{DVDD DVSS}}") == 1
+                        for stage in ("place", "cts")), "Missing exact native M1 supply trim stage markers")
+        supply = {stage: supply_connectivity(bundle/"output/reports"/stage,
+                                             trim_expected=bool(plan.get("power_end_trim")))
+                  for stage in ("place", "cts")}
+        supply_ok = all(row["status"] == "PASS" for row in supply.values())
+        base["gates"]["placed_power_connectivity"] = {"status": "PASS" if supply_ok else "FAILED",
+                                                     "readbacks": supply}
+        if supply_ok and base["gates"]["cts_native_coverage"]["status"] == "PASS":
+            base["flow_status"] = "CTS_QUALIFIED"

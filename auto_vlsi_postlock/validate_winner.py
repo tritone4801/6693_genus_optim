@@ -1,7 +1,7 @@
 """Single-winner AES physical validation entry point."""
 
 import argparse
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 import json
 import os
 from pathlib import Path
@@ -10,7 +10,7 @@ import sys
 import time
 from xml.etree import ElementTree
 
-from auto_vlsi.common import ContractError, check_ref, file_ref, read_json, write_json
+from auto_vlsi.common import ContractError, check_ref, file_ref, identity, read_json, write_json
 from .winner_input import LOCKED, PARENT, RECIPE_CODE, TRIAL, require, select
 
 SOURCE_ROOT = Path(__file__).resolve().parents[1]
@@ -276,6 +276,11 @@ def main(argv=None):
     create.add_argument("--pad-nominal-pitch-override", action="store_true")
     create.add_argument("--trim-power-ends", action="store_true")
     modes.add_parser("resume").add_argument("--root", type=Path, required=True)
+    consume = modes.add_parser("reconsume-qualification")
+    consume.add_argument("--root", type=Path, required=True)
+    consume.add_argument("--source", type=Path, required=True)
+    consume.add_argument("--staged", type=Path, required=True)
+    consume.add_argument("--resume", action="store_true")
     modes.add_parser("readback").add_argument("--root", type=Path, required=True)
     args = cli.parse_args(argv)
     if args.mode == "lock":
@@ -283,6 +288,8 @@ def main(argv=None):
     elif args.mode == "readback":
         path = args.root/"FINAL_PHYSICAL_RESULT.json"
         print(json.dumps(read_json(path if path.is_file() else args.root/"status.json"), sort_keys=True))
+    elif args.mode == "reconsume-qualification":
+        print(json.dumps(reconsume_qualification(args), sort_keys=True))
     else:
         try:
             print(json.dumps(run_native(args, create=args.mode == "create"), sort_keys=True))
@@ -295,6 +302,115 @@ def main(argv=None):
                     "observed_utc": time.time(), "native_launches": 0,
                 })
             raise
+
+
+def reconsume_qualification(args):
+    """Correct the report consumer under the original clock without a second native run."""
+    import resource
+    from jsonschema import validate
+    from auto_vlsi.commit import fsync_owned_evidence
+    from auto_vlsi.state import BoundedExecutionClock, StateStore
+    from .winner_owner import (PROTOCOL_SCHEMA, StageTimeout, acceptance_record, consumption_clock,
+                               recovered_acceptance, sealed_result)
+    from .winner_plan import PACKAGE, bind_native, materialize_bundle, qualification_contract, verified
+    from .winner_validation import consume_qualification, prerequisite
+
+    root, source, staged = args.root.resolve(), args.source.resolve(), args.staged.resolve()
+    require(root != source and root.parent == source.parent, "Reconsumption requires a separate sibling context")
+    old = sealed_result(source)
+    require(old and old["phase"] == "qualify" and old["input_netlist_sha256"] == LOCKED["mapped_netlist.v"][1]
+            and old.get("cause") == "Unknown native connectivity summary line",
+            "Retained qualification does not have the supported report-consumption failure")
+    old_protocol = verified(old["physical_protocol"])
+    require(old_protocol == source/"PHYSICAL_PROTOCOL.json", "Retained qualification protocol differs")
+    physical = read_json(old_protocol)
+    plan = physical["physical_plan"]
+    require(physical["context_id"] == source.name and qualification_contract(plan) == physical["qualification_contract_sha256"],
+            "Reconsumption would change the original native contract")
+    require(sorted(os.sched_getaffinity(0)) == physical["cpu_pool"] and os.getpriority(os.PRIO_PROCESS, 0) >= 10,
+            "Use the original four-core low-priority pool for physical readback")
+    prior = verified(physical["qualification_reference"])
+    prerequisite(prior, "qualify", physical["track_policy_reference"], physical["qualification_contract_sha256"])
+    lock_path = verified(physical["winner_input_lock"])
+    lock = read_json(lock_path)
+    protocol, *_ = bind_native(lock, Path(physical["staged_root"]))
+    readback_lock = read_json(staged/LOCK_NAME)
+    require(readback_lock["common_protocol"] == lock["common_protocol"]
+            and readback_lock["locked_files"] == lock["locked_files"], "Readback release selects different inputs")
+    implementations = source_refs(readback_lock)
+    bundle = source/"winner"
+    require((bundle/"plan.json").is_file(), "Native qualification bundle is missing")
+    materialize_bundle(bundle, plan)
+    record = old["stages"]["winner_innovus"]
+    receipt_path = verified(record["receipt_ref"])
+    require(receipt_path == source/"stages/winner_innovus/receipt.json", "Native qualification receipt differs")
+    receipt, raw = stage_ok(dict(record, receipt=read_json(receipt_path)), "Retained native qualification")
+    result_ref = file_ref(source/"FINAL_PHYSICAL_RESULT.json")
+    clock = BoundedExecutionClock(old["clock"])
+    require(all(clock.anchor[key] == physical["clock"][key] for key in
+                ("started_utc", "started_boottime", "boot_id", "deadline_utc", "budget_s"))
+            and clock.boot() == clock.anchor["boot_id"], "Readback lost the native context's original clock")
+    frozen = dict(physical, context_id=root.name, clock=old["clock"],
+                  readback={"source_result": result_ref, "source_protocol": file_ref(old_protocol),
+                            "native_receipt": file_ref(receipt_path), "native_launches": 0,
+                            "consumer_revision": readback_lock["implementation_revision"],
+                            "consumer_source_manifest": implementations[0]})
+    if args.resume and (sealed := sealed_result(root)):
+        require(read_json(root/"PHYSICAL_PROTOCOL.json") == frozen, "Resumed readback request differs")
+        if not (root/"FINAL_PHYSICAL_RESULT.json").exists():
+            write_json(root/"FINAL_PHYSICAL_RESULT.json", sealed)
+        return sealed
+    protocol_id = identity(PROTOCOL_SCHEMA, frozen)
+    start = resource.getrusage(resource.RUSAGE_SELF)
+    with closing(StateStore(root, campaign_id=root.name, protocol_sha256=protocol_id, clock=clock,
+                            create=not args.resume, context_kind="QUALIFICATION")) as store:
+        require(store.metadata()["filesystem"] == "xfs", "Physical readback requires the admitted host-local XFS")
+        frozen_path = root/"PHYSICAL_PROTOCOL.json"
+        if args.resume:
+            require(read_json(frozen_path) == frozen, "Resumed qualification readback request differs")
+        else:
+            write_json(frozen_path, frozen)
+        base = result_base(root.name, "qualify")
+        base.update(physical_protocol=file_ref(frozen_path), track_policy_reference=physical["track_policy_reference"],
+                    stages=old["stages"], native_launches=0, attempts=old["attempts"],
+                    gates={key: old["gates"][key] for key in ("input_identity", "native_capability")})
+        try:
+            recovered = recovered_acceptance(store)
+            if recovered:
+                base, observation = recovered
+            else:
+                with consumption_clock(store, physical["limits"]["consume_s"]) as cutoff:
+                    native_paths = sorted(p for p in (bundle/"output").rglob("*") if p.is_file() and not p.is_symlink())
+                    require(native_paths and all(receipt["started_utc"]-1 <= p.stat().st_mtime <= receipt["ended_utc"]+1
+                                                 for p in native_paths), "Retained native output timestamps differ")
+                    native_refs = [file_ref(path, logical_path=path.relative_to(source).as_posix()) for path in native_paths]
+                    consume_qualification(root, base, bundle, plan, protocol, raw, "qualify")
+                    fsync_owned_evidence(source, native_refs)
+                    manifest = root/"QUALIFICATION_SOURCE.json"
+                    scope = dict(frozen["readback"], native_output=native_refs)
+                    if manifest.is_file():
+                        require(read_json(manifest) == scope, "Resumed native evidence inventory differs")
+                    else:
+                        write_json(manifest, scope)
+                    base["qualification_source"] = file_ref(manifest)
+                    base["evidence"] = [file_ref(p, logical_path=p.name) for p in
+                                        (frozen_path, manifest, root/"CONSTRAINT_PARITY.json")]
+                    observation = acceptance_record(store, base, base["evidence"], cutoff)
+            base["acceptance"] = observation
+        except StageTimeout as error:
+            base.update(flow_status="CTS_PROBED", validation_status="TIMEOUT", cause=str(error))
+        except (ContractError, ValueError, OSError, KeyError) as error:
+            base.update(flow_status="CTS_PROBED", validation_status="INCOMPLETE_EVIDENCE", cause=str(error))
+        usage = resource.getrusage(resource.RUSAGE_SELF)
+        base.update(clock=clock.checkpoint(), accounting={
+            "cpu_pool": sorted(os.sched_getaffinity(0)), "nice": os.getpriority(os.PRIO_PROCESS, 0),
+            "readback_cpu_s": usage.ru_utime+usage.ru_stime-start.ru_utime-start.ru_stime,
+            "readback_peak_rss_bytes": usage.ru_maxrss*1024})
+        validate(base, read_json(PACKAGE/"schemas/winner_physical_validation.schema.json"))
+        store.seal(base)
+        store.export_events(root/"events.jsonl")
+        write_json(root/"FINAL_PHYSICAL_RESULT.json", base)
+        return base
 
 
 if __name__ == "__main__":

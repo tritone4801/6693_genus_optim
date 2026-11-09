@@ -33,6 +33,10 @@ def test_native_pg_findings_are_counted_and_unwaived():
         connectivity_check(report.replace("ports -error", "ports -ignore_dangling_wires -error"), power_only=True)
     with pytest.raises(ContractError):
         connectivity_check(report.replace("-error 100000", "-error 1"), power_only=True)
+    zero = header + "Begin Summary\n    Found no problems or warnings.\nEnd Summary\n"
+    assert connectivity_check(zero, power_only=True)["violations"] == 0
+    with pytest.raises(ContractError, match="contradict"):
+        connectivity_check(zero + details, power_only=True)
 
 
 def test_native_place_reports_pin_access_findings():
