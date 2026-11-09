@@ -50,6 +50,11 @@ def prior_context_terminal(actor):
             connection.close()
     for path in (Path(actor["campaign_root"])/"stages").glob("*/specification.json"):
         directory = path.parent
+        if (directory/"guard_start.json").is_file():
+            from auto_vlsi_postlock.winner_guard import drained_guard
+            if not drained_guard(directory):
+                return False
+            continue
         if not (directory/"started.json").is_file() or not (directory/"receipt.json").is_file():
             return False
         if same_process(read_json(directory/"started.json")["supervisor"]):

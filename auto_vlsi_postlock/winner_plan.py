@@ -1,0 +1,244 @@
+"""Plan and materialize an exact single-winner native bundle."""
+
+from decimal import Decimal
+from pathlib import Path
+import re
+
+from R9.native.scientific import technology
+from auto_vlsi.common import ContractError, check_ref, durable_bytes, file_ref, identity, read_json, write_json
+from auto_vlsi.native import unique_refs
+from auto_vlsi.proof import _quote
+
+from .physical_plan import derive_geometry
+from .winner_input import (
+    EVIDENCE_REVISION, LOCKED, LOCK_SCHEMA, PARENT, RECIPE, RECIPE_CODE, RTL_ID, TRIAL, pinned, require, same_bytes,
+)
+
+PLAN_SCHEMA = "auto_vlsi.single_winner_physical_plan.v1"
+PACKAGE = Path(__file__).resolve().parent
+TEMPLATE_VERSION = "winner_01"
+BASE_TEMPLATES = PACKAGE/"prepared/templates_06"
+OVERLAY = PACKAGE/"prepared/winner_templates_01"
+SYNTHESIS = f"jobs/{TRIAL}/genus/native"
+CLOCK_CELL = {"buffer": r"BUFx[\w.]+_ASAP7_75t_L", "inverter": r"CKINVDCx[\w.]+_ASAP7_75t_L"}
+INNOVUS = "/tools/cadence/INNOVUS/21.16/bin/innovus"
+BUILD = "21.16-s078_1"
+
+
+def verified(reference):
+    path = Path(reference["path"])
+    require(path.is_file() and file_ref(path) == reference, "Native bound input differs: " + str(path))
+    return path
+
+
+def platform_refs(protocol):
+    platform = protocol["platform"]
+    return (platform["lefs"] + platform["libraries"] +
+            [platform["layer_map"], platform["model_loader"], platform["qrc"]] +
+            protocol["proof_profile"]["models"])
+
+
+def bind_native(lock, staged):
+    """Use archived native paths as explicit roots and verify the same retained bytes."""
+    require(lock["schema_version"] == LOCK_SCHEMA and lock["evidence_revision"] == EVIDENCE_REVISION
+            and lock["parent_campaign"] == PARENT and lock["winner_trial_id"] == TRIAL
+            and lock["recipe"] == RECIPE and lock["recipe_code"] == RECIPE_CODE and lock["rtl_identity"] == RTL_ID,
+            "Winner lock has an unexpected design identity")
+    native_parent = Path(lock["native_parent_root"])
+    staged = Path(staged).resolve()
+    mapped = pinned(staged/"mapped_netlist.v", "mapped_netlist.v")
+    sdc = pinned(staged/"final.sdc", "final.sdc")
+    for name in ("WINNER.json", "c1_certificate.json", "c2_certificate.json"):
+        pinned(staged/name, name)
+    seal = file_ref(native_parent/"sealed_result.json")
+    db = file_ref(native_parent/"campaign.sqlite3")
+    protocol_ref = file_ref(native_parent/"protocol.json")
+    for actual, expected in ((seal, lock["parent_seal"]), (db, lock["parent_database"]),
+                             (protocol_ref, lock["parent_protocol"])):
+        require(same_bytes(actual, expected), "Retained native parent differs from the verified evidence")
+    protocol = read_json(protocol_ref["path"])
+    require(identity("auto_vlsi.protocol.v1", protocol) == lock["parent_protocol_identity"]
+            and protocol["original_sources"] == lock["original_sources"]
+            and protocol["platform"] == lock["platform"] and protocol["proof_profile"]["models"] == lock["models"],
+            "Retained native protocol differs from the winner lock")
+    verified_artifacts = {}
+    for logical, archived in lock["native_relative_bindings"].items():
+        path = Path(archived["path"])
+        require(path == native_parent/logical and path.is_relative_to(native_parent) and ".." not in path.parts,
+                "Archived native path does not resolve under its explicit parent")
+        verified(archived)
+        verified_artifacts[logical] = archived
+    for name, saved in (("final.v", mapped), ("final.sdc", sdc)):
+        require(same_bytes(saved, verified_artifacts[f"{SYNTHESIS}/{name}"]),
+                "Staged physical input differs from accepted Genus output")
+    original_root = Path(lock["original_native_root"])
+    require(original_root == native_parent/"inputs/original", "Unexpected original source root")
+    original_refs = []
+    for ref in lock["original_sources"]["files"]:
+        path = check_ref(original_root, ref)
+        original_refs.append(file_ref(path))
+    for ref in platform_refs(protocol):
+        verified(ref)
+    return protocol, verified_artifacts, original_refs, [seal, db, protocol_ref]
+
+
+def derived_geometry(protocol, leaf):
+    lvt = [ref["path"] for ref in protocol["platform"]["lefs"] if "_L_4x_" in Path(ref["path"]).name]
+    require(len(lvt) == 1, "Selected LVT cell LEF is ambiguous")
+    plan = derive_geometry(leaf, lvt[0], protocol["platform"]["lefs"][0]["path"],
+                           protocol["equivalence_contract"]["ports"])
+    basis = plan["basis"]
+    basis["winner_lef_coordinate_area_decimal"] = basis.pop("baseline_lef_coordinate_area_decimal")
+    basis["winner_leaf_count"] = basis.pop("baseline_leaf_count")
+    basis["nominal_winner_utilization"] = basis.pop("nominal_baseline_utilization")
+    basis["coordinates"] = "Original LEF coordinate microns and their square, without scale inference"
+    return plan
+
+
+def liberty_tables(protocol):
+    libraries = [ref["path"] for ref in protocol["proof_profile"]["models"]]
+    lefs = [ref["path"] for ref in protocol["platform"]["lefs"]]
+    return {"libraries": libraries, "tables": {
+        "liberty": technology.liberty_cell_areas(libraries),
+        "lef": technology.lef_cell_areas(lefs),
+    }}
+
+
+def compatibility_sdc(path):
+    """Only the two pinned Genus unit commands are moved to the Innovus unit setup."""
+    raw = Path(path).read_bytes()
+    patterns = (b"set_units -capacitance 1fF", b"set_units -time 1ps")
+    stripped = []
+    for line in raw.splitlines(keepends=True):
+        if line.strip().startswith(b"set_units"):
+            stripped.append(line.strip())
+    require(tuple(stripped) == patterns, "Unexpected source SDC unit commands")
+    return b"".join(line for line in raw.splitlines(keepends=True) if line.strip() not in patterns)
+
+
+def replace_once(text, old, new):
+    if text.count(old) != 1:
+        raise ContractError("Winner template base changed at a required transformation: " + old[:120])
+    return text.replace(old, new, 1)
+
+
+def native_template():
+    text = (BASE_TEMPLATES/"run.tcl").read_text()
+    edits = [
+        ("# Matched post-lock physical confirmation; no synthesis or OpenAccess operation.",
+         "# Single locked winner physical validation. Derived from templates_06."),
+        ("source [file join $av_bundle inputs.tcl]",
+         "source [file join $av_bundle inputs.tcl]\nsource [file join $av_bundle winner_observe.tcl]"),
+        ("        write_db [file join $av(out) import.db]",
+         "        av_winner_semantics import\n        av_layer_inventory\n        write_db [file join $av(out) import.db]"),
+        ("        av_set generate_special_via_ignore_rule_enclosure false\n        if",
+         "        av_track_table original\n        av_set generate_special_via_ignore_rule_enclosure false\n        if"),
+        ('        if {$av(power_grid_mode) eq "bound_def"} {\n'
+         '            read_def $av(power_grid_def) -special_nets\n'
+         '        } else {\n'
+         '            source [file join $av_bundle power_grid.tcl]\n'
+         '        }',
+         '        if {$av(phase) ne "geometry"} {\n'
+         '            av_apply_track_policy\n'
+         '            source [file join $av_bundle power_grid.tcl]\n'
+         '        }'),
+        ('        create_basic_path_groups -expanded\n    }\n    av_stage place',
+         '        create_basic_path_groups -expanded\n'
+         '        write_def [file join $av(out) floorplan.def] -routing\n    }\n'
+         '    if {$av(phase) eq "geometry"} {puts "AV_WINNER_GEOMETRY_COMPLETE"; return}\n'
+         '    av_stage place'),
+        ('        set_propagated_clock [all_clocks]',
+         '        set_interactive_constraint_modes [list AV_FUNCTIONAL]\n'
+         '        set_propagated_clock [all_clocks]'),
+        ('        av_reports cts -post_cts\n    }\n    av_stage route',
+         '        av_reports cts -post_cts\n    }\n'
+         '    if {$av(phase) eq "qualify"} {puts "AV_WINNER_CTS_PROBE_COMPLETE"; return}\n'
+         '    av_stage route'),
+        ('    av_geometry\n    write_sdc -view AV_TT',
+         '    av_geometry\n    av_winner_semantics $stage\n    write_sdc -view AV_TT'),
+        ('        av_reports route -post_route',
+         '        av_extract_final\n        av_reports route -post_route'),
+    ]
+    for old, new in edits:
+        text = replace_once(text, old, new)
+    return text.encode("utf-8")
+
+
+def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolved, phase, track_policy=None):
+    source_sdc = file_ref(staged/"final.sdc")
+    functional = {name for _, name in resolved["tables"]["liberty"]}
+    cts = {role: sorted(cell for cell in functional if re.fullmatch(rule, cell))
+           for role, rule in CLOCK_CELL.items()}
+    require(all(cts.values()) and not protocol["cell_policy"]["dont_use_cells"],
+            "CTS cell policy has no exact qualified LVT inventory")
+    geometry = derived_geometry(protocol, native[f"{SYNTHESIS}/leaf_cells.tsv"]["path"])
+    require(len(geometry["pins"]) == lock["public_signal_bits"], "Physical plan has the wrong public interface")
+    refs = unique_refs(parent_refs + original_refs + list(native.values()) + platform_refs(protocol) +
+                       [source_sdc, file_ref(staged/"mapped_netlist.v")])
+    return {
+        "schema_version": PLAN_SCHEMA, "role": "locked_winner", "designs": 1, "phase": phase,
+        "parent_campaign": PARENT, "winner_trial_id": TRIAL, "recipe_code": RECIPE_CODE,
+        "rtl_identity": RTL_ID, "implementation_revision": lock["implementation_revision"],
+        "netlist": file_ref(staged/"mapped_netlist.v"), "source_sdc": source_sdc,
+        "sdc_translation": {"native_time_ps": 1, "native_capacitance_fF": 1,
+                            "removed_source_commands": ["set_units -capacitance 1fF", "set_units -time 1ps"],
+                            "native_command": "set_library_unit -time 1ps -cap 1ff"},
+        "platform": protocol["platform"], "geometry": geometry, "cts_buffers": cts["buffer"],
+        "cts_inverters": cts["inverter"], "track_policy": track_policy,
+        "signal_route_layers": ["M2", "M7"], "power_route_layers": ["M1", "M7"],
+        "via_cut_layers": ["V1", "V6"], "required_supplies": ["DVDD", "DVSS"],
+        "view": "AV_TT", "rc_corner": "AV_RC_TYP_4X", "native_build": BUILD,
+        "native_cpus": 2, "source_inputs": refs, "template_version": TEMPLATE_VERSION,
+        "base_template": file_ref(BASE_TEMPLATES/"run.tcl"), "overlay": file_ref(OVERLAY/"winner_observe.tcl"),
+        "site_units": "Original LEF coordinate microns", "original_physical_run": "NOT_REQUESTED",
+    }
+
+
+def materialize_bundle(directory, plan):
+    directory = Path(directory).resolve()
+    if (directory/"plan.json").is_file():
+        stored = read_json(directory/"plan.json")
+        require(stored["plan"] == plan, "Resumed winner bundle differs from the frozen plan")
+        for ref in stored["files"]:
+            verified(ref)
+        return stored["plan_sha256"], stored["files"] + [file_ref(directory/"plan.json")]
+    directory.mkdir(parents=True, exist_ok=False)
+    emitted = directory/"winner_compat.sdc"
+    durable_bytes(emitted, compatibility_sdc(plan["source_sdc"]["path"]))
+    plan_sha = identity(PLAN_SCHEMA, plan)
+    geometry = plan["geometry"]
+    scalar = {
+        "top": "aes", "port_count": len(geometry["pins"]), "expected_version": plan["native_build"],
+        "plan_sha256": plan_sha, "site": geometry["geometry"]["site"],
+        "phase": plan["phase"], "power_grid_mode": "original_rules_ring_stripe_core_pin_v1",
+        "mapped_netlist": plan["netlist"]["path"], "emitted_sdc": emitted,
+        "QRC": plan["platform"]["qrc"]["path"], "rc_corner": plan["rc_corner"],
+    }
+    lists = {key: geometry["geometry"][key] for key in ("die_box", "io_box", "core_box")}
+    lists.update(libs=[r["path"] for r in plan["platform"]["libraries"]],
+                 lefs=[r["path"] for r in plan["platform"]["lefs"]],
+                 cts_buffers=plan["cts_buffers"], cts_inverters=plan["cts_inverters"], dont_use_cells=[])
+    lines = [f"set av({k}) {_quote(v)}" for k, v in scalar.items()]
+    lines.extend("set av("+k+") [list "+" ".join(_quote(x) for x in v)+"]" for k, v in lists.items())
+    lines.append("set av(pins) {}")
+    for pin in geometry["pins"]:
+        lines.append("lappend av(pins) [list "+" ".join(_quote(pin[k]) for k in ("name", "layer", "x", "y"))+"]")
+    lines.append("set av(input_bindings) {}")
+    # Tcl stage checks read only the actual native design/technology contract.
+    # Full parent/proof provenance is separately bound by the native supervisor.
+    for ref in [plan["netlist"], plan["source_sdc"], file_ref(emitted)] + plan["platform"]["lefs"] + plan["platform"]["libraries"] + [plan["platform"]["qrc"]]:
+        lines.append("lappend av(input_bindings) [list "+" ".join(_quote(ref[k]) for k in ("path", "sha256", "bytes"))+"]")
+    lines.append("set av(track_replacement) {}")
+    for row in (plan["track_policy"] or {}).get("replacement", []):
+        lines.append("lappend av(track_replacement) [list "+" ".join(_quote(row[k]) for k in ("layer", "direction", "count", "start", "step"))+"]")
+    durable_bytes(directory/"inputs.tcl", ("\n".join(lines)+"\n").encode("utf-8"))
+    durable_bytes(directory/"run.tcl", native_template())
+    for name in ("power_grid.tcl", "mmmc.tcl"):
+        overlay = OVERLAY/name
+        source = overlay if overlay.is_file() else BASE_TEMPLATES/name
+        durable_bytes(directory/name, source.read_bytes())
+    durable_bytes(directory/"winner_observe.tcl", (OVERLAY/"winner_observe.tcl").read_bytes())
+    files = [file_ref(directory/name) for name in (
+        "inputs.tcl", "run.tcl", "power_grid.tcl", "mmmc.tcl", "winner_observe.tcl", "winner_compat.sdc")]
+    write_json(directory/"plan.json", {"plan": plan, "plan_sha256": plan_sha, "files": files})
+    return plan_sha, files + [file_ref(directory/"plan.json")]

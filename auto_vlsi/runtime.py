@@ -394,6 +394,9 @@ class NativeStageRunner:
         self.handles = {}
         self.admission, self.registry, self.execution_authority = admission, registry, execution_authority
 
+    def supervisor_argv(self, path):
+        return [self.python, "-m", "auto_vlsi.runtime", str(path)]
+
     def active_resources(self):
         """Uncertain ownership retains a bounded reservation, never a free lane."""
         import json
@@ -480,7 +483,7 @@ class NativeStageRunner:
         # A launch is attempted only here. Uncertain recovery never calls launch
         # for an already registered stage or reuses this directory.
         with (stage/"supervisor.log").open("xb") as log:
-            child = subprocess.Popen([self.python, "-m", "auto_vlsi.runtime", str(path)],
+            child = subprocess.Popen(self.supervisor_argv(path),
                 stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
                 pass_fds=(self.admission.lease.fd,) if spec.get("synthetic_fixture") is not True else ())
         self.handles[spec["stage_id"]] = child
