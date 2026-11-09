@@ -212,10 +212,13 @@ def rc_coverage(output, state, plan):
 
 def timing_metric(summary, unrounded, check, coverage):
     clean_report(summary, f"complete native {check} summary")
-    header = re.search(r"(?im)^\s*#?\s*" + check + r"\s+NSIGMA\s+WNS\s+TNS\s+FEP\b", summary)
-    rows = re.findall(r"(?im)^\s*View\s*:\s*(ALL|AV_TT)\s+\S+\s+("+NUMBER+r")\s+("+NUMBER+r")\s+(\d+)\s*$", summary)
+    header = re.findall(r"(?im)^\s*#?\s*" + check + r"\s+(NSIGMA\s+)?WNS\s+TNS\s+FEP\s*$", summary)
+    require(len(header) == 1, "No complete native timing summary header for " + check)
+    sigma = r"\S+\s+" if header[0] else ""
+    rows = re.findall(r"(?im)^\s*View\s*:\s*(ALL|AV_TT)\s+"+sigma+
+                      "("+NUMBER+r")\s+("+NUMBER+r")\s+(\d+)\s*$", summary)
     chosen = [row for row in rows if row[0] == "ALL"] or [row for row in rows if row[0] == "AV_TT"]
-    require(header and len(chosen) == 1, "No complete native WNS/TNS/failing-endpoint inventory for " + check)
+    require(len(chosen) == 1, "No complete native WNS/TNS/failing-endpoint inventory for " + check)
     _, rounded, total, count = chosen[0]
     wns, rounded_wns, tns = (value(x, check) for x in (unrounded, rounded, total))
     precision = Decimal(1).scaleb(rounded_wns.as_tuple().exponent)/2

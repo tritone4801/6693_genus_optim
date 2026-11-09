@@ -177,6 +177,9 @@ def test_rounded_negative_timing_is_failure():
     assert result["status"] == "FAILED"
     with pytest.raises(ContractError, match="coverage"):
         timing_metric(summary, "0", "setup", {"violated": 1})
+    hold = "# HOLD                   WNS     TNS   FEP\n View : AV_TT     -0.586 -1.208 4\n"
+    value = timing_metric(hold, "-0.58599999999999997", "hold", {"violated": 4})
+    assert value["status"] == "FAILED" and value["violating_endpoints"] == 4
 
 
 def test_wrong_final_state_and_proof(tmp_path):
