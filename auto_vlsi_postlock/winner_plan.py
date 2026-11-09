@@ -17,7 +17,7 @@ from .winner_input import (
 
 PLAN_SCHEMA = "auto_vlsi.single_winner_physical_plan.v1"
 PACKAGE = Path(__file__).resolve().parent
-TEMPLATE_VERSION = "winner_09"
+TEMPLATE_VERSION = "winner_10"
 BASE_TEMPLATES = PACKAGE/"prepared/templates_06"
 OVERLAY = PACKAGE/"prepared/winner_templates_01"
 SYNTHESIS = f"jobs/{TRIAL}/genus/native"
@@ -54,7 +54,8 @@ def nominal_pad_pitch_policy(track_policy):
                "innovusDBAref/dbSetLayerWirePitch.html", "TCRcom/eval_legacy.html")
     return {"layer": "Pad", "source_pitch": str(original), "target_pitch": str(target),
             "dbu_per_coordinate_micron": dbu, "source_pitch_dbu": int(original * dbu),
-            "target_pitch_dbu": int(target * dbu), "installed_interfaces": [file_ref(docs/name) for name in sources]}
+            "target_pitch_dbu": int(target * dbu), "setter_argument_unit": "DBU",
+            "installed_interfaces": [file_ref(docs/name) for name in sources]}
 
 
 def verified(reference):

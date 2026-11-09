@@ -33,8 +33,8 @@ proc av_set_pad_nominal_pitch {} {
     puts [list AV_PAD_NOMINAL_PITCH_BEFORE $before [get_db layer:Pad .pitch_x] [get_db layer:Pad .pitch_y]]
     av_require {[string is integer -strict $before] && $before == $av(pad_pitch_source_dbu)} \
         "Legacy getter does not match the source Pad nominal pitch in DBU"
-    av_require {[string is double -strict $av(pad_pitch_target)]} "Invalid derived Pad pitch"
-    eval_legacy [format {dbSetLayerWirePitch [dbGetLayerByName Pad] %s} $av(pad_pitch_target)]
+    av_require {[string is integer -strict $av(pad_pitch_target_dbu)]} "Invalid derived Pad pitch in DBU"
+    eval_legacy [format {dbSetLayerWirePitch [dbGetLayerByName Pad] %d} $av(pad_pitch_target_dbu)]
     set after [av_pad_wire_pitch]
     puts [list AV_PAD_NOMINAL_PITCH_AFTER $after [get_db layer:Pad .pitch_x] [get_db layer:Pad .pitch_y]]
     av_require {[string is integer -strict $after] && $after == $av(pad_pitch_target_dbu)} \
