@@ -101,6 +101,10 @@ def run_native(args, *, create):
         if root.exists():
             raise FileExistsError(root)
         clock = new_clock(phase)
+        write_json(root.parent/(root.name+"_entry.json"), {
+            "schema_version": "auto_vlsi.winner_physical_entry.v1", "context_id": root.name,
+            "phase": phase, "clock": clock, "limits": PHASES[phase],
+        })
         staged = args.staged.resolve()
         policy_ref = file_ref(args.track_policy.resolve()) if args.track_policy else None
         qualification = args.qualification.resolve() if args.qualification else None
@@ -224,7 +228,17 @@ def main(argv=None):
         path = args.root/"FINAL_PHYSICAL_RESULT.json"
         print(json.dumps(read_json(path if path.is_file() else args.root/"status.json"), sort_keys=True))
     else:
-        print(json.dumps(run_native(args, create=args.mode == "create"), sort_keys=True))
+        try:
+            print(json.dumps(run_native(args, create=args.mode == "create"), sort_keys=True))
+        except (ContractError, OSError, ValueError) as error:
+            root = args.root.resolve()
+            entry = root.parent/(root.name+"_entry.json")
+            if args.mode == "create" and entry.is_file() and not root.exists():
+                write_json(root.parent/(root.name+"_prelaunch_rejected.json"), {
+                    "entry": file_ref(entry), "state": "PRELAUNCH_REJECTED", "cause": str(error),
+                    "observed_utc": time.time(), "native_launches": 0,
+                })
+            raise
 
 
 if __name__ == "__main__":

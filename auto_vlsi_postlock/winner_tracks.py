@@ -115,9 +115,10 @@ def verify_policy(policy, plan):
     blocks = re.findall(r"(?ms)^LAYER\s+Pad\s*$(.*?)^END\s+Pad\b", bound)
     require(len(blocks) == 1, "Native Pad cannot be linked uniquely to the original source LEF")
     widths = re.findall(r"(?m)^\s*WIDTH\s+([0-9.]+)\s*;", blocks[0])
-    table = re.search(r"\bSPACINGTABLE\s+TWOWIDTHS\s+WIDTH\s+0(?:\.0+)?\s+([0-9.]+)", blocks[0])
+    table = re.search(r"\bSPACINGTABLE\s+PARALLELRUNLENGTH\s+([^;]+);", blocks[0])
+    narrow = re.search(r"(?m)^\s*WIDTH\s+0(?:\.0+)?\s+([0-9.]+)[ \t]+([0-9.]+)\s*$", table[1]) if table else None
     width, spacing, grid = (Decimal(policy[k]) for k in ("min_width", "min_spacing", "manufacturing_grid"))
-    require(widths and Decimal(widths[0]) == width and table and Decimal(table[1]) == spacing
+    require(widths and Decimal(widths[0]) == width and narrow and all(Decimal(x) == spacing for x in narrow.groups())
             and re.search(r"\bMANUFACTURINGGRID\s+0?\.004\s*;", bound), "Source LEF does not verify the inferred Pad rule")
     for row in policy["replacement"]:
         require(Decimal(row["step"]) >= width + spacing and Decimal(row["step"]) % grid == 0
