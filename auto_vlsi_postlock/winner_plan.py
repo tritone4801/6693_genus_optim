@@ -27,9 +27,17 @@ NATIVE_BUILDS = {"21.16": "21.16-s078_1", "21.18": "21.18-s099_1", "19.10": "19.
 
 def innovus_install(release):
     root = Path("/tools/cadence/INNOVUS191") if release == "19.10" else Path("/tools/cadence/INNOVUS")/release
+    environment = {}
+    if release == "21.18":
+        environment["OA_HOME"] = str(root/"oa_v22.60.087")
+    elif release == "19.10":
+        oa = root/"oa_v22.60.012"
+        oa_lib = oa/"lib/linux_rhel60_64/opt"
+        tool_lib = root/"tools.lnx86/lib/64bit"
+        environment = {"OA_HOME": str(oa), "LD_LIBRARY_PATH": f"{oa_lib}:{tool_lib}"}
     return {"build": NATIVE_BUILDS[release], "launcher": root/"bin/innovus",
             "engine": root/"tools.lnx86/innovus/bin/64bit/innovus",
-            "environment": {"OA_HOME": str(root/"oa_v22.60.087")} if release == "21.18" else {}}
+            "environment": environment}
 
 
 def verified(reference):

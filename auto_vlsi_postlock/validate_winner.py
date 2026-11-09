@@ -148,8 +148,10 @@ def run_native(args, *, create):
     implementation = source_refs(lock) + [guard_qual]
     protocol, native, original, parent_refs = bind_native(lock, staged)
     install = innovus_install(innovus_release)
-    for runtime_path in install["environment"].values():
-        require(Path(runtime_path).is_dir(), "Selected Innovus runtime is unavailable: " + runtime_path)
+    for name, value in install["environment"].items():
+        paths = value.split(os.pathsep) if name == "LD_LIBRARY_PATH" else [value]
+        for runtime_path in paths:
+            require(Path(runtime_path).is_dir(), "Selected Innovus runtime is unavailable: " + runtime_path)
     tools = {"innovus": file_ref(install["launcher"]), "innovus_engine": file_ref(install["engine"]),
              "lec": protocol["proof_profile"]["tool"]["file"],
              "python": file_ref(sys.executable)}
