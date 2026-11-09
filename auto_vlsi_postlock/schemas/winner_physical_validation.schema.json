@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Single-winner AES physical validation",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "context_id",
+    "parent_campaign",
+    "winner_trial_id",
+    "recipe_code",
+    "input_netlist_sha256",
+    "original_physical_run",
+    "postroute_gain_vs_original_percent",
+    "flow_status",
+    "validation_status",
+    "design_meets_frozen_constraints",
+    "final_netlist_sha256",
+    "gates",
+    "metrics",
+    "attempts",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "auto_vlsi.winner_physical_validation.v1"
+    },
+    "context_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parent_campaign": {
+      "const": "AUTO_VLSI_COMPARISON_V1_SEED20261108_JOINT_GUIDED"
+    },
+    "winner_trial_id": {
+      "const": "trial_0016"
+    },
+    "recipe_code": {
+      "const": "MHE"
+    },
+    "input_netlist_sha256": {
+      "const": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81"
+    },
+    "original_physical_run": {
+      "const": "NOT_REQUESTED"
+    },
+    "postroute_gain_vs_original_percent": {
+      "type": "null"
+    },
+    "flow_status": {
+      "enum": [
+        "NOT_RUN",
+        "NATIVE_FAILED",
+        "GEOMETRY_PROBED",
+        "PDN_PROBED",
+        "PDN_QUALIFIED",
+        "CTS_PROBED",
+        "CTS_QUALIFIED",
+        "ROUTED"
+      ]
+    },
+    "validation_status": {
+      "enum": [
+        "NOT_RUN",
+        "PASS",
+        "FAILED_CONSTRAINTS",
+        "FAILED_FUNCTION",
+        "UNKNOWN_FORMAL",
+        "BLOCKED_TECHNOLOGY_CONTRACT",
+        "BLOCKED_CONSTRAINT_PARITY",
+        "INCOMPLETE_EVIDENCE",
+        "TIMEOUT",
+        "OWNERSHIP_UNRESOLVED"
+      ]
+    },
+    "design_meets_frozen_constraints": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "final_netlist_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "status"
+        ]
+      }
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence": {
+      "type": "array"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "validation_status": {
+            "const": "PASS"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "acceptance",
+          "final_state"
+        ],
+        "properties": {
+          "flow_status": {
+            "const": "ROUTED"
+          },
+          "final_netlist_sha256": {
+            "type": "string"
+          },
+          "design_meets_frozen_constraints": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "design_meets_frozen_constraints": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "validation_status": {
+            "const": "PASS"
+          }
+        }
+      }
+    }
+  ]
+}

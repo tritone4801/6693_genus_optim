@@ -16,7 +16,7 @@ from .winner_input import (
 
 PLAN_SCHEMA = "auto_vlsi.single_winner_physical_plan.v1"
 PACKAGE = Path(__file__).resolve().parent
-TEMPLATE_VERSION = "winner_02"
+TEMPLATE_VERSION = "winner_03"
 BASE_TEMPLATES = PACKAGE/"prepared/templates_06"
 OVERLAY = PACKAGE/"prepared/winner_templates_01"
 SYNTHESIS = f"jobs/{TRIAL}/genus/native"
@@ -122,7 +122,7 @@ def replace_once(text, old, new):
     return text.replace(old, new, 1)
 
 
-def native_template():
+def native_template(phase="final"):
     text = (BASE_TEMPLATES/"run.tcl").read_text()
     edits = [
         ("# Matched post-lock physical confirmation; no synthesis or OpenAccess operation.",
@@ -152,16 +152,31 @@ def native_template():
          '        set_interactive_constraint_modes [list AV_FUNCTIONAL]\n'
          '        set_propagated_clock [all_clocks]'),
         ('        av_reports cts -post_cts\n    }\n    av_stage route',
-         '        av_reports cts -post_cts\n    }\n'
+         '        av_reports cts -post_cts\n        av_cts_sinks\n    }\n'
          '    if {$av(phase) eq "qualify"} {puts "AV_WINNER_CTS_PROBE_COMPLETE"; return}\n'
          '    av_stage route'),
         ('    av_geometry\n    write_sdc -view AV_TT',
          '    av_geometry\n    av_winner_semantics $stage\n    write_sdc -view AV_TT'),
         ('        av_reports route -post_route',
          '        av_extract_final\n        av_reports route -post_route'),
+        ('    check_connectivity -type all -out_file [file join $directory connectivity.rpt]',
+         '    check_connectivity -type all -out_file [file join $directory connectivity.rpt]\n'
+         '    check_connectivity -type special -check_pg_ports -out_file [file join $directory pg_connectivity.rpt]\n'
+         '    av_pg_inventory $directory'),
+        ('    time_design $timing_stage -report_prefix $stage -report_dir [file join $directory timing] -timing_debug_report -num_paths 10000',
+         '    if {$stage eq "route"} {av_final_timing $directory} else {\n'
+         '        time_design $timing_stage -report_prefix $stage -report_dir [file join $directory timing] -timing_debug_report -num_paths 10000\n'
+         '    }'),
+        ('        time_design $timing_stage -hold -report_prefix $stage -report_dir [file join $directory timing] -timing_debug_report -num_paths 10000',
+         '        if {$stage ne "route"} {time_design $timing_stage -hold -report_prefix $stage -report_dir [file join $directory timing] -timing_debug_report -num_paths 10000}'),
+        ('        write_db [file join $av(out) postroute.db]',
+         '        av_final_rc_readback\n        write_db [file join $av(out) postroute.db]\n        av_final_identity'),
     ]
     for old, new in edits:
         text = replace_once(text, old, new)
+    if phase == "qualify":
+        head, tail = text.split("    av_stage route {", 1)
+        text = head + "}\n\n" + tail[tail.index("if {[catch {av_main}"):]
     return text.encode("utf-8")
 
 
@@ -171,6 +186,15 @@ def native_power_grid():
     text = replace_once(text, "-offset 1.728 -center 0", "-offset 1.728 -center 0 -snap_wire_center_to_grid grid")
     text = replace_once(text, "-start_from left -start_offset 1.908", "-start_from left -start_offset 1.908 -snap_wire_center_to_grid grid")
     text = replace_once(text, "-start_from bottom -start_offset 2.46", "-start_from bottom -start_offset 2.46 -snap_wire_center_to_grid grid")
+    old = (
+        "route_special -nets {DVDD DVSS} -connect {core_pin floating_stripe} \\\n"
+        "    -allow_jogging 1 -allow_layer_change 1 \\\n"
+        "    -core_pin_target {ring stripe} -floating_stripe_target {ring stripe followpin} \\\n"
+        "    -crossover_via_layer_range {M1 M7} -target_via_layer_range {M1 M7}"
+    )
+    new = """route_special -nets {DVDD DVSS} -connect {core_pin} -allow_jogging 0 -allow_layer_change 1 -core_pin_target {stripe} -layer_change_range {M1 M3} -crossover_via_layer_range {M1 M3} -target_via_layer_range {M1 M3}
+route_special -nets {DVDD DVSS} -connect {floating_stripe} -allow_jogging 1 -allow_layer_change 1 -floating_stripe_target {ring stripe} -layer_change_range {M3 M5} -crossover_via_layer_range {M3 M5} -target_via_layer_range {M3 M5}"""
+    text = replace_once(text, old, new)
     return text.encode("utf-8")
 
 
@@ -200,7 +224,7 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
         "view": "AV_TT", "rc_corner": "AV_RC_TYP_4X", "native_build": BUILD,
         "native_cpus": 2, "source_inputs": refs, "template_version": TEMPLATE_VERSION,
         "base_template": file_ref(BASE_TEMPLATES/"run.tcl"), "overlay": file_ref(OVERLAY/"winner_observe.tcl"),
-        "power_grid_policy": "Original ring/stripe dimensions with documented centerline routing-grid snap",
+        "power_grid_policy": "Grid-snapped rings/stripes; row rail targets are M3 stripes, separately connected to rings.",
         "site_units": "Original LEF coordinate microns", "original_physical_run": "NOT_REQUESTED",
     }
     if track_policy:
@@ -247,7 +271,7 @@ def materialize_bundle(directory, plan):
     for row in (plan["track_policy"] or {}).get("replacement", []):
         lines.append("lappend av(track_replacement) [list "+" ".join(_quote(row[k]) for k in ("layer", "direction", "count", "start", "step"))+"]")
     durable_bytes(directory/"inputs.tcl", ("\n".join(lines)+"\n").encode("utf-8"))
-    durable_bytes(directory/"run.tcl", native_template())
+    durable_bytes(directory/"run.tcl", native_template(plan["phase"]))
     durable_bytes(directory/"power_grid.tcl", native_power_grid())
     durable_bytes(directory/"mmmc.tcl", (BASE_TEMPLATES/"mmmc.tcl").read_bytes())
     durable_bytes(directory/"winner_observe.tcl", (OVERLAY/"winner_observe.tcl").read_bytes())

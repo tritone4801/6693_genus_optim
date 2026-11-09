@@ -8,7 +8,7 @@ from R9.physical import admission as native
 from auto_vlsi.common import ContractError, file_ref, read_json, write_json
 from .settings_readback import check_settings
 from .winner_constraints import parse_sdc, parity, verify_source
-from .winner_input import LOCKED, require
+from .winner_input import LOCKED, require, same_bytes
 from .winner_plan import SYNTHESIS, verified
 from .winner_tracks import layer_rows, verify_tracks
 
@@ -24,8 +24,10 @@ def prerequisite(path, phase, policy_ref):
     require(value["schema_version"] == "auto_vlsi.winner_physical_validation.v1"
             and value["flow_status"] == expected
             and value["input_netlist_sha256"] == LOCKED["mapped_netlist.v"][1]
-            and value["track_policy_reference"] == policy_ref,
+            and value["track_policy_reference"] and policy_ref
+            and same_bytes(value["track_policy_reference"], policy_ref),
             "Qualification evidence is not the same winner and corrected physical policy")
+    verified(value["track_policy_reference"])
     return file_ref(path)
 
 

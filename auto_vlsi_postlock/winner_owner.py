@@ -243,6 +243,11 @@ class WinnerOwner:
             "cpu_pool": sorted(os.sched_getaffinity(0)), "nice": os.getpriority(os.PRIO_PROCESS, 0)}
         result["clock"] = self.clock.checkpoint()
         result["stages"] = self.stages
+        result["attempts"] = [{"id": self.context_id, "phase": result["phase"], "flow_status": result["flow_status"],
+                               "validation_status": result["validation_status"], "clock": result["clock"],
+                               "stages": self.stages}]
+        from jsonschema import validate
+        validate(result, read_json(Path(__file__).parent/"schemas/winner_physical_validation.schema.json"))
         self.store.seal(result)
         self.store.export_events(self.root/"events.jsonl")
         write_json(self.root/"FINAL_PHYSICAL_RESULT.json", result)
