@@ -147,6 +147,19 @@ def routed_signal_nets(def_text):
     return {canonical_net(name) for name, body in rows if re.search(r"\+\s+(?:ROUTED|FIXED|COVER)\b", body)}
 
 
+def annotation_issues(text, required, inventory):
+    for visible, total in re.findall(r"(?i)List the first (\d+) of total (\d+)\b", text):
+        require(visible == total, "Native annotation listing was capped")
+    missing = {canonical_net(name) for name in re.findall(
+        r"(?im)^\s*Not Annotated [^:\n]+ Net:\s*\[(.*)\]\s*$", text)}
+    broken = {canonical_net(name) for name in re.findall(
+        r"(?im)^\s*Annotated [^:\n]+ Net \(broken\):\s*\[(.+?)\]\s*(?:\[|$)", text)}
+    unresolved = (missing | broken) - inventory.keys()
+    return {"native_unannotated": sorted(missing), "native_broken": sorted(broken),
+            "native_required_issues": sorted((missing | broken) & required),
+            "native_unresolved_issue_names": sorted(unresolved)}
+
+
 def rc_coverage(output, state, plan):
     refs = state["files"]
     r = split_tcl_list(Path(refs["final_rc/extraction.tcllist"]["path"]).read_text().strip())
@@ -171,19 +184,24 @@ def rc_coverage(output, state, plan):
                   if nets[name] == 0 or inventory[name]["wire_capacitance"] is None
                   or inventory[name]["wire_capacitance"] <= 0)
     summaries = []
+    issues = {}
     for rel in ("final_rc/annotation_summary.rpt", "final_rc/unannotated.rpt"):
         path = Path(refs[rel]["path"])
         text = clean_report(path.read_text(), "actual final annotation report")
         require(re.search(r"annotat", text, re.I), "Native annotation report has no annotation scope")
         summaries.append(file_ref(path))
+        if rel.endswith("unannotated.rpt"):
+            issues = annotation_issues(text, required, inventory)
     return {"schema_version": "auto_vlsi.winner_final_rc_evidence.v1",
-            "status": "PASS" if not (missing or zero or extra) else "INCOMPLETE_EVIDENCE",
+            "status": "PASS" if not (missing or zero or extra or issues["native_required_issues"]
+                                     or issues["native_unresolved_issue_names"]) else "INCOMPLETE_EVIDENCE",
             "view": plan["view"], "corner": plan["rc_corner"], "qrc": plan["platform"]["qrc"],
             "engine": r[10], "effort": r[11],
             "native_units": {"time": r[7], "capacitance": r[8]}, "spef_header": header, "spef_units": units,
             "spef": file_ref(spef), "state": state["marker"], "final_netlist": refs["postroute.v"],
             "final_def": refs["postroute.def"], "routed_db_files": state["database_files"],
             "native_annotation_reports": summaries, "native_required_nets": len(required), "spef_nets": len(nets),
+            "native_annotation_issue_inventory": issues,
             "missing_required_nets": missing, "missing_or_zero_native_required_wire_rc": zero,
             "unresolved_spef_net_names": extra,
             "excluded_supply_nets": sorted(name for name, row in inventory.items() if row["supply"]),

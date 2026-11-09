@@ -12,22 +12,25 @@ from auto_vlsi.contracts import DesignSpec
 from auto_vlsi.frontend import ElaboratedDesign
 from auto_vlsi.proof import consume_native_proof, prepare_native_proof
 from .physical_plan import port_bits
+from .settings_readback import check_settings
+from .winner_constraints import parse_sdc
 from .winner_input import AREA, require
 from .winner_owner import StageTimeout, acceptance_record, consumption_clock
 from .winner_plan import SYNTHESIS, platform_refs, verified
 from .winner_rc import native_state, rc_coverage, timing_metric
+from .winner_sta import analysis_coverage, electrical_check, timing_warnings, unconstrained_paths
 from .winner_validation import (
     connectivity_check, placement_check, runtime_pad_pitch_evidence, scope_source_vias, stage_constraints,
     supply_connectivity,
 )
 
 
-def cts_evidence(bundle, plan, protocol):
+def cts_evidence(bundle, plan, protocol, *, final=False):
     output = bundle/"output"
     tree_path = output/"clock_trees.rpt"
     tree = native.clean_report(tree_path.read_text(), "native clock tree report")
     require(re.search(r"\bprimary\b", tree), "CTS tree report omits the primary clock")
-    sink_path = output/"cts_sinks.tcllist"
+    sink_path = (output/"reports/route" if final else output)/"cts_sinks.tcllist"
     rows = [native.split_tcl_list(line) for line in sink_path.read_text().splitlines() if line]
     require(rows, "No actual typed Liberty clock-pin inventory")
     names = []
@@ -39,6 +42,7 @@ def cts_evidence(bundle, plan, protocol):
             missing.append(name)
     require(len(names) == len(set(names)), "Duplicate CTS sink names")
     return {"status": "PASS" if not missing else "FAILED", "typed_clock_sink_count": len(names),
+            "stage": "route" if final else "cts",
             "missing_or_ambiguous_primary_clock": missing, "sink_readback": file_ref(sink_path),
             "native_tree_report": file_ref(tree_path), "skew_groups": file_ref(output/"skew_groups.rpt"),
             "frozen_buffers": plan["cts_buffers"], "frozen_inverters": plan["cts_inverters"],
@@ -196,31 +200,50 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
         if plan.get("runtime_pad_pitch"):
             gate("runtime_pad_pitch", lambda: runtime_pad_pitch_evidence(bundle, plan, raw))
         gate("extracted_timing", extraction)
-        gate("cts_native_coverage", lambda: cts_evidence(bundle, plan, protocol))
+        gate("cts_native_coverage", lambda: cts_evidence(bundle, plan, protocol, final=True))
+        gate("native_settings", lambda: {"status": "PASS", "settings": check_settings(raw, bundle/"run.tcl", {
+            "power_grid_mode": "bound_def" if plan.get("bound_power_grid") else "original_rules_ring_stripe_core_pin_v1",
+            "settings": {"cts_buffers": plan["cts_buffers"], "cts_inverters": plan["cts_inverters"]}}, prefix="av")})
 
         def timing():
             source = Path(plan["source_sdc"]["path"]).read_text()
-            coverage = native.parse_coverage((directory/"analysis_coverage.rpt").read_text(),
-                                             native.sdc_reset_exception_pins(source), constant_outputs=())
+            reset = parse_sdc(source).exceptions
+            ports = protocol["equivalence_contract"]["ports"]
+            inputs = port_bits([port for port in ports if port["direction"] == "in"])
+            outputs = port_bits([port for port in ports if port["direction"] == "out"])
+            sinks = {native.split_tcl_list(row)[0] for row in
+                     (directory/"cts_sinks.tcllist").read_text().splitlines() if row}
+            data = {pin.rsplit("/", 1)[0] + "/D" for pin in sinks}
+            coverage = analysis_coverage((directory/"analysis_coverage.rpt").read_text(), reset,
+                                         outputs=outputs, data_pins=data)
+            warnings = timing_warnings((directory/"timing_coverage.rpt").read_text(), inputs, reset)
+            unconstrained = unconstrained_paths((directory/"unconstrained_paths.rpt").read_text(), reset,
+                                                set(coverage["constant_async_pins"]), sinks)
             precision = dict(native.split_tcl_list(row) for row in
                              (directory/"full_precision_wns.tcllist").read_text().splitlines() if row)
-            results = {k: timing_metric((directory/(k+"_summary.rpt")).read_text(), precision[k], k,
-                                        coverage["checks"][k]) for k in ("setup", "hold")}
+            results = {}
+            for check, edge in (("setup", "late"), ("hold", "early")):
+                internal = coverage["checks"][check]
+                io = coverage["checks"]["external_delay_"+edge]
+                count = {key: internal[key] + io[key] for key in ("total", "met", "violated", "untested")}
+                results[check] = timing_metric((directory/(check+"_summary.rpt")).read_text(),
+                                               precision[check], check, count)
             base["metrics"]["timing"] = results
-            return {"status": "PASS" if all(r["status"] == "PASS" for r in results.values()) else "FAILED",
-                    "timing": results, "coverage": coverage}
+            failed = (any(row["status"] == "FAILED" for row in results.values()) or warnings["violations"]
+                      or unconstrained["violations"] or coverage["unresolved_untested"]
+                      or any(row["violated"] for row in coverage["checks"].values()))
+            return {"status": "FAILED" if failed else "PASS", "timing": results, "coverage": coverage,
+                    "native_assertion_checks": warnings, "unconstrained_paths": unconstrained}
 
         def electrical():
             scope = native.derive_electrical_applicability(resolved["libraries"], plan["source_sdc"]["path"])
-            checks = {kind: native.parse_electrical_with_scope((directory/(kind+"_all.rpt")).read_text(),
+            checks = {kind: electrical_check((directory/(kind+"_all.rpt")).read_text(),
                       (directory/(kind+".rpt")).read_text(), kind, scope["checks"][kind])
                       for kind in ("max_transition", "max_capacitance", "max_fanout")}
             return {"status": "FAILED" if any(r["violations"] for r in checks.values()) else "PASS", "checks": checks}
 
         def physical():
-            names = {"geometry": "geometry.rpt", "timing_coverage": "timing_coverage.rpt",
-                     "unconstrained": "unconstrained_paths.rpt"}
-            checks = {k: native.parse_zero_check((directory/f).read_text(), k) for k, f in names.items()}
+            checks = {"geometry": native.parse_zero_check((directory/"geometry.rpt").read_text(), "geometry")}
             require(checks["geometry"]["violations"] < 100000, "Native final geometry reached its report cap")
             checks["placement"] = placement_check((directory/"placement.rpt").read_text())
             checks["connectivity"] = connectivity_check((directory/"connectivity.rpt").read_text())

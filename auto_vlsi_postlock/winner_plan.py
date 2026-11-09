@@ -17,7 +17,7 @@ from .winner_input import (
 
 PLAN_SCHEMA = "auto_vlsi.single_winner_physical_plan.v1"
 PACKAGE = Path(__file__).resolve().parent
-TEMPLATE_VERSION = "winner_11"
+TEMPLATE_VERSION = "winner_12"
 BASE_TEMPLATES = PACKAGE/"prepared/templates_06"
 OVERLAY = PACKAGE/"prepared/winner_templates_01"
 SYNTHESIS = f"jobs/{TRIAL}/genus/native"
@@ -200,13 +200,15 @@ def native_template(phase="final"):
          '        set_interactive_constraint_modes [list AV_FUNCTIONAL]\n'
          '        set_propagated_clock [all_clocks]'),
         ('        av_reports cts -post_cts\n    }\n    av_stage route',
-         '        av_reports cts -post_cts\n        av_cts_sinks\n    }\n'
+         '        av_reports cts -post_cts\n        av_cts_sinks [file join $av(out) cts_sinks.tcllist]\n'
+         '        if {$av(phase) eq "qualify"} {av_final_timing [file join $av(out) reports cts]}\n    }\n'
          '    if {$av(phase) eq "qualify"} {puts "AV_WINNER_CTS_PROBE_COMPLETE"; return}\n'
          '    av_stage route'),
         ('    av_geometry\n    write_sdc -view AV_TT',
          '    av_geometry\n    av_winner_semantics $stage\n    write_sdc -view AV_TT'),
         ('        av_reports route -post_route',
-         '        av_trim_power_ends route\n        av_extract_final\n        av_reports route -post_route'),
+         '        av_trim_power_ends route\n        av_extract_final\n        av_reports route -post_route\n'
+         '        av_cts_sinks [file join $av(out) reports route cts_sinks.tcllist]'),
         ('        av_reports place -pre_cts',
          '        av_trim_power_ends place\n        av_reports place -pre_cts'),
         ('        av_reports cts -post_cts',
@@ -233,6 +235,8 @@ def native_template(phase="final"):
          '        if {$stage ne "route"} {time_design $timing_stage -hold -report_prefix $stage -report_dir [file join $directory timing] -timing_debug_report -num_paths 10000}'),
         ('        write_db [file join $av(out) postroute.db]',
          '        av_final_rc_readback\n        write_db [file join $av(out) postroute.db]\n        av_final_identity'),
+        ('        write_netlist [file join $av(out) postroute_pg.v] -include_pg_ports',
+         '        write_netlist [file join $av(out) postroute_pg.v] -include_pg'),
     ]
     for old, new in edits:
         text = replace_once(text, old, new)
@@ -310,6 +314,11 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
         "track_policy_command": "Incremental add_tracks with a preferred Pad width/pitch pattern and orthogonal explicit pitch",
         "site_units": "Original LEF coordinate microns", "original_physical_run": "NOT_REQUESTED",
         "bound_power_grid": None, "runtime_pad_pitch": None, "power_end_trim": None,
+        "netlist_export_policy": {
+            "logical": "write_netlist postroute.v",
+            "physical_pg": "write_netlist postroute_pg.v -include_pg",
+            "scope": "Default logical export for unrestricted C2; reconcile the actual physical-only instance inventory.",
+        },
     }
     if track_policy:
         from .winner_tracks import verify_policy
@@ -338,7 +347,9 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
                 "M1 end trimming requires the verified 21.18 layer correction and native PG regeneration")
         docs = Path("/tools/cadence/INNOVUS/21.18/doc/TCRcom")
         interfaces = [file_ref(docs/name) for name in (
-            "edit_trim_routes.html", "check_connectivity.html", "check_drc.html", "group_path.html")]
+            "edit_trim_routes.html", "check_connectivity.html", "check_drc.html", "group_path.html",
+            "write_netlist.html", "write_parasitics.html", "read_parasitics.html", "extract_rc.html",
+            "report_annotated_parasitics.html", "report_timing_summary.html")]
         plan["power_end_trim"] = {
             "command": "edit_trim_routes -nets {DVDD DVSS} -layers {M1}",
             "stages": ["place", "cts", "route"],

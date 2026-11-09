@@ -172,7 +172,7 @@ proc av_extract_final {} {
     set files [glob -nocomplain -directory $target route.spef*]
     av_require {[llength $files] == 1} "Missing or ambiguous SPEF from the final RC database"
     set av(final_spef) [lindex $files 0]
-    read_parasitics -force -rc_corner $av(rc_corner) $av(final_spef)
+    read_parasitics -rc_corner $av(rc_corner) $av(final_spef)
     set f [open [file join $target extraction.tcllist] {WRONLY CREAT EXCL}]
     puts $f [list rc [get_db $design .name] AV_TT [get_db $corner .name] $qrc \
         [get_db $design .is_detail_routed] [get_db $design .is_rc_extracted] \
@@ -186,7 +186,9 @@ proc av_final_rc_readback {} {
     set target [file join $av(out) final_rc]
     report_annotated_parasitics -view AV_TT > [file join $target annotation_summary.rpt]
     set missing_switch [expr {$av(innovus_release) eq "19.10" ? "-not_annotated_nets" : "-list_not_annotated"}]
-    report_annotated_parasitics -view AV_TT $missing_switch -max_missing 200000 > [file join $target unannotated.rpt]
+    set issue_args [list $missing_switch]
+    if {$av(innovus_release) ne "19.10"} {lappend issue_args -broken_nets}
+    report_annotated_parasitics -view AV_TT {*}$issue_args -max_missing 200000 > [file join $target unannotated.rpt]
     set f [open [file join $target nets.tcllist] {WRONLY CREAT EXCL}]
     puts $f [list name is_power is_ground drivers loads is_clock wire_capacitance_max]
     foreach net [get_db nets] {
@@ -212,9 +214,8 @@ proc av_final_timing {directory} {
     close $f
 }
 
-proc av_cts_sinks {} {
-    global av
-    set f [open [file join $av(out) cts_sinks.tcllist] {WRONLY CREAT EXCL}]
+proc av_cts_sinks {path} {
+    set f [open $path {WRONLY CREAT EXCL}]
     foreach inst [get_db insts] {
         if {[get_db $inst .base_cell.is_sequential] in {true 1}} {
             set sinks 0

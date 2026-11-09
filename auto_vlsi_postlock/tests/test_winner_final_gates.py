@@ -12,6 +12,7 @@ from auto_vlsi_postlock.winner_constraints import parse_sdc, parity
 from auto_vlsi_postlock.winner_final import verify_final_obligation
 from auto_vlsi_postlock.winner_input import LOCKED
 from auto_vlsi_postlock.winner_rc import native_state, rc_coverage, timing_metric
+from auto_vlsi_postlock.winner_sta import analysis_coverage, electrical_check
 from auto_vlsi_postlock.winner_tracks import LAYER_COLUMNS
 from auto_vlsi_postlock.winner_validation import (
     connectivity_check, placement_check, prerequisite, runtime_pad_pitch_evidence,
@@ -102,6 +103,44 @@ group_path -name reg2reg -from [get_pins u/CLK] -to [get_pins {u/D u/SETN v/RESE
     assert parity_with(changed, "place")["status"] == "MISMATCH_OR_INCOMPLETE"
 
 
+def test_native_sta_coverage_keeps_actual_io_and_async_scope():
+    report = """TIMING CHECK COVERAGE SUMMARY (Analysis View:  AV_TT)
+    Setup 1 1 (100%) 0 (0%) 0 (0%)
+    Hold 1 1 (100%) 0 (0%) 0 (0%)
+    ExternalDelay (Late) 1 1 (100%) 0 (0%) 0 (0%)
+    ExternalDelay (Early) 1 1 (100%) 0 (0%) 0 (0%)
+    Recovery 2 0 (0%) 0 (0%) 2 (100%)
+    DataCheckSetup 1 0 (0%) 0 (0%) 1 (100%)
+    TIMING CHECK COVERAGE DETAILS
+    u/D ^ u/CLK ^ Setup 12.500 -
+    u/D v u/CLK ^ Hold 5.500 -
+    read_data[0] ^ - ExternalDelay(Late) 12.500 -
+    read_data[0] ^ - ExternalDelay(Early) 5.500 -
+    u/SETN u/CLK ^ Recovery UNTESTED False Path
+    u/RESETN u/CLK ^ Recovery UNTESTED const
+    u/SETN u/RESETN ^ DataCheckSetup UNTESTED const
+"""
+    def consume(text):
+        return analysis_coverage(text, {"u/SETN"}, outputs={"read_data[0]"}, data_pins={"u/D"})
+    assert not consume(report)["unresolved_untested"]
+    assert consume(report.replace("u/SETN u/CLK", "u/RESETN u/CLK"))["unresolved_untested"]
+    with pytest.raises(ContractError, match="different endpoints"):
+        consume(report.replace("read_data[0] ^ - ExternalDelay(Early)", "read_data[1] ^ - ExternalDelay(Early)"))
+    with pytest.raises(ContractError, match="Incomplete native timing detail"):
+        consume(report.replace("u/D v u/CLK ^ Hold 5.500 -", ""))
+
+
+def test_native_electrical_explicit_no_check_and_negative():
+    title = "Check type : max_transition\n"
+    case = title + "Pin : u/Z View : AV_TT\n slack : -0.000 (VIOLATED)\n"
+    assert electrical_check(case, case, "max_transition", {"source_applicable": True})["violations"] == 1
+    with pytest.raises(ContractError, match="disagree"):
+        electrical_check(case, title + "No Violations found\n", "max_transition", {"source_applicable": True})
+    result = electrical_check(title + "No Check found\n", title + "No Violations found\n",
+                              "max_transition", {"source_applicable": False})
+    assert result["applicable"] is False
+
+
 @pytest.mark.parametrize("raw", ["top 100 trunk 100", "top 100 trunk 100 top 100",
                                  "top 100 trunk 100 leaf 99", "top 100 trunk NaN leaf 100"])
 def test_branch_map_must_be_complete_finite_and_uniform(raw):
@@ -153,7 +192,8 @@ def test_missing_required_native_rc_cannot_pass(tmp_path):
                                 "clk false false 1 3 true 0.1\n"
                                 "d false false 1 1 false 0.1\n",
         "final_rc/annotation_summary.rpt": "Annotation summary\n",
-        "final_rc/unannotated.rpt": "Not annotated: d\n",
+        "final_rc/unannotated.rpt": "# List the first 1 of total 1 not annotated real nets:\n"
+                                    "Not Annotated Real Net: [d]\n",
     }
     refs = {"final_rc/route.spef": file_ref(spef)}
     for path, content in files.items():
@@ -164,6 +204,16 @@ def test_missing_required_native_rc_cannot_pass(tmp_path):
     plan = {"view": "AV_TT", "rc_corner": "AV_RC", "platform": {"qrc": {"path": "/bound/QRC"}}}
     result = rc_coverage(tmp_path, state, plan)
     assert result["status"] == "INCOMPLETE_EVIDENCE" and result["missing_required_nets"] == ["d"]
+    with spef.open("a") as stream:
+        stream.write("*D_NET d 0.1\n*END\n")
+    refs["final_rc/route.spef"] = file_ref(spef)
+    result = rc_coverage(tmp_path, state, plan)
+    assert result["status"] == "INCOMPLETE_EVIDENCE" and not result["missing_required_nets"]
+    assert result["native_annotation_issue_inventory"]["native_required_issues"] == ["d"]
+    native = tmp_path/"final_rc/unannotated.rpt"
+    native.write_text("Annotated Real Net (broken): [d] [1 0.1 0 0 1 0.02]\n")
+    refs["final_rc/unannotated.rpt"] = file_ref(native)
+    assert rc_coverage(tmp_path, state, plan)["status"] == "INCOMPLETE_EVIDENCE"
 
 
 def test_qualification_requires_sealed_matching_physical_contract(tmp_path, monkeypatch):
