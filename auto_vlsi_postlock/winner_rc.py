@@ -58,6 +58,11 @@ def native_state(output, plan_sha, receipt):
             elif file.is_file():
                 database_files.append(file_ref(file))
         require(database_files, "Final database has no owned serialized data")
+    expected_database = {name: ref for name, ref in refs.items()
+                         if name == "postroute.db" or name.startswith("postroute.db/")}
+    require(expected_database == {Path(ref["path"]).relative_to(output).as_posix(): ref
+                                  for ref in database_files},
+            "Actual routed database changed after the native final-state fingerprint")
     return {"marker": file_ref(path), "native_plan_sha256": plan_sha, "top": "aes",
             "files": refs, "database_files": database_files, "database_external_links": external_links}
 

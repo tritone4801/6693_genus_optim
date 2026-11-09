@@ -131,7 +131,7 @@ def finish_phase(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
     marker = "AV_WINNER_PDN_PROBE_COMPLETE" if phase == "pdn" else "AV_WINNER_CTS_PROBE_COMPLETE"
     require(raw.splitlines().count(marker) == 1, "Winner qualification marker is missing")
     from .winner_owner import consumption_clock
-    with consumption_clock(owner.clock, owner.limits["consume_s"]):
+    with consumption_clock(owner.store, owner.limits["consume_s"]):
         measured = floorplan_checks(bundle, plan)
         stages = ("import",) if phase == "pdn" else ("import", "place", "cts")
         semantic = stage_constraints(bundle, plan, protocol, stages)

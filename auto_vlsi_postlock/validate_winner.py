@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+from xml.etree import ElementTree
 
 from auto_vlsi.common import ContractError, check_ref, file_ref, read_json, write_json
 from .winner_input import LOCKED, PARENT, RECIPE_CODE, TRIAL, require, select
@@ -36,6 +37,16 @@ def source_refs(lock):
     require(manifest["revision"] == lock["implementation_revision"], "Native source export revision differs from the lock")
     refs = [file_ref(check_ref(SOURCE_ROOT, ref)) for ref in manifest["files"]]
     return [file_ref(path)] + refs
+
+
+def guard_qualification(staged):
+    path = staged/"NATIVE_GUARD_TESTS.xml"
+    suites = list(ElementTree.parse(path).iter("testsuite"))
+    require(suites and sum(int(row.get("tests", "0")) for row in suites) >= 3
+            and all(int(row.get(key, "0")) == 0 for row in suites
+                    for key in ("failures", "errors", "skipped")),
+            "This native release has no passing lifetime-guard fault qualification")
+    return file_ref(path)
 
 
 @contextmanager
@@ -92,7 +103,8 @@ def stage_ok(state, label):
 def run_native(args, *, create):
     from auto_vlsi.state import BoundedExecutionClock
     from .native_capability import capability_build
-    from .winner_owner import PHASES, PROTOCOL_SCHEMA, OwnershipUnresolved, StageTimeout, WinnerOwner, new_clock
+    from .winner_owner import (PHASES, PROTOCOL_SCHEMA, OwnershipUnresolved, StageTimeout,
+                               WinnerOwner, new_clock, recovered_acceptance, sealed_result)
     from .winner_plan import BUILD, INNOVUS, PACKAGE, bind_native, liberty_tables, make_plan, materialize_bundle, verified
 
     root = args.root.resolve()
@@ -109,8 +121,9 @@ def run_native(args, *, create):
         policy_ref = file_ref(args.track_policy.resolve()) if args.track_policy else None
         qualification = args.qualification.resolve() if args.qualification else None
     else:
-        if (root/"FINAL_PHYSICAL_RESULT.json").is_file():
-            return read_json(root/"FINAL_PHYSICAL_RESULT.json")
+        sealed = sealed_result(root)
+        if sealed:
+            return sealed
         frozen = read_json(root/"PHYSICAL_PROTOCOL.json")
         phase = frozen["phase"]
         clock = frozen["clock"]
@@ -126,7 +139,8 @@ def run_native(args, *, create):
     qualification_ref = prerequisite(qualification, phase, policy_ref)
     lock_path = staged/LOCK_NAME
     lock = read_json(lock_path)
-    implementation = source_refs(lock)
+    guard_qual = guard_qualification(staged)
+    implementation = source_refs(lock) + [guard_qual]
     protocol, native, original, parent_refs = bind_native(lock, staged)
     tools = {"innovus": file_ref(INNOVUS), "lec": protocol["proof_profile"]["tool"]["file"],
              "python": file_ref(sys.executable)}
@@ -142,7 +156,7 @@ def run_native(args, *, create):
         "staged_root": str(staged), "track_policy_reference": policy_ref,
         "qualification_reference": qualification_ref, "physical_plan": plan,
         "parent": {"campaign_id": PARENT, "sealed": True, "protocol_sha256": lock["parent_protocol_identity"]},
-        "native_tools": tools, "cpu_pool": protocol["resource_profile"]["cpu_pool"],
+        "native_tools": tools, "guard_qualification": guard_qual, "cpu_pool": protocol["resource_profile"]["cpu_pool"],
         "native_lane": protocol["resource_profile"]["lane_masks"][0],
         "memory_soft_bytes": 12*1024**3, "helper_memory_bound_bytes": 1024**3,
         "system_reserve_bytes": 3*1024**3, "clock_units": protocol["timing"],
@@ -158,6 +172,17 @@ def run_native(args, *, create):
     with acquire_lease(protocol["resource_profile"]["shared_lock"], BoundedExecutionClock(clock), not create) as lease:
         owner = WinnerOwner(root, protocol, frozen, implementation, tools, create=create, lease=lease)
         try:
+            if not create:
+                recovered = recovered_acceptance(owner.store)
+                if recovered:
+                    validated, observation = recovered
+                    validated["acceptance"] = observation
+                    for row in owner.store.db.execute("SELECT stage_id FROM stages"):
+                        stage = owner.runner.reconcile(row["stage_id"])
+                        owner.stages[row["stage_id"]] = {k: v for k, v in stage.items() if k != "receipt"}
+                    result = owner.finish(validated)
+                    owner.close()
+                    return result
             capability = PACKAGE/"capability.tcl"
             base_argv = [tools["innovus"]["path"], "-stylus", "-no_gui", "-batch", "-abort_on_error", "-wait", "0"]
             common_refs = [file_ref(owner.frozen_path), file_ref(lock_path)] + ([qualification_ref] if qualification_ref else [])

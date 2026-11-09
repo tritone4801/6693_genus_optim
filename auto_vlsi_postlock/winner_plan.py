@@ -16,7 +16,7 @@ from .winner_input import (
 
 PLAN_SCHEMA = "auto_vlsi.single_winner_physical_plan.v1"
 PACKAGE = Path(__file__).resolve().parent
-TEMPLATE_VERSION = "winner_03"
+TEMPLATE_VERSION = "winner_04"
 BASE_TEMPLATES = PACKAGE/"prepared/templates_06"
 OVERLAY = PACKAGE/"prepared/winner_templates_01"
 SYNTHESIS = f"jobs/{TRIAL}/genus/native"
@@ -146,7 +146,7 @@ def native_template(phase="final"):
          '        create_basic_path_groups -expanded\n'
          '        write_def [file join $av(out) floorplan.def] -routing\n    }\n'
          '    if {$av(phase) eq "geometry"} {puts "AV_WINNER_GEOMETRY_COMPLETE"; return}\n'
-         '    if {$av(phase) eq "pdn"} {puts "AV_WINNER_PDN_PROBE_COMPLETE"; return}\n'
+         '    if {$av(phase) eq "pdn"} {av_cts_api_probe; puts "AV_WINNER_PDN_PROBE_COMPLETE"; return}\n'
          '    av_stage place'),
         ('        set_propagated_clock [all_clocks]',
          '        set_interactive_constraint_modes [list AV_FUNCTIONAL]\n'
@@ -225,6 +225,7 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
         "native_cpus": 2, "source_inputs": refs, "template_version": TEMPLATE_VERSION,
         "base_template": file_ref(BASE_TEMPLATES/"run.tcl"), "overlay": file_ref(OVERLAY/"winner_observe.tcl"),
         "power_grid_policy": "Grid-snapped rings/stripes; row rail targets are M3 stripes, separately connected to rings.",
+        "track_policy_command": "Incremental add_tracks with a preferred Pad width/pitch pattern and orthogonal explicit pitch",
         "site_units": "Original LEF coordinate microns", "original_physical_run": "NOT_REQUESTED",
     }
     if track_policy:
@@ -252,6 +253,7 @@ def materialize_bundle(directory, plan):
         "phase": plan["phase"], "power_grid_mode": "original_rules_ring_stripe_core_pin_v1",
         "mapped_netlist": plan["netlist"]["path"], "emitted_sdc": emitted,
         "QRC": plan["platform"]["qrc"]["path"], "rc_corner": plan["rc_corner"],
+        "pad_rule_width": (plan["track_policy"] or {}).get("min_width", ""),
     }
     lists = {key: geometry["geometry"][key] for key in ("die_box", "io_box", "core_box")}
     lists.update(libs=[r["path"] for r in plan["platform"]["libraries"]],

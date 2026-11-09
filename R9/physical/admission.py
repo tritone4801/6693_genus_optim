@@ -388,6 +388,9 @@ def parse_zero_check(text, kind):
     # A zero headline cannot conceal a detailed failure or an exclusion.
     if values[0]==0:
         require(not re.search(r'(?im)^\s*(?:VIOLATION|VIOLATED|OPEN|SHORT|UNPLACED|OVERLAP)\b',text),'Zero '+kind+' summary contradicts detail')
+        if kind=='geometry':
+            require(not re.search(r'(?im)^\s*(?:OFFGRID|SPACING|MINAREA|ENCLOSURE|WIDTH|MINWIDTH|ENDOFOLINE|ENDOFLINE)\s*:',text),
+                    'Zero geometry summary contradicts native rule detail')
         if kind=='unconstrained': require(not re.search(r'(?im)^\s*Path\s+\d+\s*:',text),'Zero unconstrained summary contradicts actual path')
     require(not re.search(r'(?i)(?:excluded|ignored|skipped)\s*[:=]\s*[1-9]\d*',text),'Check excluded nonzero objects')
     return {'violations':values[0],'native_summary_observed':True}
@@ -503,6 +506,10 @@ def parse_def_layers(text, facts, *, top='sha256'):
         require(match is not None,'Missing final DEF '+section)
         nets=re.findall(r'(?<!\S)-\s+(\S+)(.*?);',match[2],re.S)
         require(len(nets)==int(match[1]),'DEF '+section+' count mismatch')
+        names=[name for name,_ in nets]
+        require(len(set(names))==len(names),'Duplicate final DEF '+section+' net')
+        if section=='SPECIALNETS':
+            require(set(names)=={'DVDD','DVSS'},'Final DEF omits a required supply')
         routed=0
         for name,body in nets:
             if section=='SPECIALNETS': require(name in {'DVDD','DVSS'},'Unexpected special net')

@@ -160,7 +160,7 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
     base["gates"]["execution"] = stage_markers(raw, receipt, plan)
     proof = exact_original_proof(owner, bundle, protocol, resolved, lock)
     base["gates"]["function"] = proof
-    with consumption_clock(owner.clock, owner.limits["consume_s"]) as cutoff:
+    with consumption_clock(owner.store, owner.limits["consume_s"]) as cutoff:
         gates = base["gates"]
         missing = []
         failed = []
@@ -230,7 +230,28 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
         def power():
             path = directory/"pg_connectivity.rpt"
             check = native.parse_zero_check(path.read_text(), "connectivity")
-            return {"status": "FAILED" if check["violations"] else "PASS", "report": file_ref(path), "check": check}
+            table = directory/"pg_pins.tcllist"
+            rows = [native.split_tcl_list(line) for line in table.read_text().splitlines() if line]
+            cells = set()
+            pins = set()
+            unresolved = []
+            expected = {"power": "DVDD", "ground": "DVSS"}
+            for inst, pin, kind, net in rows:
+                require(pin not in pins and kind in expected, "Native PG pin inventory is ambiguous")
+                pins.add(pin)
+                cells.add((inst, kind))
+                if net != expected[kind]:
+                    unresolved.append({"instance": inst, "pin": pin, "kind": kind, "actual": net})
+            with (directory/"instances.tcllist").open(newline="") as stream:
+                from csv import DictReader
+                actual_instances = list(DictReader(stream, delimiter="\t"))
+            functional = {row["instance"] for row in actual_instances if row["is_physical"] in ("false", "0")}
+            missing = sorted({(inst, kind) for inst in functional for kind in expected}-cells)
+            require(functional and pins, "No complete actual supply connection inventory")
+            return {"status": "FAILED" if check["violations"] or missing or unresolved else "PASS",
+                    "report": file_ref(path), "check": check, "typed_pg_pins": len(pins),
+                    "pin_inventory": file_ref(table), "missing_instance_supplies": missing,
+                    "wrong_or_unresolved_pg_pin_nets": unresolved}
 
         def area():
             measured = area_and_cells(directory, plan, resolved)

@@ -20,20 +20,31 @@ proc av_track_table {tag} {
 
 proc av_apply_track_policy {} {
     global av
-    av_require {[llength $av(track_replacement)] > 0} "No independently frozen winner track repair"
-    set pitches {}
-    set offsets {}
-    foreach row $av(track_replacement) {
-        lassign $row layer direction count start step
-        av_require {$count > 0 && $step > 0} "Invalid frozen track replacement"
-        set coordinate [expr {$direction eq "X" ? "horiz" : "vert"}]
-        lappend pitches $layer $coordinate $step
-        lappend offsets $layer $coordinate die_box $start
-    }
-    # Incremental regeneration gives the router a technology-backed grid
-    # override. Explicit DEF-style create_tracks did not change its import rule.
-    add_tracks -mode replace -offsets $offsets -pitches $pitches
+    av_require {[llength $av(track_replacement)] == 2} "No independently frozen winner Pad track repair"
+    lassign [lindex $av(track_replacement) 0] xlayer xaxis xcount xstart xstep
+    lassign [lindex $av(track_replacement) 1] ylayer yaxis ycount ystart ystep
+    av_require {$xlayer eq "Pad" && $ylayer eq "Pad" && $xaxis eq "X" && $yaxis eq "Y"
+        && $xcount > 0 && $ycount > 0 && $xstep > 0 && $ystep > 0} "Invalid frozen Pad replacement"
+    set preferred_offset [format %.3f [expr {$ystart-[lindex $av(core_box) 1]}]]
+    set pattern [list Pad offset $preferred_offset width $av(pad_rule_width) pitch $ystep]
+    add_tracks -mode replace -offsets [list Pad vert die_box $xstart] -pitches [list Pad vert $xstep] \
+        -width_pitch_pattern $pattern
+    puts [list AV_PAD_WIDTH_PITCH [get_db layer:Pad .wsp_offset] [get_db layer:Pad .wsp_pattern]]
     av_track_table corrected
+}
+
+proc av_cts_api_probe {} {
+    global av
+    av_require {[av_setting_number cts_target_skew [get_time_unit]] == 1.0} "Unverified CTS time unit"
+    av_require {[av_setting_number cts_target_max_capacitance [get_capacitance_unit]] == 1.0} "Unverified CTS capacitance unit"
+    puts "AV_WINNER_CTS_API_BEGIN"
+    av_set cts_target_max_transition_time 100ps
+    av_set cts_target_skew 100ps
+    av_set cts_max_fanout 32
+    av_set cts_target_max_capacitance 10
+    av_set cts_buffer_cells $av(cts_buffers)
+    av_set cts_inverter_cells $av(cts_inverters)
+    puts "AV_WINNER_CTS_API_COMPLETE"
 }
 
 proc av_winner_semantics {stage} {
@@ -156,6 +167,12 @@ proc av_final_identity {} {
         final_rc/unannotated.rpt reports/route/full_precision_wns.tcllist \
         reports/route/setup_summary.rpt reports/route/hold_summary.rpt]
     lappend paths [file join final_rc [file tail $av(final_spef)]]
+    foreach tree {postroute.db reports/route semantics/route} {
+        foreach path [av_regular_files [file join $av(out) $tree]] {
+            set relative [string range $path [expr {[string length $av(out)]+1}] end]
+            if {$relative ni $paths} {lappend paths $relative}
+        }
+    }
     set f [open [file join $av(out) final_state.tcllist] {WRONLY CREAT EXCL}]
     puts $f [list native_state $av(plan_sha256) [get_db current_design .name] [clock seconds]]
     foreach path $paths {
@@ -163,4 +180,21 @@ proc av_final_identity {} {
         puts $f [list $path [file size $abs] [lindex [exec /usr/bin/sha256sum -- $abs] 0]]
     }
     close $f
+}
+
+proc av_regular_files {path} {
+    switch -- [file type $path] {
+        file {return [list $path]}
+        link {return {}}
+        directory {
+            set result {}
+            foreach child [lsort -unique [glob -nocomplain -directory $path * .*]] {
+                if {[file tail $child] ni {. ..}} {
+                    lappend result {*}[av_regular_files $child]
+                }
+            }
+            return $result
+        }
+        default {error "Unsupported final output member $path"}
+    }
 }

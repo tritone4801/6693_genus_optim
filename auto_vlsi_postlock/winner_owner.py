@@ -1,12 +1,13 @@
 """Resumable bounded owner and durable acceptance for one physical validation."""
 
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from copy import deepcopy
 import json
 import os
 from pathlib import Path
 import resource
 import signal
+import sqlite3
 import sys
 import time
 
@@ -77,12 +78,21 @@ def recorded_resource_profile(parent, root, limits, qualification_ref):
 
 
 @contextmanager
-def consumption_clock(clock, seconds):
+def consumption_clock(store, seconds):
     """Limit independent parsing and acceptance under the original context."""
-    allowed = min(seconds, clock.remaining())
+    clock = store.clock
+    path = store.root/"consumption_clock.json"
+    if path.is_file():
+        anchor = read_json(path)
+        if anchor["budget_s"] != seconds or anchor["boot_id"] != clock.anchor["boot_id"]:
+            raise ContractError("Resumed consumption clock differs")
+        until = anchor["cutoff_elapsed_s"]
+    else:
+        until = min(clock.BUDGET, clock.elapsed()+seconds)
+        write_json(path, {"budget_s": seconds, "cutoff_elapsed_s": until, "boot_id": clock.anchor["boot_id"]})
+    allowed = min(until-clock.elapsed(), clock.remaining())
     if allowed <= 0:
         raise StageTimeout("Independent consumption cannot begin after cutoff")
-    until = min(clock.BUDGET, clock.elapsed() + allowed)
 
     def timed_out(_number, _frame):
         raise StageTimeout("Independent consumption exceeded its frozen guard")
@@ -100,17 +110,10 @@ def acceptance_record(store, validated, evidence, cutoff):
     """Commit one physical result without creating an optimizer trial."""
     root, clock = store.root, store.clock
     commits = [row for row in store.events() if row["kind"] == "PHYSICAL_VALIDATION_COMMITTED"]
-    observations = [row for row in store.events() if row["kind"] == "PHYSICAL_ACCEPTANCE_OBSERVED"]
     if commits:
-        if len(commits) != 1 or len(observations) != 1:
-            raise ContractError("Prior physical commit has no durable post-commit observation")
-        prior = observations[0]["payload"]
-        check_ref(root, prior["observation"])
-        check_ref(root, prior["validation"])
-        if prior["commit_sequence"] != commits[0]["sequence"] or not prior["within_cutoff"]:
-            raise ContractError("Prior physical acceptance is unresolved or late")
-        if clock.elapsed() >= cutoff:
-            raise StageTimeout("Physical acceptance recovery exceeded the current consumption limit")
+        prior_result, prior = recovered_acceptance(store)
+        if prior_result != validated:
+            raise ContractError("Reconsumption differs from the durable physical validation")
         return prior
     fsync_owned_evidence(root, evidence)
     sequence = len(list((root/"acceptance").glob("validation_*.json"))) + 1
@@ -133,6 +136,46 @@ def acceptance_record(store, validated, evidence, cutoff):
         store.append_event("PHYSICAL_ACCEPTANCE_LATE", {"observation": obs["observation"], "clock": clock.checkpoint()})
         raise StageTimeout("Durable physical acceptance or observation finished after the cutoff")
     return obs
+
+
+def recovered_acceptance(store):
+    events = store.events()
+    commits = [row for row in events if row["kind"] == "PHYSICAL_VALIDATION_COMMITTED"]
+    if not commits:
+        return None
+    observations = [row for row in events if row["kind"] == "PHYSICAL_ACCEPTANCE_OBSERVED"]
+    if len(commits) != 1 or len(observations) != 1 or any(
+            row["kind"] == "PHYSICAL_ACCEPTANCE_LATE" for row in events):
+        raise ContractError("Prior physical commit is late or has no durable post-commit observation")
+    observation = observations[0]["payload"]
+    record = read_json(check_ref(store.root, observation["observation"]))
+    validation = read_json(check_ref(store.root, observation["validation"]))
+    commit = commits[0]
+    if (not observation["within_cutoff"] or observation["commit_sequence"] != commit["sequence"]
+            or record["commit_sequence"] != commit["sequence"]
+            or not record["validation"] == commit["payload"]["validation"] == observation["validation"]
+            or record["elapsed_after_durable_commit_s"] >= commit["payload"]["cutoff_s"]):
+        raise ContractError("Physical post-commit observation does not bind the original transaction and cutoff")
+    for reference in validation["evidence"]:
+        check_ref(store.root, reference)
+    return validation["validated_result"], observation
+
+
+def sealed_result(root):
+    db = root/"campaign.sqlite3"
+    if not db.is_file():
+        return None
+    with closing(sqlite3.connect(db.as_uri()+"?mode=ro", uri=True, timeout=2)) as connection:
+        rows = list(connection.execute("SELECT value FROM metadata WHERE key='sealed'"))
+        if len(rows) != 1 or json.loads(rows[0][0]) is not True:
+            return None
+        events = [json.loads(r[0]) for r in connection.execute("SELECT payload FROM events WHERE kind='CAMPAIGN_SEALED'")]
+    if len(events) != 1:
+        raise ContractError("A sealed physical context lacks one authoritative result event")
+    exported = root/"FINAL_PHYSICAL_RESULT.json"
+    if exported.is_file() and read_json(exported) != events[0]:
+        raise ContractError("The exported physical result differs from the immutable SQLite seal")
+    return events[0]
 
 
 class WinnerOwner:
