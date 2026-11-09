@@ -13,6 +13,8 @@ OBJECTS = {"get_ports": "port", "get_clocks": "clock", "get_pins": "pin", "get_d
 EDGES = ("rise", "fall")
 LIMITS = ("min", "max")
 LOAD_TOLERANCE_FF = Decimal("0.0005")
+PATH_GROUPS = {"in2reg": ("port", "pin"), "in2out": ("port", "port"),
+               "reg2out": ("pin", "port"), "reg2reg": ("pin", "pin")}
 
 
 def words(line):
@@ -116,6 +118,7 @@ class Intent:
     exceptions: set = field(default_factory=set)
     propagated: set = field(default_factory=set)
     units: dict = field(default_factory=dict)
+    path_groups: dict = field(default_factory=dict)
 
     def put(self, kind, axes, number):
         row = (kind, *axes)
@@ -172,6 +175,18 @@ def parse_sdc(text, top="aes"):
         elif command == "set_propagated_clock":
             require(len(args) == 1, "Unresolved clock propagation scope")
             out.propagated.update(obj(args[0]))
+        elif command == "group_path":
+            flags, extra = options(args, values=("-name", "-from", "-to"))
+            require(not extra and set(flags) == {"-name", "-from", "-to"},
+                    "Unqualified optimization path group options")
+            name = scalar(flags["-name"])
+            require(name in PATH_GROUPS and name not in out.path_groups, "Unknown or duplicate optimization path group")
+            sides = tuple(obj(flags[side]) for side in ("-from", "-to"))
+            require(all(objects and len(objects) == len(set(objects)) and
+                        all(kind == expected for kind, _ in objects)
+                        for objects, expected in zip(sides, PATH_GROUPS[name])),
+                    "Unresolved optimization path group endpoints")
+            out.path_groups[name] = tuple({name for _, name in side} for side in sides)
         elif command in ("set_input_delay", "set_output_delay"):
             flags, positional = options(args, flags=("-add_delay", "-rise", "-fall", "-min", "-max", "-clock_fall"),
                                         values=("-clock",))
@@ -227,6 +242,7 @@ def verify_source(intent, protocol, native_reset_endpoints):
     input_data = all_ports - output - {"clk", "reset_n"}
     checks = protocol["timing"]
     require(intent.units == {"-time": "1ps", "-capacitance": "1ff"} and not intent.propagated
+            and not intent.path_groups
             and intent.clock == {"name": "primary", "period": Decimal(1000),
                                  "waveform": (Decimal(0), Decimal(500)), "target": (("port", "clk"),)},
             "Winner SDC conflicts with the frozen clock or units")
@@ -269,6 +285,21 @@ def compare_values(expected, actual):
     return result
 
 
+def qualified_path_groups(groups, source, public_ports):
+    if not groups:
+        return True
+    if groups.keys() != PATH_GROUPS.keys():
+        return False
+    in_from, reg_to = groups["in2reg"]
+    reg_from, out_to = groups["reg2out"]
+    outputs = {key[1] for key in source.values if key[0] == "set_load"}
+    return (in_from == public_ports-outputs and out_to == outputs
+            and groups["in2out"] == (in_from, out_to)
+            and groups["reg2reg"] == (reg_from, reg_to)
+            and all(pin.endswith("/CLK") for pin in reg_from)
+            and all(pin.endswith(("/D", "/SETN", "/RESETN")) for pin in reg_to))
+
+
 def parity(source, effective, *, stage, objects, public_ports, propagated_native,
            endpoint_readback=None, view="AV_TT"):
     units = [row[1:] for row in objects if row[0] == "units"]
@@ -299,7 +330,9 @@ def parity(source, effective, *, stage, objects, public_ports, propagated_native
               "clock_definition": clock_ok, "stage_clock_propagation": propagated_native == stage_propagated
                   and effective.propagated in (set(), allowed_clock if stage_propagated else set()),
               "effective_numeric_and_port_scope": not mismatches, "exact_reset_exceptions": endpoint_ok,
-              "native_reset_endpoint_objects": objects_ok}
+              "native_reset_endpoint_objects": objects_ok,
+              "qualified_optimization_path_groups": (not effective.path_groups or stage != "import")
+                  and qualified_path_groups(effective.path_groups, source, public_ports)}
     return {
         "stage": stage, "status": "PASS" if all(checks.values()) else "MISMATCH_OR_INCOMPLETE",
         "checks": checks, "unit_readback": units[0], "clock": source.clock["name"],
@@ -307,6 +340,8 @@ def parity(source, effective, *, stage, objects, public_ports, propagated_native
         "period_ps": str(source.clock["period"]), "waveform_ps": [str(x) for x in source.clock["waveform"]],
         "expected_propagation": "propagated" if stage_propagated else "ideal", "observed_propagation": propagated_native,
         "effective_values_count": len(effective_values), "mismatches": mismatches,
+        "optimization_path_groups": {name: {"from_count": len(sides[0]), "to_count": len(sides[1])}
+                                     for name, sides in effective.path_groups.items()},
         "reset_endpoint_count": len(source.exceptions), "reset_endpoint_delta": endpoints,
         "expected_public_bits": len(public_ports), "observed_public_bits": len(ports),
         "native_reset_objects_count": len(endpoint_readback) if endpoint_readback is not None else None,

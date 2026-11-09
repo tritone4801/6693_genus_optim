@@ -13,7 +13,36 @@ from auto_vlsi_postlock.winner_final import verify_final_obligation
 from auto_vlsi_postlock.winner_input import LOCKED
 from auto_vlsi_postlock.winner_rc import native_state, rc_coverage, timing_metric
 from auto_vlsi_postlock.winner_tracks import LAYER_COLUMNS
-from auto_vlsi_postlock.winner_validation import prerequisite, runtime_pad_pitch_evidence
+from auto_vlsi_postlock.winner_validation import (
+    connectivity_check, placement_check, prerequisite, runtime_pad_pitch_evidence,
+)
+
+
+def test_native_pg_findings_are_counted_and_unwaived():
+    header = "#  Command: check_connectivity -type special -check_pg_ports -error 100000 -warning 100000\n"
+    details = "Net DVSS: dangling Wire at (8.640, 9.720) (8.640, 9.720) on layer: M1\n"
+    report = header + details + (
+        "Begin Summary\n    1 Problem(s) (IMPVFC-94): The net has dangling wire(s).\n"
+        "    1 total info(s) created.\nEnd Summary\n"
+    )
+    assert connectivity_check(report, power_only=True)["violations"] == 1
+    with pytest.raises(ContractError):
+        connectivity_check(report.replace("1 total", "0 total"), power_only=True)
+    with pytest.raises(ContractError):
+        connectivity_check(report.replace("ports -error", "ports -ignore_dangling_wires -error"), power_only=True)
+    with pytest.raises(ContractError):
+        connectivity_check(report.replace("-error 100000", "-error 1"), power_only=True)
+
+
+def test_native_place_reports_pin_access_findings():
+    report = (
+        "## Total instances with placement violations: 26\n"
+        "### 26 Pin Access Violation>\n"
+        "## Number of Unplaced Instances = 0\n"
+    )
+    assert placement_check(report)["violations"] == 26
+    with pytest.raises(ContractError):
+        placement_check(report.replace("violations: 26", "violations: 0"))
 
 SOURCE = """current_design aes
 create_clock -name primary -period 1000.0 -waveform {0.0 500.0} [get_ports clk]
@@ -55,6 +84,22 @@ set_propagated_clock [get_clocks primary]
 ])
 def test_changed_frozen_sdc_fails(old, new):
     assert parity_with(SOURCE.replace(old, new))["status"] == "MISMATCH_OR_INCOMPLETE"
+
+
+def test_native_path_group_serialization_is_separate_from_sdc_timing():
+    groups = """
+group_path -name in2reg -from [get_ports {clk reset_n}] -to [get_pins {u/D u/SETN v/RESETN}]
+group_path -name in2out -from [get_ports {clk reset_n}] -to [get_ports {read_data[0]}]
+group_path -name reg2out -from [get_pins u/CLK] -to [get_ports {read_data[0]}]
+group_path -name reg2reg -from [get_pins u/CLK] -to [get_pins {u/D u/SETN v/RESETN}]
+"""
+    assert parity_with(SOURCE + groups, "place")["status"] == "PASS"
+    assert parity_with(SOURCE + groups, "import")["status"] == "MISMATCH_OR_INCOMPLETE"
+    with pytest.raises(ContractError):
+        parse_sdc(SOURCE + groups.replace("-name in2reg", "-name in2reg -weight 3"))
+    assert parity_with(SOURCE + groups.replace("u/CLK", "u/D"), "place")["status"] == "MISMATCH_OR_INCOMPLETE"
+    changed = (SOURCE + groups).replace("1000.0", "1010.0")
+    assert parity_with(changed, "place")["status"] == "MISMATCH_OR_INCOMPLETE"
 
 
 @pytest.mark.parametrize("raw", ["top 100 trunk 100", "top 100 trunk 100 top 100",

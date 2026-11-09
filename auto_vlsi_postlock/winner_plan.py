@@ -17,7 +17,7 @@ from .winner_input import (
 
 PLAN_SCHEMA = "auto_vlsi.single_winner_physical_plan.v1"
 PACKAGE = Path(__file__).resolve().parent
-TEMPLATE_VERSION = "winner_10"
+TEMPLATE_VERSION = "winner_11"
 BASE_TEMPLATES = PACKAGE/"prepared/templates_06"
 OVERLAY = PACKAGE/"prepared/winner_templates_01"
 SYNTHESIS = f"jobs/{TRIAL}/genus/native"
@@ -206,11 +206,25 @@ def native_template(phase="final"):
         ('    av_geometry\n    write_sdc -view AV_TT',
          '    av_geometry\n    av_winner_semantics $stage\n    write_sdc -view AV_TT'),
         ('        av_reports route -post_route',
-         '        av_extract_final\n        av_reports route -post_route'),
+         '        av_trim_power_ends route\n        av_extract_final\n        av_reports route -post_route'),
+        ('        av_reports place -pre_cts',
+         '        av_trim_power_ends place\n        av_reports place -pre_cts'),
+        ('        av_reports cts -post_cts',
+         '        av_trim_power_ends cts\n        av_reports cts -post_cts'),
         ('    check_connectivity -type all -out_file [file join $directory connectivity.rpt]',
-         '    check_connectivity -type all -out_file [file join $directory connectivity.rpt]\n'
-         '    check_connectivity -type special -check_pg_ports -out_file [file join $directory pg_connectivity.rpt]\n'
+         '    if {$stage eq "route"} {\n'
+         '        check_connectivity -type all -error 100000 -warning 100000 -out_file [file join $directory connectivity.rpt]\n'
+         '    } else {\n'
+         '        check_connectivity -type all -out_file [file join $directory connectivity.rpt]\n'
+         '    }\n'
+         '    av_check_power [file join $directory pg_connectivity.rpt]\n'
          '    av_pg_inventory $directory'),
+        ('    check_drc -check_only all -out_file [file join $directory geometry.rpt]',
+         '    if {$stage eq "route"} {\n'
+         '        check_drc -check_only all -limit 100000 -out_file [file join $directory geometry.rpt]\n'
+         '    } else {\n'
+         '        check_drc -check_only all -out_file [file join $directory geometry.rpt]\n'
+         '    }'),
         ('    time_design $timing_stage -report_prefix $stage -report_dir [file join $directory timing] -timing_debug_report -num_paths 10000',
          '    if {$stage eq "route"} {av_final_timing $directory} else {\n'
          '        time_design $timing_stage -report_prefix $stage -report_dir [file join $directory timing] -timing_debug_report -num_paths 10000\n'
@@ -242,7 +256,7 @@ def native_power_grid():
     )
     new = """route_special -nets {DVDD DVSS} -connect {core_pin} -allow_jogging 0 -allow_layer_change 1 -core_pin_target {stripe} -layer_change_range {M1 M3} -crossover_via_layer_range {M1 M3} -target_via_layer_range {M1 M3}
 route_special -nets {DVDD DVSS} -connect {floating_stripe} -allow_jogging 1 -allow_layer_change 1 -floating_stripe_target {ring stripe} -layer_change_range {M3 M5} -crossover_via_layer_range {M3 M5} -target_via_layer_range {M3 M5}"""
-    text = replace_once(text, old, new)
+    text = replace_once(text, old, "av_bind_supply_pins\n" + new)
     return text.encode("utf-8")
 
 
@@ -251,7 +265,7 @@ def qualification_contract(plan):
               "sdc_translation", "geometry", "platform", "cts_buffers", "cts_inverters", "track_policy",
               "signal_route_layers", "power_route_layers", "via_cut_layers", "required_supplies", "view",
               "rc_corner", "native_build", "native_release", "native_cpus", "template_version", "track_policy_command",
-              "bound_power_grid", "runtime_pad_pitch")
+              "bound_power_grid", "runtime_pad_pitch", "power_end_trim")
     frozen = {field: plan[field] for field in fields}
     for field in ("netlist", "source_sdc"):
         frozen[field] = {k: plan[field][k] for k in ("bytes", "sha256")}
@@ -265,7 +279,7 @@ def qualification_contract(plan):
 
 
 def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolved, phase, track_policy=None,
-              *, innovus_release="21.16", power_grid_context=None, nominal_pad_pitch=False):
+              *, innovus_release="21.16", power_grid_context=None, nominal_pad_pitch=False, trim_power_ends=False):
     source_sdc = file_ref(staged/"final.sdc")
     functional = {name for _, name in resolved["tables"]["liberty"]}
     cts = {role: sorted(cell for cell in functional if re.fullmatch(rule, cell))
@@ -295,7 +309,7 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
         "power_grid_policy": "Grid-snapped rings/stripes; row rail targets are M3 stripes, separately connected to rings.",
         "track_policy_command": "Incremental add_tracks with a preferred Pad width/pitch pattern and orthogonal explicit pitch",
         "site_units": "Original LEF coordinate microns", "original_physical_run": "NOT_REQUESTED",
-        "bound_power_grid": None, "runtime_pad_pitch": None,
+        "bound_power_grid": None, "runtime_pad_pitch": None, "power_end_trim": None,
     }
     if track_policy:
         from .winner_tracks import verify_policy
@@ -319,6 +333,19 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
         pad_pitch = nominal_pad_pitch_policy(track_policy)
         plan["runtime_pad_pitch"] = pad_pitch
         plan["source_inputs"] = unique_refs(plan["source_inputs"] + pad_pitch["installed_interfaces"])
+    if trim_power_ends:
+        require(nominal_pad_pitch and power_grid_context is None,
+                "M1 end trimming requires the verified 21.18 layer correction and native PG regeneration")
+        docs = Path("/tools/cadence/INNOVUS/21.18/doc/TCRcom")
+        interfaces = [file_ref(docs/name) for name in (
+            "edit_trim_routes.html", "check_connectivity.html", "check_drc.html", "group_path.html")]
+        plan["power_end_trim"] = {
+            "command": "edit_trim_routes -nets {DVDD DVSS} -layers {M1}",
+            "stages": ["place", "cts", "route"],
+            "scope": "Native trimming on the supply nets and M1 after each PG connection update.",
+            "installed_interfaces": interfaces,
+        }
+        plan["source_inputs"] = unique_refs(plan["source_inputs"] + interfaces)
     return plan
 
 
@@ -343,6 +370,7 @@ def materialize_bundle(directory, plan):
         "plan_sha256": plan_sha, "site": geometry["geometry"]["site"],
         "phase": plan["phase"], "power_grid_mode": "bound_def" if power_grid else "original_rules_ring_stripe_core_pin_v1",
         "power_grid_def": power_grid["def"]["path"] if power_grid else "",
+        "trim_power_ends": int(plan["power_end_trim"] is not None),
         "manufacturing_grid": geometry["basis"]["grid"],
         "mapped_netlist": plan["netlist"]["path"], "emitted_sdc": emitted,
         "QRC": plan["platform"]["qrc"]["path"], "rc_corner": plan["rc_corner"],

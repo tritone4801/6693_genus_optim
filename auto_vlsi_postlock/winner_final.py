@@ -16,7 +16,10 @@ from .winner_input import AREA, require
 from .winner_owner import StageTimeout, acceptance_record, consumption_clock
 from .winner_plan import SYNTHESIS, platform_refs, verified
 from .winner_rc import native_state, rc_coverage, timing_metric
-from .winner_validation import runtime_pad_pitch_evidence, scope_source_vias, stage_constraints, supply_connectivity
+from .winner_validation import (
+    connectivity_check, placement_check, runtime_pad_pitch_evidence, scope_source_vias, stage_constraints,
+    supply_connectivity,
+)
 
 
 def cts_evidence(bundle, plan, protocol):
@@ -215,9 +218,12 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
             return {"status": "FAILED" if any(r["violations"] for r in checks.values()) else "PASS", "checks": checks}
 
         def physical():
-            names = {"placement": "placement.rpt", "geometry": "geometry.rpt", "connectivity": "connectivity.rpt",
-                     "timing_coverage": "timing_coverage.rpt", "unconstrained": "unconstrained_paths.rpt"}
+            names = {"geometry": "geometry.rpt", "timing_coverage": "timing_coverage.rpt",
+                     "unconstrained": "unconstrained_paths.rpt"}
             checks = {k: native.parse_zero_check((directory/f).read_text(), k) for k, f in names.items()}
+            require(checks["geometry"]["violations"] < 100000, "Native final geometry reached its report cap")
+            checks["placement"] = placement_check((directory/"placement.rpt").read_text())
+            checks["connectivity"] = connectivity_check((directory/"connectivity.rpt").read_text())
             congestion = native.parse_congestion((directory/"congestion.rpt").read_text())
             wire = native.parse_route_summary((directory/"route_summary.rpt").read_text())
             base["metrics"]["wire"] = wire
@@ -240,7 +246,8 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
 
         for name, action in (("timing", timing), ("electrical", electrical), ("placement_and_routing", physical),
                              ("actual_routing_layers", actual_layers),
-                             ("power_connectivity", lambda: supply_connectivity(directory)), ("area", area)):
+                             ("power_connectivity", lambda: supply_connectivity(
+                                 directory, trim_expected=bool(plan.get("power_end_trim")))), ("area", area)):
             gate(name, action)
         for ref in platform_refs(protocol):
             verified(ref)

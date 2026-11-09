@@ -124,6 +124,7 @@ def run_native(args, *, create):
         qualification = args.qualification.resolve() if args.qualification else None
         power_grid_context = args.power_grid_from.resolve() if args.power_grid_from else None
         nominal_pad_pitch = args.pad_nominal_pitch_override
+        trim_power_ends = args.trim_power_ends
     else:
         sealed = sealed_result(root)
         if sealed:
@@ -138,6 +139,7 @@ def run_native(args, *, create):
         bound_grid = frozen["physical_plan"]["bound_power_grid"]
         power_grid_context = Path(bound_grid["context_path"]) if bound_grid else None
         nominal_pad_pitch = bool(frozen["physical_plan"].get("runtime_pad_pitch"))
+        trim_power_ends = bool(frozen["physical_plan"].get("power_end_trim"))
         verified(frozen["winner_input_lock"])
     limits = PHASES[phase]
     require(os.name == "posix" and len(os.sched_getaffinity(0)) == 4 and os.getpriority(os.PRIO_PROCESS, 0) >= 10,
@@ -163,7 +165,7 @@ def run_native(args, *, create):
     track_policy = read_json(verified(policy_ref)) if policy_ref else None
     plan = make_plan(lock, protocol, native, original, parent_refs, staged, resolved, phase, track_policy,
                      innovus_release=innovus_release, power_grid_context=power_grid_context,
-                     nominal_pad_pitch=nominal_pad_pitch)
+                     nominal_pad_pitch=nominal_pad_pitch, trim_power_ends=trim_power_ends)
     contract_sha256 = qualification_contract(plan)
     qualification_ref = prerequisite(qualification, phase, policy_ref, contract_sha256)
     candidate_protocol = {
@@ -272,6 +274,7 @@ def main(argv=None):
     create.add_argument("--innovus-release", choices=tuple(NATIVE_BUILDS), default="21.16")
     create.add_argument("--power-grid-from", type=Path)
     create.add_argument("--pad-nominal-pitch-override", action="store_true")
+    create.add_argument("--trim-power-ends", action="store_true")
     modes.add_parser("resume").add_argument("--root", type=Path, required=True)
     modes.add_parser("readback").add_argument("--root", type=Path, required=True)
     args = cli.parse_args(argv)

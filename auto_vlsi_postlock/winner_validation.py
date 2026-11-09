@@ -210,9 +210,59 @@ def runtime_pad_pitch_evidence(bundle, plan, raw):
             "effective_layers": file_ref(effective_path), "observations_dbu": dict(stage_values)}
 
 
-def supply_connectivity(directory):
+def connectivity_check(text, *, power_only=False):
+    text = native.clean_report(text, "native connectivity")
+    require(not re.search(r"(?m)^#\s+Command:.*\s-ignore_", text),
+            "Native connectivity command excluded a finding category")
+    if power_only:
+        require(re.search(r"(?m)^#\s+Command:\s+check_connectivity -type special -check_pg_ports\b", text),
+                "Native report does not cover all special routes and power ports")
+    summaries = re.findall(r"(?ms)^Begin Summary\s*$(.*?)^End Summary\s*$", text)
+    if not summaries:
+        return native.parse_zero_check(text, "connectivity")
+    require(len(summaries) == 1, "Ambiguous native connectivity summaries")
+    categories = {}
+    totals = {}
+    for line in summaries[0].splitlines():
+        if not line.strip():
+            continue
+        category = re.fullmatch(r"\s*(\d+) Problem\(s\) \((IMPVFC-\d+)\): (.+)", line)
+        if category:
+            count, rule, description = category.groups()
+            require(rule not in categories, "Duplicate native connectivity category")
+            categories[rule] = {"count": int(count), "description": description}
+            continue
+        total = re.fullmatch(r"\s*(\d+) total (info|warn(?:ing)?|error)\(s\) created\.", line)
+        require(total and total[2] not in totals, "Unknown native connectivity summary line")
+        totals[total[2]] = int(total[1])
+    findings = sum(totals.values())
+    require(totals and sum(row["count"] for row in categories.values()) == findings,
+            "Native connectivity totals and category counts disagree")
+    limit_flags = re.search(r"(?m)^#\s+Command:.* -error (\d+) -warning (\d+)\b", text)
+    limit = min(map(int, limit_flags.groups())) if limit_flags else 1000
+    require(findings < limit, "Native connectivity summary reached its report cap")
+    require(findings or not re.search(r"(?m)^\s*Net\s+\S+[:,]", text),
+            "Zero connectivity findings contradict native detail")
+    return {"violations": findings, "native_summary_observed": True, "categories": categories, "totals": totals}
+
+
+def placement_check(text):
+    text = native.clean_report(text, "native placement")
+    total = re.findall(r"(?m)^## Total instances with placement violations:\s*(\d+)\s*$", text)
+    if not total:
+        return native.parse_zero_check(text, "placement")
+    unplaced = re.findall(r"(?m)^## Number of Unplaced Instances\s*=\s*(\d+)\s*$", text)
+    require(len(total) == len(unplaced) == 1, "Incomplete or ambiguous native placement inventory")
+    violations = int(total[0])
+    require(violations or not re.search(r"(?mi)^### [1-9]\d* .*Violation>", text),
+            "Zero placement findings contradict native detail")
+    return {"violations": max(violations, int(unplaced[0])), "instances_with_violations": violations,
+            "unplaced_instances": int(unplaced[0]), "native_summary_observed": True}
+
+
+def supply_connectivity(directory, *, trim_expected=False):
     path = directory/"pg_connectivity.rpt"
-    check = native.parse_zero_check(path.read_text(), "connectivity")
+    check = connectivity_check(path.read_text(), power_only=True)
     table = directory/"pg_pins.tcllist"
     rows = [native.split_tcl_list(line) for line in table.read_text().splitlines() if line]
     cells, pins, unresolved = set(), set(), []
@@ -228,10 +278,22 @@ def supply_connectivity(directory):
                       if row["is_physical"] in ("false", "0")}
     missing = sorted({(inst, kind) for inst in functional for kind in expected}-cells)
     require(functional and pins, "No complete actual supply connection inventory")
-    return {"status": "FAILED" if check["violations"] or missing or unresolved else "PASS",
+    before = directory/"pg_connectivity_before_trim.rpt"
+    require(before.is_file() == trim_expected, "Missing or unplanned native M1 trim evidence")
+    trim = {}
+    trim_violations = 0
+    if before.is_file():
+        geometry = directory/"pg_geometry_after_trim.rpt"
+        trim_violations = native.parse_zero_check(geometry.read_text(), "geometry")["violations"]
+        require(trim_violations < 100000, "Native post-trim geometry check reached its report cap")
+        trim = {"pretrim_report": file_ref(before),
+                "pretrim_check": connectivity_check(before.read_text(), power_only=True),
+                "pretrim_def": file_ref(directory/"before_pg_trim.def"),
+                "posttrim_geometry_report": file_ref(geometry), "posttrim_geometry_violations": trim_violations}
+    return {"status": "FAILED" if check["violations"] or trim_violations or missing or unresolved else "PASS",
             "report": file_ref(path), "check": check, "typed_pg_pins": len(pins),
             "pin_inventory": file_ref(table), "missing_instance_supplies": missing,
-            "wrong_or_unresolved_pg_pin_nets": unresolved}
+            "wrong_or_unresolved_pg_pin_nets": unresolved, "trim": trim}
 
 
 def finish_phase(owner, base, bundle, plan, protocol, resolved, receipt, raw, lock, phase):
@@ -274,7 +336,9 @@ def finish_phase(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
             # Full native CTS sink/readback validation is required before final execution.
             from .winner_final import cts_evidence
             base["gates"]["cts_native_coverage"] = cts_evidence(bundle, plan, protocol)
-            supply = {stage: supply_connectivity(bundle/"output/reports"/stage) for stage in ("place", "cts")}
+            supply = {stage: supply_connectivity(bundle/"output/reports"/stage,
+                                                 trim_expected=bool(plan.get("power_end_trim")))
+                      for stage in ("place", "cts")}
             supply_ok = all(row["status"] == "PASS" for row in supply.values())
             base["gates"]["placed_power_connectivity"] = {"status": "PASS" if supply_ok else "FAILED",
                                                          "readbacks": supply}

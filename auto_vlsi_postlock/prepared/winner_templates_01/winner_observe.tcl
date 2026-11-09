@@ -90,6 +90,10 @@ proc av_apply_track_policy {} {
 
 proc av_cts_api_probe {} {
     global av
+    if {$av(trim_power_ends)} {
+        av_require {[llength [info commands edit_trim_routes]] == 1} "Unsupported M1 supply trim interface"
+        puts "AV_PG_TRIM_INTERFACE_AVAILABLE"
+    }
     av_require {[av_setting_number cts_target_skew [get_time_unit]] == 1.0} "Unverified CTS time unit"
     av_require {[av_setting_number cts_target_max_capacitance [get_capacitance_unit]] == 1.0} "Unverified CTS capacitance unit"
     puts "AV_WINNER_CTS_API_BEGIN"
@@ -226,6 +230,23 @@ proc av_cts_sinks {} {
         }
     }
     close $f
+}
+
+proc av_check_power {path} {
+    check_connectivity -type special -check_pg_ports -error 100000 -warning 100000 -out_file $path
+}
+
+proc av_trim_power_ends {stage} {
+    global av
+    if {!$av(trim_power_ends)} {return}
+    av_require {[llength [info commands edit_trim_routes]] == 1} "Unsupported M1 supply trim interface"
+    set directory [file join $av(out) reports $stage]
+    file mkdir $directory
+    av_check_power [file join $directory pg_connectivity_before_trim.rpt]
+    write_def [file join $directory before_pg_trim.def] -routing
+    edit_trim_routes -nets {DVDD DVSS} -layers {M1}
+    check_drc -check_only special -limit 100000 -out_file [file join $directory pg_geometry_after_trim.rpt]
+    puts [list AV_PG_TRIM $stage M1 {DVDD DVSS}]
 }
 
 proc av_pg_inventory {directory} {
