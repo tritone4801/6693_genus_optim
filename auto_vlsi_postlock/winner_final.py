@@ -32,7 +32,7 @@ def cts_evidence(bundle, plan, protocol):
     for name, cell, arrivals in rows:
         require(name and cell.endswith("_ASAP7_75t_L"), "Native sink cell is outside selected LVT")
         names.append(name)
-        if native.split_tcl_list(arrivals) != ["primary"]:
+        if native.split_tcl_list(arrivals) not in (["primary"], [plan["view"]+"/primary"]):
             missing.append(name)
     require(len(names) == len(set(names)), "Duplicate CTS sink names")
     return {"status": "PASS" if not missing else "FAILED", "typed_clock_sink_count": len(names),

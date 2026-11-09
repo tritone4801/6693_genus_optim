@@ -108,6 +108,8 @@ def verify_policy(policy, plan):
             and policy["source_lefs"] == plan["platform"]["lefs"] and policy["native_route_index"] == 10
             and [(r["layer"], r["direction"]) for r in policy["replacement"]] == [("Pad", "X"), ("Pad", "Y")],
             "Track policy is not bound to this exact winner and original technology")
+    require(policy.get("variant", "width_pitch") in ("width_pitch", "restrict_unused_pad"),
+            "Unrecognized Pad track policy variant")
     for row in policy["evidence"]:
         from .winner_input import same_bytes
         require(same_bytes(file_ref(row["native"]), row["local"]), "Native track-policy evidence changed")
@@ -130,7 +132,8 @@ def verify_tracks(raw, policy):
     dbu = policy["def_dbu_per_coordinate_micron"]
     actual = track_rows(raw)
     expected = []
-    for r in policy["replacement"]:
+    restricted = policy.get("variant") == "restrict_unused_pad"
+    for r in ([] if restricted else policy["replacement"]):
         expected.append({"layer": r["layer"], "direction": r["direction"],
             "start_dbu": int(Decimal(r["start"])*dbu), "step_dbu": int(Decimal(r["step"])*dbu), "count": r["count"]})
     key = lambda r: (r["layer"], r["direction"], r["start_dbu"], r["count"], r["step_dbu"])
@@ -139,4 +142,5 @@ def verify_tracks(raw, policy):
     require(sorted((r for r in actual if r["layer"] != "Pad"), key=key) ==
             sorted((r for r in policy["original_tracks"] if r["layer"] != "Pad"), key=key),
             "A lower/source-derived track set changed")
-    return {"actual_pad_tracks": expected, "other_track_sets": len(actual)-len(expected), "dbu": dbu}
+    return {"actual_pad_tracks": expected, "other_track_sets": len(actual)-len(expected), "dbu": dbu,
+            "pad_generated_tracks_restricted": restricted}

@@ -16,7 +16,7 @@ from .winner_input import (
 
 PLAN_SCHEMA = "auto_vlsi.single_winner_physical_plan.v1"
 PACKAGE = Path(__file__).resolve().parent
-TEMPLATE_VERSION = "winner_04"
+TEMPLATE_VERSION = "winner_05"
 BASE_TEMPLATES = PACKAGE/"prepared/templates_06"
 OVERLAY = PACKAGE/"prepared/winner_templates_01"
 SYNTHESIS = f"jobs/{TRIAL}/genus/native"
@@ -231,6 +231,8 @@ def make_plan(lock, protocol, native, original_refs, parent_refs, staged, resolv
     if track_policy:
         from .winner_tracks import verify_policy
         verify_policy(track_policy, plan)
+        if track_policy.get("variant") == "restrict_unused_pad":
+            plan["track_policy_command"] = "Delete only generated Pad tracks. Retain the source layer and lower tracks."
     return plan
 
 
@@ -254,6 +256,7 @@ def materialize_bundle(directory, plan):
         "mapped_netlist": plan["netlist"]["path"], "emitted_sdc": emitted,
         "QRC": plan["platform"]["qrc"]["path"], "rc_corner": plan["rc_corner"],
         "pad_rule_width": (plan["track_policy"] or {}).get("min_width", ""),
+        "track_variant": (plan["track_policy"] or {}).get("variant", "width_pitch"),
     }
     lists = {key: geometry["geometry"][key] for key in ("die_box", "io_box", "core_box")}
     lists.update(libs=[r["path"] for r in plan["platform"]["libraries"]],

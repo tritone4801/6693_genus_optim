@@ -19,7 +19,7 @@ set_false_path -from [get_ports reset_n] -to [list [get_pins u/SETN] [get_pins v
 set_false_path -from [get_ports reset_n] -to [get_pins u/SETN]
 """
 PORTS = {"clk", "reset_n", "read_data[0]"}
-OBJECTS = [["units", "0.001000ns", "0.001000pf"], ["clock", "primary", "1000"]] + [
+OBJECTS = [["units", "0.001000ns", "0.001000pf"], ["clock", "AV_TT/primary", "1000"]] + [
     ["port", name] for name in sorted(PORTS)]
 
 
@@ -99,7 +99,7 @@ def test_missing_required_native_rc_cannot_pass(tmp_path):
         "postroute.v": "module aes; endmodule\n",
         "postroute.def": "NETS 2 ;\n- clk + ROUTED M3 ( 0 0 ) ( 1 1 ) ;\n"
                          "- d + ROUTED M2 ( 0 0 ) ( 2 0 ) ;\nEND NETS\n",
-        "final_rc/extraction.tcllist": f"rc aes AV_TT AV_RC /bound/QRC true true 1ps 1ff {spef}\n",
+        "final_rc/extraction.tcllist": f"rc aes AV_TT AV_RC /bound/QRC true true 1ps 1ff {spef} post_route\n",
         "final_rc/nets.tcllist": "name is_power is_ground drivers loads is_clock wire_capacitance_max\n"
                                 "clk false false 1 3 true 0.1\n"
                                 "d false false 1 1 false 0.1\n",

@@ -269,7 +269,8 @@ def compare_values(expected, actual):
     return result
 
 
-def parity(source, effective, *, stage, objects, public_ports, propagated_native, endpoint_readback=None):
+def parity(source, effective, *, stage, objects, public_ports, propagated_native,
+           endpoint_readback=None, view="AV_TT"):
     units = [row[1:] for row in objects if row[0] == "units"]
     require(len(units) == 1 and len(units[0]) == 2, "Native time/capacitance unit evidence is absent")
     def unit(value, scales):
@@ -286,8 +287,9 @@ def parity(source, effective, *, stage, objects, public_ports, propagated_native
     if stage_propagated and not any(k[0] == "set_clock_transition" for k in effective_values):
         expected_values = {k: v for k, v in source.values.items() if k[0] != "set_clock_transition"}
     mismatches = compare_values(expected_values, effective_values)
+    native_names = {source.clock["name"], view + "/" + source.clock["name"]}
     clock_ok = (source.clock == effective.clock and len(clocks) == 1 and len(clocks[0]) == 2
-                and clocks[0][0] == source.clock["name"] and decimal(clocks[0][1]) == source.clock["period"])
+                and clocks[0][0] in native_names and decimal(clocks[0][1]) == source.clock["period"])
     endpoints = {"missing": sorted(source.exceptions - effective.exceptions),
                  "extra": sorted(effective.exceptions - source.exceptions)}
     endpoint_ok = not any(endpoints.values())
@@ -301,6 +303,7 @@ def parity(source, effective, *, stage, objects, public_ports, propagated_native
     return {
         "stage": stage, "status": "PASS" if all(checks.values()) else "MISMATCH_OR_INCOMPLETE",
         "checks": checks, "unit_readback": units[0], "clock": source.clock["name"],
+        "native_clock_objects": clocks, "analysis_view": view,
         "period_ps": str(source.clock["period"]), "waveform_ps": [str(x) for x in source.clock["waveform"]],
         "expected_propagation": "propagated" if stage_propagated else "ideal", "observed_propagation": propagated_native,
         "effective_values_count": len(effective_values), "mismatches": mismatches,

@@ -150,10 +150,10 @@ def routed_signal_nets(def_text):
 def rc_coverage(output, state, plan):
     refs = state["files"]
     r = split_tcl_list(Path(refs["final_rc/extraction.tcllist"]["path"]).read_text().strip())
-    require(len(r) == 10 and r[:5] == ["rc", "aes", plan["view"], plan["rc_corner"],
+    require(len(r) == 11 and r[:5] == ["rc", "aes", plan["view"], plan["rc_corner"],
                                       plan["platform"]["qrc"]["path"]]
-            and r[5] in ("true", "1") and r[6] in ("true", "1"),
-            "Native RC view, QRC or detailed-routed/extracted status differs")
+            and r[5] in ("true", "1") and r[6] in ("true", "1") and r[10] == "post_route",
+            "Native RC view, QRC, engine or detailed-routed/extracted status differs")
     require(r[7].lower() in ("0.001ns", "0.001000ns", "1ps")
             and r[8].lower() in ("0.001pf", "0.001000pf", "1ff"), "Final STA units differ from qualified import")
     spef = Path(r[9]).resolve()
@@ -178,7 +178,7 @@ def rc_coverage(output, state, plan):
         summaries.append(file_ref(path))
     return {"schema_version": "auto_vlsi.winner_final_rc_evidence.v1",
             "status": "PASS" if not (missing or zero or extra) else "INCOMPLETE_EVIDENCE",
-            "view": plan["view"], "corner": plan["rc_corner"], "qrc": plan["platform"]["qrc"],
+            "view": plan["view"], "corner": plan["rc_corner"], "qrc": plan["platform"]["qrc"], "engine": r[10],
             "native_units": {"time": r[7], "capacitance": r[8]}, "spef_header": header, "spef_units": units,
             "spef": file_ref(spef), "state": state["marker"], "final_netlist": refs["postroute.v"],
             "final_def": refs["postroute.def"], "routed_db_files": state["database_files"],

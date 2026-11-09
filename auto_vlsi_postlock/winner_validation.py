@@ -64,7 +64,8 @@ def stage_constraints(bundle, plan, protocol, stages):
         actual = set(reset) & source.exceptions
         effective = parse_sdc((path/"effective.sdc").read_text())
         reports[stage] = parity(source, effective, stage=stage, objects=objects, public_ports=public,
-                                propagated_native=propagation[0] == "propagated", endpoint_readback=actual)
+                                propagated_native=propagation[0] == "propagated", endpoint_readback=actual,
+                                view=plan["view"])
         reports[stage]["unresolved_reset_objects"] = sorted(source.exceptions-actual)
         reports[stage]["resolved_reset_inventory"] = reset
         reports[stage]["readbacks"] = [file_ref(path/name) for name in

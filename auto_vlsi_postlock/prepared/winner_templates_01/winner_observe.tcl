@@ -25,6 +25,13 @@ proc av_apply_track_policy {} {
     lassign [lindex $av(track_replacement) 1] ylayer yaxis ycount ystart ystep
     av_require {$xlayer eq "Pad" && $ylayer eq "Pad" && $xaxis eq "X" && $yaxis eq "Y"
         && $xcount > 0 && $ycount > 0 && $xstep > 0 && $ystep > 0} "Invalid frozen Pad replacement"
+    if {$av(track_variant) eq "restrict_unused_pad"} {
+        delete_tracks -layer Pad
+        av_require {[get_db layer:Pad .route_index] == 10} "The original Pad technology layer changed"
+        puts [list AV_PAD_TRACK_RESTRICTION Pad generated_tracks_only]
+        av_track_table corrected
+        return
+    }
     set preferred_offset [format %.3f [expr {$ystart-[lindex $av(core_box) 1]}]]
     set pattern [list Pad offset $preferred_offset width $av(pad_rule_width) pitch $ystep]
     add_tracks -mode replace -offsets [list Pad vert die_box $xstart] -pitches [list Pad vert $xstep] \
@@ -85,6 +92,7 @@ proc av_extract_final {} {
     av_require {[llength $corner] == 1} "Missing bound final RC corner"
     set qrc [file normalize [get_db $corner .qrc_tech_file]]
     av_require {$qrc eq [file normalize $av(QRC)]} "Native RC corner uses another QRC file"
+    av_set extract_rc_engine post_route
     extract_rc
     av_require {[get_db $design .is_rc_extracted]} "Native database does not report final RC extraction"
     write_parasitics -spef_file [file join $target route.spef] -rc_corner $av(rc_corner) -cap_unit ff
@@ -95,7 +103,7 @@ proc av_extract_final {} {
     set f [open [file join $target extraction.tcllist] {WRONLY CREAT EXCL}]
     puts $f [list rc [get_db $design .name] AV_TT [get_db $corner .name] $qrc \
         [get_db $design .is_detail_routed] [get_db $design .is_rc_extracted] \
-        [get_time_unit] [get_capacitance_unit] $av(final_spef)]
+        [get_time_unit] [get_capacitance_unit] $av(final_spef) [get_db extract_rc_engine]]
     close $f
 }
 
