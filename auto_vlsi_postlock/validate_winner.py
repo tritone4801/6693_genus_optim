@@ -125,8 +125,11 @@ def timeout_retry_binding(source, root, phase):
             "Retry source differs from the finite first native invocation")
     stdout = source/"stages/winner_innovus/stdout.log"
     raw = stdout.read_text(errors="replace")
-    require("AV_STAGE_BEGIN route " in raw and "opt_design #3 [begin]" in raw
-            and "AV_TOOL_STAGES_FINISHED" not in raw and not (source/"winner/output/postroute.db").exists(),
+    lines = raw.splitlines()
+    require(any(line.startswith("AV_STAGE_BEGIN route ") for line in lines)
+            and any(line.startswith("*** opt_design #3 [begin]") for line in lines)
+            and not any(line.startswith("AV_TOOL_STAGES_FINISHED ") for line in lines)
+            and not (source/"winner/output/postroute.db").exists(),
             "Retry requires a routed optimization timeout with no final checkpoint")
     return {"source_context": str(source), "source_result": file_ref(source/"FINAL_PHYSICAL_RESULT.json"),
             "source_protocol": file_ref(protocol), "guard_receipt": file_ref(path), "stdout": file_ref(stdout),
@@ -349,9 +352,10 @@ def main(argv=None):
         except (ContractError, OSError, ValueError) as error:
             root = args.root.resolve()
             entry = root.parent/(root.name+"_entry.json")
-            if args.mode == "create" and entry.is_file() and not root.exists():
+            if args.mode == "create" and not root.exists():
                 write_json(root.parent/(root.name+"_prelaunch_rejected.json"), {
-                    "entry": file_ref(entry), "state": "PRELAUNCH_REJECTED", "cause": str(error),
+                    "entry": file_ref(entry) if entry.is_file() else None,
+                    "state": "PRELAUNCH_REJECTED", "cause": str(error),
                     "observed_utc": time.time(), "native_launches": 0,
                 })
             raise
