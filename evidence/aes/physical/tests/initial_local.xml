@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="8" time="8.038" timestamp="2026-11-09T15:25:09.560036-05:00" hostname="Tritone"><testcase classname="auto_vlsi_postlock.tests.test_winner_input" name="test_exact_winner" time="2.883" /><testcase classname="auto_vlsi_postlock.tests.test_winner_input" name="test_reject_a11_and_mutated_proof_or_sdc" time="0.037" /><testcase classname="auto_vlsi_postlock.tests.test_winner_input" name="test_reject_historical_hhe" time="0.010" /><testcase classname="auto_vlsi_postlock.tests.test_winner_input" name="test_sdc_translation_exact_scope" time="0.008" /><testcase classname="auto_vlsi_postlock.tests.test_winner_input" name="test_template_has_one_import_and_separate_probe" time="0.010" /><testcase classname="auto_vlsi_postlock.tests.test_winner_runtime" name="test_controller_and_supervisor_loss_adopts_only_own_tree" time="2.518"><failure message="KeyError: 'cpu_ids'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_controller_and_supervisor0')
+
+    @pytest.mark.skipif(os.getpriority(os.PRIO_PROCESS, 0) &lt; 10 or len(os.sched_getaffinity(0)) != 4,
+                        reason="Use the qualified four-core low-priority fixture wrapper")
+    def test_controller_and_supervisor_loss_adopts_only_own_tree(tmp_path):
+        root = tmp_path/"controller"
+        controller = subprocess.Popen([sys.executable, "-c",
+            "from auto_vlsi_postlock.tests.test_winner_runtime import launch_fixture; import sys; launch_fixture(sys.argv[1])",
+            str(root)])
+        sentinel = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
+        try:
+            stage = root/"stages/one"
+            until(lambda: (stage/"child.json").is_file() and "grandchild" in (stage/"stdout.log").read_text())
+            born = read_json(stage/"started.json")["supervisor"]
+            child = read_json(stage/"child.json")["leader"]
+            assert same_process(born) and same_process(child)
+            before = file_ref(stage/"specification.json")
+            controller.kill()
+            controller.wait(timeout=3)
+            os.kill(born["pid"], signal.SIGKILL)
+            until(lambda: drained_guard(stage))
+            receipt = read_json(stage/"guard_receipt.json")
+            assert receipt["worker"] == born and receipt["worker_exit_code"] == -signal.SIGKILL
+            assert receipt["signaled_adopted_children"] and receipt["remaining_owned"] == []
+            assert not running(child) and sentinel.poll() is None
+&gt;           assert receipt["cpu_ids"] == sorted(os.sched_getaffinity(0))
+                   ^^^^^^^^^^^^^^^^^^
+E           KeyError: 'cpu_ids'
+
+auto_vlsi_postlock/tests/test_winner_runtime.py:88: KeyError</failure></testcase><testcase classname="auto_vlsi_postlock.tests.test_winner_runtime" name="test_acceptance_crossing_cutoff[False]" time="0.027" /><testcase classname="auto_vlsi_postlock.tests.test_winner_runtime" name="test_acceptance_crossing_cutoff[True]" time="0.033" /></testsuite></testsuites>

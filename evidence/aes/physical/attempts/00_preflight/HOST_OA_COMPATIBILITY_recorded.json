@@ -1,0 +1,22 @@
+{
+  "cpu_ids": [
+    0
+  ],
+  "host": "cadpc12.ee.columbia.edu",
+  "installed": [
+    "21.16",
+    "21.18"
+  ],
+  "kernel": "4.18.0-553.184.1.el8_10.x86_64",
+  "legacy_runtime_sysname": {
+    "path": "/tools/cadence/INNOVUS191/oa_v22.60.012/bin/sysname",
+    "returncode": 1,
+    "stdout": "unknown"
+  },
+  "os": {
+    "ID": "rhel",
+    "PLATFORM_ID": "platform:el8",
+    "VERSION_ID": "8.10"
+  },
+  "tool_mount": "/tools autofs auto.tools\n/tools nfs4   kamino.ee.columbia.edu:/labSoftware"
+}

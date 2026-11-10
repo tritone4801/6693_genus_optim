@@ -1,0 +1,29 @@
+{
+  "before": {
+    "early min rise": "-192.182",
+    "early min fall": "-193.599",
+    "early max rise": "-192.182",
+    "early max fall": "-193.599",
+    "late min rise": "-192.182",
+    "late min fall": "-193.599",
+    "late max rise": "-192.182",
+    "late max fall": "-193.599"
+  },
+  "after": {},
+  "same_clock_waveform": true,
+  "same_propagated_objects": true,
+  "same_numeric_and_selector_intent": true,
+  "same_reset_exceptions": true,
+  "readbacks": [
+    {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_frozen_2118_01/winner/output/clock_source_latency/before.sdc",
+      "sha256": "01f0b6a06964ce62ef66034b0b69e074ee616d7cc9cf355d57bdd194fe65e22d",
+      "bytes": 1010743
+    },
+    {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_frozen_2118_01/winner/output/clock_source_latency/after.sdc",
+      "sha256": "74afab9c4d9da9833610a5667011e6604eb0b3b0460889bf2bb1c3ac68e5defa",
+      "bytes": 1010016
+    }
+  ]
+}

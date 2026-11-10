@@ -1,8 +1,20 @@
-# Timing-Constrained Genus Optimization for SHA-256
+# EECS 6693 · Genus Optimization and AUTO VLSI
 
-## R9.2 当前继续版本
+## 当前主版本 · AES 综合与物理实现
 
-本分支在独立 R9.2 epoch 中研究轮算术和 wrapper 表示，保留课程工具、工艺和完整顶层功能约束。主实验仍在运行，尚未发布确认收益或新的物理结果；历史 R9.1/R8/R7 记录继续保留。当前状态和最终结论应读取本轮实际收据与完成记录。
+四臂综合实验锁定 JOINT_GUIDED 的 `trial_0016`。该设计采用 `forward:explorer_normal`、`inverse:nist_low_depth` 和 MHE，映射面积为 2053.08270 `library_area`，较综合基线下降 7.0129098293%，setup WNS / TNS 为 0.1 / 0 ps。 [综合报告](evidence/aes/synthesis/REPORT.md) · [锁定输入](evidence/aes/synthesis/locked_guided_winner/WINNER.json)
+
+单赢家物理上下文 `route_frozen_2118_03` 已完成布线、RC 提取和最终等价证明。1 ns 下 setup WNS 为 −29.996 ps，hold WNS 为 −0.725 ps。封存的流程状态为 `ROUTED`，验证状态为 `INCOMPLETE_EVIDENCE`。 [物理报告](evidence/aes/physical/FINAL_REPORT.md) · [原始封存结果](evidence/aes/physical/final/FINAL_PHYSICAL_RESULT.json)
+
+| 内容 | 入口 |
+| --- | --- |
+| 综合、搜索、证明实现 | [auto_vlsi](auto_vlsi/) |
+| 单赢家物理实现、模板与测试源码 | [auto_vlsi_postlock](auto_vlsi_postlock/) · [validate_winner.py](auto_vlsi_postlock/validate_winner.py) |
+| 报告、关键数据、原生收据与复现入口 | [AES 证据索引](evidence/aes/README.md) |
+
+## SHA-256 R9.2 历史阶段
+
+R9.2 在独立 epoch 中研究轮算术和 wrapper 表示，使用当时的课程工具、工艺和完整顶层功能约束。以下状态和执行说明保留该阶段的记录。
 
 - [R9.2 实现概览](R9/README_R9_2.md)、[当前状态](R9/PROJECT_STATE_R9_2.json)
 - [R9.2 导航与保存证据复现](R9/docs/README_REPRODUCIBILITY_R9_2.md)

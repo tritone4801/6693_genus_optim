@@ -1,0 +1,35 @@
+{
+  "status": "RESTORED_ORIGINAL_TERMINAL_READBACK_COMPLETE",
+  "interruption": {
+    "observed_utc": "2026-11-09T11:40:58.6035995Z",
+    "last_successful_observation_epoch_s": 1794206488.1837435,
+    "server": "cadpc12.ee.columbia.edu:22",
+    "failure": "SSH connection timed out",
+    "vpn": "DISCONNECTED_CONFIRMED_BY_CISCO_CLI",
+    "scope": "readback and transfer",
+    "last_vpn_recheck_utc": "2026-11-09T16:20:22.0227473Z",
+    "interactive_client": "Cisco Secure Client window opened; manual Columbia VPN authentication pending"
+  },
+  "restoration": {
+    "terminal_snapshot_observed_utc": "2026-11-09T16:25:37.310591Z",
+    "vpn": "CONNECTED_CONFIRMED_BY_CISCO_CLI",
+    "human_ssh_entry": "MobaXterm on cadpc15.ee.columbia.edu:22",
+    "human_ssh_entry_launcher": "D:/PICO/scripts/Open-CadenceMobaXterm.ps1",
+    "headless_batch_ssh": "cadpc12.ee.columbia.edu:22",
+    "remote_readback": "SSH_READ_ONLY_COMPLETE",
+    "native_mode": "headless Genus, Conformal and independent Innovus",
+    "ciw": "OUTSIDE_HEADLESS_SCOPE",
+    "virtuoso_daemon": "OUTSIDE_HEADLESS_SCOPE",
+    "spectre": "OUTSIDE_HEADLESS_SCOPE",
+    "original_owner_process": {
+      "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+      "pgid": 120538,
+      "pid": 120538,
+      "start_ticks": 6403276,
+      "uid": 35234
+    },
+    "resident_phase": "TERMINAL",
+    "new_resident_launched": false,
+    "evidence_ref": "NATIVE_SNAPSHOT.json"
+  }
+}

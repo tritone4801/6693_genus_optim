@@ -1,0 +1,176 @@
+{
+  "actual_def": {
+    "bytes": 2900713,
+    "path": "attempts/05_width_pattern/power_grid.def",
+    "sha256": "e74d76e506ab55a171691c4168baa96998ae2f4598c3c4741bf3963ad67c5e40"
+  },
+  "generated_via_definitions": {
+    "M2_M1_1": {
+      "layers": [
+        "M1",
+        "M2",
+        "V1"
+      ],
+      "rule": "M2_M1"
+    },
+    "M3_M2widePWR0p936_1": {
+      "layers": [
+        "M2",
+        "M3",
+        "V2"
+      ],
+      "rule": "M3_M2widePWR0p936"
+    },
+    "M4_M3widePWR0p864_1": {
+      "layers": [
+        "M3",
+        "M4",
+        "V3"
+      ],
+      "rule": "M4_M3widePWR0p864"
+    },
+    "M5_M4widePWR0p864_1": {
+      "layers": [
+        "M4",
+        "M5",
+        "V4"
+      ],
+      "rule": "M5_M4widePWR0p864"
+    }
+  },
+  "nets": {
+    "DVDD": {
+      "centerline_points_off_manufacturing_grid_by_layer": {},
+      "path_counts_by_layer": {
+        "M1": 154,
+        "M2": 1694,
+        "M3": 1705,
+        "M4": 96,
+        "M5": 18
+      },
+      "segments_not_in_layer_preferred_direction_by_layer": {
+        "M1": 154
+      },
+      "shape_counts": {
+        "FOLLOWPIN": 3542,
+        "RING": 8,
+        "STRIPE": 117
+      },
+      "used_via_layer_sets": {
+        "M2_M1_1": [
+          "M1",
+          "M2",
+          "V1"
+        ],
+        "M3_M2widePWR0p936_1": [
+          "M2",
+          "M3",
+          "V2"
+        ],
+        "M4_M3widePWR0p864_1": [
+          "M3",
+          "M4",
+          "V3"
+        ],
+        "M5_M4widePWR0p864_1": [
+          "M4",
+          "M5",
+          "V4"
+        ]
+      },
+      "used_via_placements_by_name": {
+        "M2_M1_1": 1694,
+        "M3_M2widePWR0p936_1": 1694,
+        "M4_M3widePWR0p864_1": 88,
+        "M5_M4widePWR0p864_1": 16
+      },
+      "widths_dbu": {
+        "M1": [
+          288
+        ],
+        "M2": [
+          0
+        ],
+        "M3": [
+          0,
+          3744
+        ],
+        "M4": [
+          0,
+          3456
+        ],
+        "M5": [
+          0,
+          3456
+        ]
+      }
+    },
+    "DVSS": {
+      "centerline_points_off_manufacturing_grid_by_layer": {},
+      "path_counts_by_layer": {
+        "M1": 154,
+        "M2": 1694,
+        "M3": 1705,
+        "M4": 96,
+        "M5": 18
+      },
+      "segments_not_in_layer_preferred_direction_by_layer": {
+        "M1": 154
+      },
+      "shape_counts": {
+        "FOLLOWPIN": 3542,
+        "RING": 8,
+        "STRIPE": 117
+      },
+      "used_via_layer_sets": {
+        "M2_M1_1": [
+          "M1",
+          "M2",
+          "V1"
+        ],
+        "M3_M2widePWR0p936_1": [
+          "M2",
+          "M3",
+          "V2"
+        ],
+        "M4_M3widePWR0p864_1": [
+          "M3",
+          "M4",
+          "V3"
+        ],
+        "M5_M4widePWR0p864_1": [
+          "M4",
+          "M5",
+          "V4"
+        ]
+      },
+      "used_via_placements_by_name": {
+        "M2_M1_1": 1694,
+        "M3_M2widePWR0p936_1": 1694,
+        "M4_M3widePWR0p864_1": 88,
+        "M5_M4widePWR0p864_1": 16
+      },
+      "widths_dbu": {
+        "M1": [
+          288
+        ],
+        "M2": [
+          0
+        ],
+        "M3": [
+          0,
+          3744
+        ],
+        "M4": [
+          0,
+          3456
+        ],
+        "M5": [
+          0,
+          3456
+        ]
+      }
+    }
+  },
+  "scope": "Actual pre-placement SPECIALNETS geometry. It does not evaluate placed instance connectivity."
+}

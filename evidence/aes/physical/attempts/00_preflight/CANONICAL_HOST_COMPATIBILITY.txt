@@ -1,0 +1,11 @@
+cadpc15.ee.columbia.edu
+35234
+4.18.0-553.184.1.el8_10.x86_64
+ID="rhel"
+VERSION_ID="8.10"
+PLATFORM_ID="platform:el8"
+/tools autofs auto.tools
+/tools nfs4   kamino.ee.columbia.edu:/labSoftware
+/tools/cadence/INNOVUS/21.16
+/tools/cadence/INNOVUS/21.18
+/tools/cadence/INNOVUS191/bin/innovus -> .cdnWrapperIndep

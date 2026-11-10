@@ -1,0 +1,22 @@
+l /tools/cadence/INNOVUS/21.18/tools/innovus/bin/innovus 39 ../../../share/bin/cdnWrapperWithOA2015
+f /tools/cadence/INNOVUS/21.18/tools/innovus/bin/64bit/innovus 1122102672 
+DOC /tools/cadence/INNOVUS/21.16/doc/TCRcom/innovus.html
+ix ] [-no_cmd] [-no_gui] [-no_logv] [-overwrite] [-stylus] [-version] [-wait minutes ] Launches an Innovus™ Implementation System session. The innovus command starts
+lus Common UI Migration Guide for a summary of the changes. -version Returns the program version information. -wait minutes Specifies the number of minutes the syste
+DOC /tools/cadence/INNOVUS/21.18/doc/TCRcom/innovus.html
+ix ] [-no_cmd] [-no_gui] [-no_logv] [-overwrite] [-stylus] [-version] [-wait minutes ] Launches an Innovus™ Implementation System session. The innovus command starts
+lus Common UI Migration Guide for a summary of the changes. -version Returns the program version information. -wait minutes Specifies the number of minutes the syste
+OA_HOME=/tools/cadence/INNOVUS/21.18/oa_v22.60.087
+@(#)CDS: Innovus v21.18-s099_1 (64bit) 07/18/2023 13:03 (Linux 3.10.0-693.el7.x86_64)
+@(#)CDS: NanoRoute 21.18-s099_1 NR230707-1955/21_18-UB (database version 18.20.605) {superthreading v2.17}
+@(#)CDS: AAE 21.18-s017 (64bit) 07/18/2023 (Linux 3.10.0-693.el7.x86_64)
+@(#)CDS: CTE 21.18-s022_1 () Jul 11 2023 23:10:24 ( )
+@(#)CDS: SYNTECH 21.18-s010_1 () Jul  5 2023 06:32:03 ( )
+@(#)CDS: CPE v21.18-s053
+@(#)CDS: IQuantus/TQuantus 21.1.1-s966 (64bit) Wed Mar 8 10:22:20 PST 2023 (Linux 3.10.0-693.el7.x86_64)
+@(#)CDS: OA 22.60-p087 Thu Feb  9 09:35:26 2023
+@(#)CDS: SGN 20.10-d001 (01-Jun-2020) (64 bit executable, Qt5.9.0)
+@(#)CDS: RCDB 11.15.0
+@(#)CDS: STYLUS 21.12-s019_1 (12/20/2022 05:13 PST)
+@(#)CDS: SystemPlanner-21.18-10439 (21.18) (2023-03-01 15:40:03+0800)
+

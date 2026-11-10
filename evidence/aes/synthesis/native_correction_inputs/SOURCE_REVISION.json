@@ -1,0 +1,28 @@
+{
+  "schema_version": "auto_vlsi.continuation.source_revision.v1",
+  "revision": "65a4b910595572334725c06cada47132678eca3e",
+  "local_software_receipt": "SOFTWARE_REGRESSION_04.xml",
+  "native_scope": "one corrective attempt within the original common qualification clock",
+  "transport_files": [
+    {
+      "name": "SOURCE_CAPSULE.tar",
+      "sha256": "8bb68337014f11605a6e131c416b1a40d07e52e8c39b9da3dc0a60e385654ee0",
+      "bytes": 38481920
+    },
+    {
+      "name": "SOFTWARE_REGRESSION_02.xml",
+      "sha256": "657726209c87b0ef0d9b7925872d4926cf1f528d870698f1a6b6453d6bb2fdab",
+      "bytes": 23283
+    },
+    {
+      "name": "INNOVUS_TRACK_COMMANDS_READONLY.json",
+      "sha256": "0e8ca3fa86e776517a3f3388091f4a8cadfd015d132b1375223bd35f619c9af9",
+      "bytes": 29428
+    },
+    {
+      "name": "INNOVUS_UNIT_COMMANDS_READONLY.json",
+      "sha256": "c655e0c4a2b41eebd38f91273589108ddb9d724fc36fcd75db6c954893236708",
+      "bytes": 39450
+    }
+  ]
+}

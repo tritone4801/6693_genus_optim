@@ -1,0 +1,30 @@
+{
+  "schema_version": "auto_vlsi.continuation.input_inventory.v1",
+  "task_pack": {
+    "root": "D:/Cadence_projects/6693_PROJECT/AUTO_VLSI_CONTINUATION_TASK_PACK_20261108",
+    "manifest_sha256": "1ec891877fbc6d14c8979610747be8d40615dbbbf496c3c57a4abbca84cb8209"
+  },
+  "prior_delivery": {
+    "local_receipt": "HISTORICAL_INTEGRITY.json",
+    "drive_file_id": "15cDXI3VWWaf1gpsk2-pUQxJd0yH9W4VF",
+    "original_instructions": "task_pack_original/"
+  },
+  "proposal": {
+    "title": "EECS_E6693_Project_Proposal_Han_Liu.pdf",
+    "drive_file_id": "12QG5Wj9te8sboScA0xTvSvI1Q7Y7MSWk",
+    "modified_utc": "2026-11-05T02:50:07.742Z",
+    "bytes": 272405,
+    "url": "https://drive.google.com/file/d/12QG5Wj9te8sboScA0xTvSvI1Q7Y7MSWk/view",
+    "verified_sections": [
+      "II",
+      "III",
+      "V"
+    ]
+  },
+  "repository": {
+    "head_at_branch": "a7d31e6ec3fa2f4b3508f3fcd523caccbc1e6c42",
+    "original_secworks_commit": "80dc4718e1dcbbdb4b0dd1bdb393d8f7b98981dc",
+    "branch": "work/auto-vlsi-continuation-20261108",
+    "workspace": "D:/Cadence_projects/6693_PROJECT/03_WORKSPACES/AV_CONT_20261108"
+  }
+}

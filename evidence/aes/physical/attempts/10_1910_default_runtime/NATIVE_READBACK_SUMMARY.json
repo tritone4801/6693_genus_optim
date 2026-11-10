@@ -1,0 +1,96 @@
+{
+  "bound_power_grid": null,
+  "cause": "Innovus capability: state=SUCCEEDED, exit=0; **ERROR: (IMPOAX-142):\tCould not open shared library libinnovusoax22.so : liboaDesign.so: cannot open shared object file: No such file or directory; **ERROR: (IMPOAX-142):\tCould not open shared library libcdsSkillPcell.so : /tools/cadence/INNOVUS191/tools.lnx86/lib/64bit/libcdsSkillPcell.so: undefined symbol: _ZTIN12OpenAccess_413oaFSComponentE; **ERROR: (IMPOAX-142):\tOA features will be disabled in this session.",
+  "clock": {
+    "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+    "budget_s": 1700,
+    "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+    "deadline_utc": 1794261647.7612498,
+    "last_elapsed_s": 71.86019157699775,
+    "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+    "started_boottime": 146520.971880295,
+    "started_utc": 1794259947.7612498
+  },
+  "context": "pdn_1910_01",
+  "fixed_pin_check": null,
+  "flow_status": "NOT_RUN",
+  "import_constraint_parity": null,
+  "input_netlist_sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81",
+  "native_archive": {
+    "bytes": 119995,
+    "path": "attempts/10_1910_default_runtime/native_evidence.tar.gz",
+    "sha256": "0e99330050a0fa50dde8d2dc717a49c83b29b26602bbad3186668e94ef519330"
+  },
+  "native_archive_symlinks": [],
+  "native_build": "19.10-p002_1",
+  "native_tools": {
+    "innovus": {
+      "bytes": 7593,
+      "path": "/tools/cadence/INNOVUS191/bin/innovus",
+      "sha256": "76b23cd28b8860cfba65f2eed881e3175e62ded2f36d33e36017524c48c5ec4f"
+    },
+    "innovus_engine": {
+      "bytes": 678912271,
+      "path": "/tools/cadence/INNOVUS191/tools.lnx86/innovus/bin/64bit/innovus",
+      "sha256": "c1af5b78dbef07b1fa5570cad163910fb9ec1f9b783d2c9398c0263232b319ff"
+    },
+    "lec": {
+      "bytes": 8738,
+      "path": "/tools/cadence/CONFRML/21.20/bin/lec",
+      "sha256": "6f3538a16924fe3aad21f9a7d92ccddf2c078526716809a2ffa16eed54984e2e"
+    },
+    "python": {
+      "bytes": 24526776,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_NATIVE_20261104_06/native_environment/venv/bin/python",
+      "sha256": "9c93d7f8dd479e73165ff69f2269727beb433b0d94e74064e122fdcd5047b0a4"
+    }
+  },
+  "pad_tracks": null,
+  "phase": "pdn",
+  "physical_implementation_revision": "1a817bfd43be537e0577d7ec39132a0162b7b27c",
+  "probe_geometry_checks": {},
+  "probe_supply_geometry": null,
+  "stages": {
+    "innovus_capability": {
+      "cpu_ids": [
+        10,
+        11
+      ],
+      "cpu_seconds": 15.90192,
+      "exit_code": 0,
+      "guard": {
+        "bytes": 1342,
+        "path": "attempts/10_1910_default_runtime/stages/innovus_capability/guard_receipt.json",
+        "sha256": "8c410f107a1dad6dc5b6a2e39461870e31733935bdb8e1a37b76985c5fc2eee7"
+      },
+      "guard_and_controller_rss_bytes_sampled": 90337280,
+      "guard_state": "DRAINED",
+      "host_mem_available_min_bytes_sampled": 59354505216,
+      "markers": [
+        "AV_PHYSICAL_PROGRAM {Innovus Implementation System} 19.10-p002_1 /tools/cadence/INNOVUS191/tools.lnx86/innovus/bin/64bit/innovus",
+        "AV_PHYSICAL_CPU_GETTER 2"
+      ],
+      "native_error_lines": [
+        "**ERROR: (IMPOAX-142):\tCould not open shared library libinnovusoax22.so : liboaDesign.so: cannot open shared object file: No such file or directory",
+        "**ERROR: (IMPOAX-142):\tCould not open shared library libcdsSkillPcell.so : /tools/cadence/INNOVUS191/tools.lnx86/lib/64bit/libcdsSkillPcell.so: undefined symbol: _ZTIN12OpenAccess_413oaFSComponentE",
+        "**ERROR: (IMPOAX-142):\tOA features will be disabled in this session."
+      ],
+      "native_m10_lines": [],
+      "native_peak_rss_bytes_sampled": 883269632,
+      "native_wall_s": 32.37551832199097,
+      "receipt": {
+        "bytes": 133003,
+        "path": "attempts/10_1910_default_runtime/stages/innovus_capability/receipt.json",
+        "sha256": "baaab088335acdf2f53876e17199ad9cb56506877d39825237a56c0d494b166e"
+      },
+      "reserved_core_seconds": 74.41849766799714,
+      "stage_state": "SUCCEEDED",
+      "stdout": {
+        "bytes": 4891,
+        "path": "attempts/10_1910_default_runtime/stages/innovus_capability/stdout.log",
+        "sha256": "fad25bf499559e58443638f984b68cdd71a1ed79fde1eb9cd7f4c5cccf4ac8e0"
+      }
+    }
+  },
+  "validation_status": "INCOMPLETE_EVIDENCE"
+}

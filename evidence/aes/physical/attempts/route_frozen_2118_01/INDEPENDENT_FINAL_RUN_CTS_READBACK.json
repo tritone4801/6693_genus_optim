@@ -1,0 +1,12 @@
+{
+  "cts": "PASS",
+  "clock_sinks": 2987,
+  "postcts_pg": "PASS",
+  "pg_pins": 28462,
+  "supply_geometry_violations": 0,
+  "constraint_parity": "PASS",
+  "postcts_placement": {
+    "violations": 0,
+    "native_summary_observed": true
+  }
+}

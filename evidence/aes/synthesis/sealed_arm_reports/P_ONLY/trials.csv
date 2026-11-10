@@ -1,0 +1,13 @@
+trial_id,forward_id,inverse_id,recipe,c1_status,c2_status,measurement_valid,hard_constraints_pass,area_decimal,area_unit,setup_wns_ps,setup_tns_ps,disposition,accepted_elapsed_s,eligible,reasons
+trial_0001,forward:original,inverse:original,MHH,PASS_IDENTITY,PASS_PROVEN,True,True,2207.92230,library_area,16.9,0.0,ELIGIBLE,765.8739326930081,True,[]
+trial_0002,forward:original,inverse:original,HMH,PASS_IDENTITY,PASS_PROVEN,True,True,2233.10196,library_area,22.899999999999995,0.0,ELIGIBLE,1523.504759080999,True,[]
+trial_0003,forward:original,inverse:original,HHH,PASS_IDENTITY,PASS_PROVEN,True,True,2207.92230,library_area,16.9,0.0,ELIGIBLE,2272.522053919005,True,[]
+trial_0004,forward:original,inverse:original,HHM,PASS_IDENTITY,PASS_PROVEN,True,True,2214.22086,library_area,16.9,0.0,ELIGIBLE,3019.7755457070016,True,[]
+trial_0005,forward:original,inverse:original,MMH,PASS_IDENTITY,PASS_PROVEN,True,True,2233.10196,library_area,22.899999999999995,0.0,ELIGIBLE,3780.836123180008,True,[]
+trial_0006,forward:original,inverse:original,MME,PASS_IDENTITY,PASS_PROVEN,True,True,2233.04364,library_area,22.899999999999995,0.0,ELIGIBLE,4542.155043282997,True,[]
+trial_0007,forward:original,inverse:original,HMM,PASS_IDENTITY,PASS_PROVEN,True,True,2239.44426,library_area,22.999999999999996,0.0,ELIGIBLE,5302.7437301040045,True,[]
+trial_0008,forward:original,inverse:original,MHM,PASS_IDENTITY,PASS_PROVEN,True,True,2214.22086,library_area,16.9,0.0,ELIGIBLE,6049.662075037006,True,[]
+trial_0009,forward:original,inverse:original,HME,PASS_IDENTITY,PASS_PROVEN,True,True,2233.04364,library_area,22.899999999999995,0.0,ELIGIBLE,6811.08688232601,True,[]
+trial_0010,forward:original,inverse:original,HHE,PASS_IDENTITY,PASS_PROVEN,True,True,2207.71818,library_area,16.9,0.0,ELIGIBLE,7570.066061951002,True,[]
+trial_0011,forward:original,inverse:original,MMM,PASS_IDENTITY,PASS_PROVEN,True,True,2239.44426,library_area,22.999999999999996,0.0,ELIGIBLE,8333.611494422003,True,[]
+trial_0012,forward:original,inverse:original,MHE,PASS_IDENTITY,PASS_PROVEN,True,True,2207.71818,library_area,16.9,0.0,ELIGIBLE,9092.554228619003,True,[]

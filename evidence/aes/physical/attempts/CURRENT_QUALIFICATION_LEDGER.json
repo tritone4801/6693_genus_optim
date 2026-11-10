@@ -1,0 +1,199 @@
+[
+  {
+    "archive": {
+      "bytes": 389652,
+      "path": "attempts/pdn_nominal_2118_01/native_evidence.tar.gz",
+      "sha256": "2a97686a0e01a9aaf577d14462f2e83709b2ea71dcb84a6013b3789f7d9ccb9a"
+    },
+    "cause": "Single-winner Innovus: state=FAILED, exit=1; @file 319: puts stderr [list AV_PHYSICAL_ERROR $message]; AV_PHYSICAL_ERROR {Documented setter did not establish the rule-derived Pad nominal pitch}",
+    "clock": {
+      "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+      "budget_s": 1700,
+      "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+      "deadline_utc": 1794262621.910881,
+      "last_elapsed_s": 165.5718430299894,
+      "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+      "started_boottime": 147495.121512182,
+      "started_utc": 1794260921.910881
+    },
+    "context": "pdn_nominal_2118_01",
+    "exported_index": [
+      "FINAL_PHYSICAL_RESULT.json",
+      "PHYSICAL_PROTOCOL.json",
+      "events.jsonl",
+      "stages/innovus_capability/receipt.json",
+      "stages/winner_innovus/receipt.json"
+    ],
+    "flow_status": "NATIVE_FAILED",
+    "implementation_revision": "0f389880bb3d83913b35f08dd5d62bb3014d4e33",
+    "input_netlist_sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81",
+    "native_stage_count": 2,
+    "raw_member_prefix": "contexts/pdn_nominal_2118_01/",
+    "validation_status": "INCOMPLETE_EVIDENCE"
+  },
+  {
+    "archive": {
+      "bytes": 1614224,
+      "path": "attempts/pdn_nominal_2118_02/native_evidence.tar.gz",
+      "sha256": "f2de0454716344454d38b20ecb76bb282946eaa2f77755f285b8230675b94b85"
+    },
+    "cause": null,
+    "clock": {
+      "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+      "budget_s": 1700,
+      "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+      "deadline_utc": 1794262882.2662978,
+      "last_elapsed_s": 177.6775928059942,
+      "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+      "started_boottime": 147755.476929445,
+      "started_utc": 1794261182.2662978
+    },
+    "context": "pdn_nominal_2118_02",
+    "exported_index": [
+      "CONSTRAINT_PARITY.json",
+      "FINAL_PHYSICAL_RESULT.json",
+      "PHYSICAL_PROTOCOL.json",
+      "events.jsonl",
+      "stages/innovus_capability/receipt.json",
+      "stages/winner_innovus/receipt.json"
+    ],
+    "flow_status": "PDN_QUALIFIED",
+    "implementation_revision": "e920135fb86b429fb1e4607d8642d10d7fb34544",
+    "input_netlist_sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81",
+    "native_stage_count": 2,
+    "raw_member_prefix": "contexts/pdn_nominal_2118_02/",
+    "validation_status": "INCOMPLETE_EVIDENCE"
+  },
+  {
+    "archive": {
+      "bytes": 71509700,
+      "path": "attempts/qualify_nominal_2118_01/native_evidence.tar.gz",
+      "sha256": "67419e86bc48f92a3c51ffa054cc9d7029968661202d78e67759fa92fc185931"
+    },
+    "cause": "Unqualified SDC command: group_path",
+    "clock": {
+      "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+      "budget_s": 5300,
+      "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+      "deadline_utc": 1794266716.190185,
+      "last_elapsed_s": 2491.7879624360066,
+      "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+      "started_boottime": 147989.400816637,
+      "started_utc": 1794261416.190185
+    },
+    "context": "qualify_nominal_2118_01",
+    "exported_index": [
+      "FINAL_PHYSICAL_RESULT.json",
+      "PHYSICAL_PROTOCOL.json",
+      "events.jsonl",
+      "stages/innovus_capability/receipt.json",
+      "stages/winner_innovus/receipt.json"
+    ],
+    "flow_status": "NATIVE_FAILED",
+    "implementation_revision": "e920135fb86b429fb1e4607d8642d10d7fb34544",
+    "input_netlist_sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81",
+    "native_stage_count": 2,
+    "raw_member_prefix": "contexts/qualify_nominal_2118_01/",
+    "validation_status": "INCOMPLETE_EVIDENCE"
+  },
+  {
+    "archive": {
+      "bytes": 1994606,
+      "path": "attempts/pdn_frozen_2118_01/native_evidence.tar.gz",
+      "sha256": "b07b6a591c137a02d205ba8d61ba04b0bbfe569823ed6f095fc70ff070ea8c83"
+    },
+    "cause": null,
+    "clock": {
+      "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+      "budget_s": 1700,
+      "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+      "deadline_utc": 1794265949.1532238,
+      "last_elapsed_s": 184.56731156099704,
+      "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+      "started_boottime": 150822.363854825,
+      "started_utc": 1794264249.1532238
+    },
+    "context": "pdn_frozen_2118_01",
+    "exported_index": [
+      "CONSTRAINT_PARITY.json",
+      "FINAL_PHYSICAL_RESULT.json",
+      "PHYSICAL_PROTOCOL.json",
+      "events.jsonl",
+      "stages/innovus_capability/receipt.json",
+      "stages/winner_innovus/receipt.json"
+    ],
+    "flow_status": "PDN_QUALIFIED",
+    "implementation_revision": "ddf8d0f2e4ecd842bd0aca6790b591858453b414",
+    "input_netlist_sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81",
+    "native_stage_count": 2,
+    "raw_member_prefix": "contexts/pdn_frozen_2118_01/",
+    "validation_status": "INCOMPLETE_EVIDENCE"
+  },
+  {
+    "archive": {
+      "bytes": 71993349,
+      "path": "attempts/qualify_frozen_2118_01/native_evidence.tar.gz",
+      "sha256": "3beeece1f038bae76dca55f0c8dc6bd355190a332679613105f51ae5f0dcbd8e"
+    },
+    "cause": "Unknown native connectivity summary line",
+    "clock": {
+      "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+      "budget_s": 5300,
+      "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+      "deadline_utc": 1794269790.0943122,
+      "last_elapsed_s": 2578.344687156001,
+      "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+      "started_boottime": 151063.304943666,
+      "started_utc": 1794264490.0943122
+    },
+    "context": "qualify_frozen_2118_01",
+    "exported_index": [
+      "CONSTRAINT_PARITY.json",
+      "FINAL_PHYSICAL_RESULT.json",
+      "PHYSICAL_PROTOCOL.json",
+      "events.jsonl",
+      "stages/innovus_capability/receipt.json",
+      "stages/winner_innovus/receipt.json"
+    ],
+    "flow_status": "CTS_PROBED",
+    "implementation_revision": "ddf8d0f2e4ecd842bd0aca6790b591858453b414",
+    "input_netlist_sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81",
+    "native_stage_count": 2,
+    "raw_member_prefix": "contexts/qualify_frozen_2118_01/",
+    "validation_status": "INCOMPLETE_EVIDENCE"
+  },
+  {
+    "archive": {
+      "bytes": 105565,
+      "path": "attempts/qualify_frozen_2118_01_readback/native_evidence.tar.gz",
+      "sha256": "a253b51adc1f130fc078df3d5879ea1d60ed72e24ccf2ab7c9eec34efa38d2ea"
+    },
+    "cause": null,
+    "clock": {
+      "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+      "budget_s": 5300,
+      "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+      "deadline_utc": 1794269790.0943122,
+      "last_elapsed_s": 2655.7965720449865,
+      "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+      "started_boottime": 151063.304943666,
+      "started_utc": 1794264490.0943122
+    },
+    "context": "qualify_frozen_2118_01_readback",
+    "exported_index": [
+      "CONSTRAINT_PARITY.json",
+      "FINAL_PHYSICAL_RESULT.json",
+      "PHYSICAL_PROTOCOL.json",
+      "QUALIFICATION_SOURCE.json",
+      "acceptance/post_commit_observation.json",
+      "acceptance/validation_0001.json",
+      "events.jsonl"
+    ],
+    "flow_status": "CTS_QUALIFIED",
+    "implementation_revision": "ddf8d0f2e4ecd842bd0aca6790b591858453b414",
+    "input_netlist_sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81",
+    "native_stage_count": 0,
+    "raw_member_prefix": "contexts/qualify_frozen_2118_01_readback/",
+    "validation_status": "INCOMPLETE_EVIDENCE"
+  }
+]

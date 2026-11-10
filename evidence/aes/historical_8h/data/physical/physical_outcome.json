@@ -1,0 +1,318 @@
+{
+  "accounting": {
+    "service_wall_s": 783.5121253810357,
+    "native_process_wall_s": 776.5293660163879,
+    "cpu_seconds": 851.3649780000001,
+    "supervisor_cpu_seconds": 68.40651799999999,
+    "reserved_core_seconds": 1567.0389059460722,
+    "controller_cpu_seconds": 28.660550999999998,
+    "stage_peak_sampled_rss_sum_bytes": 2877366272,
+    "scope": "Sum of unique native/supervisor stages and resident CPU across initial physical and recorded recoveries; elapsed clocks are never summed"
+  },
+  "area_gain_percent": null,
+  "cause": "ContractError: Actual matched physical flow at baseline: state=FAILED, exit=1; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.; @file 282: puts stderr [list AV_PHYSICAL_ERROR $message]; AV_PHYSICAL_ERROR {Nonnumeric setting readback: cts_target_max_transition_time top 100 trunk 100 leaf 100}",
+  "clock": {
+    "boot_id": "339a6482-7868-4e57-a006-95019d155dd4",
+    "budget_s": 21600,
+    "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+    "deadline_utc": 1793899449.2923353,
+    "last_elapsed_s": 12959.615394502995,
+    "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+    "started_boottime": 753384.493859704,
+    "started_utc": 1793877849.2923353
+  },
+  "completed_within_declared_budget": true,
+  "locked_winner_trial_id": "trial_0031",
+  "main_history_modified": false,
+  "native_capability": {
+    "build": "21.16-s078_1",
+    "native_cpus": 2,
+    "receipt": {
+      "bytes": 82965,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical_recovery_02_run/stages/innovus_capability/receipt.json",
+      "sha256": "fc79b10959f4c2b61c02f30f7f5bd96c340627c9003ab3ef7cffc1965b072434"
+    }
+  },
+  "native_failure": {
+    "decisive_native_lines": [
+      "**WARN: (TCLCMD-1461):\tSkipped unsupported command: set_units (File /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/confirmation/jobs/trial_0001/genus/native/final.sdc, Line 9).",
+      "**WARN: (TCLCMD-1461):\tSkipped unsupported command: set_units (File /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/confirmation/jobs/trial_0001/genus/native/final.sdc, Line 10).",
+      "**ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "@file 282: puts stderr [list AV_PHYSICAL_ERROR $message]",
+      "AV_PHYSICAL_ERROR {Nonnumeric setting readback: cts_target_max_transition_time top 100 trunk 100 leaf 100}"
+    ],
+    "exit_code": 1,
+    "launch_admission_reasons": [],
+    "stage_id": "baseline_innovus",
+    "state": "FAILED",
+    "stdout": {
+      "bytes": 195940,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical_recovery_02_run/stages/baseline_innovus/stdout.log",
+      "sha256": "3b0672f86b45d9e66c7237dd307007f677ee27278d58ac30f8a925f299cf1049"
+    },
+    "supervisor_diagnostics": []
+  },
+  "parent_references": [
+    {
+      "bytes": 15450112,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_NATIVE_20261104_15/AUTO_VLSI_MAIN_20261104_01/campaign.sqlite3",
+      "sha256": "00f0d78fd36f1476eabeb6bc4b57f091d1f7c97a93af3fb41b5d5a21f3db07b5"
+    },
+    {
+      "bytes": 47247,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_NATIVE_20261104_15/AUTO_VLSI_MAIN_20261104_01/protocol.json",
+      "sha256": "83e19bb338fbe225264d2dcd96275c4896b177d8008d4e546ba1447adcce0e65"
+    },
+    {
+      "bytes": 981363,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_NATIVE_20261104_15/AUTO_VLSI_MAIN_20261104_01/sealed_result.json",
+      "sha256": "27101b090900d80f6cfa62a0fe4f1239a301b1cc570650d8334376e22a1ad621"
+    },
+    {
+      "bytes": 1683456,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/confirmation/campaign.sqlite3",
+      "sha256": "b2c9ccdfb1634b93bf7a4efa354eea603eaa4dcbc6092db5bd9130a370c59abd"
+    },
+    {
+      "bytes": 107466,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/confirmation/sealed_result.json",
+      "sha256": "e3391d4bb501304abe6e61d24d6fcb3e9b49c17a3858d69eeab440fd3dbcdd3f"
+    },
+    {
+      "bytes": 106706,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/confirmation/confirmation_report.json",
+      "sha256": "5facedeac5f1e2ae281e3749376a63ed52f532ad3a841ab1add333ae3faa94e3"
+    },
+    {
+      "bytes": 6233,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical_recovery_01_run/physical_result.json",
+      "sha256": "850692cf53fccf6abb45cb85ae324a8143ce239a8be81beaba2b588d9b773e31"
+    }
+  ],
+  "recovery": {
+    "historical_sealed_attempt_unchanged": true,
+    "main_clock_renewed": false,
+    "physical_clock_renewed": false,
+    "prior_result": {
+      "bytes": 6233,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical_recovery_01_run/physical_result.json",
+      "sha256": "850692cf53fccf6abb45cb85ae324a8143ce239a8be81beaba2b588d9b773e31"
+    },
+    "reason": "Use documented no_snap_to_grid to preserve the fixed input geometry"
+  },
+  "resource_profile": {
+    "bytes": 2508,
+    "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical_recovery_02_run/resource_profile.json",
+    "sha256": "766a488029bdfa36c7d71d230f10704e4d8b6bda96934d8e093d39cc261da9c2"
+  },
+  "roles": {
+    "baseline": {
+      "innovus_receipt": {
+        "bytes": 279998,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical_recovery_02_run/stages/baseline_innovus/receipt.json",
+        "sha256": "c6aa0874b0097f5498bcfd20a296c23a4b1db6971947596f79abde6002cee8f0"
+      },
+      "input_trial_id": "trial_0001",
+      "plan": {
+        "bytes": 10990,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical_recovery_02_run/bundles/baseline/plan.json",
+        "sha256": "e110bce266769c5b45553a70df08509e4e9b2f7d4867d4c7294f391124575fb5"
+      }
+    }
+  },
+  "schema_version": "auto_vlsi.physical_confirmation.v1",
+  "stages": [
+    {
+      "receipt": {
+        "bytes": 82965,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical_recovery_02_run/stages/innovus_capability/receipt.json",
+        "sha256": "fc79b10959f4c2b61c02f30f7f5bd96c340627c9003ab3ef7cffc1965b072434"
+      },
+      "stage_id": "innovus_capability",
+      "state": "SUCCEEDED"
+    },
+    {
+      "receipt": {
+        "bytes": 279998,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical_recovery_02_run/stages/baseline_innovus/receipt.json",
+        "sha256": "c6aa0874b0097f5498bcfd20a296c23a4b1db6971947596f79abde6002cee8f0"
+      },
+      "stage_id": "baseline_innovus",
+      "state": "FAILED"
+    }
+  ],
+  "status": "UNAVAILABLE",
+  "winner_reselected": false,
+  "physical_attempts": [
+    {
+      "context": "physical",
+      "status": "UNAVAILABLE",
+      "cause": "ContractError: Actual physical version or two-CPU getter is unsupported",
+      "original_result": {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical/physical_result.json",
+        "sha256": "4f516c878744ca75d07c95b76d8eab6b748a102c76af9a4d53cb1ef43f6c1843",
+        "bytes": 2973
+      },
+      "clock": {
+        "boot_id": "339a6482-7868-4e57-a006-95019d155dd4",
+        "budget_s": 21600,
+        "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+        "deadline_utc": 1793899449.2923353,
+        "last_elapsed_s": 90.04454448004253,
+        "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+        "started_boottime": 753384.493859704,
+        "started_utc": 1793877849.2923353
+      },
+      "accounting": {
+        "controller_cpu_seconds": 0.9006059999999999,
+        "controller_peak_rusage_rss_bytes": 81154048,
+        "cpu_seconds": 29.835756000000003,
+        "native_process_wall_s": 87.31631731987,
+        "reserved_core_seconds": 175.55763162416406,
+        "scope": "Unique native/supervisor stage receipts and physical resident RUSAGE_SELF through pre-seal sample; RSS sums are sampled",
+        "service_wall_s": 87.77871980809141,
+        "stage_peak_sampled_rss_sum_bytes": 1566732288,
+        "supervisor_cpu_seconds": 6.411522
+      },
+      "stages": [
+        {
+          "receipt": {
+            "bytes": 91385,
+            "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical/stages/innovus_capability/receipt.json",
+            "sha256": "f0eca2b5165627ac4cdc3aacc33cf97aeb4d3b2987863f45321b32a39408c5ca"
+          },
+          "stage_id": "innovus_capability",
+          "state": "SUCCEEDED"
+        }
+      ]
+    },
+    {
+      "context": "physical_recovery_01_run",
+      "status": "UNAVAILABLE",
+      "cause": "ContractError: Actual matched physical flow at baseline: state=FAILED, exit=1; **WARN: (TCLCMD-1461):\tSkipped unsupported command: set_units (File /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/confirmation/jobs/trial_0001/genus/native/final.sdc, Line 9).; **WARN: (TCLCMD-1461):\tSkipped unsupported command: set_units (File /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/confirmation/jobs/trial_0001/genus/native/final.sdc, Line 10).; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "original_result": {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical_recovery_01_run/physical_result.json",
+        "sha256": "850692cf53fccf6abb45cb85ae324a8143ce239a8be81beaba2b588d9b773e31",
+        "bytes": 6233
+      },
+      "clock": {
+        "boot_id": "339a6482-7868-4e57-a006-95019d155dd4",
+        "budget_s": 21600,
+        "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+        "deadline_utc": 1793899449.2923353,
+        "last_elapsed_s": 12136.214567258023,
+        "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+        "started_boottime": 753384.493859704,
+        "started_utc": 1793877849.2923353
+      },
+      "accounting": {
+        "controller_cpu_seconds": 13.185293,
+        "controller_peak_rusage_rss_bytes": 184848384,
+        "cpu_seconds": 84.122892,
+        "native_process_wall_s": 100.6724796295166,
+        "reserved_core_seconds": 207.8301533779595,
+        "scope": "Unique native/supervisor stage receipts and physical resident RUSAGE_SELF through pre-seal sample; RSS sums are sampled",
+        "service_wall_s": 103.90857991203666,
+        "stage_peak_sampled_rss_sum_bytes": 2118090752,
+        "supervisor_cpu_seconds": 11.017634999999999
+      },
+      "stages": [
+        {
+          "receipt": {
+            "bytes": 76387,
+            "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical_recovery_01_run/stages/innovus_capability/receipt.json",
+            "sha256": "10b43d5dc793309ce9f38c7ed0642e6e7ba33d0d0fd41508c96ffc9623bd04bc"
+          },
+          "stage_id": "innovus_capability",
+          "state": "SUCCEEDED"
+        },
+        {
+          "receipt": {
+            "bytes": 91715,
+            "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical_recovery_01_run/stages/baseline_innovus/receipt.json",
+            "sha256": "ba18315f9ab15963eddc8d006b1ee77bcbfdd56cede31816e010b52176f4afba"
+          },
+          "stage_id": "baseline_innovus",
+          "state": "FAILED"
+        }
+      ]
+    },
+    {
+      "context": "physical_recovery_02_run",
+      "status": "UNAVAILABLE",
+      "cause": "ContractError: Actual matched physical flow at baseline: state=FAILED, exit=1; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.; @file 282: puts stderr [list AV_PHYSICAL_ERROR $message]; AV_PHYSICAL_ERROR {Nonnumeric setting readback: cts_target_max_transition_time top 100 trunk 100 leaf 100}",
+      "original_result": {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical_recovery_02_run/physical_result.json",
+        "sha256": "78eb519afa7bb900830e6fd4a4128c2ee678048318afbb531ed198ad50223b22",
+        "bytes": 6207
+      },
+      "clock": {
+        "boot_id": "339a6482-7868-4e57-a006-95019d155dd4",
+        "budget_s": 21600,
+        "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+        "deadline_utc": 1793899449.2923353,
+        "last_elapsed_s": 12959.615394502995,
+        "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+        "started_boottime": 753384.493859704,
+        "started_utc": 1793877849.2923353
+      },
+      "accounting": {
+        "controller_cpu_seconds": 14.574651999999997,
+        "controller_peak_rusage_rss_bytes": 185176064,
+        "cpu_seconds": 737.40633,
+        "native_process_wall_s": 588.5405690670013,
+        "reserved_core_seconds": 1183.6511209439486,
+        "scope": "Unique native/supervisor stage receipts and physical resident RUSAGE_SELF through pre-seal sample; RSS sums are sampled",
+        "service_wall_s": 591.8248256609077,
+        "stage_peak_sampled_rss_sum_bytes": 2877366272,
+        "supervisor_cpu_seconds": 50.977360999999995
+      },
+      "stages": [
+        {
+          "receipt": {
+            "bytes": 82965,
+            "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical_recovery_02_run/stages/innovus_capability/receipt.json",
+            "sha256": "fc79b10959f4c2b61c02f30f7f5bd96c340627c9003ab3ef7cffc1965b072434"
+          },
+          "stage_id": "innovus_capability",
+          "state": "SUCCEEDED"
+        },
+        {
+          "receipt": {
+            "bytes": 279998,
+            "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical_recovery_02_run/stages/baseline_innovus/receipt.json",
+            "sha256": "c6aa0874b0097f5498bcfd20a296c23a4b1db6971947596f79abde6002cee8f0"
+          },
+          "stage_id": "baseline_innovus",
+          "state": "FAILED"
+        }
+      ]
+    }
+  ],
+  "delivery_derivation": {
+    "schema_version": "auto_vlsi.physical_outcome_derivation.v1",
+    "final_scientific_verdict_unchanged": true,
+    "all_original_sealed_results_retained": true,
+    "clock_renewed": false,
+    "new_eda_started": false,
+    "source_export_manifest": {
+      "path": "D:\\Cadence_projects\\6693_genus_optim_AUTO_VLSI\\auto_vlsi\\work\\completed_native_evidence_final_01\\export_manifest.json",
+      "sha256": "318af7991d29caccd73157eebffe2c825702b6cf854d878eb32708ba297f8960",
+      "bytes": 2681523
+    }
+  },
+  "native_profile_qualification": {
+    "status": "UNQUALIFIED_ACTUAL_NATIVE_ERROR",
+    "consumer_error": "actual matched physical baseline stdout: native error/fatal diagnostic",
+    "actual_error_lines": [
+      "**ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640."
+    ],
+    "stdout": {
+      "bytes": 195940,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_POSTLOCK_20261104_01/physical_recovery_02_run/stages/baseline_innovus/stdout.log",
+      "sha256": "3b0672f86b45d9e66c7237dd307007f677ee27278d58ac30f8a925f299cf1049"
+    },
+    "scope": "Read-only application of the unchanged clean-report gate; no new EDA or scientific history changes",
+    "prepared_cts_getter_repair": "Software checked, not native executed or qualified"
+  }
+}

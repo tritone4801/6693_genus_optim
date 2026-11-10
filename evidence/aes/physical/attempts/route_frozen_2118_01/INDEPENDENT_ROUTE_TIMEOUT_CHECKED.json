@@ -1,0 +1,90 @@
+{
+  "result": {
+    "flow": "NOT_RUN",
+    "validation": "TIMEOUT",
+    "cause": "Lifetime guard drained an interrupted native supervisor"
+  },
+  "context_budget_s": 9000,
+  "stage_limit_s": 5400,
+  "receipt_path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_frozen_2118_01/stages/winner_innovus/guard_receipt.json",
+  "receipt": {
+    "available_memory_floor_bytes_sampled": 56049758208,
+    "cpu_ids": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "diagnostics": [],
+    "ended_boottime": 159464.609866548,
+    "ended_utc": 1794272891.3992414,
+    "guard": {
+      "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+      "pgid": 447945,
+      "pid": 447945,
+      "start_ticks": 15406361,
+      "uid": 35234
+    },
+    "guard_and_controller_peak_rss_bytes_sampled": 93224960,
+    "guard_cpu_seconds": 31.459055,
+    "nice": 10,
+    "reaped_tree_cpu_scope": "Guard RUSAGE_CHILDREN after worker and adopted child reap; overlaps normal stage CPU",
+    "reaped_tree_cpu_seconds": 295.318227,
+    "remaining_owned": [],
+    "schema_version": "auto_vlsi.winner_lifetime_guard.v1",
+    "signaled_adopted_children": [
+      {
+        "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+        "pgid": 447949,
+        "pid": 447949,
+        "start_ticks": 15407326,
+        "uid": 35234
+      },
+      {
+        "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+        "pgid": 447949,
+        "pid": 448256,
+        "start_ticks": 15411049,
+        "uid": 35234
+      }
+    ],
+    "specification": {
+      "bytes": 84323,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_frozen_2118_01/stages/winner_innovus/specification.json",
+      "sha256": "d7c54f4f133215a8df029af3b2f2d14b2be6e1d55813ee85ec22364cc72e87f5"
+    },
+    "start": {
+      "bytes": 593,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_frozen_2118_01/stages/winner_innovus/guard_start.json",
+      "sha256": "48ed68e49c164d3c40f838bcef6317edb3246bf376b7bb2ea81b0c8187484e09"
+    },
+    "state": "DRAINED",
+    "trigger": "DEADLINE",
+    "worker": {
+      "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+      "pgid": 447946,
+      "pid": 447946,
+      "start_ticks": 15406388,
+      "uid": 35234
+    },
+    "worker_exit_code": -15
+  },
+  "stage": {
+    "guard_receipt": {
+      "bytes": 1580,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_frozen_2118_01/stages/winner_innovus/guard_receipt.json",
+      "sha256": "6b77c1c628caf0a49832ea0144f0d92c1782f4fafe94b39212f86800f0896204"
+    },
+    "reason": "Lifetime guard drained an interrupted native supervisor",
+    "state": "TIMEOUT"
+  },
+  "observed_route_and_postsetup": [
+    "#start 9th optimization iteration ...",
+    "#route_design: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2535.98 (MB), peak = 2813.68 (MB)",
+    "#start 9th optimization iteration ...",
+    "#route_design: cpu time = 01:09:15, elapsed time = 00:36:14, memory = 2496.20 (MB), peak = 2935.39 (MB)",
+    "*** opt_design #3 [begin] : totSession cpu/real = 2:07:46.0/1:16:32.7 (1.7), mem = 3223.9M",
+    "#start 9th optimization iteration ..."
+  ],
+  "postroute_db_available": false
+}

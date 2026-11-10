@@ -1,0 +1,8 @@
+2026/11/09 16:36:05 WARNING This OS does not appear to be a Cadence supported Linux configuration.
+2026/11/09 16:36:05 For more info, please run CheckSysConf in <cdsRoot/tools.lnx86/bin/checkSysConf <productId>
+innovus:   ERROR: The command /tools/cadence/INNOVUS191/oa_v22.60.012/bin/sysname returned an error status:
+                            unknown
+innovus:    INFO: Note that OpenAccess (OA) requires running the Configure phase.
+innovus:          See the "OpenAccess Installation and Configuration Guide" before
+innovus:          you complete the configuration step. This manual is included with
+innovus:          the Cadence product documentation.

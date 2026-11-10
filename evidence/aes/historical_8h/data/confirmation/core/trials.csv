@@ -1,0 +1,5 @@
+trial_id,forward_id,inverse_id,recipe,c1_status,c2_status,measurement_valid,hard_constraints_pass,area_decimal,area_unit,setup_wns_ps,setup_tns_ps,disposition,accepted_elapsed_s,eligible,reasons
+trial_0001,forward:original,inverse:original,MHH,PASS_IDENTITY,PASS_PROVEN,True,True,2207.92230,library_area,16.9,0.0,ELIGIBLE,745.919227407081,True,[]
+trial_0002,forward:original,inverse:original,HHE,PASS_IDENTITY,PASS_PROVEN,True,True,2207.71818,library_area,16.9,0.0,ELIGIBLE,1495.7614884460345,True,[]
+trial_0003,forward:explorer_normal,inverse:nist_low_depth,MHH,PASS_PROVEN,PASS_PROVEN,True,True,2053.08270,library_area,0.1,0.0,ELIGIBLE,2232.051290741074,True,[]
+trial_0004,forward:explorer_normal,inverse:nist_low_depth,HHE,PASS_PROVEN,PASS_PROVEN,True,True,2053.08270,library_area,0.1,0.0,ELIGIBLE,2944.0776045080274,True,[]

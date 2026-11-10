@@ -1,0 +1,13 @@
+{
+  "manifest": {
+    "bytes": 36394,
+    "path": "/mnt/d/Cadence_projects/6693_PROJECT/01_CURRENT/AUTO_VLSI_AES/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R2/MANIFEST.sha256",
+    "sha256": "ad71d0a154b6100f9cbe7a31b492330f293223a7fc08851803c64a9cf2366cc5"
+  },
+  "path": "/mnt/d/Cadence_projects/6693_PROJECT/01_CURRENT/AUTO_VLSI_AES/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R2",
+  "result": {
+    "bytes": 14052,
+    "path": "/mnt/d/Cadence_projects/6693_PROJECT/01_CURRENT/AUTO_VLSI_AES/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R2/FINAL_PHYSICAL_RESULT.json",
+    "sha256": "b2bf8207a447238dceaaa7f9fe8f265b17aae51de435dbb86a9df195800a068a"
+  }
+}

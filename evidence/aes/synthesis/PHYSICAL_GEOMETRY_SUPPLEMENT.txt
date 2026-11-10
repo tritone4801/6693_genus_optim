@@ -1,0 +1,32 @@
+b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e  /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef
+UNITS
+  DATABASE MICRONS 4000 ;
+END UNITS
+MANUFACTURINGGRID 0.004 ;
+LAYER Pad
+  TYPE ROUTING ;
+  DIRECTION HORIZONTAL ;
+  PITCH 0.32 0.32 ;
+  WIDTH 0.16 ;
+  SPACINGTABLE
+    PARALLELRUNLENGTH 0 47.999 
+    WIDTH 0 8 8 
+    WIDTH 47.999 8 12 ;
+  MINIMUMCUT 1 WIDTH 0.16 WITHIN 6.82 FROMBELOW ;
+  MINIMUMCUT 1 WIDTH 1.44 WITHIN 6.82 FROMBELOW ;
+  MINIMUMCUT 2 WIDTH 7.22 WITHIN 6.82 FROMBELOW ;
+  MINIMUMDENSITY 80 ;
+  MAXIMUMDENSITY 320 ;
+  DENSITYCHECKWINDOW 400 400 ;
+  DENSITYCHECKSTEP 200 ;
+END Pad
+304:    puts [list AV_UNITS time [get_time_unit] capacitance [get_capacitance_unit]]
+318:        puts [list AV_IMPORT_UNITS time [get_time_unit] capacitance [get_capacitance_unit]]
+438:AV_UNITS time 0.001000ns capacitance 0.001000pf
+587:AV_IMPORT_UNITS time 0.001000ns capacitance 0.001000pf
+1021:**WARN: (IMPTR-2104):	Layer M10: Pitch=1280 is less than min width=640 + min spacing=32000.
+1022:**ERROR: (IMPTR-2101):	Layer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.
+1023:**WARN: (IMPTR-2108):	For layer M10, the gaps of 937 out of 937 tracks are narrower than 8.160um (space 8.000 + width 0.160).
+1024:Type 'man IMPTR-2108' for more detail.
+TRACKS X 2016 DO 1000 STEP 1440 LAYER  Pad ;   
+TRACKS Y 2112 DO 938 STEP 1536 LAYER  Pad ;   

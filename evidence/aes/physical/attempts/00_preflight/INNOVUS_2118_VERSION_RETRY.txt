@@ -1,0 +1,12 @@
+l /tools/cadence/INNOVUS/21.18/tools/innovus/bin/innovus 39 ../../../share/bin/cdnWrapperWithOA2015
+f /tools/cadence/INNOVUS/21.18/tools/innovus/bin/64bit/innovus 1122102672 
+DOC /tools/cadence/INNOVUS/21.16/doc/TCRcom/innovus.html
+ix ] [-no_cmd] [-no_gui] [-no_logv] [-overwrite] [-stylus] [-version] [-wait minutes ] Launches an Innovus™ Implementation System session. The innovus command starts
+lus Common UI Migration Guide for a summary of the changes. -version Returns the program version information. -wait minutes Specifies the number of minutes the syste
+DOC /tools/cadence/INNOVUS/21.18/doc/TCRcom/innovus.html
+ix ] [-no_cmd] [-no_gui] [-no_logv] [-overwrite] [-stylus] [-version] [-wait minutes ] Launches an Innovus™ Implementation System session. The innovus command starts
+lus Common UI Migration Guide for a summary of the changes. -version Returns the program version information. -wait minutes Specifies the number of minutes the syste
+innovus:    INFO: Note that OpenAccess (OA) requires running the Configure phase.
+innovus:          See the "OpenAccess Installation and Configuration Guide" before
+innovus:          you complete the configuration step. This manual is included with
+innovus:          the Cadence product documentation.

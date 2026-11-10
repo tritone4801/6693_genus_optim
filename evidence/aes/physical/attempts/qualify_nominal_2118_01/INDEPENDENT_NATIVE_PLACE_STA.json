@@ -1,0 +1,134 @@
+{
+  "artifact": {
+    "path": "D:\\Cadence_projects\\6693_PROJECT\\03_WORKSPACES\\AV_WIN_PHYS_UNBLOCK_20261109\\qualify_nominal_2118_01\\OBSERVED_PLACE_STA.tar.gz",
+    "sha256": "3e037939a02e6d21571e8cbae8d2c9618c499093f8e31406b4c1825682cd22f1",
+    "bytes": 451226
+  },
+  "stage": "place",
+  "mandatory_hold_scope_exercised": false,
+  "analysis": {
+    "checks": {
+      "data_check_setup": {
+        "total": 17922,
+        "met": 0,
+        "violated": 0,
+        "untested": 17922
+      },
+      "external_delay_late": {
+        "total": 32,
+        "met": 32,
+        "violated": 0,
+        "untested": 0
+      },
+      "pulse_width": {
+        "total": 23896,
+        "met": 11948,
+        "violated": 0,
+        "untested": 11948
+      },
+      "recovery": {
+        "total": 11948,
+        "met": 0,
+        "violated": 0,
+        "untested": 11948
+      },
+      "setup": {
+        "total": 5974,
+        "met": 5974,
+        "violated": 0,
+        "untested": 0
+      }
+    },
+    "unresolved_untested": [],
+    "constant_async_pins": 2987,
+    "required_endpoint_counts": {
+      "setup": 2987,
+      "external_delay_late": 32
+    },
+    "accounted_untested": [
+      {
+        "check": "data_check_setup",
+        "reason": "const",
+        "count": 17922
+      },
+      {
+        "check": "pulse_width",
+        "reason": "No endpoint clock",
+        "count": 5974
+      },
+      {
+        "check": "pulse_width",
+        "reason": "const",
+        "count": 5974
+      },
+      {
+        "check": "recovery",
+        "reason": "False Path",
+        "count": 5974
+      },
+      {
+        "check": "recovery",
+        "reason": "const",
+        "count": 5974
+      }
+    ]
+  },
+  "assertions": {
+    "warnings": {
+      "ideal_clock_waveform": {
+        "count": 1,
+        "unexpected": []
+      },
+      "no_drive": {
+        "count": 44,
+        "unexpected": []
+      },
+      "no_input_delay": {
+        "count": 1,
+        "unexpected": []
+      },
+      "uncons_endpoint": {
+        "count": 2987,
+        "unexpected": []
+      }
+    },
+    "violations": 0
+  },
+  "unconstrained": {
+    "violations": 0,
+    "explicit_native_paths": 5974,
+    "accounted_paths": {
+      "exact_source_reset_exception": 2987,
+      "clock_distribution_to_clock_pin": 2987
+    },
+    "unresolved_paths": []
+  },
+  "electrical_report_format": {
+    "max_transition": {
+      "applicable": true,
+      "violations": 0,
+      "native_worst_slack": "40.100",
+      "native_worst_pin": "core_g238018/B2",
+      "source_scope": {
+        "source_applicable": true
+      }
+    },
+    "max_capacitance": {
+      "applicable": true,
+      "violations": 0,
+      "native_worst_slack": "11.447",
+      "native_worst_pin": "core_g242779/Y",
+      "source_scope": {
+        "source_applicable": true
+      }
+    },
+    "max_fanout": {
+      "applicable": false,
+      "violations": 0,
+      "source_scope": {
+        "source_applicable": false
+      }
+    }
+  },
+  "electrical_scope_note": "Parser format exercise. Applicability in final consumption uses the five exact selected source Liberties and locked SDC."
+}

@@ -1,0 +1,88 @@
+ROOT /tools/cadence/INNOVUS/21.18/installData ['INNOVUS211_lnx86', 'shared']
+ROOT /tools/cadence/INNOVUS/21.18/doc ['CommandGetIT', 'DBcom', 'DMScom', 'EMRcom', 'ESDFlowTA', 'IEEE1801user', 'MIGcom', 'MRcom', 'MSFlowTA', 'MSTAcom', 'OpenSource', 'QSGcom', 'TCRcom', 'UGcom', 'WNcom', 'ascitechconstr', 'ascitechfile', 'cdnsEnvCheck', 'cdnshelp', 'cdsdoc', 'chars', 'check_conf', 'checksysconf_ug', 'cpf_ref', 'cpf_user', 'cpf_wn', 'customhome_ch', 'dbSchema', 'dmsflow', 'doc.cfg', 'docindex', 'finder', 'flowSetup', 'innovusDBAref', 'innovusKPNS', 'innovusMR', 'innovusTCR', 'innovusUG', 'innovusWN', 'innovuserrmsg', 'install', 'integrityUG', 'lefdef6WN', 'lefdef6man', 'lefdefWN', 'lefdefref', 'license', 'makecdb', 'makecdbKPNS', 'oainstall', 'oascan', 'sktechfile']
+ROOT /tools/cadence/INNOVUS/21.18/tools ['.cdnWrapper_pscompat', '.oawrap', 'OrbitIO', 'Qt', 'SKILL37.00', 'SobolTable', 'SpiceVision', 'TPtools', 'bin', 'cdnCryptUtil', 'cdnshelp', 'cdsSkillPcell', 'cdsgcc', 'cdspython', 'celtic', 'cmi', 'dap', 'dfII', 'dlApp', 'dlEcoBin', 'dlTest', 'dlTrainBin', 'dpm', 'elc', 'extraction', 'fish', 'fmc', 'giganta', 'hdb', 'icc', 'inca', 'innovus', 'iota', 'itkDB', 'jsoncpp', 'ktl', 'lapack', 'lib', 'lib64', 'liberate', 'lz4', 'mdl', 'mesalib', 'mlpack', 'mmsim', 'nif', 'perl', 'perl-5.8.8', 'pigz', 'plato', 'plot', 'protobuf']
+ROOT /tools/cadence/INNOVUS/21.18/tools/bin ['64bit', 'WkRt-Lin-6.51.3477-500.x86_64.rpm', 'aksusbd-8.11-1.x86_64.rpm', 'innovus', 'libhasp_linux_x86_64.so']
+ROOT /tools/cadence/INNOVUS/21.18/tools/bin/64bit ['ccpCtfUpdtr', 'ccpDfIICatUpdtr', 'ccpHdbUpdtr', 'ccpVerilogUpdtr', 'ccpVhdlUpdtr', 'cdsDaemonStarter', 'cdsGetOAVersion', 'cdsLibDebug', 'cdsMsgServer', 'cdsNameServer', 'cdsRemote', 'cdsRemshClient', 'cdsServIpc', 'cdshi', 'cdsinfo', 'cdsmps', 'cdswhich', 'clsAdminTool', 'dregprint', 'emsChecker', 'emsChkMsgFile', 'emsMkError', 'gdmcancel', 'gdmci', 'gdmco', 'gdmdelete', 'gdmexecute', 'gdmexport', 'gdmhistory', 'gdmimport', 'gdmproxy', 'gdmsetdefver', 'gdmsetname', 'gdmstatus', 'gdmsubmit', 'gdmupdate', 'instdir', 'mpsinfo', 'msgHelp', 'nmp', 'nmppath', 'oa2pcdb']
+ROOT /tools/cadence/INNOVUS/21.18/tools/innovus/bin ['64bit', 'innovus']
+DOC /tools/cadence/INNOVUS/21.18/doc/TCRcom/read_physical.html
+Product Version[^.]+(?:\.\d+)? ['Product Version 21.18']
+read_physical \[.*?\] (?=Loads|Reads|Specifies) ['read_physical [-help] {[-oa_ref_libs lib1 [ lib2 ] ... [-oa_search_libs lib1 [ lib2 ] ... ][-oa_tech_lib lib ]] | [-add_oa_ref_libs lib1 [ lib2 ]... [-oa_lib_path libPath ]] | -lefs lib1 [ lib2 ] ... | -add_lefs lib1 [lib2] ...} Reads the physical li']
+tech_[a-z_]+ ['tech_lib']
+DOC /tools/cadence/INNOVUS/21.18/doc/TCRcom/add_tracks.html
+Product Version[^.]+(?:\.\d+)? ['Product Version 21.18']
+\-width_pitch_pattern ['-width_pitch_pattern']
+DOC /tools/cadence/INNOVUS/21.18/doc/TCRcom/route_special.html
+Product Version[^.]+(?:\.\d+)? ['Product Version 21.18']
+\-layer_change_range ['-layer_change_range']
+DOC /tools/cadence/INNOVUS/21.18/doc/TCRcom/tech_Category_Attributes.html
+Product Version[^.]+(?:\.\d+)? ['Product Version 21.18']
+tech_[a-z_]+ ['tech_db_units', 'tech_finfet_grid_direction', 'tech_finfet_grid_offset', 'tech_finfet_grid_pitch', 'tech_inst_mask_shift_layers', 'tech_mfg_grid']
+DOC /tools/cadence/INNOVUS/21.18/doc/TCRcom/innovus.html
+Product Version[^.]+(?:\.\d+)? ['Product Version 21.18']
+DOC /tools/cadence/INNOVUS/21.18/doc/DBcom/layer.html
+Product Version[^.]+(?:\.\d+)? ['Product Version 21.18']
+pitch_[xy].{0,165} ['pitch_x Layer wire pitch X from LEF/OpenAccess Type: coord Default: "" Edit: No pitch_y Layer wire pitch Y from LEF/OpenAccess Type: coord Default: "" Edit: No route_index ']
+
+INSTALL_DOC /tools/cadence/INNOVUS/21.18/doc
+TCRcom/read_physical.html {'-add_lefs': True, '-lefs': True}
+REF read_physical -add_lefs {macro_c.lef macro_d.lef} Related Information init_design read_mmmc init Category Attributes read_netlist read_physical_Category_Attribu
+REF -add_lefs lib1 [lib2] ...} Reads the physical library information. When this command is run, the physical library information is loaded into the database. Both 
+TCRcom/add_tracks.html {'-width_pitch_pattern': True, '-mode': True, '-route_rule': True}
+TCRcom/add_rings.html {'-snap_wire_center_to_grid': True}
+TCRcom/add_stripes.html {'-snap_wire_center_to_grid': True}
+TCRcom/report_annotated_parasitics.html {'-list_not_annotated': True, '-view': True, '-max_missing': True}
+TCRcom/check_connectivity.html {'-check_pg_ports': True}
+TCRcom/extract_rc_Category_Attributes.html {'extract_rc_engine': True, 'extract_rc_effort_level': True, 'tquantus': True}
+TCRcom/tech_Category_Attributes.html {'tech_finfet_grid_pitch': True}
+REF tech_finfet_grid_pitch tech_inst_mask_shift_layers tech_mfg_grid To set the value of any root attribute, use the set_db command: set_db attribute_name value To 
+DBcom/layer.html {'pitch_x': True, 'pitch_y': True}
+REF pitch_x Layer wire pitch X from LEF/OpenAccess Type: coord Default: "" Edit: No pitch_y Layer wire pitch Y from LEF/OpenAccess Type: coord Default: "" Edit: No 
+INSTALL_DOC /tools/cadence/INNOVUS191/doc
+TCRcom/read_physical.html {'-add_lefs': True, '-lefs': True}
+REF -add_lefs lib1 [lib2] ...} Reads the physical library information. When this command is run, the physical library information is loaded into the database. Both 
+TCRcom/add_tracks.html {'-width_pitch_pattern': True, '-mode': False, '-route_rule': True}
+TCRcom/add_rings.html {'-snap_wire_center_to_grid': True}
+TCRcom/add_stripes.html {'-snap_wire_center_to_grid': True}
+TCRcom/report_annotated_parasitics.html {'-list_not_annotated': False, '-view': True, '-max_missing': True}
+TCRcom/check_connectivity.html {'-check_pg_ports': True}
+TCRcom/extract_rc_Category_Attributes.html {'extract_rc_engine': True, 'extract_rc_effort_level': True, 'tquantus': True}
+TCRcom/tech_Category_Attributes.html {'tech_finfet_grid_pitch': True}
+REF tech_finfet_grid_pitch tech_inst_mask_shift_layers tech_mfg_grid To set the value of any root attribute, use the set_db command: set_db attribute_name value To 
+DBcom/layer.html {'pitch_x': True, 'pitch_y': True}
+REF pitch_x Layer wire pitch X from LEF/OpenAccess Type : coord Edit : No pitch_y Layer wire pitch Y from LEF/OpenAccess Type : coord Edit : No route_index An index
+
+DOC /tools/cadence/INNOVUS/21.18/doc/TCRcom/read_def.html
+read_def [-help] file_name [-add_blockage] [-all_warning] [-components] [-delete_bump] [-delete_special_route] [-ignore_drcfill] [-ignore_pg_connectivity] [-nets] [-preserve_shape] [-remove_half_wire_extension_on_pin] [-special_nets] [-special_route_user_class user_class_name ] [-verilog_from_def_netlist_flow] [-incremental_routing] Loads
+-special_nets] [-special_route_user_class user_class_name ] [-verilog_from_def_netlist_flow] [-incremental_routing] Loads the specified DEF file. read_def can be used at any step after importing a design. The typical usage is: Load a DEF file containing the floorplan saved by Innovus or other tool. Load a DEF file containing the scan chai
+-special_nets parameters are specified. Data_type : bool, optional -delete_bump Deletes all bumps in the database before reading the DEF file. Data_type : bool, optional -delete_special_route Deletes all special routes in the database before reading the DEF file. This includes the RDL routing as well as the power and ground special routes
+DOC /tools/cadence/INNOVUS/21.18/doc/TCRcom/check_pin_assignment.html
+check_pin_assignment [-help] [-out_file file_name ] [-report_same_net_pin_as_overlap] [ -partitions partition_name list ] [-partitions partition_name list | {-pins_file file_name [-exclude_partitions ptn_name ]} | -exclude_pin_file file_name ] [-report_violating_pin ] [-ignore {bus_guide net_group pin_abutment pin_depth pin_group pin_guid
+-pins_file file_name [-exclude_partitions ptn_name ]} | -exclude_pin_file file_name ] [-report_violating_pin ] [-ignore {bus_guide net_group pin_abutment pin_depth pin_group pin_guide pin_layer pin_min_area pin_on_fence pin_on_track pin_spacing pin_width clones logical_pin pin_color unplaced} ] [[-pre_check [-skip_check {overlap layer spa
+-pins { pin_name list }] [-pins_file file_name ] [-exclude_pin_file file_name ] [-ignore {bus_guide net_group pin_abutment pin_depth pin_group pin_guide pin_layer pin_min_area pin_on_fence pin_on_track pin_spacing pin_width clones logical_pin pin_color unplaced}] [-report_violating_pin ] [-exclude_partitions ptn_name ]}] Checks the genera
+DOC /tools/cadence/INNOVUS/21.18/doc/TCRcom/check_tracks.html
+check_tracks [-help] [-direction { horiz | vert | H | V} ] [-grid spacing ] [-layer layer_name ] [-mask mask_name ] [-offset string ] [-origin { design | core | D | C } ] Checks a predefined set of tracks to verify their routing track offset, direction, and grid. It reports the following conditions in the Innovus log file: Tracks whose ST
+-layer layer_name ] [-mask mask_name ] [-offset string ] [-origin { design | core | D | C } ] Checks a predefined set of tracks to verify their routing track offset, direction, and grid. It reports the following conditions in the Innovus log file: Tracks whose STEP is smaller than the minimum pitch for the designated layer. The percentage
+-layer layer_name Specifies the track layer. Data_type : string, optional -mask mask_name Specifies the mask name. Data_type : string, optional -offset string Specifies the track offset from the starting point. Data_type : string, optional -origin {design | core | D | C } Specifies the track starting point. Data_type : string, optional Ex
+
+/tools/cadence/INNOVUS/21.18/doc/TCRcom/report_annotated_parasitics.html
+erilog. -list_not_annotated Generates a list of not annotated nets. -list_zero_cap_net Generates a list of zero capacitance nets. -no_driver_nets Lists one terminal nets that have no driver. -real_nets Lists 
+notated -list_not_annotated -list_real_net -list_float_net -list_nodriver_net \ + -list_noload_net -list_supply_net -max_missing 1000 # list syntax: type: net_name [nrCap Cap nrXCap XCap nrRes Res] # unit: pF
+quired. -list_annotated Generates a list of annotated nets. -list_extra_pin_net Generates a list of nets that have extra pins in the SPEF but not in the Verilog. -list_not_annotated Generates a list of not an
+asitics -list_annotated -list_not_annotated -list_real_net -list_float_net -list_nodriver_net \ + -list_noload_net -list_supply_net -max_missing 1000 # list syntax: type: net_name [nrCap Cap nrXCap XCap nrRes
+tes it. Examples The following command generates a list of annotated and not-annotated nets: report_annotated_parasitics -list_annotated -list_not_annotated -list_real_net -list_float_net -list_nodriver_net \
+/tools/cadence/INNOVUS/21.18/doc/TCRcom/check_connectivity.html
+rkers] [-check_pg_ports] [-check_wire_loops | -check_geometry_loops | -geometry_connect] [-delete_old_open_markers] [-die_abstract_file abstractdiefilenames ] [-divide_power_nets] [-error integer ] [-ignore_d
+ptional -check_pg_ports Verifies all PG ports connection. Data_type : bool, optional -check_wire_loops Checks for connectivity loops in regular wires. Detects connectivity loops based on the end points of the
+eger ] [-type {all | special | regular}] [-use_external_connects] [-warning value ] Detects conditions such as opens, unconnected wires (geometric antennas), unconnected pins, loops, partial routing, and unro
+ptional -type {all | regular | special} Specifies the type of wires to verify. check_connectivity is only concerned with the type of the wire and via (special or regular) and not the type of the pin. Irrespec
+Ignores floating metals. A wire is called floating methal, when both ends of the wire are not connected to pin shapes as shown in the picture below. In this picture, the blue rectangle is the wire and the gre
+ called floating methal, when both ends of the wire are not connected to pin shapes as shown in the picture below. In this picture, the blue rectangle is the wire and the green squares are pin shapes. Data_ty
+/tools/cadence/INNOVUS/21.18/doc/DBcom/net.html
+cted or annotated wire lumped capacitance values. Type: double Allowed -index values: analysis_view Default: "" Edit: No wire_lumped_capacitance_max_fall Returns the lumped wire capacitance of the net for the
+cted or annotated wire lumped capacitance values. Type: double Allowed -index values: analysis_view Default: "" Edit: No wire_lumped_capacitance_min_fall Returns the lumped wire capacitance of the net for the
+dit: No wire_capacitance_max_fall Returns the wire capacitance of the net for the maximum value of the falling capacitance range. Type: double Allowed -index values: analysis_view Default: "" Edit: No wire_ca
+dit: No wire_capacitance_max_rise Returns the wire capacitance of the net for the maximum value of the rising capacitance range. Type: double Allowed -index values: analysis_view Default: "" Edit: No wire_cap
+/tools/cadence/INNOVUS/21.18/doc/DBcom/pin.html
+ of the clocks arriving at the pin is used as a clock in the downstream network of the pin. You can use -index to return the value for a specific analysis view. Type: bool Allowed -index values: analysis_view
+ of the clocks arriving on the pin is used as data in the downstream network of the pin. You can use -index to return the value for a specific analysis view. Type: bool Allowed -index values: analysis_view cl
+dit: No is_clock Returns a value of true if the pin has the Liberty pin attribute: clock . Type: bool Allowed -index values: analysis_view clock Default: "" Edit: No is_clock_gating Returns a value of true if

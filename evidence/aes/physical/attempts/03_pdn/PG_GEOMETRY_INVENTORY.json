@@ -1,0 +1,302 @@
+{
+  "actual_def": {
+    "bytes": 3138945,
+    "path": "attempts/03_pdn/power_grid.def",
+    "sha256": "966911ed2e19ee9a30b9d41c78bc8773c793d978c462577acbf290d21f7c24dd"
+  },
+  "generated_via_definitions": {
+    "M2_M1_1": {
+      "layers": [
+        "M1",
+        "M2",
+        "V1"
+      ],
+      "rule": "M2_M1"
+    },
+    "M2_M1_2": {
+      "layers": [
+        "M1",
+        "M2",
+        "V1"
+      ],
+      "rule": "M2_M1"
+    },
+    "M3_M2widePWR0p936_1": {
+      "layers": [
+        "M2",
+        "M3",
+        "V2"
+      ],
+      "rule": "M3_M2widePWR0p936"
+    },
+    "M4_M3widePWR0p864_1": {
+      "layers": [
+        "M3",
+        "M4",
+        "V3"
+      ],
+      "rule": "M4_M3widePWR0p864"
+    },
+    "M4_M3widePWR0p864_2": {
+      "layers": [
+        "M3",
+        "M4",
+        "V3"
+      ],
+      "rule": "M4_M3widePWR0p864"
+    },
+    "M4_M3widePWR0p864_3": {
+      "layers": [
+        "M3",
+        "M4",
+        "V3"
+      ],
+      "rule": "M4_M3widePWR0p864"
+    },
+    "M4_M3widePWR0p864_4": {
+      "layers": [
+        "M3",
+        "M4",
+        "V3"
+      ],
+      "rule": "M4_M3widePWR0p864"
+    },
+    "M4_M3widePWR0p864_5": {
+      "layers": [
+        "M3",
+        "M4",
+        "V3"
+      ],
+      "rule": "M4_M3widePWR0p864"
+    },
+    "M5_M4widePWR0p864_1": {
+      "layers": [
+        "M4",
+        "M5",
+        "V4"
+      ],
+      "rule": "M5_M4widePWR0p864"
+    },
+    "M5_M4widePWR0p864_2": {
+      "layers": [
+        "M4",
+        "M5",
+        "V4"
+      ],
+      "rule": "M5_M4widePWR0p864"
+    },
+    "M5_M4widePWR0p864_3": {
+      "layers": [
+        "M4",
+        "M5",
+        "V4"
+      ],
+      "rule": "M5_M4widePWR0p864"
+    }
+  },
+  "nets": {
+    "DVDD": {
+      "centerline_points_off_manufacturing_grid_by_layer": {},
+      "path_counts_by_layer": {
+        "M1": 476,
+        "M2": 2308,
+        "M3": 2005,
+        "M4": 396,
+        "M5": 316
+      },
+      "segments_not_in_layer_preferred_direction_by_layer": {
+        "M1": 462
+      },
+      "shape_counts": {
+        "COREWIRE": 1834,
+        "FOLLOWPIN": 3542,
+        "RING": 8,
+        "STRIPE": 117
+      },
+      "used_via_layer_sets": {
+        "M2_M1_1": [
+          "M1",
+          "M2",
+          "V1"
+        ],
+        "M2_M1_2": [
+          "M1",
+          "M2",
+          "V1"
+        ],
+        "M3_M2widePWR0p936_1": [
+          "M2",
+          "M3",
+          "V2"
+        ],
+        "M4_M3widePWR0p864_1": [
+          "M3",
+          "M4",
+          "V3"
+        ],
+        "M4_M3widePWR0p864_2": [
+          "M3",
+          "M4",
+          "V3"
+        ],
+        "M4_M3widePWR0p864_3": [
+          "M3",
+          "M4",
+          "V3"
+        ],
+        "M4_M3widePWR0p864_4": [
+          "M3",
+          "M4",
+          "V3"
+        ],
+        "M4_M3widePWR0p864_5": [
+          "M3",
+          "M4",
+          "V3"
+        ],
+        "M5_M4widePWR0p864_1": [
+          "M4",
+          "M5",
+          "V4"
+        ],
+        "M5_M4widePWR0p864_2": [
+          "M4",
+          "M5",
+          "V4"
+        ],
+        "M5_M4widePWR0p864_3": [
+          "M4",
+          "M5",
+          "V4"
+        ]
+      },
+      "used_via_placements_by_name": {
+        "M2_M1_1": 1694,
+        "M2_M1_2": 306,
+        "M3_M2widePWR0p936_1": 1994,
+        "M4_M3widePWR0p864_1": 88,
+        "M4_M3widePWR0p864_2": 290,
+        "M4_M3widePWR0p864_3": 2,
+        "M4_M3widePWR0p864_4": 6,
+        "M4_M3widePWR0p864_5": 2,
+        "M5_M4widePWR0p864_1": 16,
+        "M5_M4widePWR0p864_2": 292,
+        "M5_M4widePWR0p864_3": 6
+      },
+      "widths_dbu": {
+        "M1": [
+          288
+        ],
+        "M2": [
+          0,
+          288
+        ],
+        "M3": [
+          0,
+          3744
+        ],
+        "M4": [
+          0,
+          3456
+        ],
+        "M5": [
+          0,
+          3456
+        ]
+      }
+    },
+    "DVSS": {
+      "centerline_points_off_manufacturing_grid_by_layer": {},
+      "path_counts_by_layer": {
+        "M1": 462,
+        "M2": 2310,
+        "M3": 2013,
+        "M4": 404,
+        "M5": 320
+      },
+      "segments_not_in_layer_preferred_direction_by_layer": {
+        "M1": 462
+      },
+      "shape_counts": {
+        "COREWIRE": 1842,
+        "FOLLOWPIN": 3542,
+        "RING": 8,
+        "STRIPE": 117
+      },
+      "used_via_layer_sets": {
+        "M2_M1_1": [
+          "M1",
+          "M2",
+          "V1"
+        ],
+        "M2_M1_2": [
+          "M1",
+          "M2",
+          "V1"
+        ],
+        "M3_M2widePWR0p936_1": [
+          "M2",
+          "M3",
+          "V2"
+        ],
+        "M4_M3widePWR0p864_1": [
+          "M3",
+          "M4",
+          "V3"
+        ],
+        "M4_M3widePWR0p864_2": [
+          "M3",
+          "M4",
+          "V3"
+        ],
+        "M4_M3widePWR0p864_3": [
+          "M3",
+          "M4",
+          "V3"
+        ],
+        "M5_M4widePWR0p864_1": [
+          "M4",
+          "M5",
+          "V4"
+        ],
+        "M5_M4widePWR0p864_2": [
+          "M4",
+          "M5",
+          "V4"
+        ]
+      },
+      "used_via_placements_by_name": {
+        "M2_M1_1": 1694,
+        "M2_M1_2": 308,
+        "M3_M2widePWR0p936_1": 2002,
+        "M4_M3widePWR0p864_1": 88,
+        "M4_M3widePWR0p864_2": 302,
+        "M4_M3widePWR0p864_3": 6,
+        "M5_M4widePWR0p864_1": 16,
+        "M5_M4widePWR0p864_2": 302
+      },
+      "widths_dbu": {
+        "M1": [
+          288
+        ],
+        "M2": [
+          0,
+          288
+        ],
+        "M3": [
+          0,
+          3744
+        ],
+        "M4": [
+          0,
+          3456
+        ],
+        "M5": [
+          0,
+          3456
+        ]
+      }
+    }
+  },
+  "scope": "Actual pre-placement SPECIALNETS geometry. It does not evaluate placed instance connectivity."
+}

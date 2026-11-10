@@ -1,0 +1,137 @@
+{
+  "import": {
+    "stage": "import",
+    "status": "PASS",
+    "checks": {
+      "units": true,
+      "resolved_public_ports": true,
+      "clock_definition": true,
+      "stage_clock_propagation": true,
+      "effective_numeric_and_port_scope": true,
+      "exact_reset_exceptions": true,
+      "native_reset_endpoint_objects": true,
+      "qualified_optimization_path_groups": true
+    },
+    "unit_readback": [
+      "0.001000ns",
+      "0.001000pf"
+    ],
+    "clock": "primary",
+    "native_clock_objects": [
+      [
+        "AV_TT/primary",
+        "1000.0"
+      ]
+    ],
+    "analysis_view": "AV_TT",
+    "period_ps": "1000.0",
+    "waveform_ps": [
+      "0.0",
+      "500.0"
+    ],
+    "expected_propagation": "ideal",
+    "observed_propagation": false,
+    "effective_values_count": 606,
+    "mismatches": [],
+    "optimization_path_groups": {},
+    "reset_endpoint_count": 2987,
+    "reset_endpoint_delta": {
+      "missing": [],
+      "extra": []
+    },
+    "expected_public_bits": 76,
+    "observed_public_bits": 76,
+    "native_reset_objects_count": 2987
+  },
+  "place": {
+    "stage": "place",
+    "status": "PASS",
+    "checks": {
+      "units": true,
+      "resolved_public_ports": true,
+      "clock_definition": true,
+      "stage_clock_propagation": true,
+      "effective_numeric_and_port_scope": true,
+      "exact_reset_exceptions": true,
+      "native_reset_endpoint_objects": true,
+      "qualified_optimization_path_groups": true
+    },
+    "unit_readback": [
+      "0.001000ns",
+      "0.001000pf"
+    ],
+    "clock": "primary",
+    "native_clock_objects": [
+      [
+        "AV_TT/primary",
+        "1000.0"
+      ]
+    ],
+    "analysis_view": "AV_TT",
+    "period_ps": "1000.0",
+    "waveform_ps": [
+      "0.0",
+      "500.0"
+    ],
+    "expected_propagation": "ideal",
+    "observed_propagation": false,
+    "effective_values_count": 606,
+    "mismatches": [],
+    "optimization_path_groups": {
+      "in2reg": {
+        "from_count": 44,
+        "to_count": 8961
+      },
+      "in2out": {
+        "from_count": 44,
+        "to_count": 32
+      },
+      "reg2out": {
+        "from_count": 2987,
+        "to_count": 32
+      },
+      "reg2reg": {
+        "from_count": 2987,
+        "to_count": 8961
+      }
+    },
+    "reset_endpoint_count": 2987,
+    "reset_endpoint_delta": {
+      "missing": [],
+      "extra": []
+    },
+    "expected_public_bits": 76,
+    "observed_public_bits": 76,
+    "native_reset_objects_count": 2987,
+    "selector_leaf_names": {
+      "in2reg": [
+        44,
+        {
+          "RESETN": 2987,
+          "D": 2987,
+          "SETN": 2987
+        }
+      ],
+      "in2out": [
+        44,
+        32
+      ],
+      "reg2out": [
+        {
+          "CLK": 2987
+        },
+        32
+      ],
+      "reg2reg": [
+        {
+          "CLK": 2987
+        },
+        {
+          "RESETN": 2987,
+          "D": 2987,
+          "SETN": 2987
+        }
+      ]
+    }
+  }
+}

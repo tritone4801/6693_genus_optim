@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "report": {
+    "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_frozen_2118_01/winner/output/reports/place/pg_connectivity.rpt",
+    "sha256": "3a0362bdeda5b39521c048973f74395f91d2fa60fea95fe5388157af211474b9",
+    "bytes": 766
+  },
+  "check": {
+    "violations": 0,
+    "native_summary_observed": true,
+    "categories": {},
+    "totals": {}
+  },
+  "typed_pg_pins": 24778,
+  "pin_inventory": {
+    "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_frozen_2118_01/winner/output/reports/place/pg_pins.tcllist",
+    "sha256": "8784cf85fc7f40011618f94f7d550666c76c7d023fbbbb5f29d33fba10871be2",
+    "bytes": 1417703
+  },
+  "missing_instance_supplies": [],
+  "wrong_or_unresolved_pg_pin_nets": [],
+  "trim": {
+    "pretrim_report": {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_frozen_2118_01/winner/output/reports/place/pg_connectivity_before_trim.rpt",
+      "sha256": "9922e9f11c24a5ce335fb3c5810baf75a31f0f09f94afbbdbb1ad92ad0ecc993",
+      "bytes": 483751
+    },
+    "pretrim_check": {
+      "violations": 13049,
+      "native_summary_observed": true,
+      "categories": {
+        "IMPVFC-98": {
+          "count": 12433,
+          "description": "Net has no global routing and no special routing."
+        },
+        "IMPVFC-94": {
+          "count": 616,
+          "description": "The net has dangling wire(s)."
+        }
+      },
+      "totals": {
+        "info": 13049
+      }
+    },
+    "pretrim_def": {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_frozen_2118_01/winner/output/reports/place/before_pg_trim.def",
+      "sha256": "aaeea043838cf11a33aa61d60f1e58ba1a4b9740e554ba450c6c84d1c801782b",
+      "bytes": 3412146
+    },
+    "posttrim_geometry_report": {
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_frozen_2118_01/winner/output/reports/place/pg_geometry_after_trim.rpt",
+      "sha256": "1a70c874181cde20ebc5b9cedf20553b3f7c402541b8e11a45457dfa692a2f2e",
+      "bytes": 587
+    },
+    "posttrim_geometry_violations": 0
+  },
+  "earliest_native_outputs": [
+    {
+      "file": "imported.sdc",
+      "mtime": 1794264643.6155934
+    },
+    {
+      "file": "semantics/import/clocks.rpt",
+      "mtime": 1794264643.6165936
+    },
+    {
+      "file": "semantics/import/clock_uncertainty.rpt",
+      "mtime": 1794264643.6175935
+    }
+  ],
+  "native_import_start_utc": 1794264631
+}

@@ -1,0 +1,372 @@
+{
+  "context": "qualify_nominal_2118_01",
+  "input_netlist_sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81",
+  "original_disposition": "Unqualified SDC command: group_path",
+  "stage_receipt": {
+    "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_nominal_2118_01/stages/winner_innovus/receipt.json",
+    "sha256": "5dcf9060966003bf2854d1fd90d9012199c255eb37a1c485378cdad1f16d2d5a",
+    "bytes": 1062638
+  },
+  "native": {
+    "state": "SUCCEEDED",
+    "exit_code": 0,
+    "started_utc": 1794261515.0209048,
+    "ended_utc": 1794263905.8112395,
+    "remaining_owned": []
+  },
+  "independent_reads": {
+    "semantics": {
+      "status": "INCOMPLETE_EVIDENCE",
+      "cause": "Unqualified SDC command: set_clock_latency"
+    },
+    "cts_native_settings": {
+      "complete": true,
+      "count": 36,
+      "observations": [
+        {
+          "attribute": "design_process_node",
+          "requested": "7",
+          "actual": "7"
+        },
+        {
+          "attribute": "timing_allow_input_delay_on_clock_source",
+          "requested": "false",
+          "actual": "false"
+        },
+        {
+          "attribute": "init_power_nets",
+          "requested": "DVDD",
+          "actual": "DVDD"
+        },
+        {
+          "attribute": "init_ground_nets",
+          "requested": "DVSS",
+          "actual": "DVSS"
+        },
+        {
+          "attribute": "design_bottom_routing_layer",
+          "requested": "2",
+          "actual": "2"
+        },
+        {
+          "attribute": "design_top_routing_layer",
+          "requested": "7",
+          "actual": "7"
+        },
+        {
+          "attribute": "generate_special_via_ignore_rule_enclosure",
+          "requested": "false",
+          "actual": "false"
+        },
+        {
+          "attribute": "place_global_cong_effort",
+          "requested": "high",
+          "actual": "high"
+        },
+        {
+          "attribute": "place_global_ignore_scan",
+          "requested": "true",
+          "actual": "true"
+        },
+        {
+          "attribute": "place_global_reorder_scan",
+          "requested": "false",
+          "actual": "false"
+        },
+        {
+          "attribute": "place_global_place_io_pins",
+          "requested": "false",
+          "actual": "false"
+        },
+        {
+          "attribute": "place_detail_swap_eeq_cells",
+          "requested": "false",
+          "actual": "false"
+        },
+        {
+          "attribute": "opt_buffer_assign_nets",
+          "requested": "true",
+          "actual": "true"
+        },
+        {
+          "attribute": "route_early_global_effort_level",
+          "requested": "low",
+          "actual": "low"
+        },
+        {
+          "attribute": "route_early_global_bottom_routing_layer",
+          "requested": "2",
+          "actual": "2"
+        },
+        {
+          "attribute": "route_early_global_top_routing_layer",
+          "requested": "7",
+          "actual": "7"
+        },
+        {
+          "attribute": "timing_analysis_type",
+          "requested": "ocv",
+          "actual": "ocv"
+        },
+        {
+          "attribute": "timing_analysis_cppr",
+          "requested": "both",
+          "actual": "both"
+        },
+        {
+          "attribute": "cts_target_max_transition_time",
+          "requested": "100ps",
+          "actual": "top 100 trunk 100 leaf 100"
+        },
+        {
+          "attribute": "cts_target_skew",
+          "requested": "100ps",
+          "actual": "100"
+        },
+        {
+          "attribute": "cts_max_fanout",
+          "requested": "32",
+          "actual": "32"
+        },
+        {
+          "attribute": "cts_target_max_capacitance",
+          "requested": "10",
+          "actual": "top 10 trunk 10 leaf 10"
+        },
+        {
+          "attribute": "cts_use_inverters",
+          "requested": "true",
+          "actual": "true"
+        },
+        {
+          "attribute": "cts_rename_clock_tree_nets",
+          "requested": "true",
+          "actual": "true"
+        },
+        {
+          "attribute": "opt_max_density",
+          "requested": "0.90",
+          "actual": "0.9"
+        },
+        {
+          "attribute": "opt_setup_target_slack",
+          "requested": "0",
+          "actual": "0.0"
+        },
+        {
+          "attribute": "opt_hold_target_slack",
+          "requested": "0",
+          "actual": "0.0"
+        },
+        {
+          "attribute": "opt_fix_hold_allow_setup_tns_degradation",
+          "requested": "false",
+          "actual": "false"
+        },
+        {
+          "attribute": "opt_fix_hold_allow_resize",
+          "requested": "true",
+          "actual": "true"
+        },
+        {
+          "attribute": "opt_fix_hold_on_excluded_clock_nets",
+          "requested": "false",
+          "actual": "false"
+        },
+        {
+          "attribute": "opt_useful_skew",
+          "requested": "false",
+          "actual": "false"
+        },
+        {
+          "attribute": "cts_buffer_cells",
+          "requested": "BUFx10_ASAP7_75t_L BUFx12_ASAP7_75t_L BUFx12f_ASAP7_75t_L BUFx16f_ASAP7_75t_L BUFx24_ASAP7_75t_L BUFx2_ASAP7_75t_L BUFx3_ASAP7_75t_L BUFx4_ASAP7_75t_L BUFx4f_ASAP7_75t_L BUFx5_ASAP7_75t_L BUFx6f_ASAP7_75t_L BUFx8_ASAP7_75t_L",
+          "actual": "BUFx10_ASAP7_75t_L BUFx12_ASAP7_75t_L BUFx12f_ASAP7_75t_L BUFx16f_ASAP7_75t_L BUFx24_ASAP7_75t_L BUFx2_ASAP7_75t_L BUFx3_ASAP7_75t_L BUFx4_ASAP7_75t_L BUFx4f_ASAP7_75t_L BUFx5_ASAP7_75t_L BUFx6f_ASAP7_75t_L BUFx8_ASAP7_75t_L"
+        },
+        {
+          "attribute": "cts_inverter_cells",
+          "requested": "CKINVDCx10_ASAP7_75t_L CKINVDCx11_ASAP7_75t_L CKINVDCx12_ASAP7_75t_L CKINVDCx14_ASAP7_75t_L CKINVDCx16_ASAP7_75t_L CKINVDCx20_ASAP7_75t_L CKINVDCx5p33_ASAP7_75t_L CKINVDCx6p67_ASAP7_75t_L CKINVDCx8_ASAP7_75t_L CKINVDCx9p33_ASAP7_75t_L",
+          "actual": "CKINVDCx10_ASAP7_75t_L CKINVDCx11_ASAP7_75t_L CKINVDCx12_ASAP7_75t_L CKINVDCx14_ASAP7_75t_L CKINVDCx16_ASAP7_75t_L CKINVDCx20_ASAP7_75t_L CKINVDCx5p33_ASAP7_75t_L CKINVDCx6p67_ASAP7_75t_L CKINVDCx8_ASAP7_75t_L CKINVDCx9p33_ASAP7_75t_L"
+        },
+        {
+          "attribute": "cts_route_type_leaf",
+          "requested": "AV_CLOCK",
+          "actual": "AV_CLOCK"
+        },
+        {
+          "attribute": "cts_route_type_trunk",
+          "requested": "AV_CLOCK",
+          "actual": "AV_CLOCK"
+        },
+        {
+          "attribute": "cts_route_type_top",
+          "requested": "AV_CLOCK",
+          "actual": "AV_CLOCK"
+        }
+      ]
+    },
+    "cts_native_coverage": {
+      "status": "PASS",
+      "typed_clock_sink_count": 2987,
+      "stage": "cts",
+      "missing_or_ambiguous_primary_clock": [],
+      "sink_readback": {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_nominal_2118_01/winner/output/cts_sinks.tcllist",
+        "sha256": "c16db844f9778acc2ee2376fb6921dab45df8edc6aac0bf09935270c2f66b57a",
+        "bytes": 220867
+      },
+      "native_tree_report": {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_nominal_2118_01/winner/output/clock_trees.rpt",
+        "sha256": "94baa2372b2be6d7d2a1dfcd123d8842f3d0b4ae25b42a4eeaed21db5bfc6294",
+        "bytes": 15860
+      },
+      "skew_groups": {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_nominal_2118_01/winner/output/skew_groups.rpt",
+        "sha256": "c45654fa079fcb93cfae9286c7515f2dae39a5614c65863301fa70158b8f320e",
+        "bytes": 24232
+      },
+      "frozen_buffers": [
+        "BUFx10_ASAP7_75t_L",
+        "BUFx12_ASAP7_75t_L",
+        "BUFx12f_ASAP7_75t_L",
+        "BUFx16f_ASAP7_75t_L",
+        "BUFx24_ASAP7_75t_L",
+        "BUFx2_ASAP7_75t_L",
+        "BUFx3_ASAP7_75t_L",
+        "BUFx4_ASAP7_75t_L",
+        "BUFx4f_ASAP7_75t_L",
+        "BUFx5_ASAP7_75t_L",
+        "BUFx6f_ASAP7_75t_L",
+        "BUFx8_ASAP7_75t_L"
+      ],
+      "frozen_inverters": [
+        "CKINVDCx10_ASAP7_75t_L",
+        "CKINVDCx11_ASAP7_75t_L",
+        "CKINVDCx12_ASAP7_75t_L",
+        "CKINVDCx14_ASAP7_75t_L",
+        "CKINVDCx16_ASAP7_75t_L",
+        "CKINVDCx20_ASAP7_75t_L",
+        "CKINVDCx5p33_ASAP7_75t_L",
+        "CKINVDCx6p67_ASAP7_75t_L",
+        "CKINVDCx8_ASAP7_75t_L",
+        "CKINVDCx9p33_ASAP7_75t_L"
+      ],
+      "scope": "All native Liberty clock pins in the CTS database and their actual traced primary clock."
+    },
+    "pad_native_runtime": {
+      "status": "PASS",
+      "policy": {
+        "dbu_per_coordinate_micron": 4000,
+        "installed_interfaces": [
+          {
+            "bytes": 6669,
+            "path": "/tools/cadence/INNOVUS/21.18/doc/innovusDBAref/dbGetLayerByName.html",
+            "sha256": "3cbe7d94004a31156f5697f5b10bb958b1792de57d59c5cc05cedaa209dfdcdb"
+          },
+          {
+            "bytes": 6387,
+            "path": "/tools/cadence/INNOVUS/21.18/doc/innovusDBAref/dbLayerWirePitch.html",
+            "sha256": "ef05215443d0f2c959dc052931164e5369ca97834160a56370b87e51641e9930"
+          },
+          {
+            "bytes": 6718,
+            "path": "/tools/cadence/INNOVUS/21.18/doc/innovusDBAref/dbSetLayerWirePitch.html",
+            "sha256": "90abd8649d37811d5c57e1cecfdc02e1293d532ac82bf2dd64cfaec24f9a24e9"
+          },
+          {
+            "bytes": 9705,
+            "path": "/tools/cadence/INNOVUS/21.18/doc/TCRcom/eval_legacy.html",
+            "sha256": "b84d970410bad2510d92a3161f8b285f7b0fa34090c8bb4e257fa773fd526a6d"
+          }
+        ],
+        "layer": "Pad",
+        "setter_argument_unit": "DBU",
+        "source_pitch": "0.32",
+        "source_pitch_dbu": 1280,
+        "target_pitch": "8.16",
+        "target_pitch_dbu": 32640
+      },
+      "source_layers": {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_nominal_2118_01/winner/output/routing_layers.tcllist",
+        "sha256": "79d8005637b8fbd59f116a3bdfdb49f25efae7ec50f2edb535ab64e9d0413ba0",
+        "bytes": 3432
+      },
+      "effective_layers": {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_nominal_2118_01/winner/output/routing_layers_effective.tcllist",
+        "sha256": "1c05d90d08d2a0a5251cb3c911920796beab5ca60c27c78cdc4095f8b8eb75e6",
+        "bytes": 3432
+      },
+      "observations_dbu": {
+        "import": "32640",
+        "pin_assignment": "32640",
+        "floorplan": "32640",
+        "place": "32640",
+        "cts": "32640"
+      }
+    },
+    "supply_place": {
+      "status": "FAILED",
+      "report": {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_nominal_2118_01/winner/output/reports/place/pg_connectivity.rpt",
+        "sha256": "0a14db6d71aa84108d310a8e1643bb04dfddd7e1a729f83273725ef43c1101a3",
+        "bytes": 47263
+      },
+      "check": {
+        "violations": 616,
+        "native_summary_observed": true,
+        "categories": {
+          "IMPVFC-94": {
+            "count": 616,
+            "description": "The net has dangling wire(s)."
+          }
+        },
+        "totals": {
+          "info": 616
+        }
+      },
+      "typed_pg_pins": 24778,
+      "pin_inventory": {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_nominal_2118_01/winner/output/reports/place/pg_pins.tcllist",
+        "sha256": "8784cf85fc7f40011618f94f7d550666c76c7d023fbbbb5f29d33fba10871be2",
+        "bytes": 1417703
+      },
+      "missing_instance_supplies": [],
+      "wrong_or_unresolved_pg_pin_nets": [],
+      "trim": {}
+    },
+    "supply_cts": {
+      "status": "FAILED",
+      "report": {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_nominal_2118_01/winner/output/reports/cts/pg_connectivity.rpt",
+        "sha256": "c0ca97e06269ff92e8775a1098757fab50d05fda2b01327bb76bacdd6546d86f",
+        "bytes": 47117
+      },
+      "check": {
+        "violations": 614,
+        "native_summary_observed": true,
+        "categories": {
+          "IMPVFC-94": {
+            "count": 614,
+            "description": "The net has dangling wire(s)."
+          }
+        },
+        "totals": {
+          "info": 614
+        }
+      },
+      "typed_pg_pins": 27986,
+      "pin_inventory": {
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_nominal_2118_01/winner/output/reports/cts/pg_pins.tcllist",
+        "sha256": "fcd83ab923e090c9d4c4bd8995f2a4c66e4d3b866b5b98ef006e5bff681d0c22",
+        "bytes": 1595607
+      },
+      "missing_instance_supplies": [],
+      "wrong_or_unresolved_pg_pin_nets": [],
+      "trim": {}
+    },
+    "placement_cts": {
+      "violations": 0,
+      "native_summary_observed": true
+    }
+  }
+}

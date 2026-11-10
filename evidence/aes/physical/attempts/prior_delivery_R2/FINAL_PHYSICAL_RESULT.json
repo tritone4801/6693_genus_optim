@@ -1,0 +1,367 @@
+{
+  "attempts": [
+    {
+      "description": "Original track and fixed-pin baseline on the exact winner",
+      "elapsed_s": 156.52811898302753,
+      "flow_status": "NATIVE_FAILED",
+      "id": "geometry_01",
+      "native_stage_count": 2,
+      "revision": "64b0b2e1eb1d9044189029933d7c481a0b27e042",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "description": "Prelaunch source-spacing parser rejected PARALLELRUNLENGTH",
+      "elapsed_s": null,
+      "flow_status": "PRELAUNCH_REJECTED",
+      "id": "pdn_01",
+      "native_stage_count": 0,
+      "revision": "7ea1df692c5e092526ed509fdbe4ccc2b2c2f56c",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "description": "Scoped delete/create with 8.160 pitch, grid-snapped original PDN",
+      "elapsed_s": 131.67080624698428,
+      "flow_status": "NATIVE_FAILED",
+      "id": "pdn_02",
+      "native_stage_count": 2,
+      "revision": "483404f45853912f89c3b2a28ee35ba90d7e786f",
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "description": "Incremental Pad replacement with split PG connections",
+      "elapsed_s": 139.48920429500868,
+      "flow_status": "NATIVE_FAILED",
+      "id": "pdn_03",
+      "native_stage_count": 2,
+      "revision": "5969637f34287e8634b571c34822eb8bc6c96f8b",
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "description": "Incremental preferred width/pitch pattern with split PG",
+      "elapsed_s": 141.77444351499435,
+      "flow_status": "NATIVE_FAILED",
+      "id": "pdn_04",
+      "native_stage_count": 2,
+      "revision": "ea5e1fb0af20f00f0fb8a429e24851fb1d2199b1",
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "description": "Delete only generated Pad tracks, retain all original rules",
+      "elapsed_s": 126.29629840399139,
+      "flow_status": "NATIVE_FAILED",
+      "id": "pdn_05",
+      "native_stage_count": 2,
+      "revision": "17b1b33920d6e56faaab9a0a1ec74dddc606a80b",
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "description": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "elapsed_s": 191.96832959301537,
+      "flow_status": "NATIVE_FAILED",
+      "id": "pdn_2118_01",
+      "native_stage_count": 2,
+      "revision": "0eed3542ee97fe3506d88f23ee99d1b104cedbdb",
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "description": "No explicit native completion/count for geometry",
+      "elapsed_s": null,
+      "flow_status": "PRELAUNCH_REJECTED",
+      "id": "pdn_replay_2118_01",
+      "native_stage_count": 0,
+      "revision": "f469ba05beeeadf6badf462dac698839d126fa99",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "description": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "elapsed_s": 170.0720505270001,
+      "flow_status": "NATIVE_FAILED",
+      "id": "pdn_replay_2118_02",
+      "native_stage_count": 2,
+      "revision": "dc556ac1ae9ee86d666899da2485f4698d8d4b01",
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "description": "Innovus capability: state=SUCCEEDED, exit=0; **ERROR: (IMPOAX-142):\tCould not open shared library libinnovusoax22.so : liboaDesign.so: cannot open shared object file: No such file or directory; **ERROR: (IMPOAX-142):\tCould not open shared library libcdsSkillPcell.so : /tools/cadence/INNOVUS191/tools.lnx86/lib/64bit/libcdsSkillPcell.so: undefined symbol: _ZTIN12OpenAccess_413oaFSComponentE; **ERROR: (IMPOAX-142):\tOA features will be disabled in this session.",
+      "elapsed_s": 71.86019157699775,
+      "flow_status": "NOT_RUN",
+      "id": "pdn_1910_01",
+      "native_stage_count": 1,
+      "revision": "1a817bfd43be537e0577d7ec39132a0162b7b27c",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "description": "Innovus capability: state=FAILED, exit=1; Native completion marker absent; raw receipt retained",
+      "elapsed_s": 30.241500688018277,
+      "flow_status": "NOT_RUN",
+      "id": "pdn_1910_02",
+      "native_stage_count": 1,
+      "revision": "9329664c07df11313d8918bb2dd7b13cfe506868",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    }
+  ],
+  "cause": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+  "context_id": "pdn_replay_2118_02",
+  "delivered_implementation_revision": "9329664c07df11313d8918bb2dd7b13cfe506868",
+  "design_meets_frozen_constraints": null,
+  "evidence": [
+    {
+      "bytes": 41587,
+      "path": "WINNER_INPUT_LOCK.json",
+      "sha256": "1581314e07ba7743b39da0a69d99e290396dfc22d2ef3d24dc5048c74cffd28d"
+    },
+    {
+      "bytes": 45719,
+      "path": "PHYSICAL_PROTOCOL.json",
+      "sha256": "82c98dd0cc7e61d4a5a1d37802b933fcd6bda100f72591ee9b6eda0910131255"
+    },
+    {
+      "bytes": 380085,
+      "path": "CONSTRAINT_PARITY.json",
+      "sha256": "9949d803ecf66b1b0bb2ea6eb90086f17609f2187ecf78ee66254a5f5b0c05dc"
+    },
+    {
+      "bytes": 837,
+      "path": "FINAL_RC_EVIDENCE.json",
+      "sha256": "be5abe7b25d28a79c32bcd79a5b9fa3cf1e71a35db1fcd687b55273ca243313c"
+    },
+    {
+      "bytes": 48716,
+      "path": "LAYER_AND_VIA_BINDINGS.json",
+      "sha256": "77364aa50787e364368a3fe048f67173ed031f2b213115468bbcd4efc971fb3c"
+    },
+    {
+      "bytes": 80203,
+      "path": "attempts/ATTEMPT_LEDGER.json",
+      "sha256": "c2ab44a6d843bdfd0a0b8a0c4a95f1a2ece842a2972adc4cad9fb8de4d4ccf6f"
+    },
+    {
+      "bytes": 646,
+      "path": "PRIOR_DELIVERY_BINDING.json",
+      "sha256": "a3cfae16907c23c086a02eaac1944c6143b81d5da3e64d4ef7105c9a1c03919f"
+    }
+  ],
+  "evidence_implementation_revision": "65a4b910595572334725c06cada47132678eca3e",
+  "final_netlist_sha256": null,
+  "flow_status": "NATIVE_FAILED",
+  "followup_contexts": {
+    "pdn_1910_01": {
+      "build": "19.10-p002_1",
+      "cause": "Innovus capability: state=SUCCEEDED, exit=0; **ERROR: (IMPOAX-142):\tCould not open shared library libinnovusoax22.so : liboaDesign.so: cannot open shared object file: No such file or directory; **ERROR: (IMPOAX-142):\tCould not open shared library libcdsSkillPcell.so : /tools/cadence/INNOVUS191/tools.lnx86/lib/64bit/libcdsSkillPcell.so: undefined symbol: _ZTIN12OpenAccess_413oaFSComponentE; **ERROR: (IMPOAX-142):\tOA features will be disabled in this session.",
+      "flow_status": "NOT_RUN",
+      "readback": {
+        "bytes": 4348,
+        "path": "attempts/10_1910_default_runtime/NATIVE_READBACK_SUMMARY.json",
+        "sha256": "8bc2ce95cac9d2b3cbbfde67db04cf7203007b444a4f762b01ba2347b476bc01"
+      },
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    "pdn_1910_02": {
+      "build": "19.10-p002_1",
+      "cause": "Innovus capability: state=FAILED, exit=1; Native completion marker absent; raw receipt retained",
+      "flow_status": "NOT_RUN",
+      "readback": {
+        "bytes": 3329,
+        "path": "attempts/11_1910_bound_runtime/NATIVE_READBACK_SUMMARY.json",
+        "sha256": "be31b825eae799a74af4460b9623a8817c79cf53d56e7eb417298d1d10c362ac"
+      },
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    "pdn_2118_01": {
+      "build": "21.18-s099_1",
+      "cause": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "flow_status": "NATIVE_FAILED",
+      "readback": {
+        "bytes": 10085,
+        "path": "attempts/07_2118_generation/NATIVE_READBACK_SUMMARY.json",
+        "sha256": "9d350538f3c0c1ebfaba32e4c39da668b3f5774e642cd8d67edc86c278520787"
+      },
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    "pdn_replay_2118_02": {
+      "build": "21.18-s099_1",
+      "cause": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "flow_status": "NATIVE_FAILED",
+      "readback": {
+        "bytes": 12932,
+        "path": "attempts/09_2118_replay/NATIVE_READBACK_SUMMARY.json",
+        "sha256": "2b08b7459e0c98bedcbeaf4d5aa613f793c5aa6c765e074455e587c1c85df8f0"
+      },
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    }
+  },
+  "gates": {
+    "actual_routing_layers": {
+      "preplace_specialnets": {
+        "bytes": 12932,
+        "path": "attempts/09_2118_replay/NATIVE_READBACK_SUMMARY.json",
+        "sha256": "2b08b7459e0c98bedcbeaf4d5aa613f793c5aa6c765e074455e587c1c85df8f0"
+      },
+      "status": "FINAL_NOT_REACHED"
+    },
+    "constraint_intent": {
+      "evidence": {
+        "bytes": 380085,
+        "path": "CONSTRAINT_PARITY.json",
+        "sha256": "9949d803ecf66b1b0bb2ea6eb90086f17609f2187ecf78ee66254a5f5b0c05dc"
+      },
+      "status": "IMPORT_PASS_FINAL_NOT_REACHED"
+    },
+    "cts_native": {
+      "raw_log": {
+        "bytes": 102190,
+        "path": "attempts/09_2118_replay/stages/winner_innovus/stdout.log",
+        "sha256": "2043a46a10956c5536e0eb8f44a47e3a3b0afee428eb4997fd1b87c6aa63a0a0"
+      },
+      "status": "SETTINGS_READ_BACK_TREE_NOT_REACHED"
+    },
+    "electrical": {
+      "status": "NOT_REACHED"
+    },
+    "execution": {
+      "flow_acceptance": null,
+      "native_attempt_sealed": true,
+      "native_build": "21.18-s099_1",
+      "native_cpus": 2,
+      "owned_survivors": [],
+      "status": "BLOCKED"
+    },
+    "extracted_timing": {
+      "evidence": {
+        "bytes": 837,
+        "path": "FINAL_RC_EVIDENCE.json",
+        "sha256": "be5abe7b25d28a79c32bcd79a5b9fa3cf1e71a35db1fcd687b55273ca243313c"
+      },
+      "status": "NOT_REACHED"
+    },
+    "final_state_identity": {
+      "status": "NOT_REACHED"
+    },
+    "function": {
+      "input_c1_c2": "PASS_PROVEN",
+      "status": "FINAL_C2_NOT_REACHED"
+    },
+    "hold": {
+      "status": "NOT_REACHED"
+    },
+    "locked_input": {
+      "evidence": {
+        "bytes": 41587,
+        "path": "WINNER_INPUT_LOCK.json",
+        "sha256": "1581314e07ba7743b39da0a69d99e290396dfc22d2ef3d24dc5048c74cffd28d"
+      },
+      "status": "PASS"
+    },
+    "placement_and_routing": {
+      "status": "NOT_REACHED"
+    },
+    "power_connectivity": {
+      "preplace_specialnets": {
+        "bytes": 12932,
+        "path": "attempts/09_2118_replay/NATIVE_READBACK_SUMMARY.json",
+        "sha256": "2b08b7459e0c98bedcbeaf4d5aa613f793c5aa6c765e074455e587c1c85df8f0"
+      },
+      "status": "INCOMPLETE_PLACED_COVERAGE_NOT_REACHED"
+    },
+    "preplace_geometry": {
+      "checks": {
+        "floorplan_geometry.rpt": {
+          "native_summary_observed": true,
+          "report": {
+            "bytes": 531,
+            "path": "attempts/09_2118_replay/winner/output/floorplan_geometry.rpt",
+            "sha256": "7b083eaa9d93f9a87fd87d94b93a937cbe4a63d21e8e8b77f4cf82a3575c055c"
+          },
+          "violations": 0
+        },
+        "power_grid_geometry.rpt": {
+          "native_summary_observed": true,
+          "report": {
+            "bytes": 552,
+            "path": "attempts/09_2118_replay/winner/output/power_grid_geometry.rpt",
+            "sha256": "7e96ec815dfc31308ea77b51afc5d8d2f500a04c006d3a16ffb40e79e1fc765a"
+          },
+          "violations": 0
+        }
+      },
+      "status": "OBSERVED_ZERO_AT_LAST_PROBE"
+    },
+    "setup": {
+      "status": "NOT_REACHED"
+    },
+    "technology_tracks": {
+      "cause": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "layers": {
+        "bytes": 47463,
+        "path": "LAYER_AND_VIA_BINDINGS.json",
+        "sha256": "20d507d9c3dc4aad04214533e324cd99e67cf91aa4e9f10017a4a4ab7866936a"
+      },
+      "raw_log": {
+        "bytes": 102190,
+        "path": "attempts/09_2118_replay/stages/winner_innovus/stdout.log",
+        "sha256": "2043a46a10956c5536e0eb8f44a47e3a3b0afee428eb4997fd1b87c6aa63a0a0"
+      },
+      "readback": {
+        "bytes": 12932,
+        "path": "attempts/09_2118_replay/NATIVE_READBACK_SUMMARY.json",
+        "sha256": "2b08b7459e0c98bedcbeaf4d5aa613f793c5aa6c765e074455e587c1c85df8f0"
+      },
+      "status": "FAILED"
+    }
+  },
+  "input_netlist_sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81",
+  "metrics": {
+    "final_cell_area_library": null,
+    "final_hold_tns_ps": null,
+    "final_hold_wns_ps": null,
+    "final_implementation_overhead_percent": null,
+    "final_setup_tns_ps": null,
+    "final_setup_wns_ps": null,
+    "final_utilization": null,
+    "final_wire_length": null,
+    "historical_synthesis": {
+      "area_reduction_vs_original_synthesis_percent": 7.0129098293,
+      "functional_standard_cell_area_library": 2053.0827,
+      "setup_tns_ps": 0,
+      "setup_wns_ps": 0.1
+    },
+    "observed_floorplan_probe": {
+      "core_box": [
+        8.64,
+        8.64,
+        339.552,
+        340.2
+      ],
+      "die_box": [
+        0,
+        0,
+        348.192,
+        348.84
+      ],
+      "io_box": [
+        0,
+        0,
+        348.192,
+        348.84
+      ],
+      "planned_nominal_utilization": 0.3,
+      "site": "asap7sc7p5t",
+      "units": "original LEF coordinate microns",
+      "winner_leaves": 12069
+    }
+  },
+  "native_implementation_revision": "dc556ac1ae9ee86d666899da2485f4698d8d4b01",
+  "native_terminal_record": {
+    "bytes": 5234,
+    "path": "attempts/09_2118_replay/FINAL_PHYSICAL_RESULT.json",
+    "sha256": "38d1a98a2514df144c1b1be5f3a9f48ec57b4b418c1742f8c7bb33cc60628f88"
+  },
+  "original_physical_run": "NOT_REQUESTED",
+  "parent_campaign": "AUTO_VLSI_COMPARISON_V1_SEED20261108_JOINT_GUIDED",
+  "physical_validation_complete": false,
+  "postroute_gain_vs_original_percent": null,
+  "recipe_code": "MHE",
+  "schema_version": "auto_vlsi.winner_physical_validation.v1",
+  "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT",
+  "winner_trial_id": "trial_0016"
+}

@@ -1,0 +1,32 @@
+paths [('/tools/cadence/INNOVUS191/bin/innovus', True, '/tools/cadence/INNOVUS191/bin/.cdnWrapperIndep'), ('/tools/cadence/INNOVUS191/share/oa', True, '/tools/cadence/INNOVUS191/oa_v22.60.012'), ('/tools/cadence/INNOVUS191/tools/innovus/bin/64bit/innovus', True, '/tools/cadence/INNOVUS191/tools.lnx86/innovus/bin/64bit/innovus')]
+innovus {'-version': True, '-stylus': True, '-no_gui': True, '-wait': True}
+set_library_unit {'-time': True, '-cap': True}
+get_time_unit {}
+get_capacitance_unit {}
+create_tracks {'-direction': True, '-start': True, '-step': True}
+read_physical {'-lefs': True}
+check_pin_assignment {'-out_file': True}
+read_def {'-special_nets': True}
+add_rings {'-snap_wire_center_to_grid': True}
+report_annotated_parasitics {'-list_not_annotated': False, '-view': True, '-max_missing': True, '-list_not_annotated_net': False}
+report_annotated_parasitics [-help] [-annotated_nets] [-not_annotated_nets] [-real_nets] [-floating_nets] [-include_nets string ] [-include_nets_file string ] [-supply_nets] [-no_driver_nets] [-unloaded_nets] [-broken_nets] [-max_missing value ] [-view viewname ] [> | >> filename ] Reports the back-annotated parasitics of the design. By default only summary report is generated. The software groups all the nets by net-types and annotation-status (annotated or not-annotated). Parameters -help Outputs a brief description that includes type and default information for the report_annotated_parasitics parameters. For a detailed description of the command and all of its paramete
+report_timing_summary {'-checks': True, '-views': True}
+extract_rc {'extract_rc': True}
+read_parasitics {'-force': True, '-rc_corner': True}
+write_parasitics {'-spef_file': True, '-cap_unit': True, '-rc_corner': True}
+check_connectivity {'-check_pg_ports': True}
+ccopt_design {'-check_cts_config': True}
+2026/11/09 16:30:35 WARNING This OS does not appear to be a Cadence supported Linux configuration.
+2026/11/09 16:30:35 For more info, please run CheckSysConf in <cdsRoot/tools.lnx86/bin/checkSysConf <productId>
+@(#)CDS: Innovus v19.10-p002_1 (64bit) 04/19/2019 15:18 (Linux 2.6.32-431.11.2.el6.x86_64)
+@(#)CDS: NanoRoute 19.10-p002_1 NR190418-1643/19_10-UB (database version 18.20, 458.7.1) {superthreading v1.51}
+@(#)CDS: AAE 19.10-b002 (64bit) 04/19/2019 (Linux 2.6.32-431.11.2.el6.x86_64)
+@(#)CDS: CTE 19.10-p002_1 () Apr 19 2019 06:39:48 ( )
+@(#)CDS: SYNTECH 19.10-b001_1 () Apr  4 2019 03:00:51 ( )
+@(#)CDS: CPE v19.10-p002
+@(#)CDS: IQuantus/TQuantus 19.1.0-e101 (64bit) Thu Feb 28 10:29:46 PST 2019 (Linux 2.6.32-431.11.2.el6.x86_64)
+@(#)CDS: OA 22.60-p012 Thu Dec 20 13:36:08 2018
+@(#)CDS: SGN 18.10-d003 (18-Jul-2018) (64 bit executable, Qt5.9.1)
+@(#)CDS: RCDB 11.14.18
+@(#)CDS: STYLUS 19.10-b001_1 (03/15/2019 08:18 PDT)
+

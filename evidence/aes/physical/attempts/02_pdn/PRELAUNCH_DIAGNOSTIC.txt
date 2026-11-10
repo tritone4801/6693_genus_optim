@@ -1,0 +1,36 @@
+PAD 
+  TYPE ROUTING ;
+  DIRECTION HORIZONTAL ;
+  PITCH 0.32 0.32 ;
+  WIDTH 0.16 ;
+  SPACINGTABLE
+    PARALLELRUNLENGTH 0 47.999 
+    WIDTH 0 8 8 
+    WIDTH 47.999 8 12 ;
+  MINIMUMCUT 1 WIDTH 0.16 WITHIN 6.82 FROMBELOW ;
+  MINIMUMCUT 1 WIDTH 1.44 WITHIN 6.82 FROMBELOW ;
+  MINIMUMCUT 2 WIDTH 7.22 WITHIN 6.82 FROMBELOW ;
+  MINIMUMDENSITY 80 ;
+  MAXIMUMDENSITY 320 ;
+  DENSITYCHECKWINDOW 400 400 ;
+  DENSITYCHECKSTEP 200 ;
+
+GRID ['MANUFACTURINGGRID 0.004 ;']
+PDN_SETUP_ERROR Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/7ea1df692c5e092526ed509fdbe4ccc2b2c2f56c/source/auto_vlsi_postlock/validate_winner.py", line 231, in <module>
+    main()
+  File "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/7ea1df692c5e092526ed509fdbe4ccc2b2c2f56c/source/auto_vlsi_postlock/validate_winner.py", line 227, in main
+    print(json.dumps(run_native(args, create=args.mode == "create"), sort_keys=True))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/7ea1df692c5e092526ed509fdbe4ccc2b2c2f56c/source/auto_vlsi_postlock/validate_winner.py", line 133, in run_native
+    plan = make_plan(lock, protocol, native, original, parent_refs, staged, resolved, phase, track_policy)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/7ea1df692c5e092526ed509fdbe4ccc2b2c2f56c/source/auto_vlsi_postlock/winner_plan.py", line 208, in make_plan
+    verify_policy(track_policy, plan)
+  File "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/7ea1df692c5e092526ed509fdbe4ccc2b2c2f56c/source/auto_vlsi_postlock/winner_tracks.py", line 120, in verify_policy
+    require(widths and Decimal(widths[0]) == width and table and Decimal(table[1]) == spacing
+  File "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/7ea1df692c5e092526ed509fdbe4ccc2b2c2f56c/source/auto_vlsi_postlock/winner_input.py", line 37, in require
+    raise ContractError(message)
+auto_vlsi.common.ContractError: Source LEF does not verify the inferred Pad rule

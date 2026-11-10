@@ -4,6 +4,7 @@ R9/** -text
 baseline/** -text
 dependencies/** -text
 PACKAGE_README.json -text
+/evidence/aes/** -text
 
 /README.md text eol=lf
 /docs/*.md text eol=lf

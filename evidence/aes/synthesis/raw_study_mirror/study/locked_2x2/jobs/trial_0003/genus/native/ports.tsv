@@ -1,0 +1,78 @@
+port	direction	category	input_transition	output_load
+clk	in	clock		
+reset_n	in	reset	50.0	
+cs	in	input	50.0	
+we	in	input	50.0	
+address[7]	in	input	50.0	
+address[6]	in	input	50.0	
+address[5]	in	input	50.0	
+address[4]	in	input	50.0	
+address[3]	in	input	50.0	
+address[2]	in	input	50.0	
+address[1]	in	input	50.0	
+address[0]	in	input	50.0	
+write_data[31]	in	input	50.0	
+write_data[30]	in	input	50.0	
+write_data[29]	in	input	50.0	
+write_data[28]	in	input	50.0	
+write_data[27]	in	input	50.0	
+write_data[26]	in	input	50.0	
+write_data[25]	in	input	50.0	
+write_data[24]	in	input	50.0	
+write_data[23]	in	input	50.0	
+write_data[22]	in	input	50.0	
+write_data[21]	in	input	50.0	
+write_data[20]	in	input	50.0	
+write_data[19]	in	input	50.0	
+write_data[18]	in	input	50.0	
+write_data[17]	in	input	50.0	
+write_data[16]	in	input	50.0	
+write_data[15]	in	input	50.0	
+write_data[14]	in	input	50.0	
+write_data[13]	in	input	50.0	
+write_data[12]	in	input	50.0	
+write_data[11]	in	input	50.0	
+write_data[10]	in	input	50.0	
+write_data[9]	in	input	50.0	
+write_data[8]	in	input	50.0	
+write_data[7]	in	input	50.0	
+write_data[6]	in	input	50.0	
+write_data[5]	in	input	50.0	
+write_data[4]	in	input	50.0	
+write_data[3]	in	input	50.0	
+write_data[2]	in	input	50.0	
+write_data[1]	in	input	50.0	
+write_data[0]	in	input	50.0	
+read_data[31]	out	output		2.573 2.573
+read_data[30]	out	output		2.573 2.573
+read_data[29]	out	output		2.573 2.573
+read_data[28]	out	output		2.573 2.573
+read_data[27]	out	output		2.573 2.573
+read_data[26]	out	output		2.573 2.573
+read_data[25]	out	output		2.573 2.573
+read_data[24]	out	output		2.573 2.573
+read_data[23]	out	output		2.573 2.573
+read_data[22]	out	output		2.573 2.573
+read_data[21]	out	output		2.573 2.573
+read_data[20]	out	output		2.573 2.573
+read_data[19]	out	output		2.573 2.573
+read_data[18]	out	output		2.573 2.573
+read_data[17]	out	output		2.573 2.573
+read_data[16]	out	output		2.573 2.573
+read_data[15]	out	output		2.573 2.573
+read_data[14]	out	output		2.573 2.573
+read_data[13]	out	output		2.573 2.573
+read_data[12]	out	output		2.573 2.573
+read_data[11]	out	output		2.573 2.573
+read_data[10]	out	output		2.573 2.573
+read_data[9]	out	output		2.573 2.573
+read_data[8]	out	output		2.573 2.573
+read_data[7]	out	output		2.573 2.573
+read_data[6]	out	output		2.573 2.573
+read_data[5]	out	output		2.573 2.573
+read_data[4]	out	output		2.573 2.573
+read_data[3]	out	output		2.573 2.573
+read_data[2]	out	output		2.573 2.573
+read_data[1]	out	output		2.573 2.573
+read_data[0]	out	output		2.573 2.573
+END_NATIVE_TABLE

@@ -1,0 +1,32 @@
+{
+  "flow_status": "PDN_QUALIFIED",
+  "gates": {
+    "constraint_parity": "PASS",
+    "floorplan_and_pdn_geometry": "PASS",
+    "input_identity": "PASS",
+    "native_capability": "PASS",
+    "runtime_pad_pitch": "PASS"
+  },
+  "geometry_counts": [
+    0,
+    0
+  ],
+  "native_exit_code": 0,
+  "remaining_owned": [],
+  "modes": [
+    "setup setup 0.001000ns",
+    "hold hold 0.001000ns"
+  ],
+  "coverage": {
+    "setup": [
+      "ExternalDelay (Late)           32        32 (100%)        0 (0%)           0 (0%)",
+      "Setup                          5974      5974 (100%)      0 (0%)           0 (0%)"
+    ],
+    "hold": [
+      "ExternalDelay (Early)          32        32 (100%)        0 (0%)           0 (0%)",
+      "Hold                           5974      5198 (87%)       776 (12%)        0 (0%)"
+    ]
+  },
+  "physical_warning_count": 0,
+  "physical_warning_examples": []
+}

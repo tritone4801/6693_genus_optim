@@ -1,0 +1,13 @@
+{
+  "schema_version": "auto_vlsi.continuation.historical_final_readback.v1",
+  "verified_utc": "2026-11-09T16:34:26.8198572Z",
+  "original_integrity_receipt": "HISTORICAL_INTEGRITY.json",
+  "original_integrity_receipt_sha256": "4770acc8dba696c68115278f918b0e82bfe91075c5ca0b097eb49e4074929eff",
+  "archive": {
+    "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1.zip",
+    "bytes": 184205835,
+    "sha256": "549a9cf6bc9401ed249dda24da23b51bf23b148110dd7a1dcf55117248784402"
+  },
+  "pinned_member_count": 16,
+  "preservation": "VERIFIED_UNCHANGED"
+}

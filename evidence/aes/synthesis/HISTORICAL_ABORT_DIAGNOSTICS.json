@@ -1,0 +1,165 @@
+{
+  "scope": "read-only diagnostic reparse of four sealed UNKNOWN outcomes",
+  "rows": [
+    {
+      "trial": "trial_0011",
+      "status": "UNKNOWN",
+      "service_wall_s": 49.8639813689515,
+      "local_raw": {
+        "path": "D:\\Cadence_projects\\6693_genus_optim_AUTO_VLSI\\auto_vlsi\\work\\completed_native_evidence_final_01\\remote\\AUTO_VLSI_NATIVE_20261104_15\\AUTO_VLSI_MAIN_20261104_01\\stages\\trial_0011_c2\\stdout.log",
+        "sha256": "589c084c0483842d71fb85bfa40f8d076959ea0ebfee570fc8f3d00eec578293",
+        "bytes": 715117
+      },
+      "diagnostic": {
+        "native_verdict": "ABORT",
+        "counts": {
+          "eq": 3018,
+          "neq": 0,
+          "aborted": 1,
+          "uncompared": 0
+        },
+        "aborted_points": [
+          {
+            "golden": "/core/dec_block/block_w3_reg_reg[27]",
+            "revised": "/core/dec_block_block_w3_reg_reg[27]/U$1",
+            "point_kind": "DFF",
+            "native_status": "Abort (reachable)"
+          }
+        ],
+        "inventory_complete": true,
+        "cause": "SOLVER_ABORT",
+        "native_exit": 96,
+        "execution_state": "FAILED",
+        "raw_log": {
+          "bytes": 715117,
+          "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_NATIVE_20261104_15/AUTO_VLSI_MAIN_20261104_01/stages/trial_0011_c2/stdout.log",
+          "sha256": "589c084c0483842d71fb85bfa40f8d076959ea0ebfee570fc8f3d00eec578293"
+        },
+        "compare_effort": "low",
+        "identity_verified": true,
+        "setup_verified": true,
+        "same_obligation_solver_retry_enabled": false
+      }
+    },
+    {
+      "trial": "trial_0019",
+      "status": "UNKNOWN",
+      "service_wall_s": 48.75513464899268,
+      "local_raw": {
+        "path": "D:\\Cadence_projects\\6693_genus_optim_AUTO_VLSI\\auto_vlsi\\work\\completed_native_evidence_final_01\\remote\\AUTO_VLSI_NATIVE_20261104_15\\AUTO_VLSI_MAIN_20261104_01\\stages\\trial_0019_c2\\stdout.log",
+        "sha256": "7b7b323311898c073714d2ae8c3ac5f1fe565cff25d2fc921bf94981421e6ee8",
+        "bytes": 715117
+      },
+      "diagnostic": {
+        "native_verdict": "ABORT",
+        "counts": {
+          "eq": 3018,
+          "neq": 0,
+          "aborted": 1,
+          "uncompared": 0
+        },
+        "aborted_points": [
+          {
+            "golden": "/core/dec_block/block_w3_reg_reg[27]",
+            "revised": "/core/dec_block_block_w3_reg_reg[27]/U$1",
+            "point_kind": "DFF",
+            "native_status": "Abort (reachable)"
+          }
+        ],
+        "inventory_complete": true,
+        "cause": "SOLVER_ABORT",
+        "native_exit": 96,
+        "execution_state": "FAILED",
+        "raw_log": {
+          "bytes": 715117,
+          "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_NATIVE_20261104_15/AUTO_VLSI_MAIN_20261104_01/stages/trial_0019_c2/stdout.log",
+          "sha256": "7b7b323311898c073714d2ae8c3ac5f1fe565cff25d2fc921bf94981421e6ee8"
+        },
+        "compare_effort": "low",
+        "identity_verified": true,
+        "setup_verified": true,
+        "same_obligation_solver_retry_enabled": false
+      }
+    },
+    {
+      "trial": "trial_0020",
+      "status": "UNKNOWN",
+      "service_wall_s": 52.935661269002594,
+      "local_raw": {
+        "path": "D:\\Cadence_projects\\6693_genus_optim_AUTO_VLSI\\auto_vlsi\\work\\completed_native_evidence_final_01\\remote\\AUTO_VLSI_NATIVE_20261104_15\\AUTO_VLSI_MAIN_20261104_01\\stages\\trial_0020_c2\\stdout.log",
+        "sha256": "048c749b12972b8686c4815f793ad4a2819bcb11a6ce122ce0813c6cb67f49d7",
+        "bytes": 715117
+      },
+      "diagnostic": {
+        "native_verdict": "ABORT",
+        "counts": {
+          "eq": 3018,
+          "neq": 0,
+          "aborted": 1,
+          "uncompared": 0
+        },
+        "aborted_points": [
+          {
+            "golden": "/core/dec_block/block_w3_reg_reg[27]",
+            "revised": "/core/dec_block_block_w3_reg_reg[27]/U$1",
+            "point_kind": "DFF",
+            "native_status": "Abort (reachable)"
+          }
+        ],
+        "inventory_complete": true,
+        "cause": "SOLVER_ABORT",
+        "native_exit": 96,
+        "execution_state": "FAILED",
+        "raw_log": {
+          "bytes": 715117,
+          "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_NATIVE_20261104_15/AUTO_VLSI_MAIN_20261104_01/stages/trial_0020_c2/stdout.log",
+          "sha256": "048c749b12972b8686c4815f793ad4a2819bcb11a6ce122ce0813c6cb67f49d7"
+        },
+        "compare_effort": "low",
+        "identity_verified": true,
+        "setup_verified": true,
+        "same_obligation_solver_retry_enabled": false
+      }
+    },
+    {
+      "trial": "trial_0023",
+      "status": "UNKNOWN",
+      "service_wall_s": 48.945967503939755,
+      "local_raw": {
+        "path": "D:\\Cadence_projects\\6693_genus_optim_AUTO_VLSI\\auto_vlsi\\work\\completed_native_evidence_final_01\\remote\\AUTO_VLSI_NATIVE_20261104_15\\AUTO_VLSI_MAIN_20261104_01\\stages\\trial_0023_c2\\stdout.log",
+        "sha256": "8cb70b475ce0c759038d8e304a1fea41b8f6be6a3900fd6e1724acd8def7a644",
+        "bytes": 715072
+      },
+      "diagnostic": {
+        "native_verdict": "ABORT",
+        "counts": {
+          "eq": 3018,
+          "neq": 0,
+          "aborted": 1,
+          "uncompared": 0
+        },
+        "aborted_points": [
+          {
+            "golden": "/core/dec_block/block_w3_reg_reg[27]",
+            "revised": "/core/dec_block_block_w3_reg_reg[27]/U$1",
+            "point_kind": "DFF",
+            "native_status": "Abort (reachable)"
+          }
+        ],
+        "inventory_complete": true,
+        "cause": "SOLVER_ABORT",
+        "native_exit": 96,
+        "execution_state": "FAILED",
+        "raw_log": {
+          "bytes": 715072,
+          "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_NATIVE_20261104_15/AUTO_VLSI_MAIN_20261104_01/stages/trial_0023_c2/stdout.log",
+          "sha256": "8cb70b475ce0c759038d8e304a1fea41b8f6be6a3900fd6e1724acd8def7a644"
+        },
+        "compare_effort": "low",
+        "identity_verified": true,
+        "setup_verified": true,
+        "same_obligation_solver_retry_enabled": false
+      }
+    }
+  ]
+}

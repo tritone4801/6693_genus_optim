@@ -1,0 +1,13 @@
+OA_HOME /tools/cadence/INNOVUS191/oa_v22.60.012 LD_LIBRARY_PATH /tools/cadence/INNOVUS191/oa_v22.60.012/lib/linux_rhel60_64/opt:/tools/cadence/INNOVUS191/tools.lnx86/lib/64bit
+/tools/cadence/INNOVUS191/tools.lnx86/lib/64bit/libinnovusoax22.so
+liboaDesign.so => /tools/cadence/INNOVUS191/oa_v22.60.012/lib/linux_rhel60_64/opt/liboaDesign.so (0x00007f6460d35000)
+liboaPlugIn.so => /tools/cadence/INNOVUS191/oa_v22.60.012/lib/linux_rhel60_64/opt/liboaPlugIn.so (0x00007f6460b23000)
+liboaTech.so => /tools/cadence/INNOVUS191/oa_v22.60.012/lib/linux_rhel60_64/opt/liboaTech.so (0x00007f64606e7000)
+liboaDM.so => /tools/cadence/INNOVUS191/oa_v22.60.012/lib/linux_rhel60_64/opt/liboaDM.so (0x00007f64603fe000)
+liboaBase.so => /tools/cadence/INNOVUS191/oa_v22.60.012/lib/linux_rhel60_64/opt/liboaBase.so (0x00007f645fd99000)
+liboaCommon.so => /tools/cadence/INNOVUS191/oa_v22.60.012/lib/linux_rhel60_64/opt/liboaCommon.so (0x00007f645fb69000)
+liboaRQHGCDS.so => /tools/cadence/INNOVUS191/oa_v22.60.012/lib/linux_rhel60_64/opt/liboaRQHGCDS.so (0x00007f645f748000)
+libddbase_sh.so => /tools/cadence/INNOVUS191/tools.lnx86/lib/64bit/libddbase_sh.so (0x00007f645f4ca000)
+libddlite_sh.so => /tools/cadence/INNOVUS191/tools.lnx86/lib/64bit/libddlite_sh.so (0x00007f645f2c6000)
+libddliteServices_sh.so => /tools/cadence/INNOVUS191/tools.lnx86/lib/64bit/libddliteServices_sh.so (0x00007f645f097000)
+/tools/cadence/INNOVUS191/tools.lnx86/lib/64bit/libcdsSkillPcell.so

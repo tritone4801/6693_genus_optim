@@ -1,0 +1,11 @@
+liboaDesign.so => /tools/cadence/INNOVUS191/oa_v22.60.012/lib/linux_rhel60_64/opt/liboaDesign.so (0x00007f5b33263000)
+liboaPlugIn.so => /tools/cadence/INNOVUS191/oa_v22.60.012/lib/linux_rhel60_64/opt/liboaPlugIn.so (0x00007f5b33051000)
+liboaTech.so => /tools/cadence/INNOVUS191/oa_v22.60.012/lib/linux_rhel60_64/opt/liboaTech.so (0x00007f5b32c15000)
+liboaDM.so => /tools/cadence/INNOVUS191/oa_v22.60.012/lib/linux_rhel60_64/opt/liboaDM.so (0x00007f5b3292c000)
+liboaBase.so => /tools/cadence/INNOVUS191/oa_v22.60.012/lib/linux_rhel60_64/opt/liboaBase.so (0x00007f5b322c7000)
+liboaCommon.so => /tools/cadence/INNOVUS191/oa_v22.60.012/lib/linux_rhel60_64/opt/liboaCommon.so (0x00007f5b32097000)
+liboaRQHGCDS.so => /tools/cadence/INNOVUS191/oa_v22.60.012/lib/linux_rhel60_64/opt/liboaRQHGCDS.so (0x00007f5b31c76000)
+libddbase_sh.so => not found
+libddlite_sh.so => not found
+libddliteServices_sh.so => not found
+symbol_providers ['/tools/cadence/INNOVUS191/oa_v22.60.012/lib/linux_rhel60_64/opt/liboaBase.so']

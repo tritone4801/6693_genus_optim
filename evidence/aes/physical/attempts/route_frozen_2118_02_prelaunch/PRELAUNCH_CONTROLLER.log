@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/8c2e5811f47783a7afe1b46d29b3021c155c9312/source/auto_vlsi_postlock/validate_winner.py", line 470, in <module>
+    main()
+  File "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/8c2e5811f47783a7afe1b46d29b3021c155c9312/source/auto_vlsi_postlock/validate_winner.py", line 348, in main
+    print(json.dumps(run_native(args, create=args.mode == "create"), sort_keys=True))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/8c2e5811f47783a7afe1b46d29b3021c155c9312/source/auto_vlsi_postlock/validate_winner.py", line 152, in run_native
+    retry = timeout_retry_binding(args.retry_from.resolve(), root, phase) if args.retry_from else None
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/8c2e5811f47783a7afe1b46d29b3021c155c9312/source/auto_vlsi_postlock/validate_winner.py", line 128, in timeout_retry_binding
+    require("AV_STAGE_BEGIN route " in raw and "opt_design #3 [begin]" in raw
+  File "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/8c2e5811f47783a7afe1b46d29b3021c155c9312/source/auto_vlsi_postlock/winner_input.py", line 37, in require
+    raise ContractError(message)
+auto_vlsi.common.ContractError: Retry requires a routed optimization timeout with no final checkpoint

@@ -1,0 +1,1695 @@
+{
+  "duplicate_definitions": {
+    "explicit_vias": [],
+    "layers": [],
+    "via_rules": []
+  },
+  "explicit_vias": {
+    "VIA12": [
+      {
+        "layer_stack": [
+          "M1",
+          "M2",
+          "V1"
+        ],
+        "source": {
+          "line": 725,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "VIA23": [
+      {
+        "layer_stack": [
+          "M2",
+          "M3",
+          "V2"
+        ],
+        "source": {
+          "line": 716,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "VIA34": [
+      {
+        "layer_stack": [
+          "M3",
+          "M4",
+          "V3"
+        ],
+        "source": {
+          "line": 707,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "VIA45": [
+      {
+        "layer_stack": [
+          "M4",
+          "M5",
+          "V4"
+        ],
+        "source": {
+          "line": 698,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "VIA56": [
+      {
+        "layer_stack": [
+          "M5",
+          "M6",
+          "V5"
+        ],
+        "source": {
+          "line": 689,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "VIA67": [
+      {
+        "layer_stack": [
+          "M6",
+          "M7",
+          "V6"
+        ],
+        "source": {
+          "line": 680,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "VIA78": [
+      {
+        "layer_stack": [
+          "M7",
+          "M8",
+          "V7"
+        ],
+        "source": {
+          "line": 671,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "VIA89": [
+      {
+        "layer_stack": [
+          "M8",
+          "M9",
+          "V8"
+        ],
+        "source": {
+          "line": 662,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "VIA9Pad": [
+      {
+        "layer_stack": [
+          "M9",
+          "Pad",
+          "V9"
+        ],
+        "source": {
+          "line": 653,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ]
+  },
+  "implementation_revision": "17b1b33920d6e56faaab9a0a1ec74dddc606a80b",
+  "layers": {
+    "Active": [
+      {
+        "lef58_property_names": [],
+        "source": {
+          "line": 107,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [],
+        "spacing_tables": [],
+        "type": [
+          [
+            "MASTERSLICE"
+          ]
+        ]
+      }
+    ],
+    "Gate": [
+      {
+        "lef58_property_names": [],
+        "source": {
+          "line": 103,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [],
+        "spacing_tables": [],
+        "type": [
+          [
+            "MASTERSLICE"
+          ]
+        ]
+      }
+    ],
+    "M1": [
+      {
+        "direction": [
+          [
+            "VERTICAL"
+          ]
+        ],
+        "lef58_property_names": [
+          "LEF58_CORNERSPACING",
+          "LEF58_EOLKEEPOUT"
+        ],
+        "offset": [
+          [
+            "0.0"
+          ]
+        ],
+        "pitch": [
+          [
+            "0.144"
+          ]
+        ],
+        "source": {
+          "line": 117,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [
+          [
+            "0.072"
+          ],
+          [
+            "0.072",
+            "RANGE",
+            "0.144",
+            "4.000"
+          ]
+        ],
+        "spacing_tables": [],
+        "type": [
+          [
+            "ROUTING"
+          ]
+        ],
+        "width": [
+          [
+            "0.072"
+          ]
+        ]
+      }
+    ],
+    "M2": [
+      {
+        "direction": [
+          [
+            "HORIZONTAL"
+          ]
+        ],
+        "lef58_property_names": [
+          "LEF58_CORNERSPACING",
+          "LEF58_EOLKEEPOUT",
+          "LEF58_PITCH",
+          "LEF58_RECTONLY",
+          "LEF58_RIGHTWAYONGRIDONLY",
+          "LEF58_SPACING",
+          "LEF58_WIDTHTABLE"
+        ],
+        "offset": [
+          [
+            "-1.080"
+          ]
+        ],
+        "pitch": [
+          [
+            "0.180",
+            "0.144"
+          ]
+        ],
+        "source": {
+          "line": 140,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [
+          [
+            "0.072"
+          ]
+        ],
+        "spacing_tables": [],
+        "type": [
+          [
+            "ROUTING"
+          ]
+        ],
+        "width": [
+          [
+            "0.072"
+          ]
+        ]
+      }
+    ],
+    "M3": [
+      {
+        "direction": [
+          [
+            "VERTICAL"
+          ]
+        ],
+        "lef58_property_names": [
+          "LEF58_CORNERSPACING",
+          "LEF58_EOLKEEPOUT",
+          "LEF58_RECTONLY",
+          "LEF58_RIGHTWAYONGRIDONLY",
+          "LEF58_SPACING",
+          "LEF58_WIDTHTABLE"
+        ],
+        "offset": [
+          [
+            "0.0"
+          ]
+        ],
+        "pitch": [
+          [
+            "0.144"
+          ]
+        ],
+        "source": {
+          "line": 205,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [
+          [
+            "0.072"
+          ]
+        ],
+        "spacing_tables": [],
+        "type": [
+          [
+            "ROUTING"
+          ]
+        ],
+        "width": [
+          [
+            "0.072"
+          ]
+        ]
+      }
+    ],
+    "M4": [
+      {
+        "direction": [
+          [
+            "HORIZONTAL"
+          ]
+        ],
+        "lef58_property_names": [
+          "LEF58_CORNERSPACING",
+          "LEF58_EOLKEEPOUT",
+          "LEF58_RECTONLY",
+          "LEF58_RIGHTWAYONGRIDONLY",
+          "LEF58_SPACING",
+          "LEF58_WIDTHTABLE"
+        ],
+        "offset": [
+          [
+            "0.012"
+          ]
+        ],
+        "pitch": [
+          [
+            "0.192"
+          ]
+        ],
+        "source": {
+          "line": 286,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [
+          [
+            "0.096"
+          ],
+          [
+            "0.096",
+            "ENDOFLINE",
+            "0.1",
+            "WITHIN",
+            "0.160",
+            "ENDTOEND",
+            "0.160"
+          ]
+        ],
+        "spacing_tables": [
+          [
+            "PARALLELRUNLENGTH",
+            "0.00",
+            "WIDTH",
+            "0.000",
+            "0.096",
+            "WIDTH",
+            "0.100",
+            "0.288"
+          ]
+        ],
+        "type": [
+          [
+            "ROUTING"
+          ]
+        ],
+        "width": [
+          [
+            "0.096"
+          ],
+          [
+            "0.000",
+            "SPACING",
+            "0.160"
+          ],
+          [
+            "0.100",
+            "0.288"
+          ]
+        ]
+      }
+    ],
+    "M5": [
+      {
+        "direction": [
+          [
+            "VERTICAL"
+          ]
+        ],
+        "lef58_property_names": [
+          "LEF58_CORNERSPACING",
+          "LEF58_EOLKEEPOUT",
+          "LEF58_RECTONLY",
+          "LEF58_RIGHTWAYONGRIDONLY",
+          "LEF58_SPACING",
+          "LEF58_WIDTHTABLE"
+        ],
+        "offset": [
+          [
+            "0.0"
+          ]
+        ],
+        "pitch": [
+          [
+            "0.192"
+          ]
+        ],
+        "source": {
+          "line": 369,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [
+          [
+            "0.096"
+          ],
+          [
+            "0.096",
+            "ENDOFLINE",
+            "0.1",
+            "WITHIN",
+            "0.160",
+            "ENDTOEND",
+            "0.160"
+          ]
+        ],
+        "spacing_tables": [
+          [
+            "PARALLELRUNLENGTH",
+            "0.00",
+            "WIDTH",
+            "0.000",
+            "0.096",
+            "WIDTH",
+            "0.100",
+            "0.288"
+          ]
+        ],
+        "type": [
+          [
+            "ROUTING"
+          ]
+        ],
+        "width": [
+          [
+            "0.096"
+          ],
+          [
+            "0.000",
+            "SPACING",
+            "0.160"
+          ],
+          [
+            "0.100",
+            "0.288"
+          ]
+        ]
+      }
+    ],
+    "M6": [
+      {
+        "direction": [
+          [
+            "HORIZONTAL"
+          ]
+        ],
+        "lef58_property_names": [
+          "LEF58_CORNERSPACING",
+          "LEF58_EOLKEEPOUT",
+          "LEF58_RECTONLY",
+          "LEF58_RIGHTWAYONGRIDONLY",
+          "LEF58_SPACING",
+          "LEF58_WIDTHTABLE"
+        ],
+        "pitch": [
+          [
+            "0.256"
+          ]
+        ],
+        "source": {
+          "line": 457,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [
+          [
+            "0.128"
+          ]
+        ],
+        "spacing_tables": [
+          [
+            "PARALLELRUNLENGTH",
+            "0.00",
+            "WIDTH",
+            "0.000",
+            "0.128",
+            "WIDTH",
+            "0.129",
+            "0.288"
+          ]
+        ],
+        "type": [
+          [
+            "ROUTING"
+          ]
+        ],
+        "width": [
+          [
+            "0.128"
+          ],
+          [
+            "0.000",
+            "SPACING",
+            "0.160"
+          ],
+          [
+            "0.129",
+            "0.288"
+          ]
+        ]
+      }
+    ],
+    "M7": [
+      {
+        "direction": [
+          [
+            "VERTICAL"
+          ],
+          [
+            "VERTICAL"
+          ]
+        ],
+        "lef58_property_names": [
+          "LEF58_CORNERSPACING",
+          "LEF58_EOLKEEPOUT",
+          "LEF58_RECTONLY",
+          "LEF58_RIGHTWAYONGRIDONLY",
+          "LEF58_SPACING",
+          "LEF58_WIDTHTABLE"
+        ],
+        "pitch": [
+          [
+            "0.256"
+          ]
+        ],
+        "source": {
+          "line": 530,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [
+          [
+            "0.128"
+          ]
+        ],
+        "spacing_tables": [
+          [
+            "PARALLELRUNLENGTH",
+            "0.00",
+            "WIDTH",
+            "0.000",
+            "0.128",
+            "WIDTH",
+            "0.129",
+            "0.288"
+          ]
+        ],
+        "type": [
+          [
+            "ROUTING"
+          ],
+          [
+            "ROUTING"
+          ]
+        ],
+        "width": [
+          [
+            "0.128"
+          ],
+          [
+            "0.000",
+            "SPACING",
+            "0.160"
+          ],
+          [
+            "0.129",
+            "0.288"
+          ]
+        ]
+      }
+    ],
+    "M8": [
+      {
+        "direction": [
+          [
+            "HORIZONTAL"
+          ]
+        ],
+        "lef58_property_names": [],
+        "pitch": [
+          [
+            "0.32",
+            "0.32"
+          ]
+        ],
+        "source": {
+          "line": 578,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [],
+        "spacing_tables": [
+          [
+            "PARALLELRUNLENGTH",
+            "0",
+            "1.599",
+            "4.799",
+            "7.199",
+            "WIDTH",
+            "0",
+            "0.16",
+            "0.16",
+            "0.16",
+            "0.16",
+            "WIDTH",
+            "0.239",
+            "0.16",
+            "0.16",
+            "0.16",
+            "0.16",
+            "WIDTH",
+            "0.319",
+            "0.16",
+            "0.16",
+            "0.16",
+            "0.16",
+            "WIDTH",
+            "0.479",
+            "0.16",
+            "0.16",
+            "0.16",
+            "0.16",
+            "WIDTH",
+            "1.999",
+            "0.16",
+            "0.16",
+            "0.16",
+            "2",
+            "WIDTH",
+            "3.999",
+            "0.16",
+            "0.16",
+            "0.16",
+            "4"
+          ]
+        ],
+        "type": [
+          [
+            "ROUTING"
+          ]
+        ],
+        "width": [
+          [
+            "0.16"
+          ],
+          [
+            "3.999",
+            "0.16",
+            "0.16",
+            "0.16",
+            "4"
+          ]
+        ]
+      }
+    ],
+    "M9": [
+      {
+        "direction": [
+          [
+            "VERTICAL"
+          ]
+        ],
+        "lef58_property_names": [],
+        "pitch": [
+          [
+            "0.32",
+            "0.32"
+          ]
+        ],
+        "source": {
+          "line": 607,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [],
+        "spacing_tables": [
+          [
+            "PARALLELRUNLENGTH",
+            "0",
+            "1.599",
+            "4.799",
+            "7.199",
+            "WIDTH",
+            "0",
+            "0.16",
+            "0.16",
+            "0.16",
+            "0.16",
+            "WIDTH",
+            "0.239",
+            "0.16",
+            "0.16",
+            "0.16",
+            "0.16",
+            "WIDTH",
+            "0.319",
+            "0.16",
+            "0.16",
+            "0.16",
+            "0.16",
+            "WIDTH",
+            "0.479",
+            "0.16",
+            "0.16",
+            "0.16",
+            "0.16",
+            "WIDTH",
+            "1.999",
+            "0.16",
+            "0.16",
+            "0.16",
+            "2",
+            "WIDTH",
+            "3.999",
+            "0.16",
+            "0.16",
+            "0.16",
+            "4"
+          ]
+        ],
+        "type": [
+          [
+            "ROUTING"
+          ]
+        ],
+        "width": [
+          [
+            "0.16"
+          ],
+          [
+            "3.999",
+            "0.16",
+            "0.16",
+            "0.16",
+            "4"
+          ]
+        ]
+      }
+    ],
+    "OVERLAP": [
+      {
+        "lef58_property_names": [],
+        "source": {
+          "line": 89,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [],
+        "spacing_tables": [],
+        "type": [
+          [
+            "OVERLAP"
+          ]
+        ]
+      }
+    ],
+    "Pad": [
+      {
+        "direction": [
+          [
+            "HORIZONTAL"
+          ]
+        ],
+        "lef58_property_names": [],
+        "pitch": [
+          [
+            "0.32",
+            "0.32"
+          ]
+        ],
+        "source": {
+          "line": 633,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [],
+        "spacing_tables": [
+          [
+            "PARALLELRUNLENGTH",
+            "0",
+            "47.999",
+            "WIDTH",
+            "0",
+            "8",
+            "8",
+            "WIDTH",
+            "47.999",
+            "8",
+            "12"
+          ]
+        ],
+        "type": [
+          [
+            "ROUTING"
+          ]
+        ],
+        "width": [
+          [
+            "0.16"
+          ],
+          [
+            "47.999",
+            "8",
+            "12"
+          ]
+        ]
+      }
+    ],
+    "V0": [
+      {
+        "lef58_property_names": [],
+        "source": {
+          "line": 111,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [
+          [
+            "0.072"
+          ]
+        ],
+        "spacing_tables": [],
+        "type": [
+          [
+            "CUT"
+          ]
+        ],
+        "width": [
+          [
+            "0.072"
+          ]
+        ]
+      }
+    ],
+    "V1": [
+      {
+        "lef58_property_names": [],
+        "source": {
+          "line": 134,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [
+          [
+            "0.072"
+          ]
+        ],
+        "spacing_tables": [],
+        "type": [
+          [
+            "CUT"
+          ]
+        ],
+        "width": [
+          [
+            "0.072"
+          ]
+        ]
+      }
+    ],
+    "V2": [
+      {
+        "lef58_property_names": [],
+        "source": {
+          "line": 199,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [
+          [
+            "0.072"
+          ]
+        ],
+        "spacing_tables": [],
+        "type": [
+          [
+            "CUT"
+          ]
+        ],
+        "width": [
+          [
+            "0.072"
+          ]
+        ]
+      }
+    ],
+    "V3": [
+      {
+        "lef58_property_names": [
+          "LEF58_CUTCLASS",
+          "LEF58_ENCLOSURE",
+          "LEF58_SPACINGTABLE"
+        ],
+        "source": {
+          "line": 250,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [],
+        "spacing_tables": [
+          [
+            "DEFAULT",
+            "0.136",
+            "CUTCLASS",
+            "V3",
+            "V3_0p480",
+            "V3_0p864",
+            "V3",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "V3_0p480",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "V3_0p864",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ]
+        ],
+        "type": [
+          [
+            "CUT"
+          ]
+        ]
+      }
+    ],
+    "V4": [
+      {
+        "lef58_property_names": [
+          "LEF58_CUTCLASS",
+          "LEF58_ENCLOSURE",
+          "LEF58_SPACINGTABLE"
+        ],
+        "source": {
+          "line": 330,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [],
+        "spacing_tables": [
+          [
+            "DEFAULT",
+            "0.136",
+            "CUTCLASS",
+            "Vx",
+            "Vx_0p480",
+            "Vx_0p864",
+            "Vx_1p248",
+            "Vx_1p632",
+            "Vx",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "Vx_0p480",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "Vx_0p864",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "Vx_1p248",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "Vx_1p632",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ]
+        ],
+        "type": [
+          [
+            "CUT"
+          ]
+        ]
+      }
+    ],
+    "V5": [
+      {
+        "lef58_property_names": [
+          "LEF58_CUTCLASS",
+          "LEF58_ENCLOSURE",
+          "LEF58_SPACINGTABLE"
+        ],
+        "source": {
+          "line": 415,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [],
+        "spacing_tables": [
+          [
+            "DEFAULT",
+            "0.136",
+            "CUTCLASS",
+            "Vx",
+            "Vx_0p480",
+            "Vx_0p864",
+            "Vx_1p248",
+            "Vx_1p632",
+            "Vx",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "Vx_0p480",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "Vx_0p864",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "Vx_1p248",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "Vx_1p632",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ]
+        ],
+        "type": [
+          [
+            "CUT"
+          ]
+        ]
+      }
+    ],
+    "V6": [
+      {
+        "lef58_property_names": [
+          "LEF58_CUTCLASS",
+          "LEF58_ENCLOSURE",
+          "LEF58_SPACINGTABLE"
+        ],
+        "source": {
+          "line": 496,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [],
+        "spacing_tables": [
+          [
+            "DEFAULT",
+            "0.136",
+            "CUTCLASS",
+            "Vx",
+            "Vx_0p640",
+            "Vx_1p152",
+            "Vx_1p664",
+            "Vx_2p176",
+            "Vx",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "Vx_0p640",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "Vx_1p152",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "Vx_1p664",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "Vx_2p176",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ]
+        ],
+        "type": [
+          [
+            "CUT"
+          ]
+        ]
+      }
+    ],
+    "V7": [
+      {
+        "lef58_property_names": [],
+        "source": {
+          "line": 572,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [
+          [
+            "0.184"
+          ]
+        ],
+        "spacing_tables": [],
+        "type": [
+          [
+            "CUT"
+          ]
+        ],
+        "width": [
+          [
+            "0.128"
+          ]
+        ]
+      }
+    ],
+    "V8": [
+      {
+        "lef58_property_names": [],
+        "source": {
+          "line": 600,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [
+          [
+            "0.228"
+          ]
+        ],
+        "spacing_tables": [],
+        "type": [
+          [
+            "CUT"
+          ]
+        ],
+        "width": [
+          [
+            "0.16"
+          ]
+        ]
+      }
+    ],
+    "V9": [
+      {
+        "lef58_property_names": [],
+        "source": {
+          "line": 627,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [
+          [
+            "0.228"
+          ]
+        ],
+        "spacing_tables": [],
+        "type": [
+          [
+            "CUT"
+          ]
+        ],
+        "width": [
+          [
+            "0.16"
+          ]
+        ]
+      }
+    ],
+    "nwell": [
+      {
+        "lef58_property_names": [
+          "LEF58_TYPE"
+        ],
+        "source": {
+          "line": 93,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [],
+        "spacing_tables": [],
+        "type": [
+          [
+            "MASTERSLICE"
+          ]
+        ]
+      }
+    ],
+    "pwell": [
+      {
+        "lef58_property_names": [
+          "LEF58_TYPE"
+        ],
+        "source": {
+          "line": 98,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        },
+        "spacing": [],
+        "spacing_tables": [],
+        "type": [
+          [
+            "MASTERSLICE"
+          ]
+        ]
+      }
+    ]
+  },
+  "lef_load_order": [
+    {
+      "bytes": 22318,
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef",
+      "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+    },
+    {
+      "bytes": 388399,
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef",
+      "sha256": "345483307799712942ba9c40c856707ab2247ca95ffc9e1321b77db1fcab4af7"
+    },
+    {
+      "bytes": 388399,
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef",
+      "sha256": "2b54ea5b087ee7cbfa003446d8ac7d5761e68511221bb9e2b1b3b4d49137dfe6"
+    },
+    {
+      "bytes": 389035,
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef",
+      "sha256": "fbd51cce79384ea312e047a1fe89edd45f2c26c9db7bbc9361bd1e9e7a5e839b"
+    }
+  ],
+  "observed_utc": "2026-11-09T21:00:30.657147+00:00",
+  "schema_version": "auto_vlsi.protected_source_rule_readback.v1",
+  "verified_sources": [
+    {
+      "identity": {
+        "bytes": 22318,
+        "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef",
+        "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+      },
+      "kind": "lefs",
+      "verified": true
+    },
+    {
+      "identity": {
+        "bytes": 388399,
+        "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef",
+        "sha256": "345483307799712942ba9c40c856707ab2247ca95ffc9e1321b77db1fcab4af7"
+      },
+      "kind": "lefs",
+      "verified": true
+    },
+    {
+      "identity": {
+        "bytes": 388399,
+        "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef",
+        "sha256": "2b54ea5b087ee7cbfa003446d8ac7d5761e68511221bb9e2b1b3b4d49137dfe6"
+      },
+      "kind": "lefs",
+      "verified": true
+    },
+    {
+      "identity": {
+        "bytes": 389035,
+        "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef",
+        "sha256": "fbd51cce79384ea312e047a1fe89edd45f2c26c9db7bbc9361bd1e9e7a5e839b"
+      },
+      "kind": "lefs",
+      "verified": true
+    },
+    {
+      "identity": {
+        "bytes": 4274330,
+        "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz",
+        "sha256": "d71c2cbd8778e331c6dc12538648f37a9064781e8d5b339ac2a29e612dcc3a6a"
+      },
+      "kind": "libraries",
+      "verified": true
+    },
+    {
+      "identity": {
+        "bytes": 69603,
+        "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz",
+        "sha256": "91af942beed0a3ee641700f8d83c3dddea72df1d8b5b405ab4926d7e39f2f871"
+      },
+      "kind": "libraries",
+      "verified": true
+    },
+    {
+      "identity": {
+        "bytes": 3844312,
+        "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz",
+        "sha256": "fc057a5767eecb9bcf6ad9b2aff8caf3f8653e757a5e3babea38cbff509caee9"
+      },
+      "kind": "libraries",
+      "verified": true
+    },
+    {
+      "identity": {
+        "bytes": 249143,
+        "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz",
+        "sha256": "589bdb6a2d30f37695d91197dd51f23f81533791e1d58fcd0e7f9c2fee83b821"
+      },
+      "kind": "libraries",
+      "verified": true
+    },
+    {
+      "identity": {
+        "bytes": 451970,
+        "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz",
+        "sha256": "dbdf280dc229085ece9eb188f4cc6562fcd860ef00601b2a76ff9b007f696708"
+      },
+      "kind": "libraries",
+      "verified": true
+    },
+    {
+      "identity": {
+        "bytes": 67737346,
+        "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06",
+        "sha256": "e72a2ae01c97013cb9c385d36e242cd714479d82d8ebb3662692a9d2bc97a9cb"
+      },
+      "kind": "qrc",
+      "verified": true
+    },
+    {
+      "identity": {
+        "bytes": 499,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/asap7_identity_none.ccl",
+        "sha256": "390d910fe99da4786b2efe3a87b96e18986e26d6ea80f24fbe4bfdd39c197512"
+      },
+      "kind": "layer_map",
+      "verified": true
+    },
+    {
+      "identity": {
+        "bytes": 2369,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/loader.tcl",
+        "sha256": "a3937cbb2ac63eed8279ad8cc9228362749f38c925a1a959bae7af21b8de78ae"
+      },
+      "kind": "model_loader",
+      "verified": true
+    },
+    {
+      "identity": {
+        "bytes": 22088791,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/technology_store/90f61ab826167d6a8bcdb4fa6c54a4e1cddbfd3e663d1107c752203267947e7f/00_asap7sc7p5t_AO_LVT_TT_nldm_211120.lib",
+        "sha256": "b9b7c4f4f64b068b2d4de127788be966b66a0be733d99ff56cf1e9c389557055"
+      },
+      "kind": "decoded_formal_library",
+      "verified": true
+    },
+    {
+      "identity": {
+        "bytes": 308471,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/technology_store/90f61ab826167d6a8bcdb4fa6c54a4e1cddbfd3e663d1107c752203267947e7f/01_asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib",
+        "sha256": "4b0329b76632abf4ef77b92b2e3e08ee91987597920533ba3e3594922650e1c8"
+      },
+      "kind": "decoded_formal_library",
+      "verified": true
+    },
+    {
+      "identity": {
+        "bytes": 19868587,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/technology_store/90f61ab826167d6a8bcdb4fa6c54a4e1cddbfd3e663d1107c752203267947e7f/02_asap7sc7p5t_OA_LVT_TT_nldm_211120.lib",
+        "sha256": "03927c1df9e1b14ad9f0401472d4cd5679fb4f62f36f9d32b2d2b2dd7d67bc6b"
+      },
+      "kind": "decoded_formal_library",
+      "verified": true
+    },
+    {
+      "identity": {
+        "bytes": 1510902,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/technology_store/90f61ab826167d6a8bcdb4fa6c54a4e1cddbfd3e663d1107c752203267947e7f/03_asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib",
+        "sha256": "26a5c376ff4393059bcf0f34dc0ad0b55ba3f1ded4b960e83063aa7e8e4ae8d2"
+      },
+      "kind": "decoded_formal_library",
+      "verified": true
+    },
+    {
+      "identity": {
+        "bytes": 2301259,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/technology_store/90f61ab826167d6a8bcdb4fa6c54a4e1cddbfd3e663d1107c752203267947e7f/04_asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib",
+        "sha256": "df7c34ab724fe36842812ea90580e36a4fa36659c10eee554fc04d5ff3b0b0c6"
+      },
+      "kind": "decoded_formal_library",
+      "verified": true
+    }
+  ],
+  "via_rules": {
+    "M2_M1": [
+      {
+        "generated": true,
+        "layer_stack": [
+          "M1",
+          "M2",
+          "V1"
+        ],
+        "source": {
+          "line": 857,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "M3_M2widePWR0p936": [
+      {
+        "generated": true,
+        "layer_stack": [
+          "M2",
+          "M3",
+          "V2"
+        ],
+        "source": {
+          "line": 793,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "M4_M3widePWR0p864": [
+      {
+        "generated": true,
+        "layer_stack": [
+          "M3",
+          "M4",
+          "V3"
+        ],
+        "source": {
+          "line": 806,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "M5_M4widePWR0p864": [
+      {
+        "generated": true,
+        "layer_stack": [
+          "M4",
+          "M5",
+          "V4"
+        ],
+        "source": {
+          "line": 820,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "M6_M5": [
+      {
+        "generated": true,
+        "layer_stack": [
+          "M5",
+          "M6",
+          "V5"
+        ],
+        "source": {
+          "line": 778,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "M6_M5widePWR1p152": [
+      {
+        "generated": true,
+        "layer_stack": [
+          "M5",
+          "M6",
+          "V5"
+        ],
+        "source": {
+          "line": 833,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "M7_M6": [
+      {
+        "generated": true,
+        "layer_stack": [
+          "M6",
+          "M7",
+          "V6"
+        ],
+        "source": {
+          "line": 768,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "M7_M6widePWR1p152": [
+      {
+        "generated": true,
+        "layer_stack": [
+          "M6",
+          "M7",
+          "V6"
+        ],
+        "source": {
+          "line": 846,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "M8_M7": [
+      {
+        "generated": true,
+        "layer_stack": [
+          "M7",
+          "M8",
+          "V7"
+        ],
+        "source": {
+          "line": 758,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "M9_M8": [
+      {
+        "generated": true,
+        "layer_stack": [
+          "M8",
+          "M9",
+          "V8"
+        ],
+        "source": {
+          "line": 748,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ],
+    "Pad_M9": [
+      {
+        "generated": true,
+        "layer_stack": [
+          "M9",
+          "Pad",
+          "V9"
+        ],
+        "source": {
+          "line": 738,
+          "load_order": 1,
+          "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+        }
+      }
+    ]
+  }
+}

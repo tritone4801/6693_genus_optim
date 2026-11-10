@@ -1,0 +1,328 @@
+{
+  "bound_power_grid": {
+    "context_id": "pdn_2118_01",
+    "context_path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_2118_01",
+    "def": {
+      "bytes": 2900718,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_2118_01/winner/output/power_grid.def",
+      "sha256": "2af5ab1a17a2c846a00532fa792c89280aab9d00813ff327d6ebac7ff8bb0c52"
+    },
+    "evidence": [
+      {
+        "bytes": 5152,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_2118_01/FINAL_PHYSICAL_RESULT.json",
+        "sha256": "2dade8c202898edc6abcaa8a104ca3d993716d3177a94968da234ba07f55e7e9"
+      },
+      {
+        "bytes": 41788,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_2118_01/PHYSICAL_PROTOCOL.json",
+        "sha256": "1ecef4224bce8db0d2d48fd15a953dc6bccce26666f6f317dd8b71deaaca2d69"
+      },
+      {
+        "bytes": 172147,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_2118_01/stages/winner_innovus/receipt.json",
+        "sha256": "e1d69672a46314f33082ce7f04e803adb88a60755b0d7fa6a25b4baf08ed9e94"
+      },
+      {
+        "bytes": 120751,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_2118_01/stages/winner_innovus/stdout.log",
+        "sha256": "2c63c6fa96f9bc02894891ef821a39ebe9b32395b7b5793efc30f6c2a13a99ba"
+      },
+      {
+        "bytes": 545,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_2118_01/winner/output/power_grid_geometry.rpt",
+        "sha256": "11d2868191517e0c7fbece75e588300053bf82b2b66e978e7613e40af115622e"
+      },
+      {
+        "bytes": 524,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_2118_01/winner/output/floorplan_geometry.rpt",
+        "sha256": "23ab39c17346b070242b5a6a3e5c17b76c6db6ff45256cf9736aba9abdd7f29e"
+      }
+    ],
+    "layers": {
+      "scope": "Actual exported route geometry only; antenna, fill and foundry sign-off not established",
+      "sections": {
+        "NETS": {
+          "nets": 12442,
+          "routed_nets": 0
+        },
+        "SPECIALNETS": {
+          "nets": 2,
+          "routed_nets": 2
+        }
+      },
+      "used_layers": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "V1",
+        "V2",
+        "V3",
+        "V4"
+      ],
+      "used_vias": [
+        "M2_M1_1",
+        "M3_M2widePWR0p936_1",
+        "M4_M3widePWR0p864_1",
+        "M5_M4widePWR0p864_1"
+      ]
+    }
+  },
+  "cause": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+  "clock": {
+    "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+    "budget_s": 1700,
+    "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+    "deadline_utc": 1794261290.206501,
+    "last_elapsed_s": 170.0720505270001,
+    "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+    "started_boottime": 146163.417132724,
+    "started_utc": 1794259590.206501
+  },
+  "context": "pdn_replay_2118_02",
+  "fixed_pin_check": {
+    "evidence": {
+      "bytes": 1801,
+      "path": "attempts/09_2118_replay/winner/output/floorplan_pin_check.rpt",
+      "sha256": "4545c3e0cf1dcc622aa417e51426c3ad281ecf2a731ecdf8d79f22c6f2379b4e"
+    },
+    "legal_pins": 76,
+    "public_pins": 76
+  },
+  "flow_status": "NATIVE_FAILED",
+  "import_constraint_parity": {
+    "bytes": 380749,
+    "path": "attempts/09_2118_replay/IMPORT_CONSTRAINT_PARITY.json",
+    "sha256": "528e87a74af859d65a96735c8a6c2b2aac8b58d2614e1237a7b02d43cedb392d"
+  },
+  "input_netlist_sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81",
+  "native_archive": {
+    "bytes": 1580059,
+    "path": "attempts/09_2118_replay/native_evidence.tar.gz",
+    "sha256": "fec5065dd32e20a07ddb9b0ffe3837fd150e582f242d7beb59579759b0d1dcdf"
+  },
+  "native_archive_symlinks": [
+    {
+      "archive_member": "contexts/pdn_replay_2118_02/winner/output/import.db/libs/lef/asap7_tech_4x_201209.lef",
+      "external_link": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef"
+    },
+    {
+      "archive_member": "contexts/pdn_replay_2118_02/winner/output/import.db/libs/lef/asap7sc7p5t_28_L_4x_220121a.lef",
+      "external_link": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef"
+    },
+    {
+      "archive_member": "contexts/pdn_replay_2118_02/winner/output/import.db/libs/lef/asap7sc7p5t_28_R_4x_220121a.lef",
+      "external_link": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef"
+    },
+    {
+      "archive_member": "contexts/pdn_replay_2118_02/winner/output/import.db/libs/lef/asap7sc7p5t_28_SL_4x_220121a.lef",
+      "external_link": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef"
+    },
+    {
+      "archive_member": "contexts/pdn_replay_2118_02/winner/output/import.db/libs/mmmc/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz",
+      "external_link": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz"
+    },
+    {
+      "archive_member": "contexts/pdn_replay_2118_02/winner/output/import.db/libs/mmmc/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz",
+      "external_link": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz"
+    },
+    {
+      "archive_member": "contexts/pdn_replay_2118_02/winner/output/import.db/libs/mmmc/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz",
+      "external_link": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz"
+    },
+    {
+      "archive_member": "contexts/pdn_replay_2118_02/winner/output/import.db/libs/mmmc/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz",
+      "external_link": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz"
+    },
+    {
+      "archive_member": "contexts/pdn_replay_2118_02/winner/output/import.db/libs/mmmc/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz",
+      "external_link": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz"
+    },
+    {
+      "archive_member": "contexts/pdn_replay_2118_02/winner/output/import.db/libs/mmmc/AV_RC_TYP_4X/qrcTechFile_typ03_scaled4xV06",
+      "external_link": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06"
+    },
+    {
+      "archive_member": "contexts/pdn_replay_2118_02/winner/output/import.db/libs/mmmc/winner_compat.sdc",
+      "external_link": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_replay_2118_02/winner/winner_compat.sdc"
+    }
+  ],
+  "native_build": "21.18-s099_1",
+  "native_tools": {
+    "innovus": {
+      "bytes": 8738,
+      "path": "/tools/cadence/INNOVUS/21.18/bin/innovus",
+      "sha256": "bfb486c27122b924d839ea8eab8c350618040ae1d12ca6532695089e676dd409"
+    },
+    "innovus_engine": {
+      "bytes": 1122102672,
+      "path": "/tools/cadence/INNOVUS/21.18/tools.lnx86/innovus/bin/64bit/innovus",
+      "sha256": "22f47bd5c03750ec7bc32404d717a7732c18f33e49b4f63c221edc3182bebeea"
+    },
+    "lec": {
+      "bytes": 8738,
+      "path": "/tools/cadence/CONFRML/21.20/bin/lec",
+      "sha256": "6f3538a16924fe3aad21f9a7d92ccddf2c078526716809a2ffa16eed54984e2e"
+    },
+    "python": {
+      "bytes": 24526776,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_NATIVE_20261104_06/native_environment/venv/bin/python",
+      "sha256": "9c93d7f8dd479e73165ff69f2269727beb433b0d94e74064e122fdcd5047b0a4"
+    }
+  },
+  "pad_tracks": [
+    {
+      "count": 43,
+      "direction": "X",
+      "layer": "Pad",
+      "start_dbu": 2016,
+      "step_dbu": 32640
+    },
+    {
+      "count": 43,
+      "direction": "Y",
+      "layer": "Pad",
+      "start_dbu": 2112,
+      "step_dbu": 32640
+    }
+  ],
+  "phase": "pdn",
+  "physical_implementation_revision": "dc556ac1ae9ee86d666899da2485f4698d8d4b01",
+  "probe_geometry_checks": {
+    "floorplan_geometry.rpt": {
+      "native_summary_observed": true,
+      "report": {
+        "bytes": 531,
+        "path": "attempts/09_2118_replay/winner/output/floorplan_geometry.rpt",
+        "sha256": "7b083eaa9d93f9a87fd87d94b93a937cbe4a63d21e8e8b77f4cf82a3575c055c"
+      },
+      "violations": 0
+    },
+    "power_grid_geometry.rpt": {
+      "native_summary_observed": true,
+      "report": {
+        "bytes": 552,
+        "path": "attempts/09_2118_replay/winner/output/power_grid_geometry.rpt",
+        "sha256": "7e96ec815dfc31308ea77b51afc5d8d2f500a04c006d3a16ffb40e79e1fc765a"
+      },
+      "violations": 0
+    }
+  },
+  "probe_supply_geometry": {
+    "scope": "Actual exported route geometry only; antenna, fill and foundry sign-off not established",
+    "sections": {
+      "NETS": {
+        "nets": 12442,
+        "routed_nets": 0
+      },
+      "SPECIALNETS": {
+        "nets": 2,
+        "routed_nets": 2
+      }
+    },
+    "used_layers": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "V1",
+      "V2",
+      "V3",
+      "V4"
+    ],
+    "used_vias": [
+      "M2_M1_1",
+      "M3_M2widePWR0p936_1",
+      "M4_M3widePWR0p864_1",
+      "M5_M4widePWR0p864_1"
+    ]
+  },
+  "stages": {
+    "innovus_capability": {
+      "cpu_ids": [
+        10,
+        11
+      ],
+      "cpu_seconds": 30.360498,
+      "exit_code": 0,
+      "guard": {
+        "bytes": 1369,
+        "path": "attempts/09_2118_replay/stages/innovus_capability/guard_receipt.json",
+        "sha256": "f6f923668418f2f65e5940345bf681adf6540718b53ca1eaf53fb21b4ed8b233"
+      },
+      "guard_and_controller_rss_bytes_sampled": 91623424,
+      "guard_state": "DRAINED",
+      "host_mem_available_min_bytes_sampled": 59039592448,
+      "markers": [
+        "AV_PHYSICAL_PROGRAM {Innovus Implementation System} 21.18-s099_1 /tools/cadence/INNOVUS/21.18/tools.lnx86/innovus/bin/64bit/innovus",
+        "AV_PHYSICAL_CPU_GETTER 2"
+      ],
+      "native_error_lines": [],
+      "native_m10_lines": [],
+      "native_peak_rss_bytes_sampled": 1613266944,
+      "native_wall_s": 41.165642738342285,
+      "receipt": {
+        "bytes": 136483,
+        "path": "attempts/09_2118_replay/stages/innovus_capability/receipt.json",
+        "sha256": "575fee3428b13661afee0c9c520c54f2dde60f0dba3e3741b84587acc0da22d8"
+      },
+      "reserved_core_seconds": 96.97839792398736,
+      "stage_state": "SUCCEEDED",
+      "stdout": {
+        "bytes": 4923,
+        "path": "attempts/09_2118_replay/stages/innovus_capability/stdout.log",
+        "sha256": "495dd8a39bca17fcac5b7b5a45c6188d8b99b46f45339a4de7e5011ab79005f7"
+      }
+    },
+    "winner_innovus": {
+      "cpu_ids": [
+        10,
+        11
+      ],
+      "cpu_seconds": 57.369025,
+      "exit_code": 0,
+      "guard": {
+        "bytes": 1350,
+        "path": "attempts/09_2118_replay/stages/winner_innovus/guard_receipt.json",
+        "sha256": "912e5f1fa6f4c6341bf1bce695bd6bc42f936d58d63753239d815294b9cae369"
+      },
+      "guard_and_controller_rss_bytes_sampled": 91385856,
+      "guard_state": "DRAINED",
+      "host_mem_available_min_bytes_sampled": 58359406592,
+      "markers": [
+        "AV_PROGRAM {Innovus Implementation System} 21.18-s099_1 /tools/cadence/INNOVUS/21.18/tools.lnx86/innovus/bin/64bit/innovus",
+        "AV_STAGE_BEGIN import 1794259732",
+        "AV_STAGE_END import 1794259754",
+        "AV_STAGE_BEGIN floorplan 1794259754",
+        "AV_PAD_WIDTH_PITCH {} {}",
+        "AV_WINNER_POWER_GRID_REPLAY_BEGIN",
+        "AV_WINNER_POWER_GRID_REPLAY_COMPLETE",
+        "AV_STAGE_END floorplan 1794259756"
+      ],
+      "native_error_lines": [
+        "**ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640."
+      ],
+      "native_m10_lines": [
+        "**ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640."
+      ],
+      "native_peak_rss_bytes_sampled": 2262712320,
+      "native_wall_s": 64.87136006355286,
+      "receipt": {
+        "bytes": 174469,
+        "path": "attempts/09_2118_replay/stages/winner_innovus/receipt.json",
+        "sha256": "fc6a28363cd771bff765dcbd8b3338e45879e48856dba8440904a74c8db1cc31"
+      },
+      "reserved_core_seconds": 142.23215303197503,
+      "stage_state": "SUCCEEDED",
+      "stdout": {
+        "bytes": 102190,
+        "path": "attempts/09_2118_replay/stages/winner_innovus/stdout.log",
+        "sha256": "2043a46a10956c5536e0eb8f44a47e3a3b0afee428eb4997fd1b87c6aa63a0a0"
+      }
+    }
+  },
+  "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+}

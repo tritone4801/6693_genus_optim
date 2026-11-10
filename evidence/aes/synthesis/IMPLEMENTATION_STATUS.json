@@ -1,0 +1,267 @@
+{
+  "schema_version": "auto_vlsi.continuation.status.v1",
+  "package_date": "2026-11-08",
+  "implementation": {
+    "state": "NATIVE_QUALIFIED",
+    "revision": "65a4b910595572334725c06cada47132678eca3e",
+    "qualified_profile": "COMMON_NATIVE_QUALIFICATION.json"
+  },
+  "study": {
+    "execution": "FOUR_ARMS_TERMINAL",
+    "comparability": "VALID_COMMON_CONTRACT",
+    "manifest": "FROZEN_STUDY_MANIFEST.json",
+    "terminal_methods": [
+      "JOINT_GUIDED",
+      "P_ONLY",
+      "JOINT_RANDOM",
+      "RTL_ONLY"
+    ]
+  },
+  "target": {
+    "primary_method": "JOINT_GUIDED",
+    "state": "MET_STRICT_GT_3_PERCENT",
+    "gain_percent_decimal": "7.012909829299699541057219269",
+    "winner_ref": "locked_guided_winner/WINNER.json"
+  },
+  "confirmation": {
+    "state": "SUPPORTED",
+    "manifest": "raw_study_mirror/study/locked_2x2/confirmation_report.json"
+  },
+  "physical": {
+    "qualification": "BLOCKED",
+    "pair": "BLOCKED_TECHNOLOGY_CONTRACT",
+    "gain_percent_decimal": null,
+    "manifest": "PHYSICAL_PREQUALIFICATION_RESULT.json"
+  },
+  "history": {
+    "preservation": "VERIFIED_UNCHANGED",
+    "integrity_receipt": "HISTORICAL_FINAL_READBACK.json"
+  },
+  "native_contexts": [
+    {
+      "id": "AUTO_VLSI_CONTINUATION_20261108_R1_physical_qualification",
+      "kind": "physical_qualification",
+      "max_wall_s": 7200,
+      "state": "BLOCKED",
+      "start_utc": "2026-11-08T17:12:58.639-05:00",
+      "deadline_utc": "2026-11-08T19:12:58.639-05:00",
+      "consumed_wall_s": 149.2786329570008,
+      "evidence_ref": "PHYSICAL_PREQUALIFICATION_RESULT.json"
+    },
+    {
+      "id": "AUTO_VLSI_CONTINUATION_COMMON_20261108_R1",
+      "kind": "qualification",
+      "max_wall_s": 7200,
+      "state": "FAILED",
+      "start_utc": "2026-11-08T17:15:27.945-05:00",
+      "deadline_utc": "2026-11-08T19:15:27.945-05:00",
+      "consumed_wall_s": 790.6693836300037,
+      "evidence_ref": "COMMON_INITIAL_FAILURE.json"
+    },
+    {
+      "id": "AUTO_VLSI_CONTINUATION_COMMON_20261108_R1_CORRECTION_01",
+      "kind": "qualification",
+      "max_wall_s": 7200,
+      "state": "COMPLETE",
+      "start_utc": "2026-11-08T17:15:27.945-05:00",
+      "deadline_utc": "2026-11-08T19:15:27.945-05:00",
+      "consumed_wall_s": 3010.0038651200084,
+      "evidence_ref": "COMMON_NATIVE_QUALIFICATION.json"
+    },
+    {
+      "id": "AUTO_VLSI_COMPARISON_V1_SEED20261108_JOINT_GUIDED",
+      "kind": "optimization",
+      "max_wall_s": 18000,
+      "state": "COMPLETE",
+      "start_utc": "2026-11-08T23:05:41.905994Z",
+      "deadline_utc": "2026-11-09T04:05:41.905994Z",
+      "consumed_wall_s": 18002.238869680994,
+      "evidence_ref": "raw_study_mirror/study/JOINT_GUIDED/sealed_result.json"
+    },
+    {
+      "id": "AUTO_VLSI_COMPARISON_V1_SEED20261108_P_ONLY",
+      "kind": "optimization",
+      "max_wall_s": 18000,
+      "state": "EXHAUSTED_SPACE",
+      "start_utc": "2026-11-09T04:05:45.145219Z",
+      "deadline_utc": "2026-11-09T09:05:45.145219Z",
+      "consumed_wall_s": 9093.756687529007,
+      "evidence_ref": "raw_study_mirror/study/P_ONLY/sealed_result.json"
+    },
+    {
+      "id": "AUTO_VLSI_COMPARISON_V1_SEED20261108_JOINT_RANDOM",
+      "kind": "optimization",
+      "max_wall_s": 18000,
+      "state": "COMPLETE",
+      "start_utc": "2026-11-09T06:37:19.350965Z",
+      "deadline_utc": "2026-11-09T11:37:19.350965Z",
+      "consumed_wall_s": 18002.152626088995,
+      "evidence_ref": "raw_study_mirror/study/JOINT_RANDOM/sealed_result.json"
+    },
+    {
+      "id": "AUTO_VLSI_COMPARISON_V1_SEED20261108_RTL_ONLY",
+      "kind": "optimization",
+      "max_wall_s": 18000,
+      "state": "EXHAUSTED_SPACE",
+      "start_utc": "2026-11-09T11:37:22.428501Z",
+      "deadline_utc": "2026-11-09T16:37:22.428501Z",
+      "consumed_wall_s": 13984.181025147001,
+      "evidence_ref": "raw_study_mirror/study/RTL_ONLY/sealed_result.json"
+    },
+    {
+      "id": "AUTO_VLSI_COMPARISON_V1_SEED20261108_JOINT_GUIDED_LOCKED_2X2",
+      "kind": "confirmation",
+      "max_wall_s": 7200,
+      "state": "COMPLETE",
+      "start_utc": "2026-11-09T15:30:34.244771Z",
+      "deadline_utc": "2026-11-09T17:30:34.244771Z",
+      "consumed_wall_s": 2973.281405390997,
+      "evidence_ref": "raw_study_mirror/study/locked_2x2/sealed_result.json"
+    }
+  ],
+  "blockers": [
+    {
+      "scope": "physical_qualification",
+      "cause": "Original Innovus baseline reproduced IMPTR-2101 on M10 during route_special",
+      "evidence_ref": "PHYSICAL_DIAGNOSIS.md",
+      "next_action": "Bind M10 to the source layer in the native database and demonstrate a clean track configuration under the original rules. Establish effective SDC equality and typed native CTS readback before opening the matched pair."
+    }
+  ],
+  "evidence": [
+    {
+      "path_or_uri": "HISTORICAL_INTEGRITY.json",
+      "sha256": "4770acc8dba696c68115278f918b0e82bfe91075c5ca0b097eb49e4074929eff",
+      "role": "bound continuation evidence"
+    },
+    {
+      "path_or_uri": "INPUT_INVENTORY.json",
+      "sha256": "2f98c147bdf9b4fd202c4825177fc58c06448abaabe6a7c00fd8a5d56b29cc3d",
+      "role": "bound continuation evidence"
+    },
+    {
+      "path_or_uri": "SOFTWARE_REGRESSION_03.xml",
+      "sha256": "9a5aa15f3a68b1fff00f2f287340022057f74c47ffd8d175ac9f846ba63dd5b0",
+      "role": "bound continuation evidence"
+    },
+    {
+      "path_or_uri": "HISTORICAL_ABORT_DIAGNOSTICS.json",
+      "sha256": "f90dc767df7996fe2f7a8d0c39e5c80f8d68deecac9b834fbde6a2fed9f86663",
+      "role": "bound continuation evidence"
+    },
+    {
+      "path_or_uri": "NATIVE_PREFLIGHT.json",
+      "sha256": "e8d59b175658a24fade8795c7b2b6d022161b20eae3a0226a41364918572b17c",
+      "role": "bound continuation evidence"
+    },
+    {
+      "path_or_uri": "NATIVE_SNAPSHOT.json",
+      "sha256": "f96854663f0b1ee08b4a468a8f9f69cf02e0dac0330633124c260b839b3dd086",
+      "role": "original terminal native resident readback"
+    },
+    {
+      "path_or_uri": "native_dispatch_inputs/SOURCE_REVISION.json",
+      "sha256": "89172866df96bd9e750cb9954a142832fa264afedae64c811755d296269d9f9d",
+      "role": "bound continuation evidence"
+    },
+    {
+      "path_or_uri": "MODEL_BINDING_DIAGNOSIS.json",
+      "sha256": "3fd0f42b71492660546c2f07faeaf6deef921a60e4e072b7ef956e334516bcd5",
+      "role": "bound continuation evidence"
+    },
+    {
+      "path_or_uri": "COMMON_INITIAL_FAILURE.json",
+      "sha256": "abd77aa478d5ccb89f647a3d107a240d544b4afa5e325dc13b1f4fe4ed76007a",
+      "role": "bound continuation evidence"
+    },
+    {
+      "path_or_uri": "PHYSICAL_PREQUALIFICATION_RESULT.json",
+      "sha256": "708fd3564b716ee98cb5fbef0529f8665b124e318c7bcce0a2f0d92d2948c3c6",
+      "role": "bound continuation evidence"
+    },
+    {
+      "path_or_uri": "NATIVE_CORRECTION_PREFLIGHT.json",
+      "sha256": "6520b503063cffa42771873b68ec5a614ee6400ea121f2d9436e5c32d8358fdd",
+      "role": "bound continuation evidence"
+    },
+    {
+      "path_or_uri": "native_correction_inputs/SOURCE_REVISION.json",
+      "sha256": "56e1bcb63711ff14b8785110cc3ea66e3a8e232ff140d2c244141c94f346be1e",
+      "role": "bound continuation evidence"
+    },
+    {
+      "path_or_uri": "SOFTWARE_REGRESSION_04.xml",
+      "sha256": "657726209c87b0ef0d9b7925872d4926cf1f528d870698f1a6b6453d6bb2fdab",
+      "role": "bound continuation evidence"
+    },
+    {
+      "path_or_uri": "NETWORK_READBACK.json",
+      "sha256": "9cc6f1388c962562d584aed8a10be3c26f862fd2ad0a0893a41fde27cbf8628d",
+      "role": "restored transport and preserved interruption"
+    },
+    {
+      "path_or_uri": "FROZEN_STUDY_MANIFEST.json",
+      "sha256": "6c1ce77a1da4064056d32471ece18547e10cb26c8913c8c64f638fa6861144b4",
+      "role": "frozen four-arm comparison"
+    },
+    {
+      "path_or_uri": "COMMON_NATIVE_QUALIFICATION.json",
+      "sha256": "378b65987465230e9b680db52717747e3035f9bf9eb5d9a8dab708f322b431c3",
+      "role": "qualified common native profile"
+    },
+    {
+      "path_or_uri": "raw_study_mirror/common_protocol.json",
+      "sha256": "236cd14ad9993d988613f9899c236181c05f7fd838c8356c206dd037a4c3d497",
+      "role": "resolved effective settings"
+    },
+    {
+      "path_or_uri": "raw_study_mirror/report/COMPARISON_REPORT.json",
+      "sha256": "a9c010424ce0424611fdc91f44b11f5e42bd42690aca7e95c87b240b1b278e39",
+      "role": "authoritative native comparison"
+    },
+    {
+      "path_or_uri": "raw_study_mirror/study/locked_2x2/confirmation_report.json",
+      "sha256": "52248e220986a1db285224fdeb8c3127cafc604d69581007eeecd482905bd0ce",
+      "role": "locked fresh attribution"
+    },
+    {
+      "path_or_uri": "locked_guided_winner/WINNER.json",
+      "sha256": "758836a80f44f4a4f37b1d0b72d0507b9cb64e74772d9af2abba8dcc99bb66f7",
+      "role": "exact new guided design and proof lock"
+    },
+    {
+      "path_or_uri": "final_readback/REPRODUCED_SUMMARY.json",
+      "sha256": "fd6d18b14a1261af0802ff4e89b99949c55125b12dce4dddbd721bff48a75194",
+      "role": "four-arm accepted ledger and decision replay"
+    },
+    {
+      "path_or_uri": "final_readback/TERMINAL_READBACK_RECEIPT.json",
+      "sha256": "91ac7d5682105ae328884ba081ed4a1ede4a54809125e4a564cf72843604e002",
+      "role": "terminal, parent and resource reconciliation"
+    },
+    {
+      "path_or_uri": "HISTORICAL_FINAL_READBACK.json",
+      "sha256": "25d903cdbb06f3a551ff8db39fc01f7a96b32c96a02a66441ae1cb0cc91deb60",
+      "role": "final check of the historical pins"
+    },
+    {
+      "path_or_uri": "REPORT.md",
+      "sha256": "851d999966b0df2f8de5f17bd287c9b1bd53f75a4ce88db87b3cc793bec10a4a",
+      "role": "final English report"
+    },
+    {
+      "path_or_uri": "REPRODUCTION.md",
+      "sha256": "a6368118ad7d0f843a19ba9a21ab7ce9965d88fedbf1cb835b89b0574f863e09",
+      "role": "offline reproduction commands"
+    },
+    {
+      "path_or_uri": "final_readback/figures/comparison_anytime.svg",
+      "sha256": "ad975b2ec0b407b6771985a4bbf4085da279ee2451e6e02bbc4aea767a5fea22",
+      "role": "verified comparison figure"
+    },
+    {
+      "path_or_uri": "final_readback/figures/comparison_anytime.png",
+      "sha256": "97b29ed93287e57157f9bd405f1de284117c7b89bccd4077e8f2bc5a68465a7a",
+      "role": "verified raster comparison figure"
+    }
+  ]
+}

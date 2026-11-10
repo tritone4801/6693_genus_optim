@@ -1,0 +1,17 @@
+{
+  "actual_full_detailed_route_elapsed_s": 2174,
+  "bound_guard_receipt": {
+    "bytes": 1580,
+    "path": "attempts/route_frozen_2118_01/stages/winner_innovus/guard_receipt.json",
+    "sha256": "6b77c1c628caf0a49832ea0144f0d92c1782f4fafe94b39212f86800f0896204"
+  },
+  "context": "route_frozen_2118_01",
+  "innovus_limit_s": 5400,
+  "native_archive": {
+    "bytes": 72022051,
+    "path": "attempts/route_frozen_2118_01/native_evidence.tar.gz",
+    "sha256": "81c6203ca41511f208f12365050522a89f724581796be57f624e6a812487c3ec"
+  },
+  "observed_stage": "post_route_setup_native_ECO_route",
+  "validation_status": "TIMEOUT"
+}

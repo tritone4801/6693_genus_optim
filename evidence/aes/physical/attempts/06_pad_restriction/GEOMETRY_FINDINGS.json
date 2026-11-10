@@ -1,0 +1,7 @@
+{
+  "checker_findings": [],
+  "duplicate_observations": [
+    "power_grid_geometry.rpt",
+    "floorplan_geometry.rpt"
+  ]
+}

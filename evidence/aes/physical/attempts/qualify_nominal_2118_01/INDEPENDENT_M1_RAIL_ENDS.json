@@ -1,0 +1,42 @@
+{
+  "dbu": 4000,
+  "geometry": {
+    "DVDD": {
+      "rails": 154,
+      "examples": [
+        "NEW M3 0 + SHAPE FOLLOWPIN ( 170496 1356480 ) M3_M2widePWR0p936_1",
+        "NEW M2 0 + SHAPE FOLLOWPIN ( 170496 1356480 ) M2_M1_1",
+        "NEW M3 0 + SHAPE FOLLOWPIN ( 297216 1356480 ) M3_M2widePWR0p936_1",
+        "NEW M2 0 + SHAPE FOLLOWPIN ( 297216 1356480 ) M2_M1_1",
+        "NEW M3 0 + SHAPE FOLLOWPIN ( 423936 1356480 ) M3_M2widePWR0p936_1",
+        "NEW M2 0 + SHAPE FOLLOWPIN ( 423936 1356480 ) M2_M1_1"
+      ],
+      "shape_types": [
+        "FOLLOWPIN",
+        "RING",
+        "STRIPE"
+      ]
+    },
+    "DVSS": {
+      "rails": 154,
+      "examples": [
+        "NEW M3 0 + SHAPE FOLLOWPIN ( 180288 1360800 ) M3_M2widePWR0p936_1",
+        "NEW M2 0 + SHAPE FOLLOWPIN ( 180288 1360800 ) M2_M1_1",
+        "NEW M3 0 + SHAPE FOLLOWPIN ( 307008 1360800 ) M3_M2widePWR0p936_1",
+        "NEW M2 0 + SHAPE FOLLOWPIN ( 307008 1360800 ) M2_M1_1",
+        "NEW M3 0 + SHAPE FOLLOWPIN ( 433728 1360800 ) M3_M2widePWR0p936_1",
+        "NEW M2 0 + SHAPE FOLLOWPIN ( 433728 1360800 ) M2_M1_1"
+      ],
+      "shape_types": [
+        "FOLLOWPIN",
+        "RING",
+        "STRIPE"
+      ]
+    }
+  },
+  "rail_end_count": 616,
+  "reported_lines": 616,
+  "uniquely_matched": 616,
+  "extra": [],
+  "missing": []
+}

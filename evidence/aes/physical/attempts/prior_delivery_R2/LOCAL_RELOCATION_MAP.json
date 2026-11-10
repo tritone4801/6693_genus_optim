@@ -1,0 +1,809 @@
+{
+  "schema_version": "auto_vlsi.winner_delivery_relocation.v1",
+  "source_archive_external_ref": {
+    "bytes": 80427922,
+    "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_CONT_EVAL_20261109_R1.zip",
+    "sha256": "1881c5d3742b5f03db74ab3d25f0a773257505508e6e74180f0042dc90175000"
+  },
+  "verified_relocations": [
+    {
+      "archived": {
+        "bytes": 18347,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/binding.json",
+        "sha256": "bbf9013874e93c2966d4cb7883f6e9e95de17435fb3ffefc1eadfbff07a6fdf4"
+      },
+      "delivery_copy": {
+        "bytes": 18347,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/binding.json",
+        "sha256": "bbf9013874e93c2966d4cb7883f6e9e95de17435fb3ffefc1eadfbff07a6fdf4"
+      },
+      "original_resolved": {
+        "bytes": 18347,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\jobs\\trial_0016\\genus\\binding.json",
+        "sha256": "bbf9013874e93c2966d4cb7883f6e9e95de17435fb3ffefc1eadfbff07a6fdf4"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 2157503,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/final.v",
+        "sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81"
+      },
+      "delivery_copy": {
+        "bytes": 2157503,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/final.v",
+        "sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81"
+      },
+      "original_resolved": {
+        "bytes": 2157503,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\jobs\\trial_0016\\genus\\native\\final.v",
+        "sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 454214,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/final.sdc",
+        "sha256": "365299ba7ade714868ed88ffa7f57eb1423f9c7e12cb1ead26651d2487dffd55"
+      },
+      "delivery_copy": {
+        "bytes": 454214,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/final.sdc",
+        "sha256": "365299ba7ade714868ed88ffa7f57eb1423f9c7e12cb1ead26651d2487dffd55"
+      },
+      "original_resolved": {
+        "bytes": 454214,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\jobs\\trial_0016\\genus\\native\\final.sdc",
+        "sha256": "365299ba7ade714868ed88ffa7f57eb1423f9c7e12cb1ead26651d2487dffd55"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 200,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/settings.tsv",
+        "sha256": "241928671d6735dc51e26686711518123ec9f7189609aeacb28028d7987c9ed7"
+      },
+      "delivery_copy": {
+        "bytes": 200,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/settings.tsv",
+        "sha256": "241928671d6735dc51e26686711518123ec9f7189609aeacb28028d7987c9ed7"
+      },
+      "original_resolved": {
+        "bytes": 200,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\jobs\\trial_0016\\genus\\native\\settings.tsv",
+        "sha256": "241928671d6735dc51e26686711518123ec9f7189609aeacb28028d7987c9ed7"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 512,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/effective_settings.tsv",
+        "sha256": "99e3023a768b0406a15ea0536b5329a226c09d234c69b67c35648d55477bcda6"
+      },
+      "delivery_copy": {
+        "bytes": 512,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/effective_settings.tsv",
+        "sha256": "99e3023a768b0406a15ea0536b5329a226c09d234c69b67c35648d55477bcda6"
+      },
+      "original_resolved": {
+        "bytes": 512,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\jobs\\trial_0016\\genus\\native\\effective_settings.tsv",
+        "sha256": "99e3023a768b0406a15ea0536b5329a226c09d234c69b67c35648d55477bcda6"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 1463299,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/leaf_cells.tsv",
+        "sha256": "11fac78bdc1aada180c6b5cf925d78664e9a9788dd2d54e32b6b12dc4076b191"
+      },
+      "delivery_copy": {
+        "bytes": 1463299,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/leaf_cells.tsv",
+        "sha256": "11fac78bdc1aada180c6b5cf925d78664e9a9788dd2d54e32b6b12dc4076b191"
+      },
+      "original_resolved": {
+        "bytes": 1463299,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\jobs\\trial_0016\\genus\\native\\leaf_cells.tsv",
+        "sha256": "11fac78bdc1aada180c6b5cf925d78664e9a9788dd2d54e32b6b12dc4076b191"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 2508,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/ports.tsv",
+        "sha256": "191045fb3aba7680d3ea550404e4618bd95d48b106230d5e2292bf47a16600bd"
+      },
+      "delivery_copy": {
+        "bytes": 2508,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/ports.tsv",
+        "sha256": "191045fb3aba7680d3ea550404e4618bd95d48b106230d5e2292bf47a16600bd"
+      },
+      "original_resolved": {
+        "bytes": 2508,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\jobs\\trial_0016\\genus\\native\\ports.tsv",
+        "sha256": "191045fb3aba7680d3ea550404e4618bd95d48b106230d5e2292bf47a16600bd"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 10781,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/delays.tsv",
+        "sha256": "f40c494ff9d34cfc56258c5e085fbfd0f501b441e3dba6a4ef5188b6fd22e48f"
+      },
+      "delivery_copy": {
+        "bytes": 10781,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/delays.tsv",
+        "sha256": "f40c494ff9d34cfc56258c5e085fbfd0f501b441e3dba6a4ef5188b6fd22e48f"
+      },
+      "original_resolved": {
+        "bytes": 10781,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\jobs\\trial_0016\\genus\\native\\delays.tsv",
+        "sha256": "f40c494ff9d34cfc56258c5e085fbfd0f501b441e3dba6a4ef5188b6fd22e48f"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 4493,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/scalars.tsv",
+        "sha256": "77f88a3b3d9423b576ade40dfe8edbebe39fa78dcaa3fd0c0eb68139633e59a9"
+      },
+      "delivery_copy": {
+        "bytes": 4493,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/scalars.tsv",
+        "sha256": "77f88a3b3d9423b576ade40dfe8edbebe39fa78dcaa3fd0c0eb68139633e59a9"
+      },
+      "original_resolved": {
+        "bytes": 4493,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\jobs\\trial_0016\\genus\\native\\scalars.tsv",
+        "sha256": "77f88a3b3d9423b576ade40dfe8edbebe39fa78dcaa3fd0c0eb68139633e59a9"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 268761,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/reset_exceptions_final.tsv",
+        "sha256": "77408118b50fb71eb2feeed4a749e38d45277db8688c5c8dc1052f606ec0d309"
+      },
+      "delivery_copy": {
+        "bytes": 268761,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/reset_exceptions_final.tsv",
+        "sha256": "77408118b50fb71eb2feeed4a749e38d45277db8688c5c8dc1052f606ec0d309"
+      },
+      "original_resolved": {
+        "bytes": 268761,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\jobs\\trial_0016\\genus\\native\\reset_exceptions_final.tsv",
+        "sha256": "77408118b50fb71eb2feeed4a749e38d45277db8688c5c8dc1052f606ec0d309"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 17014,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/c1/binding.json",
+        "sha256": "0f660d529162eabe2bb90122b37101908352d6ea2fc75acf1463f1c4656eb90b"
+      },
+      "delivery_copy": {
+        "bytes": 17014,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/c1/binding.json",
+        "sha256": "0f660d529162eabe2bb90122b37101908352d6ea2fc75acf1463f1c4656eb90b"
+      },
+      "original_resolved": {
+        "bytes": 17014,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\jobs\\trial_0016\\c1\\binding.json",
+        "sha256": "0f660d529162eabe2bb90122b37101908352d6ea2fc75acf1463f1c4656eb90b"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 16958,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/c2/binding.json",
+        "sha256": "99f8d1039e6f787245b429f454bceed72415a9d1c2e4d2ee63175f8979570328"
+      },
+      "delivery_copy": {
+        "bytes": 16958,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/c2/binding.json",
+        "sha256": "99f8d1039e6f787245b429f454bceed72415a9d1c2e4d2ee63175f8979570328"
+      },
+      "original_resolved": {
+        "bytes": 16958,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\jobs\\trial_0016\\c2\\binding.json",
+        "sha256": "99f8d1039e6f787245b429f454bceed72415a9d1c2e4d2ee63175f8979570328"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 12536,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/consumption/trial_0016/0001/c1.json",
+        "sha256": "0ccc4e69d821a50dc78f9bd2f2d91e5f2ffbd394094949ba2e325e9828e55371"
+      },
+      "delivery_copy": {
+        "bytes": 12536,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/consumption/trial_0016/0001/c1.json",
+        "sha256": "0ccc4e69d821a50dc78f9bd2f2d91e5f2ffbd394094949ba2e325e9828e55371"
+      },
+      "original_resolved": {
+        "bytes": 12536,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\consumption\\trial_0016\\0001\\c1.json",
+        "sha256": "0ccc4e69d821a50dc78f9bd2f2d91e5f2ffbd394094949ba2e325e9828e55371"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 14187,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/consumption/trial_0016/0001/c2.json",
+        "sha256": "670505be4b7bcd88c2632a9ce6b6653354c05a61461f145269d47b8f4341b34f"
+      },
+      "delivery_copy": {
+        "bytes": 14187,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/consumption/trial_0016/0001/c2.json",
+        "sha256": "670505be4b7bcd88c2632a9ce6b6653354c05a61461f145269d47b8f4341b34f"
+      },
+      "original_resolved": {
+        "bytes": 14187,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\consumption\\trial_0016\\0001\\c2.json",
+        "sha256": "670505be4b7bcd88c2632a9ce6b6653354c05a61461f145269d47b8f4341b34f"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 7537,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/c1/proof.do",
+        "sha256": "53a257f4009b2f9bc3fc7dc3260164ea8404f3f429081b6ce998f483c8b43200"
+      },
+      "delivery_copy": {
+        "bytes": 7537,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/c1/proof.do",
+        "sha256": "53a257f4009b2f9bc3fc7dc3260164ea8404f3f429081b6ce998f483c8b43200"
+      },
+      "original_resolved": {
+        "bytes": 7537,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\jobs\\trial_0016\\c1\\proof.do",
+        "sha256": "53a257f4009b2f9bc3fc7dc3260164ea8404f3f429081b6ce998f483c8b43200"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 895362,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/stages/trial_0016_c1/stdout.log",
+        "sha256": "d939861082b6040bf6620f73e10095ec6f0b9c419b00e83123e3cd00471801ba"
+      },
+      "delivery_copy": {
+        "bytes": 895362,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/stages/trial_0016_c1/stdout.log",
+        "sha256": "d939861082b6040bf6620f73e10095ec6f0b9c419b00e83123e3cd00471801ba"
+      },
+      "original_resolved": {
+        "bytes": 895362,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\stages\\trial_0016_c1\\stdout.log",
+        "sha256": "d939861082b6040bf6620f73e10095ec6f0b9c419b00e83123e3cd00471801ba"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 10489,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/inputs/original/src/rtl/aes_sbox.v",
+        "sha256": "60e7939de3a539176a8514c2e4a477f603173e6ae40512517ed6dfaaa7483fd9"
+      },
+      "delivery_copy": {
+        "bytes": 10489,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/inputs/original/src/rtl/aes_sbox.v",
+        "sha256": "60e7939de3a539176a8514c2e4a477f603173e6ae40512517ed6dfaaa7483fd9"
+      },
+      "original_resolved": {
+        "bytes": 10489,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\inputs\\original\\src\\rtl\\aes_sbox.v",
+        "sha256": "60e7939de3a539176a8514c2e4a477f603173e6ae40512517ed6dfaaa7483fd9"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 11471,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/inputs/original/src/rtl/aes_inv_sbox.v",
+        "sha256": "2e64290bf10830008b6cb58427af39e2c6ae9dff5f4cfc282d3afba0cb8dbc35"
+      },
+      "delivery_copy": {
+        "bytes": 11471,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/inputs/original/src/rtl/aes_inv_sbox.v",
+        "sha256": "2e64290bf10830008b6cb58427af39e2c6ae9dff5f4cfc282d3afba0cb8dbc35"
+      },
+      "original_resolved": {
+        "bytes": 11471,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\inputs\\original\\src\\rtl\\aes_inv_sbox.v",
+        "sha256": "2e64290bf10830008b6cb58427af39e2c6ae9dff5f4cfc282d3afba0cb8dbc35"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 12766,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/inputs/original/src/rtl/aes_key_mem.v",
+        "sha256": "d5fbd6124f7b4ac2a50a2dcfaa2a02bfe65f8cb9a387b3488111a257e833ca55"
+      },
+      "delivery_copy": {
+        "bytes": 12766,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/inputs/original/src/rtl/aes_key_mem.v",
+        "sha256": "d5fbd6124f7b4ac2a50a2dcfaa2a02bfe65f8cb9a387b3488111a257e833ca55"
+      },
+      "original_resolved": {
+        "bytes": 12766,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\inputs\\original\\src\\rtl\\aes_key_mem.v",
+        "sha256": "d5fbd6124f7b4ac2a50a2dcfaa2a02bfe65f8cb9a387b3488111a257e833ca55"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 14416,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/inputs/original/src/rtl/aes_encipher_block.v",
+        "sha256": "333d985833e52e1072ef7705910ebf7d8788d99c3e97c67c4915e524ef7b7c3f"
+      },
+      "delivery_copy": {
+        "bytes": 14416,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/inputs/original/src/rtl/aes_encipher_block.v",
+        "sha256": "333d985833e52e1072ef7705910ebf7d8788d99c3e97c67c4915e524ef7b7c3f"
+      },
+      "original_resolved": {
+        "bytes": 14416,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\inputs\\original\\src\\rtl\\aes_encipher_block.v",
+        "sha256": "333d985833e52e1072ef7705910ebf7d8788d99c3e97c67c4915e524ef7b7c3f"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 15644,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/inputs/original/src/rtl/aes_decipher_block.v",
+        "sha256": "ab2bcfd2b665b0a41e2b6eec83c7ea1832094865922a0c7c83a93eed00ef3b13"
+      },
+      "delivery_copy": {
+        "bytes": 15644,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/inputs/original/src/rtl/aes_decipher_block.v",
+        "sha256": "ab2bcfd2b665b0a41e2b6eec83c7ea1832094865922a0c7c83a93eed00ef3b13"
+      },
+      "original_resolved": {
+        "bytes": 15644,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\inputs\\original\\src\\rtl\\aes_decipher_block.v",
+        "sha256": "ab2bcfd2b665b0a41e2b6eec83c7ea1832094865922a0c7c83a93eed00ef3b13"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 10557,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/inputs/original/src/rtl/aes_core.v",
+        "sha256": "06259118659263d2cc1e9880854c51a981659841e5e6a6179d536fce6c93aa59"
+      },
+      "delivery_copy": {
+        "bytes": 10557,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/inputs/original/src/rtl/aes_core.v",
+        "sha256": "06259118659263d2cc1e9880854c51a981659841e5e6a6179d536fce6c93aa59"
+      },
+      "original_resolved": {
+        "bytes": 10557,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\inputs\\original\\src\\rtl\\aes_core.v",
+        "sha256": "06259118659263d2cc1e9880854c51a981659841e5e6a6179d536fce6c93aa59"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 8503,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/inputs/original/src/rtl/aes.v",
+        "sha256": "bc52be90d3d1da1ab8cd20a1b126d7e8f55ae4a721e0d478fdf7f901906129cb"
+      },
+      "delivery_copy": {
+        "bytes": 8503,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/inputs/original/src/rtl/aes.v",
+        "sha256": "bc52be90d3d1da1ab8cd20a1b126d7e8f55ae4a721e0d478fdf7f901906129cb"
+      },
+      "original_resolved": {
+        "bytes": 8503,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\inputs\\original\\src\\rtl\\aes.v",
+        "sha256": "bc52be90d3d1da1ab8cd20a1b126d7e8f55ae4a721e0d478fdf7f901906129cb"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 3960,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/auto_vlsi_lib/implementations/forward_explorer_normal/circuit.v",
+        "sha256": "a2fc3070b97ac0f1e9fad0a277c8a627538865a30aa7ef0f01b88c71422cb353"
+      },
+      "delivery_copy": {
+        "bytes": 3960,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/auto_vlsi_lib/implementations/forward_explorer_normal/circuit.v",
+        "sha256": "a2fc3070b97ac0f1e9fad0a277c8a627538865a30aa7ef0f01b88c71422cb353"
+      },
+      "original_resolved": {
+        "bytes": 3960,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\candidates\\forward_explorer_normal__inverse_nist_low_depth\\auto_vlsi_lib\\implementations\\forward_explorer_normal\\circuit.v",
+        "sha256": "a2fc3070b97ac0f1e9fad0a277c8a627538865a30aa7ef0f01b88c71422cb353"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 160,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/auto_vlsi_lib/implementations/forward_explorer_normal/wrapper.v",
+        "sha256": "4df6863d5e9cb420b51c373aaba4d2406f38c69f7cd9a55417de26d7edad2d6d"
+      },
+      "delivery_copy": {
+        "bytes": 160,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/auto_vlsi_lib/implementations/forward_explorer_normal/wrapper.v",
+        "sha256": "4df6863d5e9cb420b51c373aaba4d2406f38c69f7cd9a55417de26d7edad2d6d"
+      },
+      "original_resolved": {
+        "bytes": 160,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\candidates\\forward_explorer_normal__inverse_nist_low_depth\\auto_vlsi_lib\\implementations\\forward_explorer_normal\\wrapper.v",
+        "sha256": "4df6863d5e9cb420b51c373aaba4d2406f38c69f7cd9a55417de26d7edad2d6d"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 4266,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/auto_vlsi_lib/implementations/inverse_nist_low_depth/circuit.v",
+        "sha256": "dd7074132988cf2c5a2fd19e22c9cb57e10fe08f32852d95888ed0f1f6e28b45"
+      },
+      "delivery_copy": {
+        "bytes": 4266,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/auto_vlsi_lib/implementations/inverse_nist_low_depth/circuit.v",
+        "sha256": "dd7074132988cf2c5a2fd19e22c9cb57e10fe08f32852d95888ed0f1f6e28b45"
+      },
+      "original_resolved": {
+        "bytes": 4266,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\candidates\\forward_explorer_normal__inverse_nist_low_depth\\auto_vlsi_lib\\implementations\\inverse_nist_low_depth\\circuit.v",
+        "sha256": "dd7074132988cf2c5a2fd19e22c9cb57e10fe08f32852d95888ed0f1f6e28b45"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 10685,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_sbox.v",
+        "sha256": "eef89f6991a5fc83b7757f5bfa2de356b7f3303e0da2b48a94e3ddf9bc5ba216"
+      },
+      "delivery_copy": {
+        "bytes": 10685,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_sbox.v",
+        "sha256": "eef89f6991a5fc83b7757f5bfa2de356b7f3303e0da2b48a94e3ddf9bc5ba216"
+      },
+      "original_resolved": {
+        "bytes": 10685,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\candidates\\forward_explorer_normal__inverse_nist_low_depth\\src\\rtl\\aes_sbox.v",
+        "sha256": "eef89f6991a5fc83b7757f5bfa2de356b7f3303e0da2b48a94e3ddf9bc5ba216"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 11679,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_inv_sbox.v",
+        "sha256": "08627bdb84a1755d5b6ffa12a2db27b1fb6d0efd0602642c8118fa332e026a22"
+      },
+      "delivery_copy": {
+        "bytes": 11679,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_inv_sbox.v",
+        "sha256": "08627bdb84a1755d5b6ffa12a2db27b1fb6d0efd0602642c8118fa332e026a22"
+      },
+      "original_resolved": {
+        "bytes": 11679,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\candidates\\forward_explorer_normal__inverse_nist_low_depth\\src\\rtl\\aes_inv_sbox.v",
+        "sha256": "08627bdb84a1755d5b6ffa12a2db27b1fb6d0efd0602642c8118fa332e026a22"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 12766,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_key_mem.v",
+        "sha256": "d5fbd6124f7b4ac2a50a2dcfaa2a02bfe65f8cb9a387b3488111a257e833ca55"
+      },
+      "delivery_copy": {
+        "bytes": 12766,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_key_mem.v",
+        "sha256": "d5fbd6124f7b4ac2a50a2dcfaa2a02bfe65f8cb9a387b3488111a257e833ca55"
+      },
+      "original_resolved": {
+        "bytes": 12766,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\candidates\\forward_explorer_normal__inverse_nist_low_depth\\src\\rtl\\aes_key_mem.v",
+        "sha256": "d5fbd6124f7b4ac2a50a2dcfaa2a02bfe65f8cb9a387b3488111a257e833ca55"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 14416,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_encipher_block.v",
+        "sha256": "333d985833e52e1072ef7705910ebf7d8788d99c3e97c67c4915e524ef7b7c3f"
+      },
+      "delivery_copy": {
+        "bytes": 14416,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_encipher_block.v",
+        "sha256": "333d985833e52e1072ef7705910ebf7d8788d99c3e97c67c4915e524ef7b7c3f"
+      },
+      "original_resolved": {
+        "bytes": 14416,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\candidates\\forward_explorer_normal__inverse_nist_low_depth\\src\\rtl\\aes_encipher_block.v",
+        "sha256": "333d985833e52e1072ef7705910ebf7d8788d99c3e97c67c4915e524ef7b7c3f"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 15644,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_decipher_block.v",
+        "sha256": "ab2bcfd2b665b0a41e2b6eec83c7ea1832094865922a0c7c83a93eed00ef3b13"
+      },
+      "delivery_copy": {
+        "bytes": 15644,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_decipher_block.v",
+        "sha256": "ab2bcfd2b665b0a41e2b6eec83c7ea1832094865922a0c7c83a93eed00ef3b13"
+      },
+      "original_resolved": {
+        "bytes": 15644,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\candidates\\forward_explorer_normal__inverse_nist_low_depth\\src\\rtl\\aes_decipher_block.v",
+        "sha256": "ab2bcfd2b665b0a41e2b6eec83c7ea1832094865922a0c7c83a93eed00ef3b13"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 10557,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_core.v",
+        "sha256": "06259118659263d2cc1e9880854c51a981659841e5e6a6179d536fce6c93aa59"
+      },
+      "delivery_copy": {
+        "bytes": 10557,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_core.v",
+        "sha256": "06259118659263d2cc1e9880854c51a981659841e5e6a6179d536fce6c93aa59"
+      },
+      "original_resolved": {
+        "bytes": 10557,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\candidates\\forward_explorer_normal__inverse_nist_low_depth\\src\\rtl\\aes_core.v",
+        "sha256": "06259118659263d2cc1e9880854c51a981659841e5e6a6179d536fce6c93aa59"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 8503,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes.v",
+        "sha256": "bc52be90d3d1da1ab8cd20a1b126d7e8f55ae4a721e0d478fdf7f901906129cb"
+      },
+      "delivery_copy": {
+        "bytes": 8503,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes.v",
+        "sha256": "bc52be90d3d1da1ab8cd20a1b126d7e8f55ae4a721e0d478fdf7f901906129cb"
+      },
+      "original_resolved": {
+        "bytes": 8503,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\candidates\\forward_explorer_normal__inverse_nist_low_depth\\src\\rtl\\aes.v",
+        "sha256": "bc52be90d3d1da1ab8cd20a1b126d7e8f55ae4a721e0d478fdf7f901906129cb"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 6693,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/c2/proof.do",
+        "sha256": "519474fa1d011c2833a71f816825137c1d4e6180e0d925053341796704557f7c"
+      },
+      "delivery_copy": {
+        "bytes": 6693,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/c2/proof.do",
+        "sha256": "519474fa1d011c2833a71f816825137c1d4e6180e0d925053341796704557f7c"
+      },
+      "original_resolved": {
+        "bytes": 6693,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\jobs\\trial_0016\\c2\\proof.do",
+        "sha256": "519474fa1d011c2833a71f816825137c1d4e6180e0d925053341796704557f7c"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 713944,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/stages/trial_0016_c2/stdout.log",
+        "sha256": "24d6fc7e5824c3f1441239f350b9f72c3ee17f551c4eb4879bb8670553728e89"
+      },
+      "delivery_copy": {
+        "bytes": 713944,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/stages/trial_0016_c2/stdout.log",
+        "sha256": "24d6fc7e5824c3f1441239f350b9f72c3ee17f551c4eb4879bb8670553728e89"
+      },
+      "original_resolved": {
+        "bytes": 713944,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\stages\\trial_0016_c2\\stdout.log",
+        "sha256": "24d6fc7e5824c3f1441239f350b9f72c3ee17f551c4eb4879bb8670553728e89"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 66818,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\common_protocol.json",
+        "sha256": "236cd14ad9993d988613f9899c236181c05f7fd838c8356c206dd037a4c3d497"
+      },
+      "delivery_copy": {
+        "bytes": 66818,
+        "path": "parent_bindings/raw_study_mirror/common_protocol.json",
+        "sha256": "236cd14ad9993d988613f9899c236181c05f7fd838c8356c206dd037a4c3d497"
+      },
+      "original_resolved": {
+        "bytes": 66818,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\common_protocol.json",
+        "sha256": "236cd14ad9993d988613f9899c236181c05f7fd838c8356c206dd037a4c3d497"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 67457,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\protocol.json",
+        "sha256": "106fbf407b31d7008e204e0994e976e68f8fcfe622d23d59688cf3f0855dd9fb"
+      },
+      "delivery_copy": {
+        "bytes": 67457,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/protocol.json",
+        "sha256": "106fbf407b31d7008e204e0994e976e68f8fcfe622d23d59688cf3f0855dd9fb"
+      },
+      "original_resolved": {
+        "bytes": 67457,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\protocol.json",
+        "sha256": "106fbf407b31d7008e204e0994e976e68f8fcfe622d23d59688cf3f0855dd9fb"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 13291520,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\campaign.sqlite3",
+        "sha256": "77444df9821ffe5dce61e63d50cbcd7426304955ab5c5634f9b53be9db1991ec"
+      },
+      "delivery_copy": {
+        "bytes": 13291520,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/campaign.sqlite3",
+        "sha256": "77444df9821ffe5dce61e63d50cbcd7426304955ab5c5634f9b53be9db1991ec"
+      },
+      "original_resolved": {
+        "bytes": 13291520,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\campaign.sqlite3",
+        "sha256": "77444df9821ffe5dce61e63d50cbcd7426304955ab5c5634f9b53be9db1991ec"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 729656,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\sealed_result.json",
+        "sha256": "142f7ca45dba0a5273fe5a64866fb5ee3814ee7bc52371a55cf00d326a4a7ec3"
+      },
+      "delivery_copy": {
+        "bytes": 729656,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/sealed_result.json",
+        "sha256": "142f7ca45dba0a5273fe5a64866fb5ee3814ee7bc52371a55cf00d326a4a7ec3"
+      },
+      "original_resolved": {
+        "bytes": 729656,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\sealed_result.json",
+        "sha256": "142f7ca45dba0a5273fe5a64866fb5ee3814ee7bc52371a55cf00d326a4a7ec3"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 764,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\acceptance\\trial_0016\\0001\\commit_observation.json",
+        "sha256": "4125164935fe33e2bf799d58d29eb35b5b9477839c686e6cb6d68cd82fe5ce4d"
+      },
+      "delivery_copy": {
+        "bytes": 764,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/acceptance/trial_0016/0001/commit_observation.json",
+        "sha256": "4125164935fe33e2bf799d58d29eb35b5b9477839c686e6cb6d68cd82fe5ce4d"
+      },
+      "original_resolved": {
+        "bytes": 764,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\acceptance\\trial_0016\\0001\\commit_observation.json",
+        "sha256": "4125164935fe33e2bf799d58d29eb35b5b9477839c686e6cb6d68cd82fe5ce4d"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 49020,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\acceptance\\trial_0016\\0001\\validation.json",
+        "sha256": "abade162b15673a73888a03873e0a9c0675abd17bbe50fed7eeb70caed998eed"
+      },
+      "delivery_copy": {
+        "bytes": 49020,
+        "path": "parent_bindings/raw_study_mirror/study/JOINT_GUIDED/acceptance/trial_0016/0001/validation.json",
+        "sha256": "abade162b15673a73888a03873e0a9c0675abd17bbe50fed7eeb70caed998eed"
+      },
+      "original_resolved": {
+        "bytes": 49020,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\acceptance\\trial_0016\\0001\\validation.json",
+        "sha256": "abade162b15673a73888a03873e0a9c0675abd17bbe50fed7eeb70caed998eed"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 38481920,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\native_correction_inputs\\SOURCE_CAPSULE.tar",
+        "sha256": "8bb68337014f11605a6e131c416b1a40d07e52e8c39b9da3dc0a60e385654ee0"
+      },
+      "delivery_copy": {
+        "bytes": 38481920,
+        "path": "parent_bindings/native_correction_inputs/SOURCE_CAPSULE.tar",
+        "sha256": "8bb68337014f11605a6e131c416b1a40d07e52e8c39b9da3dc0a60e385654ee0"
+      },
+      "original_resolved": {
+        "bytes": 38481920,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\native_correction_inputs\\SOURCE_CAPSULE.tar",
+        "sha256": "8bb68337014f11605a6e131c416b1a40d07e52e8c39b9da3dc0a60e385654ee0"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 7721,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\locked_guided_winner\\WINNER.json",
+        "sha256": "758836a80f44f4a4f37b1d0b72d0507b9cb64e74772d9af2abba8dcc99bb66f7"
+      },
+      "delivery_copy": {
+        "bytes": 7721,
+        "path": "locked_inputs/WINNER.json",
+        "sha256": "758836a80f44f4a4f37b1d0b72d0507b9cb64e74772d9af2abba8dcc99bb66f7"
+      },
+      "original_resolved": {
+        "bytes": 7721,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\locked_guided_winner\\WINNER.json",
+        "sha256": "758836a80f44f4a4f37b1d0b72d0507b9cb64e74772d9af2abba8dcc99bb66f7"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 12536,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\locked_guided_winner\\c1_certificate.json",
+        "sha256": "0ccc4e69d821a50dc78f9bd2f2d91e5f2ffbd394094949ba2e325e9828e55371"
+      },
+      "delivery_copy": {
+        "bytes": 12536,
+        "path": "locked_inputs/c1_certificate.json",
+        "sha256": "0ccc4e69d821a50dc78f9bd2f2d91e5f2ffbd394094949ba2e325e9828e55371"
+      },
+      "original_resolved": {
+        "bytes": 12536,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\locked_guided_winner\\c1_certificate.json",
+        "sha256": "0ccc4e69d821a50dc78f9bd2f2d91e5f2ffbd394094949ba2e325e9828e55371"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 14187,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\locked_guided_winner\\c2_certificate.json",
+        "sha256": "670505be4b7bcd88c2632a9ce6b6653354c05a61461f145269d47b8f4341b34f"
+      },
+      "delivery_copy": {
+        "bytes": 14187,
+        "path": "locked_inputs/c2_certificate.json",
+        "sha256": "670505be4b7bcd88c2632a9ce6b6653354c05a61461f145269d47b8f4341b34f"
+      },
+      "original_resolved": {
+        "bytes": 14187,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\locked_guided_winner\\c2_certificate.json",
+        "sha256": "670505be4b7bcd88c2632a9ce6b6653354c05a61461f145269d47b8f4341b34f"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 454214,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\locked_guided_winner\\final.sdc",
+        "sha256": "365299ba7ade714868ed88ffa7f57eb1423f9c7e12cb1ead26651d2487dffd55"
+      },
+      "delivery_copy": {
+        "bytes": 454214,
+        "path": "locked_inputs/final.sdc",
+        "sha256": "365299ba7ade714868ed88ffa7f57eb1423f9c7e12cb1ead26651d2487dffd55"
+      },
+      "original_resolved": {
+        "bytes": 454214,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\locked_guided_winner\\final.sdc",
+        "sha256": "365299ba7ade714868ed88ffa7f57eb1423f9c7e12cb1ead26651d2487dffd55"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 2157503,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\locked_guided_winner\\mapped_netlist.v",
+        "sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81"
+      },
+      "delivery_copy": {
+        "bytes": 2157503,
+        "path": "locked_inputs/mapped_netlist.v",
+        "sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81"
+      },
+      "original_resolved": {
+        "bytes": 2157503,
+        "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\locked_guided_winner\\mapped_netlist.v",
+        "sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1629 @@
+{
+  "attempts": [
+    {
+      "archive": {
+        "bytes": 1213304,
+        "path": "attempts/01_geometry/native_evidence.tar.gz",
+        "sha256": "091983d862b126a93ffb7ade4d5e7d852b195805cc814859abf3c7f3f0029eb0"
+      },
+      "clock": {
+        "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+        "budget_s": 1500,
+        "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+        "deadline_utc": 1794257525.3252153,
+        "last_elapsed_s": 156.52811898302753,
+        "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+        "started_boottime": 142598.535846389,
+        "started_utc": 1794256025.3252153
+      },
+      "description": "Original track and fixed-pin baseline on the exact winner",
+      "elapsed_s": 156.52811898302753,
+      "fixed_pins": {
+        "evidence": {
+          "bytes": 1794,
+          "path": "attempts/01_geometry/floorplan_pin_check.rpt",
+          "sha256": "d776d90963afdfd48463bb6978eddad27b37207262fbe1c2ba6af57a6d43e1ac"
+        },
+        "legal_pins": 76,
+        "public_pins": 76
+      },
+      "flow_status": "NATIVE_FAILED",
+      "id": "geometry_01",
+      "input_lock": {
+        "bytes": 39920,
+        "path": "attempts/01_geometry/WINNER_INPUT_LOCK.json",
+        "sha256": "32227ea7027e06bd8ba7dfe6fd1e6b1edae543a40194db2d411d1312f468adac"
+      },
+      "limits": {
+        "capability_s": 180,
+        "cleanup_s": 30,
+        "consume_s": 180,
+        "context_s": 1500,
+        "innovus_s": 900,
+        "proof_s": 0
+      },
+      "markers": [
+        "AV_STAGE_END import 1794256177",
+        "AV_STAGE_END floorplan 1794256179"
+      ],
+      "native_archive_external_links": [
+        {
+          "member": "contexts/geometry_01/winner/output/import.db/libs/lef/asap7_tech_4x_201209.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef"
+        },
+        {
+          "member": "contexts/geometry_01/winner/output/import.db/libs/lef/asap7sc7p5t_28_L_4x_220121a.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef"
+        },
+        {
+          "member": "contexts/geometry_01/winner/output/import.db/libs/lef/asap7sc7p5t_28_R_4x_220121a.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef"
+        },
+        {
+          "member": "contexts/geometry_01/winner/output/import.db/libs/lef/asap7sc7p5t_28_SL_4x_220121a.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef"
+        },
+        {
+          "member": "contexts/geometry_01/winner/output/import.db/libs/mmmc/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz"
+        },
+        {
+          "member": "contexts/geometry_01/winner/output/import.db/libs/mmmc/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz"
+        },
+        {
+          "member": "contexts/geometry_01/winner/output/import.db/libs/mmmc/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz"
+        },
+        {
+          "member": "contexts/geometry_01/winner/output/import.db/libs/mmmc/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz"
+        },
+        {
+          "member": "contexts/geometry_01/winner/output/import.db/libs/mmmc/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz"
+        },
+        {
+          "member": "contexts/geometry_01/winner/output/import.db/libs/mmmc/AV_RC_TYP_4X/qrcTechFile_typ03_scaled4xV06",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06"
+        },
+        {
+          "member": "contexts/geometry_01/winner/output/import.db/libs/mmmc/winner_compat.sdc",
+          "target": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/geometry_01/winner/winner_compat.sdc"
+        },
+        {
+          "member": "releases/64b0b2e1eb1d9044189029933d7c481a0b27e042/guard_fixture/test_controller_and_supervisorcurrent",
+          "target": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/64b0b2e1eb1d9044189029933d7c481a0b27e042/guard_fixture/test_controller_and_supervisor0"
+        },
+        {
+          "member": "releases/64b0b2e1eb1d9044189029933d7c481a0b27e042/guard_fixture/test_acceptance_crossing_cutofcurrent",
+          "target": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/64b0b2e1eb1d9044189029933d7c481a0b27e042/guard_fixture/test_acceptance_crossing_cutof1"
+        }
+      ],
+      "native_guard_test": {
+        "bytes": 644,
+        "path": "attempts/01_geometry/NATIVE_GUARD_TESTS.xml",
+        "sha256": "86e7585ca1fafbd55e47296da069f4b242f7ed7143bb67dc82dd23198c71c704"
+      },
+      "native_notices": [
+        "**WARN: (TECHLIB-1277):\tThe attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz, Line 11387)",
+        "**WARN: (TECHLIB-1277):\tThe attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz, Line 14287)",
+        "**WARN: (IMPFP-325):\tFloorplan of the design is resized. All current create_floorplan objects are automatically derived based on specified new create_floorplan. This may change blocks, fixed standard cells, existing routes and blockages.",
+        "**ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+        "**WARN: (IMPTR-2108):\tFor layer M10, the gaps of 907 out of 907 tracks are narrower than 8.160um (space 8.000 + width 0.160)."
+      ],
+      "native_result": {
+        "bytes": 2927,
+        "path": "attempts/01_geometry/NATIVE_RESULT.json",
+        "sha256": "f86f8d4d57d4b17b59a0c70b3bbead056c9b515f9fecf2ee147f0206bc5f772b"
+      },
+      "native_stage_count": 2,
+      "protocol": {
+        "bytes": 23737,
+        "path": "attempts/01_geometry/PHYSICAL_PROTOCOL.json",
+        "sha256": "2f952476f24c96048232bea075ae69c5ed7d880908615c6519e42fdbd81bf666"
+      },
+      "raw_log": {
+        "bytes": 86394,
+        "path": "attempts/01_geometry/winner_innovus.log",
+        "sha256": "abfa899911b39127d642f57a8cd1cb1812f367ffc716fb23f8cd06ae63417880"
+      },
+      "revision": "64b0b2e1eb1d9044189029933d7c481a0b27e042",
+      "source": {
+        "bytes": 3082240,
+        "path": "attempts/01_geometry/native_source.tar",
+        "sha256": "478e2362bc605d863e2d56bd4f826e67adceb5481bddf3d2d1d514c256ffb0ca"
+      },
+      "stages": {
+        "innovus_capability": {
+          "available_memory_floor_bytes_sampled": 60677898240,
+          "cpu_ids": [
+            10,
+            11
+          ],
+          "cpu_scope": "RUSAGE_CHILDREN_of_one_stage_supervisor",
+          "cpu_seconds": 30.139672,
+          "exit_code": 0,
+          "guard_controller_peak_sampled_rss_bytes": 87580672,
+          "guard_cpu_pool": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "guard_cpu_s": 0.526498,
+          "guard_state": "DRAINED",
+          "input_hashes_equal": true,
+          "memory_peak_sampled_rss_sum_bytes": 1594609664,
+          "native_process_wall_s": 68.92729377746582,
+          "observed_nice": 10,
+          "remaining_guard_owned": [],
+          "remaining_owned": [],
+          "reserved_core_seconds": 141.21845272596693,
+          "reserved_lane_count": 2,
+          "service_wall_s": 70.60911841297639,
+          "state": "SUCCEEDED",
+          "supervisor_cpu_seconds": 4.164172000000001
+        },
+        "winner_innovus": {
+          "available_memory_floor_bytes_sampled": 60022579200,
+          "cpu_ids": [
+            10,
+            11
+          ],
+          "cpu_scope": "RUSAGE_CHILDREN_of_one_stage_supervisor",
+          "cpu_seconds": 55.026649000000006,
+          "exit_code": 0,
+          "guard_controller_peak_sampled_rss_bytes": 87531520,
+          "guard_cpu_pool": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "guard_cpu_s": 0.520681,
+          "guard_state": "DRAINED",
+          "input_hashes_equal": true,
+          "memory_peak_sampled_rss_sum_bytes": 2197266432,
+          "native_process_wall_s": 65.88418912887573,
+          "observed_nice": 10,
+          "remaining_guard_owned": [],
+          "remaining_owned": [],
+          "reserved_core_seconds": 135.8683414979605,
+          "reserved_lane_count": 2,
+          "service_wall_s": 67.93393820899655,
+          "state": "SUCCEEDED",
+          "supervisor_cpu_seconds": 4.77073
+        }
+      },
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "description": "Prelaunch source-spacing parser rejected PARALLELRUNLENGTH",
+      "diagnostic": {
+        "bytes": 2527,
+        "path": "attempts/02_pdn/PRELAUNCH_DIAGNOSTIC.txt",
+        "sha256": "9a9ea9b2fad816529eae882d55d56587018c39efa9f25941c07246a0b523db1c"
+      },
+      "elapsed_s": null,
+      "flow_status": "PRELAUNCH_REJECTED",
+      "id": "pdn_01",
+      "input_lock": {
+        "bytes": 41587,
+        "path": "attempts/02_pdn/WINNER_INPUT_LOCK.json",
+        "sha256": "40c50e926069d6b2e042b98dd4932f9ed4c8b1fd30d15a9177941ac20abd415e"
+      },
+      "native_stage_count": 0,
+      "revision": "7ea1df692c5e092526ed509fdbe4ccc2b2c2f56c",
+      "source": {
+        "bytes": 3123200,
+        "path": "attempts/02_pdn/native_source.tar",
+        "sha256": "4bf95ea259be7feb4c35ab735cf45cd7b906e01d5630aa2e384e8c17eb50e1cc"
+      },
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "archive": {
+        "bytes": 1588361,
+        "path": "attempts/03_pdn/native_evidence.tar.gz",
+        "sha256": "f9441cfbbf9059e7a19a70ee60c27b5ed0eb7d2bc7f18c3fcb4a5bbd7c401d4b"
+      },
+      "clock": {
+        "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+        "budget_s": 1700,
+        "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+        "deadline_utc": 1794258372.5851989,
+        "last_elapsed_s": 131.67080624698428,
+        "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+        "started_boottime": 143245.79582987,
+        "started_utc": 1794256672.5851989
+      },
+      "description": "Scoped delete/create with 8.160 pitch, grid-snapped original PDN",
+      "elapsed_s": 131.67080624698428,
+      "fixed_pins": {
+        "evidence": {
+          "bytes": 1789,
+          "path": "attempts/03_pdn/floorplan_pin_check.rpt",
+          "sha256": "9789027e7b30354194fa950d5d29f607e11b3b3c9d4aed048e03a6a102c1d3d8"
+        },
+        "legal_pins": 76,
+        "public_pins": 76
+      },
+      "flow_status": "NATIVE_FAILED",
+      "geometry": {
+        "floorplan_geometry.rpt": {
+          "by_category": {
+            "EndOfLine": 1,
+            "OFFGRID": 602
+          },
+          "offgrid_by_layer": {
+            "M2": 10,
+            "M4": 592
+          },
+          "report": {
+            "bytes": 71969,
+            "path": "attempts/03_pdn/floorplan_geometry.rpt",
+            "sha256": "9304b2f2a1b0219b945ccb57e96d8268b91dea836b5d3186db573f22426b7cbb"
+          },
+          "violations": 603
+        },
+        "power_grid_geometry.rpt": {
+          "by_category": {
+            "EndOfLine": 1,
+            "OFFGRID": 602
+          },
+          "offgrid_by_layer": {
+            "M2": 10,
+            "M4": 592
+          },
+          "report": {
+            "bytes": 71990,
+            "path": "attempts/03_pdn/power_grid_geometry.rpt",
+            "sha256": "a4e97cc844a763a9e79c56db1f801019da0b296e52368421721c356f5fb83824"
+          },
+          "violations": 603
+        }
+      },
+      "geometry_findings": {
+        "bytes": 243229,
+        "path": "attempts/03_pdn/GEOMETRY_FINDINGS.json",
+        "sha256": "b34f7239aff37df6b086ef95d5e6c47a9d9912b722283d66001a9603ba5ac4cb"
+      },
+      "id": "pdn_02",
+      "input_lock": {
+        "bytes": 41587,
+        "path": "attempts/03_pdn/WINNER_INPUT_LOCK.json",
+        "sha256": "3c2e8c40ab1b2fbb4ffb5a0617220932a29c9e0751870caffb1706a87a5f67ab"
+      },
+      "limits": {
+        "capability_s": 180,
+        "cleanup_s": 30,
+        "consume_s": 240,
+        "context_s": 1700,
+        "innovus_s": 1000,
+        "proof_s": 0
+      },
+      "markers": [
+        "AV_STAGE_END import 1794256795",
+        "AV_STAGE_END floorplan 1794256801"
+      ],
+      "native_archive_external_links": [
+        {
+          "member": "contexts/pdn_02/winner/output/import.db/libs/lef/asap7_tech_4x_201209.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef"
+        },
+        {
+          "member": "contexts/pdn_02/winner/output/import.db/libs/lef/asap7sc7p5t_28_L_4x_220121a.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef"
+        },
+        {
+          "member": "contexts/pdn_02/winner/output/import.db/libs/lef/asap7sc7p5t_28_R_4x_220121a.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef"
+        },
+        {
+          "member": "contexts/pdn_02/winner/output/import.db/libs/lef/asap7sc7p5t_28_SL_4x_220121a.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef"
+        },
+        {
+          "member": "contexts/pdn_02/winner/output/import.db/libs/mmmc/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_02/winner/output/import.db/libs/mmmc/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_02/winner/output/import.db/libs/mmmc/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_02/winner/output/import.db/libs/mmmc/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_02/winner/output/import.db/libs/mmmc/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_02/winner/output/import.db/libs/mmmc/AV_RC_TYP_4X/qrcTechFile_typ03_scaled4xV06",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06"
+        },
+        {
+          "member": "contexts/pdn_02/winner/output/import.db/libs/mmmc/winner_compat.sdc",
+          "target": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_02/winner/winner_compat.sdc"
+        }
+      ],
+      "native_guard_test": {
+        "bytes": 644,
+        "path": "attempts/03_pdn/NATIVE_GUARD_TESTS.xml",
+        "sha256": "f09014d76d34fd15f21ed1bdd06383631f0f732a129f958b35f5ad308b2cb7c0"
+      },
+      "native_notices": [
+        "**WARN: (TECHLIB-1277):\tThe attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz, Line 11387)",
+        "**WARN: (TECHLIB-1277):\tThe attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz, Line 14287)",
+        "**WARN: (IMPFP-325):\tFloorplan of the design is resized. All current create_floorplan objects are automatically derived based on specified new create_floorplan. This may change blocks, fixed standard cells, existing routes and blockages.",
+        "**WARN: (IMPPP-4055):\tThe run time of add_stripes will degrade with multiple cpu setting according to the number of stripe sets, ignore the setting of set_multi_cpu_usage in add_stripes.",
+        "**WARN: (IMPPP-4055):\tThe run time of add_stripes will degrade with multiple cpu setting according to the number of stripe sets, ignore the setting of set_multi_cpu_usage in add_stripes.",
+        "**WARN: (IMPSR-4302):\tCap-table/qrcTechFile is found in the design, so the same information from the technology file will be ignored.",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M2 & M3, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M3 & M4, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M4 & M5, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M5 & M6, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M6 & M7, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M7 & M8, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M2 & M3, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M3 & M4, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M4 & M5, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M5 & M6, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M6 & M7, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M7 & M8, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M2 & M3, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M3 & M4, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M4 & M5, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M5 & M6, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M6 & M7, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M7 & M8, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M2 & M3, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (IMPPP-610):\tThe power planner failed to find a matching VIARULE, so no via was created between layer: M3 & M4, size: 0.07 x 0.07 at (-174.10, -174.42).",
+        "**WARN: (EMS-27):\tMessage (IMPPP-610) has exceeded the current message display limit of 20.",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (341.279999, 256.992004) (342.144012, 257.088013).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (341.279999, 256.992004) (342.144012, 257.088013).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (341.279999, 256.992004) (342.144012, 257.088013).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (6.048000, 256.992004) (6.912000, 257.088013).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (6.048000, 256.992004) (6.912000, 257.088013).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (6.048000, 256.992004) (6.912000, 257.088013).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (4.320000, 13.992000) (5.184000, 14.088000).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (4.320000, 13.992000) (5.184000, 14.088000).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (4.320000, 13.992000) (5.184000, 14.088000).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (4.320000, 137.112000) (5.184000, 137.207993).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (4.320000, 137.112000) (5.184000, 137.207993).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (4.320000, 137.112000) (5.184000, 137.207993).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (4.320000, 260.231995) (5.184000, 260.328003).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (4.320000, 260.231995) (5.184000, 260.328003).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (4.320000, 260.231995) (5.184000, 260.328003).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (343.007996, 13.992000) (343.872009, 14.088000).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (343.007996, 13.992000) (343.872009, 14.088000).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (343.007996, 13.992000) (343.872009, 14.088000).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (343.007996, 137.112000) (343.872009, 137.207993).",
+        "**WARN: (IMPPP-570):\tThe power planner detected cut layer obstruction(s) and cannot create via on the V4 layer at (343.007996, 137.112000) (343.872009, 137.207993).",
+        "**WARN: (EMS-27):\tMessage (IMPPP-570) has exceeded the current message display limit of 20.",
+        "**WARN: (IMPTR-2104):\tLayer M10: Pitch=1280 is less than min width=640 + min spacing=32000.",
+        "**ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640."
+      ],
+      "native_result": {
+        "bytes": 3280,
+        "path": "attempts/03_pdn/FINAL_PHYSICAL_RESULT.json",
+        "sha256": "e6511ea9a51b13b558ab54ec7f14dc2149e2877a63777de46fa69191a9bc7df3"
+      },
+      "native_stage_count": 2,
+      "pad_tracks": [
+        {
+          "count": 43,
+          "direction": "Y",
+          "layer": "Pad",
+          "start_dbu": 2112,
+          "step_dbu": 32640
+        },
+        {
+          "count": 43,
+          "direction": "X",
+          "layer": "Pad",
+          "start_dbu": 2016,
+          "step_dbu": 32640
+        }
+      ],
+      "power_grid_inventory": {
+        "bytes": 5737,
+        "path": "attempts/03_pdn/PG_GEOMETRY_INVENTORY.json",
+        "sha256": "37243b8f154c35fd0a1f272befedfc993f140ef3c51bede8798837fe60280fa6"
+      },
+      "protocol": {
+        "bytes": 40973,
+        "path": "attempts/03_pdn/PHYSICAL_PROTOCOL.json",
+        "sha256": "5319e7cabaff52a522f0c78ca55816fd89fa828cf067fc361f0e09771999c915"
+      },
+      "raw_log": {
+        "bytes": 116401,
+        "path": "attempts/03_pdn/winner_innovus.log",
+        "sha256": "8466d39da79c18cf242a9de6e256fd1a882721efda26a0ccec96f06d3c025a11"
+      },
+      "revision": "483404f45853912f89c3b2a28ee35ba90d7e786f",
+      "source": {
+        "bytes": 3123200,
+        "path": "attempts/03_pdn/native_source.tar",
+        "sha256": "c36de573efb0e334d2394ef6fa51645dc531d19c9c00acfd24985f5896ebdd98"
+      },
+      "stages": {
+        "innovus_capability": {
+          "available_memory_floor_bytes_sampled": 60691697664,
+          "cpu_ids": [
+            10,
+            11
+          ],
+          "cpu_scope": "RUSAGE_CHILDREN_of_one_stage_supervisor",
+          "cpu_seconds": 29.498279,
+          "exit_code": 0,
+          "guard_controller_peak_sampled_rss_bytes": 90947584,
+          "guard_cpu_pool": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "guard_cpu_s": 0.36294499999999996,
+          "guard_state": "DRAINED",
+          "input_hashes_equal": true,
+          "memory_peak_sampled_rss_sum_bytes": 1601646592,
+          "native_process_wall_s": 40.11365222930908,
+          "observed_nice": 10,
+          "remaining_guard_owned": [],
+          "remaining_owned": [],
+          "reserved_core_seconds": 83.46583287999965,
+          "reserved_lane_count": 2,
+          "service_wall_s": 41.73278341800324,
+          "state": "SUCCEEDED",
+          "supervisor_cpu_seconds": 2.9003069999999997
+        },
+        "winner_innovus": {
+          "available_memory_floor_bytes_sampled": 59993972736,
+          "cpu_ids": [
+            10,
+            11
+          ],
+          "cpu_scope": "RUSAGE_CHILDREN_of_one_stage_supervisor",
+          "cpu_seconds": 60.755703,
+          "exit_code": 0,
+          "guard_controller_peak_sampled_rss_bytes": 91197440,
+          "guard_cpu_pool": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "guard_cpu_s": 0.5504560000000001,
+          "guard_state": "DRAINED",
+          "input_hashes_equal": true,
+          "memory_peak_sampled_rss_sum_bytes": 2233958400,
+          "native_process_wall_s": 71.47671699523926,
+          "observed_nice": 10,
+          "remaining_guard_owned": [],
+          "remaining_owned": [],
+          "reserved_core_seconds": 146.91027909395052,
+          "reserved_lane_count": 2,
+          "service_wall_s": 73.45486580798752,
+          "state": "SUCCEEDED",
+          "supervisor_cpu_seconds": 5.0656870000000005
+        }
+      },
+      "unchanged_non_pad_track_sets": true,
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "archive": {
+        "bytes": 1578375,
+        "path": "attempts/04_pdn/native_evidence.tar.gz",
+        "sha256": "37ab7bddb18057ed287c87bf92fe4c1aa2d1bfe1dc07de1f36a19ec5babbcfbc"
+      },
+      "clock": {
+        "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+        "budget_s": 1700,
+        "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+        "deadline_utc": 1794258863.3403075,
+        "last_elapsed_s": 139.48920429500868,
+        "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+        "started_boottime": 143736.550938735,
+        "started_utc": 1794257163.3403075
+      },
+      "description": "Incremental Pad replacement with split PG connections",
+      "elapsed_s": 139.48920429500868,
+      "fixed_pins": {
+        "evidence": {
+          "bytes": 1789,
+          "path": "attempts/04_pdn/floorplan_pin_check.rpt",
+          "sha256": "bf7af0c39b3058f5dc34ee43a0b17544cdac8c76ee20606285795c37e3906c05"
+        },
+        "legal_pins": 76,
+        "public_pins": 76
+      },
+      "flow_status": "NATIVE_FAILED",
+      "geometry": {
+        "floorplan_geometry.rpt": {
+          "by_category": {},
+          "offgrid_by_layer": {},
+          "report": {
+            "bytes": 519,
+            "path": "attempts/04_pdn/floorplan_geometry.rpt",
+            "sha256": "3ec2071447478d2a3b303d7575d498ec6fe7642d9e8c16504b776756ce280fbd"
+          },
+          "violations": 0
+        },
+        "power_grid_geometry.rpt": {
+          "by_category": {},
+          "offgrid_by_layer": {},
+          "report": {
+            "bytes": 540,
+            "path": "attempts/04_pdn/power_grid_geometry.rpt",
+            "sha256": "da04f0cc1ca76cd68921dc917d752b38abdf52798827a37e5f502d26a322ad92"
+          },
+          "violations": 0
+        }
+      },
+      "geometry_findings": {
+        "bytes": 124,
+        "path": "attempts/04_pdn/GEOMETRY_FINDINGS.json",
+        "sha256": "62e2e7ebe1baef95fa445efb847d9701b003ef33fab38dd572faa6d871d22225"
+      },
+      "id": "pdn_03",
+      "input_lock": {
+        "bytes": 41587,
+        "path": "attempts/04_pdn/WINNER_INPUT_LOCK.json",
+        "sha256": "6af30e73333ecf69fe1d9a1c4e511b8653b458ad5106a7c0f00e52719cacb818"
+      },
+      "limits": {
+        "capability_s": 180,
+        "cleanup_s": 30,
+        "consume_s": 240,
+        "context_s": 1700,
+        "innovus_s": 1000,
+        "proof_s": 0
+      },
+      "markers": [
+        "AV_STAGE_END import 1794257298",
+        "AV_STAGE_END floorplan 1794257301"
+      ],
+      "native_archive_external_links": [
+        {
+          "member": "contexts/pdn_03/winner/output/import.db/libs/lef/asap7_tech_4x_201209.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef"
+        },
+        {
+          "member": "contexts/pdn_03/winner/output/import.db/libs/lef/asap7sc7p5t_28_L_4x_220121a.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef"
+        },
+        {
+          "member": "contexts/pdn_03/winner/output/import.db/libs/lef/asap7sc7p5t_28_R_4x_220121a.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef"
+        },
+        {
+          "member": "contexts/pdn_03/winner/output/import.db/libs/lef/asap7sc7p5t_28_SL_4x_220121a.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef"
+        },
+        {
+          "member": "contexts/pdn_03/winner/output/import.db/libs/mmmc/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_03/winner/output/import.db/libs/mmmc/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_03/winner/output/import.db/libs/mmmc/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_03/winner/output/import.db/libs/mmmc/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_03/winner/output/import.db/libs/mmmc/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_03/winner/output/import.db/libs/mmmc/AV_RC_TYP_4X/qrcTechFile_typ03_scaled4xV06",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06"
+        },
+        {
+          "member": "contexts/pdn_03/winner/output/import.db/libs/mmmc/winner_compat.sdc",
+          "target": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_03/winner/winner_compat.sdc"
+        }
+      ],
+      "native_guard_test": {
+        "bytes": 644,
+        "path": "attempts/04_pdn/NATIVE_GUARD_TESTS.xml",
+        "sha256": "38abe787e8967d497e1e00b1f9fbf047ff894a02c8990fc935515774322be73b"
+      },
+      "native_notices": [
+        "**WARN: (TECHLIB-1277):\tThe attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz, Line 11387)",
+        "**WARN: (TECHLIB-1277):\tThe attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz, Line 14287)",
+        "**WARN: (IMPFP-325):\tFloorplan of the design is resized. All current create_floorplan objects are automatically derived based on specified new create_floorplan. This may change blocks, fixed standard cells, existing routes and blockages.",
+        "**WARN: (IMPPP-4055):\tThe run time of add_stripes will degrade with multiple cpu setting according to the number of stripe sets, ignore the setting of set_multi_cpu_usage in add_stripes.",
+        "**WARN: (IMPPP-4055):\tThe run time of add_stripes will degrade with multiple cpu setting according to the number of stripe sets, ignore the setting of set_multi_cpu_usage in add_stripes.",
+        "**WARN: (IMPSR-4302):\tCap-table/qrcTechFile is found in the design, so the same information from the technology file will be ignored.",
+        "**WARN: (IMPSR-486):\tRing/Stripe at (6.048, 256.860) (342.144, 257.724) on layer M4 is out of layer range and is ignored. The ports will route to other nearby rings/stripes. (Same type of warning will be suppressed)",
+        "**WARN: (IMPTR-2104):\tLayer M10: Pitch=1280 is less than min width=640 + min spacing=32000.",
+        "**ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+        "**WARN: (IMPSR-4302):\tCap-table/qrcTechFile is found in the design, so the same information from the technology file will be ignored."
+      ],
+      "native_result": {
+        "bytes": 4847,
+        "path": "attempts/04_pdn/FINAL_PHYSICAL_RESULT.json",
+        "sha256": "d34529a1a1d20cab3a97b842407d2263da3229ab50ca6411bc95d4fe2a087e96"
+      },
+      "native_stage_count": 2,
+      "pad_tracks": [
+        {
+          "count": 43,
+          "direction": "X",
+          "layer": "Pad",
+          "start_dbu": 2112,
+          "step_dbu": 32640
+        },
+        {
+          "count": 43,
+          "direction": "Y",
+          "layer": "Pad",
+          "start_dbu": 0,
+          "step_dbu": 32640
+        }
+      ],
+      "power_grid_inventory": {
+        "bytes": 3370,
+        "path": "attempts/04_pdn/PG_GEOMETRY_INVENTORY.json",
+        "sha256": "8fb0303ca5989e9434b6802f12ab83c4b6aaaf05b741d0c66a8414bd7144ab64"
+      },
+      "protocol": {
+        "bytes": 40990,
+        "path": "attempts/04_pdn/PHYSICAL_PROTOCOL.json",
+        "sha256": "0e14b514b3c98076d47304e24bc61aa4612900348df1b3c75e20fe7b7594d5bf"
+      },
+      "raw_log": {
+        "bytes": 117097,
+        "path": "attempts/04_pdn/winner_innovus.log",
+        "sha256": "df84631703c2ce068633722475bb2b05352b816de1a2544d6456e1a9d9ce0fc7"
+      },
+      "revision": "5969637f34287e8634b571c34822eb8bc6c96f8b",
+      "source": {
+        "bytes": 3164160,
+        "path": "attempts/04_pdn/native_source.tar",
+        "sha256": "99bfd79b46132f8a760f8330e69c55de6874369e29b841f99dce3351952ba626"
+      },
+      "stages": {
+        "innovus_capability": {
+          "available_memory_floor_bytes_sampled": 60708200448,
+          "cpu_ids": [
+            10,
+            11
+          ],
+          "cpu_scope": "RUSAGE_CHILDREN_of_one_stage_supervisor",
+          "cpu_seconds": 29.907235999999997,
+          "exit_code": 0,
+          "guard_controller_peak_sampled_rss_bytes": 90644480,
+          "guard_cpu_pool": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "guard_cpu_s": 0.430004,
+          "guard_state": "DRAINED",
+          "input_hashes_equal": true,
+          "memory_peak_sampled_rss_sum_bytes": 1578106880,
+          "native_process_wall_s": 54.5071165561676,
+          "observed_nice": 10,
+          "remaining_guard_owned": [],
+          "remaining_owned": [],
+          "reserved_core_seconds": 110.49339129799046,
+          "reserved_lane_count": 2,
+          "service_wall_s": 55.24659530801,
+          "state": "SUCCEEDED",
+          "supervisor_cpu_seconds": 3.13292
+        },
+        "winner_innovus": {
+          "available_memory_floor_bytes_sampled": 60015517696,
+          "cpu_ids": [
+            10,
+            11
+          ],
+          "cpu_scope": "RUSAGE_CHILDREN_of_one_stage_supervisor",
+          "cpu_seconds": 57.70681999999999,
+          "exit_code": 0,
+          "guard_controller_peak_sampled_rss_bytes": 90898432,
+          "guard_cpu_pool": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "guard_cpu_s": 0.521612,
+          "guard_state": "DRAINED",
+          "input_hashes_equal": true,
+          "memory_peak_sampled_rss_sum_bytes": 2215972864,
+          "native_process_wall_s": 66.44865489006042,
+          "observed_nice": 10,
+          "remaining_guard_owned": [],
+          "remaining_owned": [],
+          "reserved_core_seconds": 134.6077684360207,
+          "reserved_lane_count": 2,
+          "service_wall_s": 67.30354220300796,
+          "state": "SUCCEEDED",
+          "supervisor_cpu_seconds": 4.365373
+        }
+      },
+      "unchanged_non_pad_track_sets": true,
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "archive": {
+        "bytes": 1581201,
+        "path": "attempts/05_width_pattern/native_evidence.tar.gz",
+        "sha256": "75a532a97b5f0a9ac5db1b74dc88769575e4c5093c5e2f646afae5c6af46cc84"
+      },
+      "clock": {
+        "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+        "budget_s": 1700,
+        "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+        "deadline_utc": 1794259193.432237,
+        "last_elapsed_s": 141.77444351499435,
+        "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+        "started_boottime": 144066.642867822,
+        "started_utc": 1794257493.432237
+      },
+      "description": "Incremental preferred width/pitch pattern with split PG",
+      "elapsed_s": 141.77444351499435,
+      "fixed_pins": {
+        "evidence": {
+          "bytes": 1789,
+          "path": "attempts/05_width_pattern/floorplan_pin_check.rpt",
+          "sha256": "fa6fef7f80daccd71001eeab9ae9fad2d45d394c1077a5a8a289fb445073f462"
+        },
+        "legal_pins": 76,
+        "public_pins": 76
+      },
+      "flow_status": "NATIVE_FAILED",
+      "geometry": {
+        "floorplan_geometry.rpt": {
+          "by_category": {},
+          "offgrid_by_layer": {},
+          "report": {
+            "bytes": 519,
+            "path": "attempts/05_width_pattern/floorplan_geometry.rpt",
+            "sha256": "288ca367982875b36fb8134d6faa2a096fb092e1c29d67fb83ba491ad4e03138"
+          },
+          "violations": 0
+        },
+        "power_grid_geometry.rpt": {
+          "by_category": {},
+          "offgrid_by_layer": {},
+          "report": {
+            "bytes": 540,
+            "path": "attempts/05_width_pattern/power_grid_geometry.rpt",
+            "sha256": "fc54942653127addb2b937777b95f79d031da17a6c71e364f04a7fd606c214ba"
+          },
+          "violations": 0
+        }
+      },
+      "geometry_findings": {
+        "bytes": 124,
+        "path": "attempts/05_width_pattern/GEOMETRY_FINDINGS.json",
+        "sha256": "62e2e7ebe1baef95fa445efb847d9701b003ef33fab38dd572faa6d871d22225"
+      },
+      "id": "pdn_04",
+      "input_lock": {
+        "bytes": 41587,
+        "path": "attempts/05_width_pattern/WINNER_INPUT_LOCK.json",
+        "sha256": "0ed3e0e574d1350b61eb206826084886f953a2617089d9bdb51404a0ddcb20b3"
+      },
+      "limits": {
+        "capability_s": 180,
+        "cleanup_s": 30,
+        "consume_s": 240,
+        "context_s": 1700,
+        "innovus_s": 1000,
+        "proof_s": 0
+      },
+      "markers": [
+        "AV_STAGE_END import 1794257629",
+        "AV_STAGE_END floorplan 1794257632"
+      ],
+      "native_archive_external_links": [
+        {
+          "member": "contexts/pdn_04/winner/output/import.db/libs/lef/asap7_tech_4x_201209.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef"
+        },
+        {
+          "member": "contexts/pdn_04/winner/output/import.db/libs/lef/asap7sc7p5t_28_L_4x_220121a.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef"
+        },
+        {
+          "member": "contexts/pdn_04/winner/output/import.db/libs/lef/asap7sc7p5t_28_R_4x_220121a.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef"
+        },
+        {
+          "member": "contexts/pdn_04/winner/output/import.db/libs/lef/asap7sc7p5t_28_SL_4x_220121a.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef"
+        },
+        {
+          "member": "contexts/pdn_04/winner/output/import.db/libs/mmmc/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_04/winner/output/import.db/libs/mmmc/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_04/winner/output/import.db/libs/mmmc/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_04/winner/output/import.db/libs/mmmc/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_04/winner/output/import.db/libs/mmmc/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_04/winner/output/import.db/libs/mmmc/AV_RC_TYP_4X/qrcTechFile_typ03_scaled4xV06",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06"
+        },
+        {
+          "member": "contexts/pdn_04/winner/output/import.db/libs/mmmc/winner_compat.sdc",
+          "target": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_04/winner/winner_compat.sdc"
+        }
+      ],
+      "native_guard_test": {
+        "bytes": 644,
+        "path": "attempts/05_width_pattern/NATIVE_GUARD_TESTS.xml",
+        "sha256": "18df1b34dc821bb9804dc049e823b9484c82054078dd56448dcab6c207e5fdfb"
+      },
+      "native_notices": [
+        "**WARN: (TECHLIB-1277):\tThe attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz, Line 11387)",
+        "**WARN: (TECHLIB-1277):\tThe attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz, Line 14287)",
+        "**WARN: (IMPFP-325):\tFloorplan of the design is resized. All current create_floorplan objects are automatically derived based on specified new create_floorplan. This may change blocks, fixed standard cells, existing routes and blockages.",
+        "**WARN: (IMPPP-4055):\tThe run time of add_stripes will degrade with multiple cpu setting according to the number of stripe sets, ignore the setting of set_multi_cpu_usage in add_stripes.",
+        "**WARN: (IMPPP-4055):\tThe run time of add_stripes will degrade with multiple cpu setting according to the number of stripe sets, ignore the setting of set_multi_cpu_usage in add_stripes.",
+        "**WARN: (IMPSR-4302):\tCap-table/qrcTechFile is found in the design, so the same information from the technology file will be ignored.",
+        "**WARN: (IMPSR-486):\tRing/Stripe at (6.048, 256.860) (342.144, 257.724) on layer M4 is out of layer range and is ignored. The ports will route to other nearby rings/stripes. (Same type of warning will be suppressed)",
+        "**WARN: (IMPTR-2104):\tLayer M10: Pitch=1280 is less than min width=640 + min spacing=32000.",
+        "**ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+        "**WARN: (IMPSR-4302):\tCap-table/qrcTechFile is found in the design, so the same information from the technology file will be ignored."
+      ],
+      "native_result": {
+        "bytes": 4833,
+        "path": "attempts/05_width_pattern/FINAL_PHYSICAL_RESULT.json",
+        "sha256": "92c5eba616b17f81352fcc4a0b7313dc7732df9ee807c987f41564212d847d9a"
+      },
+      "native_stage_count": 2,
+      "pad_tracks": [
+        {
+          "count": 43,
+          "direction": "X",
+          "layer": "Pad",
+          "start_dbu": 2016,
+          "step_dbu": 32640
+        },
+        {
+          "count": 43,
+          "direction": "Y",
+          "layer": "Pad",
+          "start_dbu": 2112,
+          "step_dbu": 32640
+        }
+      ],
+      "power_grid_inventory": {
+        "bytes": 3380,
+        "path": "attempts/05_width_pattern/PG_GEOMETRY_INVENTORY.json",
+        "sha256": "08eb4db4995ce31dacf5dd3530a4ec62f0c25bef636501008f23679d311f7cfe"
+      },
+      "protocol": {
+        "bytes": 41390,
+        "path": "attempts/05_width_pattern/PHYSICAL_PROTOCOL.json",
+        "sha256": "0af75e7390dbff1cf49856816a81e91c7b5b6603aec2b7cf4296780330a0907a"
+      },
+      "raw_log": {
+        "bytes": 120243,
+        "path": "attempts/05_width_pattern/winner_innovus.log",
+        "sha256": "55996c9401e578356ec9931b3dff4870ff7230caea44a08502de6db1f72b5fa9"
+      },
+      "revision": "ea5e1fb0af20f00f0fb8a429e24851fb1d2199b1",
+      "source": {
+        "bytes": 3184640,
+        "path": "attempts/05_width_pattern/native_source.tar",
+        "sha256": "c7148b5f08cebf52a35b5fc70ae0d531de6fba309511b2fd5b6f99eca50ecf9c"
+      },
+      "stages": {
+        "innovus_capability": {
+          "available_memory_floor_bytes_sampled": 60672745472,
+          "cpu_ids": [
+            10,
+            11
+          ],
+          "cpu_scope": "RUSAGE_CHILDREN_of_one_stage_supervisor",
+          "cpu_seconds": 29.541572,
+          "exit_code": 0,
+          "guard_controller_peak_sampled_rss_bytes": 90312704,
+          "guard_cpu_pool": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "guard_cpu_s": 0.362375,
+          "guard_state": "DRAINED",
+          "input_hashes_equal": true,
+          "memory_peak_sampled_rss_sum_bytes": 1563545600,
+          "native_process_wall_s": 41.662315130233765,
+          "observed_nice": 10,
+          "remaining_guard_owned": [],
+          "remaining_owned": [],
+          "reserved_core_seconds": 86.523672292009,
+          "reserved_lane_count": 2,
+          "service_wall_s": 43.26173796100193,
+          "state": "SUCCEEDED",
+          "supervisor_cpu_seconds": 2.927529
+        },
+        "winner_innovus": {
+          "available_memory_floor_bytes_sampled": 59990781952,
+          "cpu_ids": [
+            10,
+            11
+          ],
+          "cpu_scope": "RUSAGE_CHILDREN_of_one_stage_supervisor",
+          "cpu_seconds": 57.904602000000004,
+          "exit_code": 0,
+          "guard_controller_peak_sampled_rss_bytes": 90275840,
+          "guard_cpu_pool": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "guard_cpu_s": 0.595116,
+          "guard_state": "DRAINED",
+          "input_hashes_equal": true,
+          "memory_peak_sampled_rss_sum_bytes": 2221973504,
+          "native_process_wall_s": 79.78425407409668,
+          "observed_nice": 10,
+          "remaining_guard_owned": [],
+          "remaining_owned": [],
+          "reserved_core_seconds": 164.13566872803494,
+          "reserved_lane_count": 2,
+          "service_wall_s": 82.0675431000127,
+          "state": "SUCCEEDED",
+          "supervisor_cpu_seconds": 5.407591
+        }
+      },
+      "unchanged_non_pad_track_sets": true,
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "archive": {
+        "bytes": 1581215,
+        "path": "attempts/06_pad_restriction/native_evidence.tar.gz",
+        "sha256": "1e18c0d5e3c3e185ca8715be019e0354498550de1f489c0a3db7a983a098b76f"
+      },
+      "clock": {
+        "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+        "budget_s": 1700,
+        "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+        "deadline_utc": 1794259623.8268447,
+        "last_elapsed_s": 126.29629840399139,
+        "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+        "started_boottime": 144497.037475841,
+        "started_utc": 1794257923.8268447
+      },
+      "description": "Delete only generated Pad tracks, retain all original rules",
+      "elapsed_s": 126.29629840399139,
+      "fixed_pins": {
+        "evidence": {
+          "bytes": 1789,
+          "path": "attempts/06_pad_restriction/floorplan_pin_check.rpt",
+          "sha256": "1c17e2478393b6fecdb8f3fed9aa8ba3f35fa0b90469a5aba6f6207566d7a2d8"
+        },
+        "legal_pins": 76,
+        "public_pins": 76
+      },
+      "flow_status": "NATIVE_FAILED",
+      "geometry": {
+        "floorplan_geometry.rpt": {
+          "by_category": {},
+          "offgrid_by_layer": {},
+          "report": {
+            "bytes": 519,
+            "path": "attempts/06_pad_restriction/floorplan_geometry.rpt",
+            "sha256": "e2b84f3c1187a2879a1e82ed0293bfce9b8d8fcbf5e7c8eb8deb2647a25d544d"
+          },
+          "violations": 0
+        },
+        "power_grid_geometry.rpt": {
+          "by_category": {},
+          "offgrid_by_layer": {},
+          "report": {
+            "bytes": 540,
+            "path": "attempts/06_pad_restriction/power_grid_geometry.rpt",
+            "sha256": "b1fccead149c7cf1738971e4283925f61cc5dbf9b62579c0f1e7be64da35e171"
+          },
+          "violations": 0
+        }
+      },
+      "geometry_findings": {
+        "bytes": 124,
+        "path": "attempts/06_pad_restriction/GEOMETRY_FINDINGS.json",
+        "sha256": "62e2e7ebe1baef95fa445efb847d9701b003ef33fab38dd572faa6d871d22225"
+      },
+      "id": "pdn_05",
+      "input_lock": {
+        "bytes": 41587,
+        "path": "attempts/06_pad_restriction/WINNER_INPUT_LOCK.json",
+        "sha256": "79c7b4b216d0be94953372e8dce4d65d0fe694a6abf2389b109d6572f8d273cd"
+      },
+      "limits": {
+        "capability_s": 180,
+        "cleanup_s": 30,
+        "consume_s": 240,
+        "context_s": 1700,
+        "innovus_s": 1000,
+        "proof_s": 0
+      },
+      "markers": [
+        "AV_STAGE_END import 1794258045",
+        "AV_STAGE_END floorplan 1794258048"
+      ],
+      "native_archive_external_links": [
+        {
+          "member": "contexts/pdn_05/winner/output/import.db/libs/lef/asap7_tech_4x_201209.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef"
+        },
+        {
+          "member": "contexts/pdn_05/winner/output/import.db/libs/lef/asap7sc7p5t_28_L_4x_220121a.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef"
+        },
+        {
+          "member": "contexts/pdn_05/winner/output/import.db/libs/lef/asap7sc7p5t_28_R_4x_220121a.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef"
+        },
+        {
+          "member": "contexts/pdn_05/winner/output/import.db/libs/lef/asap7sc7p5t_28_SL_4x_220121a.lef",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef"
+        },
+        {
+          "member": "contexts/pdn_05/winner/output/import.db/libs/mmmc/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_05/winner/output/import.db/libs/mmmc/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_05/winner/output/import.db/libs/mmmc/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_05/winner/output/import.db/libs/mmmc/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_05/winner/output/import.db/libs/mmmc/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz"
+        },
+        {
+          "member": "contexts/pdn_05/winner/output/import.db/libs/mmmc/AV_RC_TYP_4X/qrcTechFile_typ03_scaled4xV06",
+          "target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06"
+        },
+        {
+          "member": "contexts/pdn_05/winner/output/import.db/libs/mmmc/winner_compat.sdc",
+          "target": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_05/winner/winner_compat.sdc"
+        }
+      ],
+      "native_cts_api_readback": [
+        "AV_SETTING cts_target_max_transition_time requested 100ps actual {top 100 trunk 100 leaf 100}",
+        "AV_SETTING cts_target_skew requested 100ps actual 100",
+        "AV_SETTING cts_max_fanout requested 32 actual 32",
+        "AV_SETTING cts_target_max_capacitance requested 10 actual {top 10 trunk 10 leaf 10}",
+        "AV_SETTING cts_buffer_cells requested {BUFx10_ASAP7_75t_L BUFx12_ASAP7_75t_L BUFx12f_ASAP7_75t_L BUFx16f_ASAP7_75t_L BUFx24_ASAP7_75t_L BUFx2_ASAP7_75t_L BUFx3_ASAP7_75t_L BUFx4_ASAP7_75t_L BUFx4f_ASAP7_75t_L BUFx5_ASAP7_75t_L BUFx6f_ASAP7_75t_L BUFx8_ASAP7_75t_L} actual {BUFx10_ASAP7_75t_L BUFx12_ASAP7_75t_L BUFx12f_ASAP7_75t_L BUFx16f_ASAP7_75t_L BUFx24_ASAP7_75t_L BUFx2_ASAP7_75t_L BUFx3_ASAP7_75t_L BUFx4_ASAP7_75t_L BUFx4f_ASAP7_75t_L BUFx5_ASAP7_75t_L BUFx6f_ASAP7_75t_L BUFx8_ASAP7_75t_L}",
+        "AV_SETTING cts_inverter_cells requested {CKINVDCx10_ASAP7_75t_L CKINVDCx11_ASAP7_75t_L CKINVDCx12_ASAP7_75t_L CKINVDCx14_ASAP7_75t_L CKINVDCx16_ASAP7_75t_L CKINVDCx20_ASAP7_75t_L CKINVDCx5p33_ASAP7_75t_L CKINVDCx6p67_ASAP7_75t_L CKINVDCx8_ASAP7_75t_L CKINVDCx9p33_ASAP7_75t_L} actual {CKINVDCx10_ASAP7_75t_L CKINVDCx11_ASAP7_75t_L CKINVDCx12_ASAP7_75t_L CKINVDCx14_ASAP7_75t_L CKINVDCx16_ASAP7_75t_L CKINVDCx20_ASAP7_75t_L CKINVDCx5p33_ASAP7_75t_L CKINVDCx6p67_ASAP7_75t_L CKINVDCx8_ASAP7_75t_L CKINVDCx9p33_ASAP7_75t_L}"
+      ],
+      "native_guard_test": {
+        "bytes": 644,
+        "path": "attempts/06_pad_restriction/NATIVE_GUARD_TESTS.xml",
+        "sha256": "3c3453f6bb5c4f5d758c10e42710091c95fec45470cb243a578141a4df887698"
+      },
+      "native_notices": [
+        "**WARN: (TECHLIB-1277):\tThe attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz, Line 11387)",
+        "**WARN: (TECHLIB-1277):\tThe attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz, Line 14287)",
+        "**WARN: (IMPFP-325):\tFloorplan of the design is resized. All current create_floorplan objects are automatically derived based on specified new create_floorplan. This may change blocks, fixed standard cells, existing routes and blockages.",
+        "**WARN: (IMPPP-4055):\tThe run time of add_stripes will degrade with multiple cpu setting according to the number of stripe sets, ignore the setting of set_multi_cpu_usage in add_stripes.",
+        "**WARN: (IMPPP-4055):\tThe run time of add_stripes will degrade with multiple cpu setting according to the number of stripe sets, ignore the setting of set_multi_cpu_usage in add_stripes.",
+        "**WARN: (IMPSR-4302):\tCap-table/qrcTechFile is found in the design, so the same information from the technology file will be ignored.",
+        "**WARN: (IMPSR-486):\tRing/Stripe at (6.048, 256.860) (342.144, 257.724) on layer M4 is out of layer range and is ignored. The ports will route to other nearby rings/stripes. (Same type of warning will be suppressed)",
+        "**WARN: (IMPTR-2104):\tLayer M10: Pitch=1280 is less than min width=640 + min spacing=32000.",
+        "**ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+        "**WARN: (IMPTR-2106):\tThere is no track defined on layer M10. This can be due to out of range track value and the need to use 64bit version or a problem with the track in that layer. Check the track input for layer M10. You may need to run 'generateTracks' command before proceeding.",
+        "**WARN: (IMPSR-4302):\tCap-table/qrcTechFile is found in the design, so the same information from the technology file will be ignored."
+      ],
+      "native_result": {
+        "bytes": 4847,
+        "path": "attempts/06_pad_restriction/FINAL_PHYSICAL_RESULT.json",
+        "sha256": "699150bc7f0a1506514f143d027f2493a3d95f45cd4ab9aa6976e81a5859f3d0"
+      },
+      "native_stage_count": 2,
+      "pad_tracks": [],
+      "power_grid_inventory": {
+        "bytes": 3382,
+        "path": "attempts/06_pad_restriction/PG_GEOMETRY_INVENTORY.json",
+        "sha256": "c9a771f355faabd984ccde75a67477697f1e37e0011deba13a3e57d3d19a85a9"
+      },
+      "protocol": {
+        "bytes": 41500,
+        "path": "attempts/06_pad_restriction/PHYSICAL_PROTOCOL.json",
+        "sha256": "d4a41ece767ea1d33defc4570fce196684329b2420f8fc4f28087e24e046131c"
+      },
+      "raw_log": {
+        "bytes": 120801,
+        "path": "attempts/06_pad_restriction/winner_innovus.log",
+        "sha256": "b5a2065196a92b5cc2961b6b66cf7859c527cec0e7b84836033263dfa2a192ad"
+      },
+      "revision": "17b1b33920d6e56faaab9a0a1ec74dddc606a80b",
+      "source": {
+        "bytes": 3184640,
+        "path": "attempts/06_pad_restriction/native_source.tar",
+        "sha256": "c9c114d795e409f8874dc9825b864fa4548ecb49fb22e1136bc8d5349a87e1a3"
+      },
+      "stages": {
+        "innovus_capability": {
+          "available_memory_floor_bytes_sampled": 60676870144,
+          "cpu_ids": [
+            10,
+            11
+          ],
+          "cpu_scope": "RUSAGE_CHILDREN_of_one_stage_supervisor",
+          "cpu_seconds": 29.473939,
+          "exit_code": 0,
+          "guard_controller_peak_sampled_rss_bytes": 91623424,
+          "guard_cpu_pool": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "guard_cpu_s": 0.35536799999999996,
+          "guard_state": "DRAINED",
+          "input_hashes_equal": true,
+          "memory_peak_sampled_rss_sum_bytes": 1558941696,
+          "native_process_wall_s": 39.34647560119629,
+          "observed_nice": 10,
+          "remaining_guard_owned": [],
+          "remaining_owned": [],
+          "reserved_core_seconds": 81.90275492198998,
+          "reserved_lane_count": 2,
+          "service_wall_s": 40.9512619440211,
+          "state": "SUCCEEDED",
+          "supervisor_cpu_seconds": 2.8507849999999997
+        },
+        "winner_innovus": {
+          "available_memory_floor_bytes_sampled": 59975094272,
+          "cpu_ids": [
+            10,
+            11
+          ],
+          "cpu_scope": "RUSAGE_CHILDREN_of_one_stage_supervisor",
+          "cpu_seconds": 57.505535,
+          "exit_code": 0,
+          "guard_controller_peak_sampled_rss_bytes": 91430912,
+          "guard_cpu_pool": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "guard_cpu_s": 0.5220849999999999,
+          "guard_state": "DRAINED",
+          "input_hashes_equal": true,
+          "memory_peak_sampled_rss_sum_bytes": 2228908032,
+          "native_process_wall_s": 68.1048092842102,
+          "observed_nice": 10,
+          "remaining_guard_owned": [],
+          "remaining_owned": [],
+          "reserved_core_seconds": 137.7860332300188,
+          "reserved_lane_count": 2,
+          "service_wall_s": 68.89275408402318,
+          "state": "SUCCEEDED",
+          "supervisor_cpu_seconds": 4.486456
+        }
+      },
+      "unchanged_non_pad_track_sets": true,
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "clock": {
+        "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+        "budget_s": 1700,
+        "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+        "deadline_utc": 1794260733.014936,
+        "last_elapsed_s": 191.96832959301537,
+        "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+        "started_boottime": 145606.225566841,
+        "started_utc": 1794259033.014936
+      },
+      "description": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "elapsed_s": 191.96832959301537,
+      "flow_status": "NATIVE_FAILED",
+      "id": "pdn_2118_01",
+      "native_build": "21.18-s099_1",
+      "native_result": {
+        "bytes": 5152,
+        "path": "attempts/07_2118_generation/FINAL_PHYSICAL_RESULT.json",
+        "sha256": "2dade8c202898edc6abcaa8a104ca3d993716d3177a94968da234ba07f55e7e9"
+      },
+      "native_stage_count": 2,
+      "readback": {
+        "bytes": 10085,
+        "path": "attempts/07_2118_generation/NATIVE_READBACK_SUMMARY.json",
+        "sha256": "9d350538f3c0c1ebfaba32e4c39da668b3f5774e642cd8d67edc86c278520787"
+      },
+      "revision": "0eed3542ee97fe3506d88f23ee99d1b104cedbdb",
+      "stages": {
+        "innovus_capability": {
+          "cpu_ids": [
+            10,
+            11
+          ],
+          "cpu_seconds": 30.665754,
+          "exit_code": 0,
+          "guard": {
+            "bytes": 1364,
+            "path": "attempts/07_2118_generation/stages/innovus_capability/guard_receipt.json",
+            "sha256": "1926e3223f6de12b8b0da6383d964919ead25346604f591b1ed53d2e7fbfdf9f"
+          },
+          "guard_and_controller_rss_bytes_sampled": 90664960,
+          "guard_state": "DRAINED",
+          "host_mem_available_min_bytes_sampled": 58750148608,
+          "markers": [
+            "AV_PHYSICAL_PROGRAM {Innovus Implementation System} 21.18-s099_1 /tools/cadence/INNOVUS/21.18/tools.lnx86/innovus/bin/64bit/innovus",
+            "AV_PHYSICAL_CPU_GETTER 2"
+          ],
+          "native_error_lines": [],
+          "native_m10_lines": [],
+          "native_peak_rss_bytes_sampled": 1608380416,
+          "native_wall_s": 49.42489957809448,
+          "receipt": {
+            "bytes": 139619,
+            "path": "attempts/07_2118_generation/stages/innovus_capability/receipt.json",
+            "sha256": "333bf8a40b02966005ecffa36ae91296e342f40d3dc728d1b9fe892428bfc4ff"
+          },
+          "reserved_core_seconds": 110.80278745596297,
+          "stage_state": "SUCCEEDED",
+          "stdout": {
+            "bytes": 4737,
+            "path": "attempts/07_2118_generation/stages/innovus_capability/stdout.log",
+            "sha256": "ed67f15276563c8afc30f042809d1127d58fa608e0e019d74b459dce58bafa85"
+          }
+        },
+        "winner_innovus": {
+          "cpu_ids": [
+            10,
+            11
+          ],
+          "cpu_seconds": 59.582695,
+          "exit_code": 0,
+          "guard": {
+            "bytes": 1343,
+            "path": "attempts/07_2118_generation/stages/winner_innovus/guard_receipt.json",
+            "sha256": "3aa6e0b70f549e29f53411a4c14d5046b4a700a2e5a2fa8de9a16c4b9fd8bf40"
+          },
+          "guard_and_controller_rss_bytes_sampled": 90734592,
+          "guard_state": "DRAINED",
+          "host_mem_available_min_bytes_sampled": 58345086976,
+          "markers": [
+            "AV_PROGRAM {Innovus Implementation System} 21.18-s099_1 /tools/cadence/INNOVUS/21.18/tools.lnx86/innovus/bin/64bit/innovus",
+            "AV_STAGE_BEGIN import 1794259194",
+            "AV_STAGE_END import 1794259217",
+            "AV_STAGE_BEGIN floorplan 1794259217",
+            "AV_PAD_WIDTH_PITCH {} {}",
+            "AV_STAGE_END floorplan 1794259220"
+          ],
+          "native_error_lines": [
+            "**ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640."
+          ],
+          "native_m10_lines": [
+            "**WARN: (IMPTR-2104):\tLayer M10: Pitch=1280 is less than min width=640 + min spacing=32000.",
+            "**ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640."
+          ],
+          "native_peak_rss_bytes_sampled": 2268901376,
+          "native_wall_s": 68.18992853164673,
+          "receipt": {
+            "bytes": 172147,
+            "path": "attempts/07_2118_generation/stages/winner_innovus/receipt.json",
+            "sha256": "e1d69672a46314f33082ce7f04e803adb88a60755b0d7fa6a25b4baf08ed9e94"
+          },
+          "reserved_core_seconds": 149.22054212202784,
+          "stage_state": "SUCCEEDED",
+          "stdout": {
+            "bytes": 120751,
+            "path": "attempts/07_2118_generation/stages/winner_innovus/stdout.log",
+            "sha256": "2c63c6fa96f9bc02894891ef821a39ebe9b32395b7b5793efc30f6c2a13a99ba"
+          }
+        }
+      },
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "description": "No explicit native completion/count for geometry",
+      "elapsed_s": null,
+      "flow_status": "PRELAUNCH_REJECTED",
+      "id": "pdn_replay_2118_01",
+      "native_stage_count": 0,
+      "prelaunch_evidence": {
+        "bytes": 1661,
+        "path": "attempts/08_2118_replay_prelaunch/prelaunch_evidence.tar.gz",
+        "sha256": "28a368ca737bf71a64ffa66ba930f75a933a826ee84233723e0f84a9c3b84999"
+      },
+      "revision": "f469ba05beeeadf6badf462dac698839d126fa99",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "clock": {
+        "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+        "budget_s": 1700,
+        "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+        "deadline_utc": 1794261290.206501,
+        "last_elapsed_s": 170.0720505270001,
+        "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+        "started_boottime": 146163.417132724,
+        "started_utc": 1794259590.206501
+      },
+      "description": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "elapsed_s": 170.0720505270001,
+      "flow_status": "NATIVE_FAILED",
+      "id": "pdn_replay_2118_02",
+      "native_build": "21.18-s099_1",
+      "native_result": {
+        "bytes": 5234,
+        "path": "attempts/09_2118_replay/FINAL_PHYSICAL_RESULT.json",
+        "sha256": "38d1a98a2514df144c1b1be5f3a9f48ec57b4b418c1742f8c7bb33cc60628f88"
+      },
+      "native_stage_count": 2,
+      "readback": {
+        "bytes": 12932,
+        "path": "attempts/09_2118_replay/NATIVE_READBACK_SUMMARY.json",
+        "sha256": "2b08b7459e0c98bedcbeaf4d5aa613f793c5aa6c765e074455e587c1c85df8f0"
+      },
+      "revision": "dc556ac1ae9ee86d666899da2485f4698d8d4b01",
+      "stages": {
+        "innovus_capability": {
+          "cpu_ids": [
+            10,
+            11
+          ],
+          "cpu_seconds": 30.360498,
+          "exit_code": 0,
+          "guard": {
+            "bytes": 1369,
+            "path": "attempts/09_2118_replay/stages/innovus_capability/guard_receipt.json",
+            "sha256": "f6f923668418f2f65e5940345bf681adf6540718b53ca1eaf53fb21b4ed8b233"
+          },
+          "guard_and_controller_rss_bytes_sampled": 91623424,
+          "guard_state": "DRAINED",
+          "host_mem_available_min_bytes_sampled": 59039592448,
+          "markers": [
+            "AV_PHYSICAL_PROGRAM {Innovus Implementation System} 21.18-s099_1 /tools/cadence/INNOVUS/21.18/tools.lnx86/innovus/bin/64bit/innovus",
+            "AV_PHYSICAL_CPU_GETTER 2"
+          ],
+          "native_error_lines": [],
+          "native_m10_lines": [],
+          "native_peak_rss_bytes_sampled": 1613266944,
+          "native_wall_s": 41.165642738342285,
+          "receipt": {
+            "bytes": 136483,
+            "path": "attempts/09_2118_replay/stages/innovus_capability/receipt.json",
+            "sha256": "575fee3428b13661afee0c9c520c54f2dde60f0dba3e3741b84587acc0da22d8"
+          },
+          "reserved_core_seconds": 96.97839792398736,
+          "stage_state": "SUCCEEDED",
+          "stdout": {
+            "bytes": 4923,
+            "path": "attempts/09_2118_replay/stages/innovus_capability/stdout.log",
+            "sha256": "495dd8a39bca17fcac5b7b5a45c6188d8b99b46f45339a4de7e5011ab79005f7"
+          }
+        },
+        "winner_innovus": {
+          "cpu_ids": [
+            10,
+            11
+          ],
+          "cpu_seconds": 57.369025,
+          "exit_code": 0,
+          "guard": {
+            "bytes": 1350,
+            "path": "attempts/09_2118_replay/stages/winner_innovus/guard_receipt.json",
+            "sha256": "912e5f1fa6f4c6341bf1bce695bd6bc42f936d58d63753239d815294b9cae369"
+          },
+          "guard_and_controller_rss_bytes_sampled": 91385856,
+          "guard_state": "DRAINED",
+          "host_mem_available_min_bytes_sampled": 58359406592,
+          "markers": [
+            "AV_PROGRAM {Innovus Implementation System} 21.18-s099_1 /tools/cadence/INNOVUS/21.18/tools.lnx86/innovus/bin/64bit/innovus",
+            "AV_STAGE_BEGIN import 1794259732",
+            "AV_STAGE_END import 1794259754",
+            "AV_STAGE_BEGIN floorplan 1794259754",
+            "AV_PAD_WIDTH_PITCH {} {}",
+            "AV_WINNER_POWER_GRID_REPLAY_BEGIN",
+            "AV_WINNER_POWER_GRID_REPLAY_COMPLETE",
+            "AV_STAGE_END floorplan 1794259756"
+          ],
+          "native_error_lines": [
+            "**ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640."
+          ],
+          "native_m10_lines": [
+            "**ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640."
+          ],
+          "native_peak_rss_bytes_sampled": 2262712320,
+          "native_wall_s": 64.87136006355286,
+          "receipt": {
+            "bytes": 174469,
+            "path": "attempts/09_2118_replay/stages/winner_innovus/receipt.json",
+            "sha256": "fc6a28363cd771bff765dcbd8b3338e45879e48856dba8440904a74c8db1cc31"
+          },
+          "reserved_core_seconds": 142.23215303197503,
+          "stage_state": "SUCCEEDED",
+          "stdout": {
+            "bytes": 102190,
+            "path": "attempts/09_2118_replay/stages/winner_innovus/stdout.log",
+            "sha256": "2043a46a10956c5536e0eb8f44a47e3a3b0afee428eb4997fd1b87c6aa63a0a0"
+          }
+        }
+      },
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "clock": {
+        "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+        "budget_s": 1700,
+        "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+        "deadline_utc": 1794261647.7612498,
+        "last_elapsed_s": 71.86019157699775,
+        "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+        "started_boottime": 146520.971880295,
+        "started_utc": 1794259947.7612498
+      },
+      "description": "Innovus capability: state=SUCCEEDED, exit=0; **ERROR: (IMPOAX-142):\tCould not open shared library libinnovusoax22.so : liboaDesign.so: cannot open shared object file: No such file or directory; **ERROR: (IMPOAX-142):\tCould not open shared library libcdsSkillPcell.so : /tools/cadence/INNOVUS191/tools.lnx86/lib/64bit/libcdsSkillPcell.so: undefined symbol: _ZTIN12OpenAccess_413oaFSComponentE; **ERROR: (IMPOAX-142):\tOA features will be disabled in this session.",
+      "elapsed_s": 71.86019157699775,
+      "flow_status": "NOT_RUN",
+      "id": "pdn_1910_01",
+      "native_build": "19.10-p002_1",
+      "native_result": {
+        "bytes": 3968,
+        "path": "attempts/10_1910_default_runtime/FINAL_PHYSICAL_RESULT.json",
+        "sha256": "5709c05eb1b7ef50290b0045fcad6d5acc57f819916986c86a880b74625bf256"
+      },
+      "native_stage_count": 1,
+      "readback": {
+        "bytes": 4348,
+        "path": "attempts/10_1910_default_runtime/NATIVE_READBACK_SUMMARY.json",
+        "sha256": "8bc2ce95cac9d2b3cbbfde67db04cf7203007b444a4f762b01ba2347b476bc01"
+      },
+      "revision": "1a817bfd43be537e0577d7ec39132a0162b7b27c",
+      "stages": {
+        "innovus_capability": {
+          "cpu_ids": [
+            10,
+            11
+          ],
+          "cpu_seconds": 15.90192,
+          "exit_code": 0,
+          "guard": {
+            "bytes": 1342,
+            "path": "attempts/10_1910_default_runtime/stages/innovus_capability/guard_receipt.json",
+            "sha256": "8c410f107a1dad6dc5b6a2e39461870e31733935bdb8e1a37b76985c5fc2eee7"
+          },
+          "guard_and_controller_rss_bytes_sampled": 90337280,
+          "guard_state": "DRAINED",
+          "host_mem_available_min_bytes_sampled": 59354505216,
+          "markers": [
+            "AV_PHYSICAL_PROGRAM {Innovus Implementation System} 19.10-p002_1 /tools/cadence/INNOVUS191/tools.lnx86/innovus/bin/64bit/innovus",
+            "AV_PHYSICAL_CPU_GETTER 2"
+          ],
+          "native_error_lines": [
+            "**ERROR: (IMPOAX-142):\tCould not open shared library libinnovusoax22.so : liboaDesign.so: cannot open shared object file: No such file or directory",
+            "**ERROR: (IMPOAX-142):\tCould not open shared library libcdsSkillPcell.so : /tools/cadence/INNOVUS191/tools.lnx86/lib/64bit/libcdsSkillPcell.so: undefined symbol: _ZTIN12OpenAccess_413oaFSComponentE",
+            "**ERROR: (IMPOAX-142):\tOA features will be disabled in this session."
+          ],
+          "native_m10_lines": [],
+          "native_peak_rss_bytes_sampled": 883269632,
+          "native_wall_s": 32.37551832199097,
+          "receipt": {
+            "bytes": 133003,
+            "path": "attempts/10_1910_default_runtime/stages/innovus_capability/receipt.json",
+            "sha256": "baaab088335acdf2f53876e17199ad9cb56506877d39825237a56c0d494b166e"
+          },
+          "reserved_core_seconds": 74.41849766799714,
+          "stage_state": "SUCCEEDED",
+          "stdout": {
+            "bytes": 4891,
+            "path": "attempts/10_1910_default_runtime/stages/innovus_capability/stdout.log",
+            "sha256": "fad25bf499559e58443638f984b68cdd71a1ed79fde1eb9cd7f4c5cccf4ac8e0"
+          }
+        }
+      },
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "clock": {
+        "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+        "budget_s": 1700,
+        "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+        "deadline_utc": 1794261838.0109131,
+        "last_elapsed_s": 30.241500688018277,
+        "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+        "started_boottime": 146711.221544056,
+        "started_utc": 1794260138.0109131
+      },
+      "description": "Innovus capability: state=FAILED, exit=1; Native completion marker absent; raw receipt retained",
+      "elapsed_s": 30.241500688018277,
+      "flow_status": "NOT_RUN",
+      "id": "pdn_1910_02",
+      "native_build": "19.10-p002_1",
+      "native_result": {
+        "bytes": 3596,
+        "path": "attempts/11_1910_bound_runtime/FINAL_PHYSICAL_RESULT.json",
+        "sha256": "cd7e508f85da7d95192d87a9456641558df341e802b4adb5414de427b5332216"
+      },
+      "native_stage_count": 1,
+      "readback": {
+        "bytes": 3329,
+        "path": "attempts/11_1910_bound_runtime/NATIVE_READBACK_SUMMARY.json",
+        "sha256": "be31b825eae799a74af4460b9623a8817c79cf53d56e7eb417298d1d10c362ac"
+      },
+      "revision": "9329664c07df11313d8918bb2dd7b13cfe506868",
+      "stages": {
+        "innovus_capability": {
+          "cpu_ids": [
+            10,
+            11
+          ],
+          "cpu_seconds": 0.083951,
+          "exit_code": 1,
+          "guard": {
+            "bytes": 1353,
+            "path": "attempts/11_1910_bound_runtime/stages/innovus_capability/guard_receipt.json",
+            "sha256": "db7604452c59001f77eb60999ec100d70044596159f1cff665dbcbfb205abd95"
+          },
+          "guard_and_controller_rss_bytes_sampled": 90034176,
+          "guard_state": "DRAINED",
+          "host_mem_available_min_bytes_sampled": 59658080256,
+          "markers": [],
+          "native_error_lines": [],
+          "native_m10_lines": [],
+          "native_peak_rss_bytes_sampled": 45858816,
+          "native_wall_s": 0.2955760955810547,
+          "receipt": {
+            "bytes": 120542,
+            "path": "attempts/11_1910_bound_runtime/stages/innovus_capability/receipt.json",
+            "sha256": "003512c0db8749bf2e72fb29443bb9a0efdae1468c2e0fb0a1a67452799d7412"
+          },
+          "reserved_core_seconds": 8.042337607999798,
+          "stage_state": "FAILED",
+          "stdout": {
+            "bytes": 657,
+            "path": "attempts/11_1910_bound_runtime/stages/innovus_capability/stdout.log",
+            "sha256": "a1f3b7654cd413bffaa14fdbe94afb11fa9eb7999ef6fc1def9bb3fdf4e57eb1"
+          }
+        }
+      },
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    }
+  ],
+  "owned_survivors": [],
+  "project_native_lanes": 1,
+  "stage_limits_are_timeout_guards": true
+}

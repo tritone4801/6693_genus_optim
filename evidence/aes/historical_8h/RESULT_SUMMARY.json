@@ -1,0 +1,19 @@
+{
+  "implementation": "COMPLETE",
+  "native_qualification": "QUALIFIED",
+  "campaign": "SEALED",
+  "main_target": "PASS_STRICTLY_ABOVE_3_PERCENT",
+  "exact_gain_percent": "7.012909829299699541057219269",
+  "fresh_confirmation": "SUPPORTED",
+  "physical_confirmation": "UNAVAILABLE",
+  "method_comparison": "NOT_RUN",
+  "winner_trial_id": "trial_0031",
+  "budget_s": 28800,
+  "sealed_policy_replay": "PASS_SEALED_HISTORY",
+  "delivery_status": "COMPLETE_WITH_EXPLICIT_SCIENTIFIC_LIMITS",
+  "physical_cause": "ContractError: Actual matched physical flow at baseline: state=FAILED, exit=1; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.; @file 282: puts stderr [list AV_PHYSICAL_ERROR $message]; AV_PHYSICAL_ERROR {Nonnumeric setting readback: cts_target_max_transition_time top 100 trunk 100 leaf 100}",
+  "code_revision": "a7d31e6ec3fa2f4b3508f3fcd523caccbc1e6c42",
+  "main_clock_restarted": false,
+  "raw_regular_files": 7051,
+  "raw_logical_bytes": 1448910712
+}

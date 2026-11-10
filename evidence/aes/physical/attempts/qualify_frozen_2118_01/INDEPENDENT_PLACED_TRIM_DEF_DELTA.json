@@ -1,0 +1,68 @@
+{
+  "equal_component_section": true,
+  "equal_signal_net_section": true,
+  "equal_pg_section": false,
+  "m1_rails_unchanged": 0,
+  "m1_before_count": 308,
+  "m1_after_count": 308,
+  "m1_original_sample_dbu": [
+    [
+      "34560",
+      "34560",
+      "1358208"
+    ],
+    [
+      "34560",
+      "38880",
+      "1358208"
+    ],
+    [
+      "34560",
+      "43200",
+      "1358208"
+    ],
+    [
+      "34560",
+      "47520",
+      "1358208"
+    ],
+    [
+      "34560",
+      "51840",
+      "1358208"
+    ]
+  ],
+  "m1_trimmed_sample_dbu": [
+    [
+      "42768",
+      "34560",
+      "1312560"
+    ],
+    [
+      "52560",
+      "38880",
+      "1322352"
+    ],
+    [
+      "42768",
+      "43200",
+      "1312560"
+    ],
+    [
+      "52560",
+      "47520",
+      "1322352"
+    ],
+    [
+      "42768",
+      "51840",
+      "1312560"
+    ]
+  ],
+  "via_and_other_shape_line_deltas": 0,
+  "native_trim_messages": [
+    "Writing DEF file '/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_frozen_2118_01/winner/output/reports/place/before_pg_trim.def', current time is Mon Nov  9 17:58:18 2026 ...",
+    "DEF file '/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_frozen_2118_01/winner/output/reports/place/before_pg_trim.def' is written, current time is Mon Nov  9 17:58:18 2026 ...",
+    "#-report /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_frozen_2118_01/winner/output/reports/place/pg_geometry_after_trim.rpt # string, default=\"\", user setting"
+  ]
+}

@@ -1,0 +1,504 @@
+{
+  "reported": 26,
+  "resolved_def": 26,
+  "with_pg_via_in_bbox": 25,
+  "scope": "Geometric correlation only. A bounding-box match does not establish pin-layer obstruction causality.",
+  "instances": {
+    "result_reg_reg[45]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        199.8,
+        237.6,
+        205.416,
+        238.68
+      ],
+      "orientation": "FS",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          201.024,
+          237.6,
+          "M2_M1_1"
+        ],
+        [
+          203.472,
+          238.68,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "result_reg_reg[59]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        165.672,
+        137.16,
+        171.288,
+        138.24
+      ],
+      "orientation": "N",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          169.344,
+          138.24,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "block_reg_reg[0][4]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        133.92,
+        147.96,
+        139.536,
+        149.04000000000002
+      ],
+      "orientation": "N",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          137.664,
+          149.04,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "block_reg_reg[0][6]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        228.96,
+        176.04,
+        234.57600000000002,
+        177.12
+      ],
+      "orientation": "N",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          232.704,
+          177.12,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "key_reg_reg[7][11]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        168.048,
+        115.56,
+        173.664,
+        116.64
+      ],
+      "orientation": "N",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          169.344,
+          116.64,
+          "M2_M1_1"
+        ],
+        [
+          171.792,
+          115.56,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_dec_block_block_w2_reg_reg[23]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        228.96,
+        168.48,
+        234.57600000000002,
+        169.56
+      ],
+      "orientation": "FS",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          232.704,
+          168.48,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_enc_block_block_w1_reg_reg[14]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        228.96,
+        184.68,
+        234.57600000000002,
+        185.76000000000002
+      ],
+      "orientation": "N",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          232.704,
+          185.76,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_enc_block_block_w2_reg_reg[29]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        199.8,
+        234.36,
+        205.416,
+        235.44000000000003
+      ],
+      "orientation": "N",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          201.024,
+          235.44,
+          "M2_M1_1"
+        ],
+        [
+          203.472,
+          234.36,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[0][6]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        228.96,
+        123.12,
+        234.57600000000002,
+        124.2
+      ],
+      "orientation": "FS",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          232.704,
+          123.12,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[1][1]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        70.632,
+        246.24,
+        76.248,
+        247.32000000000002
+      ],
+      "orientation": "FS",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          74.304,
+          246.24,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[1][83]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        168.048,
+        82.08,
+        173.664,
+        83.16
+      ],
+      "orientation": "FS",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          169.344,
+          82.08,
+          "M2_M1_1"
+        ],
+        [
+          171.792,
+          83.16,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[1][88]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        70.632,
+        203.04,
+        76.248,
+        204.12
+      ],
+      "orientation": "FS",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          74.304,
+          203.04,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[1][90]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        70.632,
+        192.24,
+        76.248,
+        193.32000000000002
+      ],
+      "orientation": "FS",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          74.304,
+          192.24,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[1][117]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        228.96,
+        275.4,
+        234.57600000000002,
+        276.47999999999996
+      ],
+      "orientation": "N",
+      "m1_m2_followpin_vias_in_bbox": []
+    },
+    "core_keymem_key_mem_reg[2][91]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        133.92,
+        104.76,
+        139.536,
+        105.84
+      ],
+      "orientation": "N",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          137.664,
+          105.84,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[3][83]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        168.048,
+        90.72,
+        173.664,
+        91.8
+      ],
+      "orientation": "FS",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          169.344,
+          90.72,
+          "M2_M1_1"
+        ],
+        [
+          171.792,
+          91.8,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[3][107]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        199.152,
+        89.64,
+        204.76799999999997,
+        90.72
+      ],
+      "orientation": "FN",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          201.024,
+          90.72,
+          "M2_M1_1"
+        ],
+        [
+          203.472,
+          89.64,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[3][118]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        106.488,
+        197.64,
+        112.104,
+        198.72
+      ],
+      "orientation": "FN",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          108.432,
+          197.64,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[5][21]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        233.28,
+        249.48,
+        238.89600000000002,
+        250.56
+      ],
+      "orientation": "FN",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          235.152,
+          249.48,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[5][102]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        262.44,
+        138.24,
+        268.056,
+        139.32000000000002
+      ],
+      "orientation": "S",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          264.384,
+          138.24,
+          "M2_M1_1"
+        ],
+        [
+          266.832,
+          139.32,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[5][106]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        262.44,
+        139.32,
+        268.056,
+        140.4
+      ],
+      "orientation": "FN",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          264.384,
+          140.4,
+          "M2_M1_1"
+        ],
+        [
+          266.832,
+          139.32,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[5][109]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        168.048,
+        302.4,
+        173.664,
+        303.47999999999996
+      ],
+      "orientation": "FS",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          169.344,
+          302.4,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[9][49]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        104.76,
+        261.36,
+        110.376,
+        262.44
+      ],
+      "orientation": "FS",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          105.984,
+          261.36,
+          "M2_M1_1"
+        ],
+        [
+          108.432,
+          262.44,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[9][82]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        262.44,
+        86.4,
+        268.056,
+        87.48
+      ],
+      "orientation": "S",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          264.384,
+          86.4,
+          "M2_M1_1"
+        ],
+        [
+          266.832,
+          87.48,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[11][4]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        104.76,
+        68.04,
+        110.376,
+        69.12
+      ],
+      "orientation": "N",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          105.984,
+          69.12,
+          "M2_M1_1"
+        ],
+        [
+          108.432,
+          68.04,
+          "M2_M1_1"
+        ]
+      ]
+    },
+    "core_keymem_key_mem_reg[13][109]": {
+      "cell": "DFFASRHQNx1_ASAP7_75t_L",
+      "bbox": [
+        167.4,
+        276.48,
+        173.01600000000002,
+        277.56
+      ],
+      "orientation": "S",
+      "m1_m2_followpin_vias_in_bbox": [
+        [
+          169.344,
+          276.48,
+          "M2_M1_1"
+        ],
+        [
+          171.792,
+          277.56,
+          "M2_M1_1"
+        ]
+      ]
+    }
+  }
+}

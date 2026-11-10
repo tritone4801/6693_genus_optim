@@ -1,0 +1,13 @@
+innovus: WARNING: The OA features of innovus are disabled in this
+innovus:          session.
+innovus:    INFO: Use -debug3264 to get more information about how
+innovus:          to activate OA features.
+ERROR: $OA_HOME is not set and the Cadence installation does not
+seem to have a valid default OA installation under
+/tools/cadence/INNOVUS/21.18/share/oa
+Check your OA installation (you may need to re-run
+the post-install configure step for your Cadence tools), or set the
+OA_HOME variable to point to a valid OA installation.
+See the "OpenAccess Installation and Configuration Guide"
+for more information.
+innovus:   ERROR: No proper OA2.2 installation found. Fix the errors reported by cdsGetOABinPath.

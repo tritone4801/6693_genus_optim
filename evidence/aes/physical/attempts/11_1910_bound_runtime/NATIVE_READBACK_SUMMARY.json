@@ -1,0 +1,89 @@
+{
+  "bound_power_grid": null,
+  "cause": "Innovus capability: state=FAILED, exit=1; Native completion marker absent; raw receipt retained",
+  "clock": {
+    "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+    "budget_s": 1700,
+    "clock": "CLOCK_BOOTTIME_and_UTC_conservative_max",
+    "deadline_utc": 1794261838.0109131,
+    "last_elapsed_s": 30.241500688018277,
+    "schema_version": "auto_vlsi.bounded_execution_clock.v1",
+    "started_boottime": 146711.221544056,
+    "started_utc": 1794260138.0109131
+  },
+  "context": "pdn_1910_02",
+  "fixed_pin_check": null,
+  "flow_status": "NOT_RUN",
+  "import_constraint_parity": null,
+  "input_netlist_sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81",
+  "native_archive": {
+    "bytes": 111951,
+    "path": "attempts/11_1910_bound_runtime/native_evidence.tar.gz",
+    "sha256": "7fa2dd835979df1fe9e0f1caae71abf2fa418adda13b676ce7bb3887212fc5a9"
+  },
+  "native_archive_symlinks": [],
+  "native_build": "19.10-p002_1",
+  "native_tools": {
+    "innovus": {
+      "bytes": 7593,
+      "path": "/tools/cadence/INNOVUS191/bin/innovus",
+      "sha256": "76b23cd28b8860cfba65f2eed881e3175e62ded2f36d33e36017524c48c5ec4f"
+    },
+    "innovus_engine": {
+      "bytes": 678912271,
+      "path": "/tools/cadence/INNOVUS191/tools.lnx86/innovus/bin/64bit/innovus",
+      "sha256": "c1af5b78dbef07b1fa5570cad163910fb9ec1f9b783d2c9398c0263232b319ff"
+    },
+    "lec": {
+      "bytes": 8738,
+      "path": "/tools/cadence/CONFRML/21.20/bin/lec",
+      "sha256": "6f3538a16924fe3aad21f9a7d92ccddf2c078526716809a2ffa16eed54984e2e"
+    },
+    "python": {
+      "bytes": 24526776,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_NATIVE_20261104_06/native_environment/venv/bin/python",
+      "sha256": "9c93d7f8dd479e73165ff69f2269727beb433b0d94e74064e122fdcd5047b0a4"
+    }
+  },
+  "pad_tracks": null,
+  "phase": "pdn",
+  "physical_implementation_revision": "9329664c07df11313d8918bb2dd7b13cfe506868",
+  "probe_geometry_checks": {},
+  "probe_supply_geometry": null,
+  "stages": {
+    "innovus_capability": {
+      "cpu_ids": [
+        10,
+        11
+      ],
+      "cpu_seconds": 0.083951,
+      "exit_code": 1,
+      "guard": {
+        "bytes": 1353,
+        "path": "attempts/11_1910_bound_runtime/stages/innovus_capability/guard_receipt.json",
+        "sha256": "db7604452c59001f77eb60999ec100d70044596159f1cff665dbcbfb205abd95"
+      },
+      "guard_and_controller_rss_bytes_sampled": 90034176,
+      "guard_state": "DRAINED",
+      "host_mem_available_min_bytes_sampled": 59658080256,
+      "markers": [],
+      "native_error_lines": [],
+      "native_m10_lines": [],
+      "native_peak_rss_bytes_sampled": 45858816,
+      "native_wall_s": 0.2955760955810547,
+      "receipt": {
+        "bytes": 120542,
+        "path": "attempts/11_1910_bound_runtime/stages/innovus_capability/receipt.json",
+        "sha256": "003512c0db8749bf2e72fb29443bb9a0efdae1468c2e0fb0a1a67452799d7412"
+      },
+      "reserved_core_seconds": 8.042337607999798,
+      "stage_state": "FAILED",
+      "stdout": {
+        "bytes": 657,
+        "path": "attempts/11_1910_bound_runtime/stages/innovus_capability/stdout.log",
+        "sha256": "a1f3b7654cd413bffaa14fdbe94afb11fa9eb7999ef6fc1def9bb3fdf4e57eb1"
+      }
+    }
+  },
+  "validation_status": "INCOMPLETE_EVIDENCE"
+}

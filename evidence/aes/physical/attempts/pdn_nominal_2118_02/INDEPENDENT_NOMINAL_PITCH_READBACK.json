@@ -1,0 +1,49 @@
+{
+  "effective_layers": {
+    "bytes": 3432,
+    "path": "/mnt/d/Cadence_projects/6693_PROJECT/03_WORKSPACES/AV_WIN_PHYS_UNBLOCK_20261109/pdn_nominal_2118_02/winner/output/routing_layers_effective.tcllist",
+    "sha256": "1c05d90d08d2a0a5251cb3c911920796beab5ca60c27c78cdc4095f8b8eb75e6"
+  },
+  "observations_dbu": {
+    "floorplan": "32640",
+    "import": "32640",
+    "pin_assignment": "32640"
+  },
+  "policy": {
+    "dbu_per_coordinate_micron": 4000,
+    "installed_interfaces": [
+      {
+        "bytes": 6669,
+        "path": "/tools/cadence/INNOVUS/21.18/doc/innovusDBAref/dbGetLayerByName.html",
+        "sha256": "3cbe7d94004a31156f5697f5b10bb958b1792de57d59c5cc05cedaa209dfdcdb"
+      },
+      {
+        "bytes": 6387,
+        "path": "/tools/cadence/INNOVUS/21.18/doc/innovusDBAref/dbLayerWirePitch.html",
+        "sha256": "ef05215443d0f2c959dc052931164e5369ca97834160a56370b87e51641e9930"
+      },
+      {
+        "bytes": 6718,
+        "path": "/tools/cadence/INNOVUS/21.18/doc/innovusDBAref/dbSetLayerWirePitch.html",
+        "sha256": "90abd8649d37811d5c57e1cecfdc02e1293d532ac82bf2dd64cfaec24f9a24e9"
+      },
+      {
+        "bytes": 9705,
+        "path": "/tools/cadence/INNOVUS/21.18/doc/TCRcom/eval_legacy.html",
+        "sha256": "b84d970410bad2510d92a3161f8b285f7b0fa34090c8bb4e257fa773fd526a6d"
+      }
+    ],
+    "layer": "Pad",
+    "setter_argument_unit": "DBU",
+    "source_pitch": "0.32",
+    "source_pitch_dbu": 1280,
+    "target_pitch": "8.16",
+    "target_pitch_dbu": 32640
+  },
+  "source_layers": {
+    "bytes": 3432,
+    "path": "/mnt/d/Cadence_projects/6693_PROJECT/03_WORKSPACES/AV_WIN_PHYS_UNBLOCK_20261109/pdn_nominal_2118_02/winner/output/routing_layers.tcllist",
+    "sha256": "79d8005637b8fbd59f116a3bdfdb49f25efae7ec50f2edb535ab64e9d0413ba0"
+  },
+  "status": "PASS"
+}

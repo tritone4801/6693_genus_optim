@@ -1,0 +1,92 @@
+{
+  "schema_version": "auto_vlsi.continuation.historical_integrity.v1",
+  "checked_utc": "2026-11-08T21:42:28.4787169Z",
+  "specification_sha256": "7c95c6b0fe614ac233acc5290a0f19acf3295f383c134928e1fb3fa2c52b9476",
+  "archive": {
+    "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1.zip",
+    "bytes": 184205835,
+    "sha256": "549a9cf6bc9401ed249dda24da23b51bf23b148110dd7a1dcf55117248784402"
+  },
+  "members": [
+    {
+      "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1\\RESULT_SUMMARY.json",
+      "bytes": 1019,
+      "sha256": "5a97cb0bc34e6fd3894a5a1368a4a748131c3fb7d0e86dd4eafddd22127b6a73"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1\\HANDOFF.md",
+      "bytes": 7662,
+      "sha256": "2f95207d4eff50adc74b5b933a8742c10e49314b916b7c86bd8567dc8b27410c"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1\\configuration\\original_frozen_protocol.json",
+      "bytes": 47247,
+      "sha256": "83e19bb338fbe225264d2dcd96275c4896b177d8008d4e546ba1447adcce0e65"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1\\configuration\\eight_hour_amendment\\amendment.json",
+      "bytes": 22254,
+      "sha256": "d63bef76cd8a1daf1863ac9a3efd972a9561badf2b01c203615ed008fa963c27"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1\\source_capsule\\current_implementation_manifest.json",
+      "bytes": 39825,
+      "sha256": "5176851080bee2e6167871bdf5c2fd0d52cb09a81b0152d90f6a75269489a8b5"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1\\baseline\\mapped_netlist.v",
+      "bytes": 2701795,
+      "sha256": "b58267b7ebddc80ebf133127affc1d86f6f0260cedc0cb4156893e1332a6d356"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1\\winner\\mapped_netlist.v",
+      "bytes": 2157503,
+      "sha256": "0ff33f684e28d2bb031ce625aa484e22387a38d02c7dc0ed689d7e7cb5733653"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1\\data\\main\\core\\trials.csv",
+      "bytes": 5714,
+      "sha256": "9138d6ebb634dbb113d93e7fab1007eae60a3a15f0d971126deff2cbcb35bbe7"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1\\data\\main\\core\\stages.csv",
+      "bytes": 14182,
+      "sha256": "fc3f1150596025f2535009eff66238d5b7aa789fd73146847e767af2ff810479"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1\\data\\main\\core\\resource_accounting.json",
+      "bytes": 9996,
+      "sha256": "738c4a8ee8d61edc4c8e76f59c8e973533b56df5d9ecb6a2c98ff4ab3d452a00"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1\\data\\confirmation_report.json",
+      "bytes": 106706,
+      "sha256": "5facedeac5f1e2ae281e3749376a63ed52f532ad3a841ab1add333ae3faa94e3"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1\\data\\physical\\physical_outcome.json",
+      "bytes": 16048,
+      "sha256": "287c29ee49397f8143f79eab52cf85ca8e4c0a982f94dc7329a821746d4d8f59"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1\\implementation\\auto_vlsi\\controller.py",
+      "bytes": 30128,
+      "sha256": "80f9be51c5b85b1ee45907ed5be53546481b88e60cd4ecf0f7a4a2d86db68579"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1\\implementation\\auto_vlsi\\search.py",
+      "bytes": 18394,
+      "sha256": "42d2733da87d5973aab92fa1b6a3ad330e9689b9cfbdda18c40676dc22cadcff"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1\\implementation\\auto_vlsi\\configuration.py",
+      "bytes": 5763,
+      "sha256": "58c767f8cf8d8189bd783e412e512fc166edbeb8d310aacc380b372863a5c5a0"
+    },
+    {
+      "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_8H_DELIVERY_20261105_R1\\implementation\\auto_vlsi_postlock\\consume_physical.py",
+      "bytes": 9714,
+      "sha256": "07bfd0cae7bf23a64d0e6937d023d448f005b9f53ab173c16bd7c1bfd6a88478"
+    }
+  ]
+}

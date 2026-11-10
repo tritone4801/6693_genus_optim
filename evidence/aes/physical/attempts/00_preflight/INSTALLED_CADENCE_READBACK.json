@@ -1,0 +1,252 @@
+{
+  "boot_id": "c86eb153-974f-4ac8-aa88-b7b70ad37930",
+  "cpu_ids": [
+    12,
+    13
+  ],
+  "docs_index": {
+    "/tools/cadence/INNOVUS/21.16/doc/DBcom": [
+      "tech.html"
+    ],
+    "/tools/cadence/INNOVUS/21.16/doc/EMRcom": [
+      "IMPFP-2101.html",
+      "IMPTR-2108.html",
+      "TECHLIB-1001.html",
+      "TECHLIB-1002.html",
+      "TECHLIB-1003.html",
+      "TECHLIB-1004.html",
+      "TECHLIB-1005.html",
+      "TECHLIB-1006.html",
+      "TECHLIB-1007.html",
+      "TECHLIB-1010.html",
+      "TECHLIB-103.html",
+      "TECHLIB-104.html",
+      "TECHLIB-1051.html",
+      "TECHLIB-1056.html",
+      "TECHLIB-106.html",
+      "TECHLIB-1064.html",
+      "TECHLIB-1068.html",
+      "TECHLIB-1069.html",
+      "TECHLIB-107.html",
+      "TECHLIB-1070.html",
+      "TECHLIB-1071.html",
+      "TECHLIB-1073.html",
+      "TECHLIB-1076.html",
+      "TECHLIB-1077.html",
+      "TECHLIB-1078.html",
+      "TECHLIB-1103.html",
+      "TECHLIB-1104.html",
+      "TECHLIB-1105.html",
+      "TECHLIB-1106.html",
+      "TECHLIB-1107.html",
+      "TECHLIB-1108.html",
+      "TECHLIB-1109.html",
+      "TECHLIB-1114.html",
+      "TECHLIB-1115.html",
+      "TECHLIB-1116.html",
+      "TECHLIB-1117.html",
+      "TECHLIB-1118.html",
+      "TECHLIB-1119.html",
+      "TECHLIB-1120.html",
+      "TECHLIB-1123.html",
+      "TECHLIB-1131.html",
+      "TECHLIB-1135.html",
+      "TECHLIB-1141.html",
+      "TECHLIB-1142.html",
+      "TECHLIB-1143.html",
+      "TECHLIB-1144.html",
+      "TECHLIB-1145.html",
+      "TECHLIB-1146.html",
+      "TECHLIB-1147.html",
+      "TECHLIB-1148.html",
+      "TECHLIB-1150.html",
+      "TECHLIB-1151.html",
+      "TECHLIB-1152.html",
+      "TECHLIB-1153.html",
+      "TECHLIB-1154.html",
+      "TECHLIB-1156.html",
+      "TECHLIB-1157.html",
+      "TECHLIB-1161.html",
+      "TECHLIB-1170.html",
+      "TECHLIB-1171.html"
+    ],
+    "/tools/cadence/INNOVUS/21.16/doc/TCRcom": [
+      "add_tracks.html",
+      "check_tracks.html",
+      "read_physical.html",
+      "read_physical_Category_Attributes.html",
+      "route_special.html",
+      "route_special_Category_Attributes.html",
+      "tech_Category_Attributes.html",
+      "write_oa_techfile.html"
+    ],
+    "/tools/cadence/INNOVUS/21.16/doc/innovusTCR": [
+      "add_tracks.html",
+      "check_tracks.html",
+      "generate_tech_pg_lib.html",
+      "init_oa_tech_lib.html",
+      "timing_driving_cell_override_library.html",
+      "write_oa_techfile.html"
+    ],
+    "/tools/cadence/INNOVUS/21.16/doc/innovusUG": [],
+    "/tools/cadence/INNOVUS/21.16/doc/innovuserrmsg": [
+      "IMPFP-2101.html",
+      "IMPTR-2108.html",
+      "TECHLIB-1001.html",
+      "TECHLIB-1002.html",
+      "TECHLIB-1003.html",
+      "TECHLIB-1004.html",
+      "TECHLIB-1005.html",
+      "TECHLIB-1006.html",
+      "TECHLIB-1007.html",
+      "TECHLIB-1010.html",
+      "TECHLIB-103.html",
+      "TECHLIB-104.html",
+      "TECHLIB-1051.html",
+      "TECHLIB-1056.html",
+      "TECHLIB-106.html",
+      "TECHLIB-1064.html",
+      "TECHLIB-1068.html",
+      "TECHLIB-1069.html",
+      "TECHLIB-107.html",
+      "TECHLIB-1070.html",
+      "TECHLIB-1071.html",
+      "TECHLIB-1073.html",
+      "TECHLIB-1076.html",
+      "TECHLIB-1077.html",
+      "TECHLIB-1078.html",
+      "TECHLIB-1103.html",
+      "TECHLIB-1104.html",
+      "TECHLIB-1105.html",
+      "TECHLIB-1106.html",
+      "TECHLIB-1107.html",
+      "TECHLIB-1108.html",
+      "TECHLIB-1109.html",
+      "TECHLIB-1114.html",
+      "TECHLIB-1115.html",
+      "TECHLIB-1116.html",
+      "TECHLIB-1117.html",
+      "TECHLIB-1118.html",
+      "TECHLIB-1119.html",
+      "TECHLIB-1120.html",
+      "TECHLIB-1123.html",
+      "TECHLIB-1131.html",
+      "TECHLIB-1135.html",
+      "TECHLIB-1141.html",
+      "TECHLIB-1142.html",
+      "TECHLIB-1143.html",
+      "TECHLIB-1144.html",
+      "TECHLIB-1145.html",
+      "TECHLIB-1146.html",
+      "TECHLIB-1147.html",
+      "TECHLIB-1148.html",
+      "TECHLIB-1150.html",
+      "TECHLIB-1151.html",
+      "TECHLIB-1152.html",
+      "TECHLIB-1153.html",
+      "TECHLIB-1154.html",
+      "TECHLIB-1156.html",
+      "TECHLIB-1157.html",
+      "TECHLIB-1161.html",
+      "TECHLIB-1170.html",
+      "TECHLIB-1171.html"
+    ]
+  },
+  "host": "cadpc12.ee.columbia.edu",
+  "host_local_storage": "/workdir xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+  "innovus_executables": [
+    {
+      "bytes": 8738,
+      "path": "/tools/cadence/INNOVUS/21.16/bin/innovus",
+      "resolved": "/tools/cadence/INNOVUS/21.16/bin/.cdnWrapperIndep",
+      "sha256": "bfb486c27122b924d839ea8eab8c350618040ae1d12ca6532695089e676dd409"
+    },
+    {
+      "bytes": 3582,
+      "path": "/tools/cadence/INNOVUS/21.16/tools/bin/innovus",
+      "resolved": "/tools/cadence/INNOVUS/21.16/share/bin/cdnWrapperWithOA2015",
+      "sha256": "97549e498dfe892ee61a4ecc3339d2a96b7f103448a4198e05402ea69e6c3745"
+    },
+    {
+      "bytes": 3582,
+      "path": "/tools/cadence/INNOVUS/21.16/tools.lnx86/bin/innovus",
+      "resolved": "/tools/cadence/INNOVUS/21.16/share/bin/cdnWrapperWithOA2015",
+      "sha256": "97549e498dfe892ee61a4ecc3339d2a96b7f103448a4198e05402ea69e6c3745"
+    },
+    {
+      "bytes": 8738,
+      "path": "/tools/cadence/INNOVUS/21.18/bin/innovus",
+      "resolved": "/tools/cadence/INNOVUS/21.18/bin/.cdnWrapperIndep",
+      "sha256": "bfb486c27122b924d839ea8eab8c350618040ae1d12ca6532695089e676dd409"
+    },
+    {
+      "bytes": 3582,
+      "path": "/tools/cadence/INNOVUS/21.18/tools/bin/innovus",
+      "resolved": "/tools/cadence/INNOVUS/21.18/share/bin/cdnWrapperWithOA2015",
+      "sha256": "97549e498dfe892ee61a4ecc3339d2a96b7f103448a4198e05402ea69e6c3745"
+    },
+    {
+      "bytes": 3582,
+      "path": "/tools/cadence/INNOVUS/21.18/tools.lnx86/bin/innovus",
+      "resolved": "/tools/cadence/INNOVUS/21.18/share/bin/cdnWrapperWithOA2015",
+      "sha256": "97549e498dfe892ee61a4ecc3339d2a96b7f103448a4198e05402ea69e6c3745"
+    }
+  ],
+  "install": {
+    "/tools/cadence/CONFRML": {
+      "resolved": "/tools/cadence/CONFRML",
+      "versions": [
+        "21.20"
+      ]
+    },
+    "/tools/cadence/INNOVUS": {
+      "resolved": "/tools/cadence/INNOVUS",
+      "versions": [
+        "21.16",
+        "21.18"
+      ]
+    },
+    "/tools/cadence/INNOVUS191": {
+      "resolved": "/tools/cadence/INNOVUS191",
+      "versions": [
+        "bin",
+        "data",
+        "doc",
+        "etc",
+        "install",
+        "installData",
+        "iscape_logs",
+        "oa_v22.60.012",
+        "share",
+        "tools",
+        "tools.lnx86"
+      ]
+    },
+    "/tools/cadence/MODUS22.12": {
+      "resolved": "/tools/cadence/MODUS22.12",
+      "versions": [
+        "bin",
+        "data",
+        "doc",
+        "etc",
+        "install",
+        "installData",
+        "iscape_logs",
+        "oa_v22.60.065",
+        "share",
+        "tools",
+        "tools.lnx86"
+      ]
+    }
+  },
+  "latest_previous_context": {
+    "cause": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+    "context_id": "pdn_05",
+    "flow_status": "NATIVE_FAILED",
+    "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+  },
+  "modules": {},
+  "nice": 10,
+  "observed_utc": "2026-11-09T21:12:54.699253+00:00",
+  "uid": 35234
+}
