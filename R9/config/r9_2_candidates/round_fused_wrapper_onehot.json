@@ -1,1 +1,0 @@
-{"candidate_id":"round_fused_wrapper_onehot","transforms":{"round_impl":"csa_fused","wrapper_impl":"onehot"}}

@@ -1,2 +1,0 @@
-ARITH_PASS samples=6678 directed=678 random=6000
-/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r1/round_fused_wrapper_onehot_arithmetic/tb_sha256_r9_2_arithmetic.v:31: $finish called at 13356000 (1ps)

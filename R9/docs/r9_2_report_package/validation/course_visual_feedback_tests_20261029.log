@@ -1,9 +1,0 @@
-test_nine_by_three_coverage_retains_failed_and_pending_cells (test_course_report.CourseReportTests.test_nine_by_three_coverage_retains_failed_and_pending_cells) ... ok
-test_full_original_ledgers_and_unknown_costs_remain_byte_identical (test_course_report.CourseReportTests.test_full_original_ledgers_and_unknown_costs_remain_byte_identical) ... ok
-test_cost_table_labels_only_finite_known_subtotals_and_keeps_partial_wall (test_course_report.CourseReportTests.test_cost_table_labels_only_finite_known_subtotals_and_keeps_partial_wall) ... ok
-test_q_summary_distinguishes_positive_equivalence_from_negative_detection (test_course_report.CourseReportTests.test_q_summary_distinguishes_positive_equivalence_from_negative_detection) ... ok
-
-----------------------------------------------------------------------
-Ran 4 tests in 0.138s
-
-OK

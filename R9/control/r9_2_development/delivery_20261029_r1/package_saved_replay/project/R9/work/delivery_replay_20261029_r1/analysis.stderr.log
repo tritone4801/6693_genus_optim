@@ -1,9 +1,0 @@
-Traceback (most recent call last):
-  File "D:\Cadence_projects\SHA256_R9_2_PROJECT_20261029_R1\project\R9\work\delivery_replay_20261029_r1\run_saved_replay.py", line 88, in <module>
-    runpy.run_path(argv[0], run_name='__main__')
-  File "<frozen runpy>", line 287, in run_path
-  File "<frozen runpy>", line 98, in _run_module_code
-  File "<frozen runpy>", line 88, in _run_code
-  File "D:\Cadence_projects\SHA256_R9_2_PROJECT_20261029_R1\project\R9\analysis\build_results.py", line 26, in <module>
-    from physical_snapshot import capture as capture_physical
-ModuleNotFoundError: No module named 'physical_snapshot'

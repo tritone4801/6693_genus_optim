@@ -1,9 +1,0 @@
-{
-  "tests": 16,
-  "failures": 0,
-  "errors": 0,
-  "skipped": 0,
-  "passed": true,
-  "scope": "docs-only synthetic fixtures; distinct from frozen 262-test native readiness",
-  "change": "Added complete_no_gain closure/pending guards and tests; all previous checks retained."
-}

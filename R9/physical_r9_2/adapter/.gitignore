@@ -1,4 +1,0 @@
-.test_tmp/
-__pycache__/
-# Root confirmed this repository is private. Keep actual implementation in the
-# private delivery; upstream course checkouts remain ignored by R9/.gitignore.

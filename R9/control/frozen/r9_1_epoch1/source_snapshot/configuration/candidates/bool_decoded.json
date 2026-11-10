@@ -1,7 +1,0 @@
-{
-  "candidate_id": "bool_decoded",
-  "transforms": {
-    "boolean": "factored",
-    "w_read": "decoded"
-  }
-}

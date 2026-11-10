@@ -1,9 +1,0 @@
-{
-  "candidate_id": "queue_balanced",
-  "transforms": {
-    "w_schedule": "queue",
-    "w_read": "head",
-    "w_add": "balanced",
-    "t1_add": "balanced"
-  }
-}

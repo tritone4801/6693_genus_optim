@@ -1,7 +1,0 @@
-{
-  "candidate_id": "decoded_t1",
-  "transforms": {
-    "w_read": "decoded",
-    "t1_add": "balanced"
-  }
-}

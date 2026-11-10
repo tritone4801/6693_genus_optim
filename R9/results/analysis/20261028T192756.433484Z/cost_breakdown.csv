@@ -1,7 +1,0 @@
-﻿category,scope,status,cost_final,complete_wall_s,observed_partial_wall_s,known_native_wall_subtotal_s,native_wall_s,native_unknown_count,known_cpu_subtotal_s,measured_cpu_s,cpu_unknown_count,attempts,admitted_attempts,pending_attempts,no_launch_attempts,rejected_attempts,phase_ids,evidence_paths,notes
-development,development,unknown,false,,,,,0,,,0,0,0,0,0,0,[],"[""PROJECT_STATE.json""]",Elapsed development interval only when explicitly recorded; not person-hours or native owner cost.
-qualification,phase_owner_wall,running,false,,,,,0,,,0,0,0,0,0,0,"[""Q_resources""]","[""control/owner_r9_1/ledger.jsonl""]","Phase wall includes waiting, transport, parsing and prestart charges. Trial and native subtotals are nested, never added to phase wall."
-baseline,baseline,not_observed,false,,,,,0,,,0,0,0,0,0,0,[],[],"Phase wall includes waiting, transport, parsing and prestart charges. Trial and native subtotals are nested, never added to phase wall."
-candidate,candidate,not_observed,false,,,,,0,,,0,0,0,0,0,0,[],[],"Phase wall includes waiting, transport, parsing and prestart charges. Trial and native subtotals are nested, never added to phase wall."
-confirmation,confirmation,not_observed,false,,,,,0,,,0,0,0,0,0,0,[],[],"Phase wall includes waiting, transport, parsing and prestart charges. Trial and native subtotals are nested, never added to phase wall."
-physical,physical,not_started,false,,,,,0,,,0,0,0,0,0,0,[],[],Independent physical budget. Missing cost is unknown; no synthesis-to-route estimate.

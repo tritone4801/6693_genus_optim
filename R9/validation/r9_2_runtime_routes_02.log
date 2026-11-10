@@ -1,8 +1,0 @@
-test_budget_builder_for_new_profile_never_inherits_recovery_clock (test_r9_2_runtime_routes.R92RuntimeRoutes.test_budget_builder_for_new_profile_never_inherits_recovery_clock) ... ok
-test_new_analysis_reads_separate_state_and_never_old_fallback (test_r9_2_runtime_routes.R92RuntimeRoutes.test_new_analysis_reads_separate_state_and_never_old_fallback) ... ok
-test_new_protocol_has_exact_budget_in_all_fixed_dispatch_tables (test_r9_2_runtime_routes.R92RuntimeRoutes.test_new_protocol_has_exact_budget_in_all_fixed_dispatch_tables) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 0.107s
-
-OK

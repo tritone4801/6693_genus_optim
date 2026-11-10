@@ -1,7 +1,0 @@
-{
-  "candidate_id": "adds_balanced",
-  "transforms": {
-    "t1_add": "balanced",
-    "w_add": "balanced"
-  }
-}

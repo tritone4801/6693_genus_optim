@@ -1,5 +1,0 @@
-stage	attribute	requested	actual	elapsed_s
-syn_generic	syn_generic_effort	high	high	134.772
-syn_map	syn_map_effort	high	high	193.494
-syn_opt	syn_opt_effort	extreme	extreme	22.242
-END_NATIVE_TABLE

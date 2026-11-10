@@ -1,16 +1,5 @@
-# AUTO_VLSI implementation
+# AUTO VLSI AES synthesis
 
-This successor flow implements the AES task pack dated 2026-11-04. Its code is
-isolated from historical R9 owners. Native qualification and the formal five-hour
-campaign are distinct; no AES area improvement is currently claimed.
+This package contains AES RTL generation, Genus recipe selection, full-top proof and four-arm study orchestration. The current result is the sealed continuation study and its locked JOINT_GUIDED winner. [Synthesis report](../evidence/aes/synthesis/REPORT.md) · [Winner record](../evidence/aes/synthesis/locked_guided_winner/WINNER.json)
 
-The specification is `D:/Cadence_projects/6693_PROJECT/AUTO_VLSI_CODEX_TASK_PACK`.
-The implementation mapping and machine-readable state record actual progress.
-Reports and source comments use English. No additional audit workflow is added.
-
-Development environment: `.venv-auto-vlsi/Scripts/python.exe` on Windows.
-Native execution uses the existing WSL/OpenSSH route after MobaXterm login,
-the explicitly specified cadpc12 compute host, and at most four physical cores.
-
-Public source inputs and licenses are retained in `vendor/`. Proprietary
-technology files remain remote. Baseline RTL is never frontend-re-emitted.
+Use the saved evidence and commands for readback. Public source inputs and licenses are in [vendor](vendor/). [Commands and evidence](COMMANDS_AND_EVIDENCE.md)

@@ -1,7 +1,0 @@
-# R9.2 execution authorization and boundaries
-
-The user requested continuation under CODEX_R9_2_EXECUTION_GUIDE_ZH.md and confirmed that the Markdown file is guidance. The existing project-wide authorization permits routine reversible implementation and bounded execution without repeated manual review. This project retains its previously explicit cadpc12.ee.columbia.edu / sh4801 authorization and mandatory MobaXterm human-facing entry; the global cadpc15 pointer is not changed. Passwords/MFA stay interactive and are never automated.
-
-This is a new bounded study: one fresh 28800-second main owner, Q/B/E/C limits 3600/5400/14400/5400 seconds, two predeclared proof-only Q fixtures and at most 5/18/4 complete B/E/C attempts, one native job, CPU0-7, eight Genus threads, no automatic retries. Current host/input/tool/resource/quota/lock admission is required. No historical recovery clock is inherited and no closed owner is reopened. Failure/unknown/pending operations retain their original identity and costs.
-
-Full original SHA224/SHA256 top, all 33 public output bits, state/reset/bus/latency/throughput, the original 1 ns contract, Cadence builds and selected ASAP7 model remain fixed. No PDK/site/license or source-library mutation, relaxed proof/constraints, email, teacher contact or course submission is authorized by this record. Actual project history and PROJECT_STATE.json remain immutable; R9.2 progress is recorded separately.

@@ -1,9 +1,0 @@
-{
-  "tests": 14,
-  "failures": 0,
-  "errors": 0,
-  "skipped": 0,
-  "passed": true,
-  "scope": "docs/r9_2_report_package synthetic report fixtures only; distinct from the frozen 262-test native software readiness",
-  "initial_attempt_note": "One initial fixture scope test expected rejection for a target still under the allowed report package; the test target was corrected to an actual sibling outside the package. No production behavior was weakened."
-}

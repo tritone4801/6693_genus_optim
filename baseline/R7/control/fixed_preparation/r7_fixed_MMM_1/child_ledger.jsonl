@@ -1,2 +1,0 @@
-{"effective_deadline_utc":1793040585.9818578,"event":"child_stage_admitted","kind":"synthesis","nested_cost":true,"operation_id":"r7_fixed_MMM_1_syn","parent_plan_sha256":"863beea09238c0b09c80eab8dd0f19f7fdccee5a678666ad3aab0de0e8f6f8d2","parent_reproduction_id":"r7_fixed_MMM_1","stage_cap_s":1800,"status":"admitted","worker_identity":{"birth":"135516","boot_id":"06422d24-3dde-4f7a-99e7-7caaba7841c0","pid":867}}
-{"event":"child_stage_terminal","execution_status":"tool_error","kind":"synthesis","nested_cost":true,"operation_id":"r7_fixed_MMM_1_syn","terminal":true}

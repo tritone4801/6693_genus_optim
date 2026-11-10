@@ -1,3 +1,0 @@
-# Observed bundled versions; no dependency installation is performed here.
-reportlab==4.4.9
-pypdf==6.10.0

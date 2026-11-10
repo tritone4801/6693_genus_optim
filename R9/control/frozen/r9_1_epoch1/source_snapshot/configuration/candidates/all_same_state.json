@@ -1,9 +1,0 @@
-{
-  "candidate_id": "all_same_state",
-  "transforms": {
-    "boolean": "factored",
-    "t1_add": "balanced",
-    "w_add": "balanced",
-    "w_read": "decoded"
-  }
-}

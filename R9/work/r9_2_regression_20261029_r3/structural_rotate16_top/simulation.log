@@ -1,4 +1,0 @@
-R9_2_COVERAGE cycles=8846 known_answers=23 state_samples=17675 reset_boundaries=6 mode_reentries=28 requested_mode_changes=22 directed_wrapper=272 random_cycles=2500
-REGRESSION_PASS cycles=8846 known_answers=23 reads=1937 writes=1000
-/mnt/d/Cadence_projects/6693_genus_optim_R9_2/R9/work/r9_2_regression_20261029_r3/structural_rotate16_top/tb_sha256_r9_2.v:254: $finish called at 88461000 (1ps)
-STRUCTURAL_RELATION_PASS samples=8856 wraps=80 reloads=87

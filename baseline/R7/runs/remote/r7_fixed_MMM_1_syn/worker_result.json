@@ -1,9 +1,0 @@
-{
-  "diagnostics": [],
-  "identity_before_after_equal": true,
-  "kind": "synthesis",
-  "model_setup_sha256": "24c7160431be78267d9988d41422ed372bfc4158b7b9ff131635cc2625b2fb3d",
-  "native_exit_code": 3,
-  "schema": "r7_fixed_worker_result_v1",
-  "technology_input_sha256": "d237c84192a0bd45d084ba2b4248a3497d259442703db1bbee011ce509646d33"
-}
