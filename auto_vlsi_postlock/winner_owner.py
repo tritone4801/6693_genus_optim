@@ -33,6 +33,7 @@ PHASES = {
     "final": {"context_s": 9000, "capability_s": 180, "innovus_s": 5400, "proof_s": 1800,
               "consume_s": 480, "cleanup_s": 30},
 }
+FINAL_ROUTE_TIMEOUT_RETRY = dict(PHASES["final"], context_s=16200, innovus_s=13200)
 NATIVE_TERMINAL = {"SUCCEEDED", "FAILED", "TIMEOUT", "CANCELLED", "NOT_RUN",
                    "RESOURCE_CANCELLED", "FAILED_INPUT_IDENTITY", "ADMISSION_REJECTED"}
 
@@ -183,7 +184,7 @@ class WinnerOwner:
         self.root = Path(root).resolve()
         self.lease = lease
         self.parent = parent
-        self.limits = PHASES[frozen["phase"]]
+        self.limits = frozen["limits"]
         self.context_id = frozen["context_id"]
         self.tools = tools
         self.cpu_start = resource.getrusage(resource.RUSAGE_SELF)
@@ -301,5 +302,5 @@ class WinnerOwner:
         self.store.close()
 
 
-def new_clock(phase):
-    return BoundedExecutionClock.start_bounded(PHASES[phase]["context_s"]).checkpoint()
+def new_clock(phase, limits=None):
+    return BoundedExecutionClock.start_bounded((limits or PHASES[phase])["context_s"]).checkpoint()

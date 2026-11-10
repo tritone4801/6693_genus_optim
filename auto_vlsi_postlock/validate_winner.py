@@ -100,10 +100,45 @@ def stage_ok(state, label):
     return receipt, raw
 
 
+def timeout_retry_binding(source, root, phase):
+    from .winner_owner import sealed_result
+    from .winner_plan import verified
+
+    require(phase == "final" and source != root and source.parent == root.parent,
+            "A long native retry requires a distinct sibling final context")
+    prior = sealed_result(source)
+    require(prior and prior["phase"] == "final" and prior["validation_status"] == "TIMEOUT"
+            and prior["input_netlist_sha256"] == LOCKED["mapped_netlist.v"][1],
+            "Retry source must be the same winner and a sealed final timeout")
+    protocol = verified(prior["physical_protocol"])
+    require(protocol == source/"PHYSICAL_PROTOCOL.json", "Timed out native protocol differs")
+    frozen = read_json(protocol)
+    stage = prior["stages"]["winner_innovus"]
+    path = verified(stage["receipt_ref"])
+    guard = read_json(path)
+    require(path == source/"stages/winner_innovus/guard_receipt.json" and stage["state"] == "TIMEOUT"
+            and guard["state"] == "DRAINED" and guard["trigger"] == "DEADLINE" and not guard["remaining_owned"],
+            "Retry requires the authenticated drained lifetime guard")
+    spec = read_json(verified(guard["specification"]))
+    require(spec["campaign_id"] == source.name and spec["stage_id"] == "winner_innovus"
+            and spec["stage_cap_s"] == frozen["limits"]["innovus_s"] == 5400,
+            "Retry source differs from the finite first native invocation")
+    stdout = source/"stages/winner_innovus/stdout.log"
+    raw = stdout.read_text(errors="replace")
+    require("AV_STAGE_BEGIN route " in raw and "opt_design #3 [begin]" in raw
+            and "AV_TOOL_STAGES_FINISHED" not in raw and not (source/"winner/output/postroute.db").exists(),
+            "Retry requires a routed optimization timeout with no final checkpoint")
+    return {"source_context": str(source), "source_result": file_ref(source/"FINAL_PHYSICAL_RESULT.json"),
+            "source_protocol": file_ref(protocol), "guard_receipt": file_ref(path), "stdout": file_ref(stdout),
+            "original_innovus_limit_s": spec["stage_cap_s"],
+            "qualification_contract_sha256": frozen["qualification_contract_sha256"],
+            "diagnosis": "The first detailed route completed and native setup ECO routing exhausted the first invocation limit."}
+
+
 def run_native(args, *, create):
     from auto_vlsi.state import BoundedExecutionClock
     from .native_capability import capability_build
-    from .winner_owner import (PHASES, PROTOCOL_SCHEMA, OwnershipUnresolved, StageTimeout,
+    from .winner_owner import (FINAL_ROUTE_TIMEOUT_RETRY, PHASES, PROTOCOL_SCHEMA, OwnershipUnresolved, StageTimeout,
                                WinnerOwner, new_clock, recovered_acceptance, sealed_result)
     from .winner_plan import (PACKAGE, bind_native, innovus_install, liberty_tables, make_plan,
                               materialize_bundle, qualification_contract, verified)
@@ -114,11 +149,16 @@ def run_native(args, *, create):
         innovus_release = args.innovus_release
         if root.exists():
             raise FileExistsError(root)
-        clock = new_clock(phase)
-        write_json(root.parent/(root.name+"_entry.json"), {
+        retry = timeout_retry_binding(args.retry_from.resolve(), root, phase) if args.retry_from else None
+        limits = FINAL_ROUTE_TIMEOUT_RETRY if retry else PHASES[phase]
+        clock = new_clock(phase, limits)
+        entry = {
             "schema_version": "auto_vlsi.winner_physical_entry.v1", "context_id": root.name,
-            "phase": phase, "clock": clock, "limits": PHASES[phase], "innovus_release": innovus_release,
-        })
+            "phase": phase, "clock": clock, "limits": limits, "innovus_release": innovus_release,
+        }
+        if retry:
+            entry["retry_after"] = retry
+        write_json(root.parent/(root.name+"_entry.json"), entry)
         staged = args.staged.resolve()
         policy_ref = file_ref(args.track_policy.resolve()) if args.track_policy else None
         qualification = args.qualification.resolve() if args.qualification else None
@@ -140,8 +180,11 @@ def run_native(args, *, create):
         power_grid_context = Path(bound_grid["context_path"]) if bound_grid else None
         nominal_pad_pitch = bool(frozen["physical_plan"].get("runtime_pad_pitch"))
         trim_power_ends = bool(frozen["physical_plan"].get("power_end_trim"))
+        prior_retry = frozen.get("retry_after")
+        retry = timeout_retry_binding(Path(prior_retry["source_context"]), root, phase) if prior_retry else None
+        limits = FINAL_ROUTE_TIMEOUT_RETRY if retry else PHASES[phase]
+        require(limits == frozen["limits"], "Resumed execution profile differs from the original limits")
         verified(frozen["winner_input_lock"])
-    limits = PHASES[phase]
     require(os.name == "posix" and len(os.sched_getaffinity(0)) == 4 and os.getpriority(os.PRIO_PROCESS, 0) >= 10,
             "Use the verified Linux four-core CPU pool and low-priority wrapper")
     require(phase == "geometry" or policy_ref, "This phase needs the exact reviewed winner track policy")
@@ -168,6 +211,8 @@ def run_native(args, *, create):
                      nominal_pad_pitch=nominal_pad_pitch, trim_power_ends=trim_power_ends)
     contract_sha256 = qualification_contract(plan)
     qualification_ref = prerequisite(qualification, phase, policy_ref, contract_sha256)
+    entry_deadline = min(clock["deadline_utc"]-limits["proof_s"]-limits["consume_s"],
+                         clock["started_utc"]+7200)
     candidate_protocol = {
         "schema_version": PROTOCOL_SCHEMA, "context_id": root.name, "phase": phase,
         "clock": clock, "limits": limits, "implementation_revision": lock["implementation_revision"],
@@ -183,6 +228,11 @@ def run_native(args, *, create):
         "system_reserve_bytes": 3*1024**3, "clock_units": protocol["timing"],
         "license_policy": "One native lane. Innovus uses bounded direct checkout with -wait 0. Conformal uses bound advisory admission.",
     }
+    if retry:
+        require(contract_sha256 == retry["qualification_contract_sha256"],
+                "A time-limit recovery must use the original frozen physical contract")
+        candidate_protocol["retry_after"] = retry
+        candidate_protocol["innovus_stage_entry_deadline_utc"] = int(entry_deadline)
     if create:
         frozen = candidate_protocol
     else:
@@ -209,6 +259,8 @@ def run_native(args, *, create):
             base_argv = [tools["innovus"]["path"], "-stylus", "-no_gui", "-batch", "-abort_on_error", "-wait", "0"]
             common_refs = [file_ref(owner.frozen_path), file_ref(lock_path), tools["innovus_engine"]]
             common_refs += [qualification_ref] if qualification_ref else []
+            if retry:
+                common_refs.extend(retry[key] for key in ("source_result", "source_protocol", "guard_receipt", "stdout"))
             receipt, raw = stage_ok(owner.execute("innovus_capability", "INNOVUS_CHECK",
                 base_argv + ["-files", str(capability), "-log", str(root/"innovus_capability")],
                 [file_ref(capability)] + common_refs, cwd=root, environment=install["environment"],
@@ -224,13 +276,13 @@ def run_native(args, *, create):
                 **install["environment"],
                 "AV_PHYSICAL_RUNTIME_READY": "1", "AV_PHYSICAL_OWNER_ID": root.name,
                 "AV_PHYSICAL_PLAN_SHA256": plan_sha,
-                "AV_PHYSICAL_EXECUTION_DEADLINE": str(int(clock["deadline_utc"]-limits["proof_s"]-limits["consume_s"])),
+                "AV_PHYSICAL_EXECUTION_DEADLINE": str(int(entry_deadline)),
             }
+            base["flow_status"] = "NATIVE_FAILED"
             observed = owner.execute("winner_innovus", "INNOVUS", base_argv +
                 ["-files", str(bundle/"run.tcl"), "-log", str(root/"winner_innovus")],
                 common_refs + bundle_refs + plan["source_inputs"], cwd=bundle, environment=environment,
                 downstream_s=limits["proof_s"]+limits["consume_s"])
-            base["flow_status"] = "NATIVE_FAILED"
             receipt, raw = stage_ok(observed, "Single-winner Innovus")
             if phase == "geometry":
                 require(raw.splitlines().count("AV_WINNER_GEOMETRY_COMPLETE") == 1, "Winner geometry marker absent")
@@ -275,6 +327,7 @@ def main(argv=None):
     create.add_argument("--power-grid-from", type=Path)
     create.add_argument("--pad-nominal-pitch-override", action="store_true")
     create.add_argument("--trim-power-ends", action="store_true")
+    create.add_argument("--retry-from", type=Path)
     modes.add_parser("resume").add_argument("--root", type=Path, required=True)
     consume = modes.add_parser("reconsume-qualification")
     consume.add_argument("--root", type=Path, required=True)
