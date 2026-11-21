@@ -141,11 +141,12 @@ def timeout_retry_binding(source, root, phase):
 def run_native(args, *, create):
     from auto_vlsi.state import BoundedExecutionClock
     from .native_capability import capability_build
-    from .winner_owner import (FINAL_ROUTE_TIMEOUT_RETRY, FINAL_WITH_OBSERVATION, PHASES, PROTOCOL_SCHEMA, OwnershipUnresolved, StageTimeout,
+    from .winner_owner import (FINAL_ROUTE_TIMEOUT_RETRY, PHASES, PROTOCOL_SCHEMA, OwnershipUnresolved, StageTimeout,
                                WinnerOwner, new_clock, recovered_acceptance, sealed_result)
     from .winner_plan import (PACKAGE, bind_native, innovus_install, liberty_tables, make_plan,
                               materialize_bundle, qualification_contract, verified)
-    from .route_observation import qualified_observation, bind_runtime_exclusion
+    from .route_observation import bind_runtime_exclusion
+    from .live_reports import correction_basis, SCRIPT as live_script
 
     root = args.root.resolve()
     if create:
@@ -154,9 +155,9 @@ def run_native(args, *, create):
         if root.exists():
             raise FileExistsError(root)
         retry = timeout_retry_binding(args.retry_from.resolve(), root, phase) if args.retry_from else None
-        observation = qualified_observation(args.observation_from, root) if getattr(args, "observation_from", None) else None
-        require(not observation or phase == "final" and retry, "A fresh observed final needs the diagnosed final runtime profile")
-        limits = FINAL_WITH_OBSERVATION if observation else FINAL_ROUTE_TIMEOUT_RETRY if retry else PHASES[phase]
+        correction = correction_basis(args.live_after, root) if getattr(args, "live_after", None) else None
+        require(not (correction and retry), "A live acquisition correction and an unchanged timeout retry are distinct modes")
+        limits = FINAL_ROUTE_TIMEOUT_RETRY if retry or (correction and phase=="final") else PHASES[phase]
         clock = new_clock(phase, limits)
         entry = {
             "schema_version": "auto_vlsi.winner_physical_entry.v1", "context_id": root.name,
@@ -164,8 +165,8 @@ def run_native(args, *, create):
         }
         if retry:
             entry["retry_after"] = retry
-        if observation:
-            entry["observation_after"] = observation
+        if correction:
+            entry["live_capture_after"] = correction
         write_json(root.parent/(root.name+"_entry.json"), entry)
         staged = args.staged.resolve()
         policy_ref = file_ref(args.track_policy.resolve()) if args.track_policy else None
@@ -190,9 +191,9 @@ def run_native(args, *, create):
         trim_power_ends = bool(frozen["physical_plan"].get("power_end_trim"))
         prior_retry = frozen.get("retry_after")
         retry = timeout_retry_binding(Path(prior_retry["source_context"]), root, phase) if prior_retry else None
-        obs_ref = frozen.get("observation_after")
-        observation = qualified_observation(verified(obs_ref["observation_result"]), root) if obs_ref else None
-        limits = FINAL_WITH_OBSERVATION if observation else FINAL_ROUTE_TIMEOUT_RETRY if retry else PHASES[phase]
+        previous_correction = frozen.get("live_capture_after")
+        correction = correction_basis(verified(previous_correction["diagnostic"]), root) if previous_correction else None
+        limits = FINAL_ROUTE_TIMEOUT_RETRY if retry or (correction and phase=="final") else PHASES[phase]
         require(limits == frozen["limits"], "Resumed execution profile differs from the original limits")
         verified(frozen["winner_input_lock"])
     require(os.name == "posix" and len(os.sched_getaffinity(0)) == 4 and os.getpriority(os.PRIO_PROCESS, 0) >= 10,
@@ -204,8 +205,9 @@ def run_native(args, *, create):
     guard_qual = guard_qualification(staged)
     implementation = source_refs(lock) + [guard_qual]
     protocol, native, original, parent_refs = bind_native(lock, staged)
-    if observation:
-        protocol, lock_mount = bind_runtime_exclusion(protocol, read_json(verified(observation["source_protocol"])))
+    if correction:
+        previous_protocol = read_json(verified(correction["source_protocol"]))
+        protocol, lock_mount = bind_runtime_exclusion(protocol, previous_protocol)
     install = innovus_install(innovus_release)
     for name, value in install["environment"].items():
         paths = value.split(os.pathsep) if name == "LD_LIBRARY_PATH" else [value]
@@ -221,6 +223,13 @@ def run_native(args, *, create):
     plan = make_plan(lock, protocol, native, original, parent_refs, staged, resolved, phase, track_policy,
                      innovus_release=innovus_release, power_grid_context=power_grid_context,
                      nominal_pad_pitch=nominal_pad_pitch, trim_power_ends=trim_power_ends)
+    if correction:
+        require(qualification_contract(plan) == previous_protocol["qualification_contract_sha256"],
+                "The live observation changed the previously frozen physical implementation")
+        plan["template_version"] = "winner_14_live_reports"
+        plan["live_reports"] = {"script":file_ref(live_script), "congestion":"dumpNanoCongestArea -all, every DEF GCell",
+                                "clock_sinks":"all_registers -clock primary -clock_pins, live timed AV_TT",
+                                "timed_clock_tree":"report_clock_tree_structure, setup/late and hold/early, show_sinks"}
     contract_sha256 = qualification_contract(plan)
     qualification_ref = prerequisite(qualification, phase, policy_ref, contract_sha256)
     entry_deadline = min(clock["deadline_utc"]-limits["proof_s"]-limits["consume_s"],
@@ -245,13 +254,16 @@ def run_native(args, *, create):
                 "A time-limit recovery must use the original frozen physical contract")
         candidate_protocol["retry_after"] = retry
         candidate_protocol["innovus_stage_entry_deadline_utc"] = int(entry_deadline)
-    if observation:
-        candidate_protocol["observation_after"] = observation
+    if correction:
+        candidate_protocol["live_capture_after"] = correction
         candidate_protocol["shared_exclusion_mount"] = lock_mount
-        candidate_protocol["postroute_observation_policy"] = {
-            "source": "Separate native process restoring this invocation's immutable routed checkpoint.",
-            "congestion": observation["scope"], "clock_sinks": "all_registers -clock primary -clock_pins",
-            "older_unresolved_gates": ["actual_routing_layers", "native_settings", "placement_and_routing"]}
+        candidate_protocol["postroute_observation_policy"] = plan["live_reports"]
+        candidate_protocol["innovus_stage_entry_deadline_utc"] = int(entry_deadline)
+        if phase == "final":
+            candidate_protocol["limit_basis"] = {
+                "prior_limits": previous_protocol["limits"],
+                "reason": "The previous complete route required the qualified 13200 s native guard. "
+                          "Live report acquisition runs in that invocation; C2, consumption and cleanup retain their reservations."}
     if create:
         frozen = candidate_protocol
     else:
@@ -280,12 +292,12 @@ def run_native(args, *, create):
             common_refs += [qualification_ref] if qualification_ref else []
             if retry:
                 common_refs.extend(retry[key] for key in ("source_result", "source_protocol", "guard_receipt", "stdout"))
-            if observation:
-                common_refs.extend(observation[key] for key in ("observation_result", "source_result", "source_marker", "observer_script"))
+            if correction:
+                common_refs.extend(correction[key] for key in ("diagnostic", "source_result", "source_marker", "diagnostic_stdout"))
             receipt, raw = stage_ok(owner.execute("innovus_capability", "INNOVUS_CHECK",
                 base_argv + ["-files", str(capability), "-log", str(root/"innovus_capability")],
                 [file_ref(capability)] + common_refs, cwd=root, environment=install["environment"],
-                downstream_s=limits["innovus_s"]+limits.get("observe_s", 0)+limits["proof_s"]+limits["consume_s"]),
+                downstream_s=limits["innovus_s"]+limits["proof_s"]+limits["consume_s"]),
                 "Innovus capability")
             observed_build = capability_build(raw, release=innovus_release, executable=tools["innovus_engine"]["path"])
             require(observed_build == install["build"], "Native Innovus build differs from the frozen installed build")
@@ -303,7 +315,7 @@ def run_native(args, *, create):
             observed = owner.execute("winner_innovus", "INNOVUS", base_argv +
                 ["-files", str(bundle/"run.tcl"), "-log", str(root/"winner_innovus")],
                 common_refs + bundle_refs + plan["source_inputs"], cwd=bundle, environment=environment,
-                downstream_s=limits.get("observe_s", 0)+limits["proof_s"]+limits["consume_s"])
+                downstream_s=limits["proof_s"]+limits["consume_s"])
             receipt, raw = stage_ok(observed, "Single-winner Innovus")
             if phase == "geometry":
                 require(raw.splitlines().count("AV_WINNER_GEOMETRY_COMPLETE") == 1, "Winner geometry marker absent")
@@ -349,7 +361,7 @@ def main(argv=None):
     create.add_argument("--pad-nominal-pitch-override", action="store_true")
     create.add_argument("--trim-power-ends", action="store_true")
     create.add_argument("--retry-from", type=Path)
-    create.add_argument("--observation-from", type=Path, help="Sealed qualification for the final checkpoint observer")
+    create.add_argument("--live-after", type=Path, help="Sealed diagnostic establishing the need for live final-state capture")
     modes.add_parser("resume").add_argument("--root", type=Path, required=True)
     consume = modes.add_parser("reconsume-qualification")
     consume.add_argument("--root", type=Path, required=True)

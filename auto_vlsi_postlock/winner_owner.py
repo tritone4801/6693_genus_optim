@@ -34,7 +34,6 @@ PHASES = {
               "consume_s": 480, "cleanup_s": 30},
 }
 FINAL_ROUTE_TIMEOUT_RETRY = dict(PHASES["final"], context_s=16200, innovus_s=13200)
-FINAL_WITH_OBSERVATION = dict(FINAL_ROUTE_TIMEOUT_RETRY, context_s=18000, observe_s=1200)
 NATIVE_TERMINAL = {"SUCCEEDED", "FAILED", "TIMEOUT", "CANCELLED", "NOT_RUN",
                    "RESOURCE_CANCELLED", "FAILED_INPUT_IDENTITY", "ADMISSION_REJECTED"}
 
@@ -74,8 +73,6 @@ def recorded_resource_profile(parent, root, limits, qualification_ref):
         "INNOVUS_CHECK": stage(limits["capability_s"], 2, ("Innovus_Impl_System",)),
         "INNOVUS": stage(limits["innovus_s"], 6, ("Innovus_Impl_System",)),
     }
-    if "observe_s" in limits:
-        profile["stage_profiles"]["INNOVUS_OBSERVE"] = stage(limits["observe_s"], 6, ("Innovus_Impl_System",))
     if "import_s" in limits:
         profile["stage_profiles"]["INNOVUS_IMPORT"] = stage(limits["import_s"], 6, ("Innovus_Impl_System",))
     if limits["proof_s"]:

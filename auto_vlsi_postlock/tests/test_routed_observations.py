@@ -4,6 +4,8 @@ import pytest
 
 from R9.physical.admission import parse_def_layers
 from auto_vlsi_postlock.route_observation import def_payload
+from auto_vlsi_postlock.live_reports import nano_overflow
+from auto_vlsi_postlock.winner_plan import native_template
 
 
 def routed_def(body):
@@ -41,6 +43,31 @@ def test_def_payload_ignores_only_native_header_comments(tmp_path):
     b.write_bytes(b"DESIGN hidden ;\n" + payload)
     with pytest.raises(ValueError):
         def_payload(b)
+
+
+def test_complete_signed_nanoroute_map_includes_every_exact_def_cell():
+    grid = "GCELLGRID X -16 DO 3 STEP 32 ;\nGCELLGRID Y 0 DO 2 STEP 16 ;\n"
+    head = '#  Design: aes\n#  Command: eval_legacy {dumpNanoCongestArea /x/map.rpt -all}\nArea Density overflow/remain/total tracks\n----\n'
+    first = '(-16, 0) (16, 16) V: -1/2/5 H: 0/3/4\n'
+    second = '(16, 0) (48, 16) V: 0/3/5 H: -2/-1/4\n'
+    result = nano_overflow(head+first+second, grid)
+    assert (result["gcells"], result["overflowed_gcells"], result["total_overflow"]) == (2,2,3)
+    for bad in (head+first, head+first+first, (head+first+second).replace("(48, 16)","(49, 16)"),
+                (head+first+second).replace("-1/2/5","1/2/5"), head+first+second+"unread tail",
+                (head+first+second).replace(" -all","")):
+        with pytest.raises(ValueError):
+            nano_overflow(bad, grid)
+
+
+def test_live_capture_occurs_before_fingerprinting_without_restoring_the_design():
+    original = native_template().decode()
+    final = native_template(live_reports=True).decode()
+    assert "live_route_reports.tcl" not in original
+    assert "read_db " not in final
+    marker = "        av_final_rc_readback\n        av_live_clock_report route\n        av_live_congestion\n        write_db"
+    assert final.count(marker) == 1 and final.index(marker) < final.index("        av_final_identity")
+    qualify = native_template("qualify", live_reports=True).decode()
+    assert "av_live_clock_report cts" in qualify and "        av_live_congestion" not in qualify
 
 
 @pytest.mark.skipif(sys.platform != "linux", reason="physical workflow uses Linux process accounting")

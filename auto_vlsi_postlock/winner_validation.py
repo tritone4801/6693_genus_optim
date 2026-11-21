@@ -231,6 +231,8 @@ def runtime_pad_pitch_evidence(bundle, plan, raw):
     if plan["phase"] in ("qualify", "final"):
         expected.extend(("place", "cts"))
     if plan["phase"] == "final":
+        if plan.get("live_reports"):
+            expected.append("live_congestion")
         expected.append("route")
     stage_values = re.findall(r"(?m)^AV_PAD_NOMINAL_PITCH_AT (\S+) (\d+)\s*$", raw)
     require(stage_values == [(stage, after[0]) for stage in expected],
@@ -372,6 +374,13 @@ def consume_qualification(root, base, bundle, plan, protocol, raw, phase):
         base["gates"]["cts_native_settings"] = {"status": "PASS", "settings": settings}
         from .winner_final import cts_evidence
         base["gates"]["cts_native_coverage"] = cts_evidence(bundle, plan, protocol)
+        if plan.get("live_reports"):
+            from .live_reports import timed_sinks
+            original = base["gates"]["cts_native_coverage"]
+            timed = timed_sinks(bundle/"output", "cts", original, raw)
+            base["gates"]["cts_native_coverage"] = {
+                "status":"PASS" if timed["status"] == original["status"] == "PASS" else "FAILED",
+                "unindexed":original, "timed_collection":timed}
         if plan.get("power_end_trim"):
             require(all(raw.splitlines().count(f"AV_PG_TRIM {stage} M1 {{DVDD DVSS}}") == 1
                         for stage in ("place", "cts")), "Missing exact native M1 supply trim stage markers")

@@ -118,34 +118,6 @@ def consume_observation(directory, bundle, plan, state):
             "source_final_marker": state["marker"], "clock_sinks": clocks, "placement_and_routing": physical}
 
 
-def qualified_observation(path, final_root):
-    from .winner_owner import sealed_result
-    path = Path(path).resolve()
-    require(path.name == "FINAL_PHYSICAL_RESULT.json" and path.parent.parent == final_root.parent,
-            "Expected a separately sealed sibling observation")
-    observed = sealed_result(path.parent)
-    require(observed and observed == read_json(path) and observed["flow_status"] == "OBSERVATION_QUALIFIED"
-            and observed["input_netlist_sha256"] == LOCKED["mapped_netlist.v"][1]
-            and observed["acceptance"]["within_cutoff"] and "reserved_resources" not in observed,
-            "The native final-state observer has no qualified, drained receipt for this winner")
-    protocol = read_json(verified(observed["physical_protocol"]))
-    require(protocol["script"]["sha256"] == file_ref(SCRIPT)["sha256"],
-            "Native observer script differs from qualification")
-    for stage in ("inspect_import", "inspect_route"):
-        receipt = read_json(verified(observed["stages"][stage]["receipt_ref"]))
-        require(receipt["exit_code"] == 0 and not receipt["remaining_owned"]
-                and receipt["inputs_before"] == receipt["inputs_after"], "Incomplete observation native receipt")
-        verified(receipt["stdout"])
-    prior_path = verified(protocol["source_result"])
-    prior = sealed_result(prior_path.parent)
-    require(prior and prior == read_json(prior_path) and prior["flow_status"] == "ROUTED"
-            and prior["validation_status"] == "INCOMPLETE_EVIDENCE"
-            and {"actual_routing_layers", "native_settings", "placement_and_routing"} <= set(prior["unresolved_gates"])
-            and prior["final_state"]["marker"] == protocol["source_final_marker"],
-            "Observation does not bind the earlier incomplete final route and its diagnosis")
-    return {"observation_result": file_ref(path), "source_result": file_ref(prior_path),
-            "source_protocol": prior["physical_protocol"], "source_marker": protocol["source_final_marker"],
-            "observer_script": file_ref(SCRIPT), "scope": protocol["congestion_scope"]}
 
 
 def run_qualification(args):

@@ -155,7 +155,7 @@ def replace_once(text, old, new):
     return text.replace(old, new, 1)
 
 
-def native_template(phase="final"):
+def native_template(phase="final", *, live_reports=False):
     text = (BASE_TEMPLATES/"run.tcl").read_text()
     edits = [
         ("# Matched post-lock physical confirmation; no synthesis or OpenAccess operation.",
@@ -247,6 +247,13 @@ def native_template(phase="final"):
     ]
     for old, new in edits:
         text = replace_once(text, old, new)
+    if live_reports:
+        text = replace_once(text, 'source [file join $av_bundle winner_observe.tcl]',
+                            'source [file join $av_bundle winner_observe.tcl]\nsource [file join $av_bundle live_route_reports.tcl]')
+        text = replace_once(text, '        av_cts_sinks [file join $av(out) cts_sinks.tcllist]',
+                            '        av_cts_sinks [file join $av(out) cts_sinks.tcllist]\n        av_live_clock_report cts')
+        text = replace_once(text, '        av_final_rc_readback\n        write_db',
+                            '        av_final_rc_readback\n        av_live_clock_report route\n        av_live_congestion\n        write_db')
     if phase == "qualify":
         head, tail = text.split("    av_stage route {", 1)
         text = head + "}\n\n" + tail[tail.index("if {[catch {av_main}"):]
@@ -281,11 +288,14 @@ def qualification_contract(plan):
     for field in ("netlist", "source_sdc"):
         frozen[field] = {k: plan[field][k] for k in ("bytes", "sha256")}
     frozen["templates"] = {
-        "flow": sha256(native_template("final")).hexdigest(),
+        "flow": sha256(native_template("final", live_reports=bool(plan.get("live_reports")))).hexdigest(),
         "power": sha256(native_power_grid()).hexdigest(),
         "mmmc": file_ref(BASE_TEMPLATES/"mmmc.tcl")["sha256"],
         "overlay": plan["overlay"]["sha256"],
     }
+    if plan.get("live_reports"):
+        frozen["live_reports"] = dict(plan["live_reports"], script={
+            key:plan["live_reports"]["script"][key] for key in ("sha256","bytes")})
     return identity("auto_vlsi.winner_qualification_contract.v1", frozen)
 
 
@@ -427,11 +437,15 @@ def materialize_bundle(directory, plan):
     for row in (plan["track_policy"] or {}).get("replacement", []):
         lines.append("lappend av(track_replacement) [list "+" ".join(_quote(row[k]) for k in ("layer", "direction", "count", "start", "step"))+"]")
     durable_bytes(directory/"inputs.tcl", ("\n".join(lines)+"\n").encode("utf-8"))
-    durable_bytes(directory/"run.tcl", native_template(plan["phase"]))
+    durable_bytes(directory/"run.tcl", native_template(plan["phase"], live_reports=bool(plan.get("live_reports"))))
     durable_bytes(directory/"power_grid.tcl", native_power_grid())
     durable_bytes(directory/"mmmc.tcl", (BASE_TEMPLATES/"mmmc.tcl").read_bytes())
     durable_bytes(directory/"winner_observe.tcl", (OVERLAY/"winner_observe.tcl").read_bytes())
     files = [file_ref(directory/name) for name in (
         "inputs.tcl", "run.tcl", "power_grid.tcl", "mmmc.tcl", "winner_observe.tcl", "winner_compat.sdc")]
+    if plan.get("live_reports"):
+        observer = verified(plan["live_reports"]["script"])
+        durable_bytes(directory/"live_route_reports.tcl", observer.read_bytes())
+        files.append(file_ref(directory/"live_route_reports.tcl"))
     write_json(directory/"plan.json", {"plan": plan, "plan_sha256": plan_sha, "files": files})
     return plan_sha, files + [file_ref(directory/"plan.json")]
