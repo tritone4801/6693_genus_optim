@@ -1,5 +1,6 @@
 """Read the live NanoRoute GCell grid and timed primary-clock inventories."""
 from collections import Counter
+from decimal import Decimal, InvalidOperation
 from itertools import pairwise
 from pathlib import Path
 import re
@@ -105,3 +106,43 @@ def timed_sinks(output, stage, typed, raw):
             "stage":stage, "typed_sinks":len(pins), "traced_primary_sinks":len(traced),
             "missing":sorted(pins-traced), "unexpected":sorted(traced-pins), "foreign_clocks":unexpected_clocks,
             "timed_collection":file_ref(source), "native_tree_slew_and_arrival":timing, "unindexed_db_getter":typed}
+
+
+def post_cts_clock_measurements(output):
+    """Read native per-corner arrival, skew and worst leaf/trunk slew using the bound ps context."""
+    trees = output/"clock_trees.rpt"
+    skew_groups = output/"skew_groups.rpt"
+    slew = clean_report(trees.read_text(), "native clock slews")
+    skew = clean_report(skew_groups.read_text(), "native insertion delays and skew")
+    heading = "Target and measured clock slews (in ps):"
+    require(slew.count(heading) == 1 and skew.count("Skew Group Summary:") == 1
+            and skew.count("Skew Group Min/Max path pins:") == 1, "Missing or ambiguous clock measurement table")
+    slew = slew.split(heading,1)[1]
+    skew = skew.split("Skew Group Summary:",1)[1].split("Skew Group Min/Max path pins:",1)[0]
+    require("Worst Rising" in slew and "Leaf Slew" in slew and "Trunk Slew" in slew
+            and all(label in skew for label in ("Min ID","Max ID","Avg ID","Std.Dev. ID","Skew Target")),
+            "Unrecognized native clock timing measurement columns")
+
+    def values(field_names, tokens):
+        require(len(tokens) == len(field_names), "Incomplete native clock measurements")
+        measured = {}
+        for field, token in zip(field_names,tokens):
+            try:
+                number = Decimal(token.rstrip("*"))
+            except InvalidOperation as error:
+                raise ValueError("Invalid native clock measurement " + field) from error
+            require(number.is_finite(), "Nonfinite native clock measurement " + field)
+            measured[field] = str(number)
+        return measured
+
+    corners = {}
+    for sense in ("early","late"):
+        corner = "AV_DELAY:both."+sense
+        rows = [line.split() for line in slew.splitlines() if line.split()[:1] == [corner]]
+        groups = [line.split() for line in skew.splitlines() if line.split()[:2] == [corner,"primary/AV_FUNCTIONAL"]]
+        require(len(rows) == len(groups) == 1 and len(groups[0]) >= 10, "Missing or duplicate primary timing corner")
+        measured = values(("worst_leaf_rise_ps","worst_leaf_fall_ps","worst_trunk_rise_ps","worst_trunk_fall_ps"),rows[0][1:5])
+        measured.update(values(("min_insertion_ps","max_insertion_ps","avg_insertion_ps","sd_insertion_ps"),groups[0][3:7]))
+        measured.update(values(("skew_ps",),groups[0][9:10]))
+        corners[sense] = measured
+    return {"unit":"ps","corners":corners,"native_clock_trees":file_ref(trees),"native_skew_groups":file_ref(skew_groups)}

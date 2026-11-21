@@ -236,12 +236,12 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
             original = cts_evidence(bundle, plan, protocol, final=True)
             if not plan.get("live_reports"):
                 return original
-            from .live_reports import timed_sinks
+            from .live_reports import post_cts_clock_measurements, timed_sinks
             post_cts = cts_evidence(bundle, plan, protocol, final=False)
             traced = timed_sinks(output, "route", original, raw)
             traced_cts = timed_sinks(output, "cts", post_cts, raw)
             return {"status": "PASS" if traced["status"] == traced_cts["status"] == post_cts["status"] == "PASS" else "FAILED",
-                    "final": traced, "post_cts": traced_cts}
+                    "final": traced, "post_cts": traced_cts, "post_cts_measurements": post_cts_clock_measurements(output)}
         gate("cts_native_coverage", clock_sinks)
         gate("native_settings", lambda: {"status": "PASS", "settings": check_settings(raw, bundle/"run.tcl", {
             "power_grid_mode": "bound_def" if plan.get("bound_power_grid") else "original_rules_ring_stripe_core_pin_v1",
@@ -324,7 +324,9 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
         for name, action in (("timing", timing), ("electrical", electrical), ("placement_and_routing", physical),
                              ("actual_routing_layers", actual_layers),
                              ("power_connectivity", lambda: supply_connectivity(
-                                 directory, trim_expected=bool(plan.get("power_end_trim")))), ("area", area)):
+                                 directory, trim_expected=bool(plan.get("power_end_trim")),
+                                 routed_supplies=plan["required_supplies"] if plan.get("live_reports") else ())),
+                             ("area", area)):
             gate(name, action)
         for ref in platform_refs(protocol):
             verified(ref)

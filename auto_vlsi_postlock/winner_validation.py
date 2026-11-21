@@ -295,7 +295,27 @@ def placement_check(text):
             "unplaced_instances": int(unplaced[0]), "native_summary_observed": True}
 
 
-def supply_connectivity(directory, *, trim_expected=False):
+def routed_supply_findings(text, supplies):
+    """Reconcile the full connectivity check, including functional pins on a supply net."""
+    require(re.search(r"(?m)^#\s+Command:\s+check_connectivity -type all(?:\s|$)", text),
+            "Expected the complete all-net connectivity report")
+    summary = connectivity_check(text)
+    details = [line.strip() for line in text.split("Begin Summary", 1)[0].splitlines()
+               if line.lstrip().startswith("Net ")]
+    require(len(details) == summary["violations"],
+            "Native per-net connectivity detail does not cover every reported finding")
+    counts = dict.fromkeys(supplies, 0)
+    require(counts and len(counts) == len(supplies), "Missing or duplicate required supply net")
+    for line in details:
+        net = re.match(r"^Net ([^,\s:]+)[,:]", line)
+        require(net, "Cannot attribute a native connectivity finding to its net")
+        if net[1] in counts:
+            counts[net[1]] += 1
+    return {"required_net_findings": counts, "all_net_findings": len(details),
+            "required_supply_findings": sum(counts.values()), "categories": summary.get("categories", {})}
+
+
+def supply_connectivity(directory, *, trim_expected=False, routed_supplies=()):
     path = directory/"pg_connectivity.rpt"
     check = connectivity_check(path.read_text(), power_only=True)
     table = directory/"pg_pins.tcllist"
@@ -325,10 +345,17 @@ def supply_connectivity(directory, *, trim_expected=False):
                 "pretrim_check": connectivity_check(before.read_text(), power_only=True),
                 "pretrim_def": file_ref(directory/"before_pg_trim.def"),
                 "posttrim_geometry_report": file_ref(geometry), "posttrim_geometry_violations": trim_violations}
-    return {"status": "FAILED" if check["violations"] or trim_violations or missing or unresolved else "PASS",
-            "report": file_ref(path), "check": check, "typed_pg_pins": len(pins),
-            "pin_inventory": file_ref(table), "missing_instance_supplies": missing,
-            "wrong_or_unresolved_pg_pin_nets": unresolved, "trim": trim}
+    typed_status = "FAILED" if check["violations"] or trim_violations or missing or unresolved else "PASS"
+    result = {"status": typed_status, "report": file_ref(path), "check": check, "typed_pg_pins": len(pins),
+              "pin_inventory": file_ref(table), "missing_instance_supplies": missing,
+              "wrong_or_unresolved_pg_pin_nets": unresolved, "trim": trim}
+    if routed_supplies:
+        all_nets = directory/"connectivity.rpt"
+        general = routed_supply_findings(all_nets.read_text(), routed_supplies)
+        result.update(typed_supply_status=typed_status, general_connectivity=dict(general, report=file_ref(all_nets)))
+        if general["required_supply_findings"]:
+            result["status"] = "FAILED"
+    return result
 
 
 def finish_phase(owner, base, bundle, plan, protocol, resolved, receipt, raw, lock, phase):

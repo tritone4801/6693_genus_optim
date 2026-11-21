@@ -258,6 +258,13 @@ def run_native(args, *, create):
         candidate_protocol["live_capture_after"] = correction
         candidate_protocol["shared_exclusion_mount"] = lock_mount
         candidate_protocol["postroute_observation_policy"] = plan["live_reports"]
+        if phase == "final":
+            candidate_protocol["final_checker_scope"] = {
+                "power_connectivity": "All typed supply pins and special routing, plus every all-net finding on DVDD or DVSS.",
+                "clock_measurements": "Native primary-clock early/late timing trees, post-CTS insertion delay, skew and slew.",
+                "checker_sources": [file_ref(Path(__file__).with_name(name)) for name in
+                                    ("winner_validation.py", "live_reports.py", "winner_final.py")],
+            }
         candidate_protocol["innovus_stage_entry_deadline_utc"] = int(entry_deadline)
         if phase == "final":
             candidate_protocol["limit_basis"] = {

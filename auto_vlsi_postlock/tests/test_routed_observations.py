@@ -4,8 +4,56 @@ import pytest
 
 from R9.physical.admission import parse_def_layers
 from auto_vlsi_postlock.route_observation import def_payload
-from auto_vlsi_postlock.live_reports import nano_overflow
+from auto_vlsi_postlock.live_reports import nano_overflow, post_cts_clock_measurements
 from auto_vlsi_postlock.winner_plan import native_template
+from auto_vlsi_postlock.winner_validation import routed_supply_findings, supply_connectivity
+
+
+def test_supply_findings_include_functional_pins_and_disconnected_special_wires(tmp_path):
+    details = [
+        "Net DVDD, Pin Pin: ff/RESETN; Direction: INPUT; Use: SIGNAL;: has an unconnected terminal at (0, 0)",
+        "Net DVDD: has special routes with opens at (1, 1)",
+        "Net read_data[0], Pin Pin: b/A;: has an unconnected terminal at (2, 2)",
+    ]
+    report = "\n".join(["#  Command: check_connectivity -type all -error 100000 -warning 100000", *details,
+        "Begin Summary", "    2 Problem(s) (IMPVFC-96): Terminal(s) are not connected.",
+        "    1 Problem(s) (IMPVFC-200): Special Wires: Pieces of the net are not connected together.",
+        "    3 total info(s) created.", "End Summary"])
+    result = routed_supply_findings(report, ["DVDD", "DVSS"])
+    assert result["required_net_findings"] == {"DVDD": 2, "DVSS": 0}
+    assert result["all_net_findings"] == 3
+    (tmp_path/"pg_connectivity.rpt").write_text("# Command: check_connectivity -type special -check_pg_ports\n"
+            "Begin Summary\n Found no problems or warnings.\nEnd Summary\n")
+    (tmp_path/"pg_pins.tcllist").write_text("ff ff/VDD power DVDD\nff ff/VSS ground DVSS\n")
+    (tmp_path/"instances.tcllist").write_text("instance\tis_physical\nff\tfalse\n")
+    (tmp_path/"connectivity.rpt").write_text(report)
+    assert supply_connectivity(tmp_path)["status"] == "PASS"
+    full = supply_connectivity(tmp_path, routed_supplies=["DVDD", "DVSS"])
+    assert full["typed_supply_status"] == "PASS" and full["status"] == "FAILED"
+    assert full["general_connectivity"]["required_supply_findings"] == 2
+    for bad in (report.replace(details[1], ""), report.replace("-type all","-type special"),
+                report.replace("Net DVDD:","Net unidentified net:")):
+        with pytest.raises(ValueError):
+            routed_supply_findings(bad, ["DVDD", "DVSS"])
+
+
+def test_clock_measurements_bind_both_corners_and_reject_incomplete_rows(tmp_path):
+    trees = ("Target and measured clock slews (in ps):\nWorst Rising Leaf Slew Trunk Slew\n"
+             "AV_DELAY:both.early 22.7 20.7 35.4 33.2 ignored - ignored -\n"
+             "AV_DELAY:both.late 28.0 25.4 40.9 38.5 explicit 100.0 explicit 100.0\n")
+    skew = ("Skew Group Summary:\nMin ID Max ID Avg ID Std.Dev. ID Skew Target Type\n"
+            "AV_DELAY:both.early primary/AV_FUNCTIONAL - 132.5 214.7 174.9 19.8 ignored - 82.2 -\n"
+            "AV_DELAY:both.late primary/AV_FUNCTIONAL none 155.8 255.6 209.3 23.5 explicit 100.0 99.8 100%\n"
+            "Skew Group Min/Max path pins:\n")
+    (tmp_path/"clock_trees.rpt").write_text(trees)
+    path = tmp_path/"skew_groups.rpt"
+    path.write_text(skew)
+    result = post_cts_clock_measurements(tmp_path)["corners"]
+    assert result["early"]["worst_leaf_rise_ps"] == "22.7" and result["late"]["max_insertion_ps"] == "255.6"
+    for bad in (skew.replace("99.8","NaN"),skew.replace("AV_DELAY:both.late","AV_DELAY:both.early")):
+        path.write_text(bad)
+        with pytest.raises(ValueError):
+            post_cts_clock_measurements(tmp_path)
 
 
 def routed_def(body):
