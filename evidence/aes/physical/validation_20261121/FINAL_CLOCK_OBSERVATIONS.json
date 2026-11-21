@@ -1,0 +1,130 @@
+{
+  "final_netlist_sha256": "85b27a631647023e5a120d7811ebde8e4999bd1ad1081fa772c43470acd8248d",
+  "final_timing_clock": {
+    "native_row": "primary    clk     AV_TT   1000.000   0.000   500.000       n           y",
+    "propagated": true,
+    "source": {
+      "bytes": 1290,
+      "path": "final/winner/output/reports/route/clocks.rpt",
+      "sha256": "9d1735903b3d898f9fc33f12e20b46a6dd41b474b80bd01acda3cf77ca4fe9f9"
+    }
+  },
+  "native_context": "route_live_map_20261121_02",
+  "scope": "The original consumer checked individual early and late primary-tree pin names, LVT masters, arrival and slew against the complete typed inventory before its durable acceptance. The all_registers command has a separate recorded return set.",
+  "sealed_cts_native_coverage_gate": "FAILED",
+  "stages": {
+    "cts": {
+      "all_registers_clock_pins": 2987,
+      "collection": {
+        "bytes": 107361,
+        "path": "final/winner/output/reports/cts/primary_sinks.tcllist",
+        "sha256": "4ef52efe29cf0871ad63dc1c03ced9c2f3a4d4e95f106050cfc04fe8363eac04"
+      },
+      "collection_agrees_with_typed_pins": true,
+      "collection_missing_pins": 0,
+      "collection_unexpected_pins": 0,
+      "foreign_clock_getters": [],
+      "native_primary_trees": {
+        "early": {
+          "bytes": 1070218,
+          "measurements": {
+            "earliest_pin": "key_reg_reg[5][16]/CLK",
+            "fastest_slew_pin": "core_keymem_key_mem_reg[8][104]/CLK",
+            "latest_pin": "core_keymem_key_mem_reg[1][109]/CLK",
+            "max_insertion_ps": "214.7",
+            "max_slew_ps": "22.7",
+            "measured_pins": 2987,
+            "min_insertion_ps": "132.5",
+            "min_slew_ps": "8.3",
+            "sink_arrival_spread_ps": "82.2",
+            "slowest_slew_pin": "core_keymem_key_mem_reg[0][62]/CLK"
+          },
+          "path": "final/winner/output/reports/cts/clock_tree_early.rpt",
+          "sha256": "4a8077c12849d9203b22a20d376bf5a41f0e704f65687042a9f844bc447d726e"
+        },
+        "late": {
+          "bytes": 1070653,
+          "measurements": {
+            "earliest_pin": "key_reg_reg[5][16]/CLK",
+            "fastest_slew_pin": "key_reg_reg[3][8]/CLK",
+            "latest_pin": "core_keymem_prev_key0_reg_reg[29]/CLK",
+            "max_insertion_ps": "255.6",
+            "max_slew_ps": "28.0",
+            "measured_pins": 2987,
+            "min_insertion_ps": "155.8",
+            "min_slew_ps": "10.7",
+            "sink_arrival_spread_ps": "99.8",
+            "slowest_slew_pin": "core_keymem_key_mem_reg[12][17]/CLK"
+          },
+          "path": "final/winner/output/reports/cts/clock_tree_late.rpt",
+          "sha256": "01d06c82ea515aaf3d22d463ae797016acb778b4a96aaa76b6279596c66e10af"
+        }
+      },
+      "typed_inventory": {
+        "bytes": 220867,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/cts_sinks.tcllist",
+        "sha256": "c16db844f9778acc2ee2376fb6921dab45df8edc6aac0bf09935270c2f66b57a"
+      },
+      "typed_register_clock_pins": 2987
+    },
+    "route": {
+      "all_registers_clock_pins": 0,
+      "collection": {
+        "bytes": 0,
+        "path": "final/winner/output/reports/route/primary_sinks.tcllist",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "collection_agrees_with_typed_pins": false,
+      "collection_missing_pins": 2987,
+      "collection_unexpected_pins": 0,
+      "foreign_clock_getters": [],
+      "native_primary_trees": {
+        "early": {
+          "bytes": 1070174,
+          "measurements": {
+            "earliest_pin": "core_keymem_prev_key1_reg_reg[112]/CLK",
+            "fastest_slew_pin": "core_keymem_key_mem_reg[11][104]/CLK",
+            "latest_pin": "core_keymem_key_mem_reg[14][109]/CLK",
+            "max_insertion_ps": "211.4",
+            "max_slew_ps": "23.0",
+            "measured_pins": 2987,
+            "min_insertion_ps": "127.9",
+            "min_slew_ps": "9.1",
+            "sink_arrival_spread_ps": "83.5",
+            "slowest_slew_pin": "block_reg_reg[0][17]/CLK"
+          },
+          "path": "final/winner/output/reports/route/clock_tree_early.rpt",
+          "sha256": "0005e934cdc259d7791d36b8d166f4eee8f808a8eafb2de07c2d3b9caf511825"
+        },
+        "late": {
+          "bytes": 1070640,
+          "measurements": {
+            "earliest_pin": "core_keymem_prev_key1_reg_reg[112]/CLK",
+            "fastest_slew_pin": "core_keymem_key_mem_reg[0][49]/CLK",
+            "latest_pin": "core_keymem_key_mem_reg[14][109]/CLK",
+            "max_insertion_ps": "252.3",
+            "max_slew_ps": "27.6",
+            "measured_pins": 2987,
+            "min_insertion_ps": "152.1",
+            "min_slew_ps": "11.9",
+            "sink_arrival_spread_ps": "100.2",
+            "slowest_slew_pin": "block_reg_reg[0][17]/CLK"
+          },
+          "path": "final/winner/output/reports/route/clock_tree_late.rpt",
+          "sha256": "5a2c75281b1cc88be8c252fe0f65d7c8dbb17dfa1a7ea2eea8f9bcc744bf8a95"
+        }
+      },
+      "typed_inventory": {
+        "bytes": 188010,
+        "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/cts_sinks.tcllist",
+        "sha256": "6b671d7c323ae5a52ee9c7bd1db24a7a18677c193d709728dff5b796fdd9b08a"
+      },
+      "typed_register_clock_pins": 2987
+    }
+  },
+  "state_marker": {
+    "bytes": 10888,
+    "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/final_state.tcllist",
+    "sha256": "59f7919852e3cae9036c72c8cc4cf8a2a1a47946e3bf7c56420f60efedcb97a8"
+  }
+}

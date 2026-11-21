@@ -1,0 +1,278 @@
+{
+  "records": [
+    {
+      "bytes": 11236,
+      "cause": null,
+      "context": "pdn_live_map_20261121_01",
+      "flow_status": "PDN_QUALIFIED",
+      "path": "attempts/pdn_live_map_20261121_01/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "ba41feaa60714133f8d99f2e0a3ba1c5a39a0dff2ea81f7727a02131a07a23e4",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 3280,
+      "cause": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "context": "pdn_02",
+      "flow_status": "NATIVE_FAILED",
+      "path": "attempts/prior_qualification/03_pdn/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "e6511ea9a51b13b558ab54ec7f14dc2149e2877a63777de46fa69191a9bc7df3",
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "bytes": 4847,
+      "cause": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "context": "pdn_03",
+      "flow_status": "NATIVE_FAILED",
+      "path": "attempts/prior_qualification/04_pdn/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "d34529a1a1d20cab3a97b842407d2263da3229ab50ca6411bc95d4fe2a087e96",
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "bytes": 4833,
+      "cause": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "context": "pdn_04",
+      "flow_status": "NATIVE_FAILED",
+      "path": "attempts/prior_qualification/05_width_pattern/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "92c5eba616b17f81352fcc4a0b7313dc7732df9ee807c987f41564212d847d9a",
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "bytes": 4847,
+      "cause": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "context": "pdn_05",
+      "flow_status": "NATIVE_FAILED",
+      "path": "attempts/prior_qualification/06_pad_restriction/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "699150bc7f0a1506514f143d027f2493a3d95f45cd4ab9aa6976e81a5859f3d0",
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "bytes": 5152,
+      "cause": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "context": "pdn_2118_01",
+      "flow_status": "NATIVE_FAILED",
+      "path": "attempts/prior_qualification/07_2118_generation/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "2dade8c202898edc6abcaa8a104ca3d993716d3177a94968da234ba07f55e7e9",
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "bytes": 5234,
+      "cause": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "context": "pdn_replay_2118_02",
+      "flow_status": "NATIVE_FAILED",
+      "path": "attempts/prior_qualification/09_2118_replay/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "38d1a98a2514df144c1b1be5f3a9f48ec57b4b418c1742f8c7bb33cc60628f88",
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "bytes": 3968,
+      "cause": "Innovus capability: state=SUCCEEDED, exit=0; **ERROR: (IMPOAX-142):\tCould not open shared library libinnovusoax22.so : liboaDesign.so: cannot open shared object file: No such file or directory; **ERROR: (IMPOAX-142):\tCould not open shared library libcdsSkillPcell.so : /tools/cadence/INNOVUS191/tools.lnx86/lib/64bit/libcdsSkillPcell.so: undefined symbol: _ZTIN12OpenAccess_413oaFSComponentE; **ERROR: (IMPOAX-142):\tOA features will be disabled in this session.",
+      "context": "pdn_1910_01",
+      "flow_status": "NOT_RUN",
+      "path": "attempts/prior_qualification/10_1910_default_runtime/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "5709c05eb1b7ef50290b0045fcad6d5acc57f819916986c86a880b74625bf256",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 3596,
+      "cause": "Innovus capability: state=FAILED, exit=1; Native completion marker absent; raw receipt retained",
+      "context": "pdn_1910_02",
+      "flow_status": "NOT_RUN",
+      "path": "attempts/prior_qualification/11_1910_bound_runtime/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "cd7e508f85da7d95192d87a9456641558df341e802b4adb5414de427b5332216",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 11096,
+      "cause": null,
+      "context": "pdn_frozen_2118_01",
+      "flow_status": "PDN_QUALIFIED",
+      "path": "attempts/prior_qualification/pdn_frozen_2118_01/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "faa2e42f547153da7a151e6f0905381098e77316fd4ceabc2eb25b3d7024c126",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 11096,
+      "cause": null,
+      "context": "pdn_frozen_2118_01",
+      "flow_status": "PDN_QUALIFIED",
+      "path": "attempts/prior_qualification/pdn_frozen_2118_01/native/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "faa2e42f547153da7a151e6f0905381098e77316fd4ceabc2eb25b3d7024c126",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 5258,
+      "cause": "Single-winner Innovus: state=FAILED, exit=1; @file 319: puts stderr [list AV_PHYSICAL_ERROR $message]; AV_PHYSICAL_ERROR {Documented setter did not establish the rule-derived Pad nominal pitch}",
+      "context": "pdn_nominal_2118_01",
+      "flow_status": "NATIVE_FAILED",
+      "path": "attempts/prior_qualification/pdn_nominal_2118_01/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "02c3af7a4619de014ef5c0a88aebd10f419fb1c4c628f14579bf44022e35a789",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 5258,
+      "cause": "Single-winner Innovus: state=FAILED, exit=1; @file 319: puts stderr [list AV_PHYSICAL_ERROR $message]; AV_PHYSICAL_ERROR {Documented setter did not establish the rule-derived Pad nominal pitch}",
+      "context": "pdn_nominal_2118_01",
+      "flow_status": "NATIVE_FAILED",
+      "path": "attempts/prior_qualification/pdn_nominal_2118_01/native/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "02c3af7a4619de014ef5c0a88aebd10f419fb1c4c628f14579bf44022e35a789",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 16841,
+      "cause": null,
+      "context": "pdn_nominal_2118_02",
+      "flow_status": "PDN_QUALIFIED",
+      "path": "attempts/prior_qualification/pdn_nominal_2118_02/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "e1072d1999508b18c6bfc142345d80c923b131512a0dad415443487ce1afc3bb",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 16841,
+      "cause": null,
+      "context": "pdn_nominal_2118_02",
+      "flow_status": "PDN_QUALIFIED",
+      "path": "attempts/prior_qualification/pdn_nominal_2118_02/native/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "e1072d1999508b18c6bfc142345d80c923b131512a0dad415443487ce1afc3bb",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 14052,
+      "cause": "Single-winner Innovus: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "context": "pdn_replay_2118_02",
+      "flow_status": "NATIVE_FAILED",
+      "path": "attempts/prior_qualification/prior_delivery_R2/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "b2bf8207a447238dceaaa7f9fe8f265b17aae51de435dbb86a9df195800a068a",
+      "validation_status": "BLOCKED_TECHNOLOGY_CONTRACT"
+    },
+    {
+      "bytes": 17047,
+      "cause": "Unknown native connectivity summary line",
+      "context": "qualify_frozen_2118_01",
+      "flow_status": "CTS_PROBED",
+      "path": "attempts/prior_qualification/qualify_frozen_2118_01/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "ba966fc9b8c53ba4bd701e4753324fbac0fa39f0cc6b527089701933c6a6e432",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 17047,
+      "cause": "Unknown native connectivity summary line",
+      "context": "qualify_frozen_2118_01",
+      "flow_status": "CTS_PROBED",
+      "path": "attempts/prior_qualification/qualify_frozen_2118_01/native/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "ba966fc9b8c53ba4bd701e4753324fbac0fa39f0cc6b527089701933c6a6e432",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 22062,
+      "cause": null,
+      "context": "qualify_frozen_2118_01_readback",
+      "flow_status": "CTS_QUALIFIED",
+      "path": "attempts/prior_qualification/qualify_frozen_2118_01_readback/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "ca6f3cb54f25ca2a9a47adf1413991012bcdfb59b4738a34342f3ecbeccffe68",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 22062,
+      "cause": null,
+      "context": "qualify_frozen_2118_01_readback",
+      "flow_status": "CTS_QUALIFIED",
+      "path": "attempts/prior_qualification/qualify_frozen_2118_01_readback/native/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "ca6f3cb54f25ca2a9a47adf1413991012bcdfb59b4738a34342f3ecbeccffe68",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 6752,
+      "cause": "Unqualified SDC command: group_path",
+      "context": "qualify_nominal_2118_01",
+      "flow_status": "NATIVE_FAILED",
+      "path": "attempts/prior_qualification/qualify_nominal_2118_01/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "ffe279283d698ffd6f296cab1e048fa761078289842072853111332c5fe4dfe0",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 6752,
+      "cause": "Unqualified SDC command: group_path",
+      "context": "qualify_nominal_2118_01",
+      "flow_status": "NATIVE_FAILED",
+      "path": "attempts/prior_qualification/qualify_nominal_2118_01/native/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "ffe279283d698ffd6f296cab1e048fa761078289842072853111332c5fe4dfe0",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 5241,
+      "cause": "Lifetime guard drained an interrupted native supervisor",
+      "context": "route_frozen_2118_01",
+      "flow_status": "NOT_RUN",
+      "path": "attempts/prior_qualification/route_frozen_2118_01/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "92ee4123748f79a4adc51664a8055b49341168d0033f69370ba2b3c185ffc5bd",
+      "validation_status": "TIMEOUT"
+    },
+    {
+      "bytes": 5241,
+      "cause": "Lifetime guard drained an interrupted native supervisor",
+      "context": "route_frozen_2118_01",
+      "flow_status": "NOT_RUN",
+      "path": "attempts/prior_qualification/route_frozen_2118_01/native/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "92ee4123748f79a4adc51664a8055b49341168d0033f69370ba2b3c185ffc5bd",
+      "validation_status": "TIMEOUT"
+    },
+    {
+      "bytes": 23868,
+      "cause": null,
+      "context": "qualify_live_map_20261121_01",
+      "flow_status": "CTS_QUALIFIED",
+      "path": "attempts/qualify_live_map_20261121_01/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "3a87022c15a9bb3030a65c79f22f11c89fd9aed2071ff02db10c9b5bde843e30",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 567055,
+      "cause": null,
+      "context": "route_frozen_2118_03",
+      "flow_status": "ROUTED",
+      "path": "attempts/route_frozen_2118_03/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "4d765658811ba817c58db154b0847eba5d22addd59bf8ed0673c3b624a6c87c9",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 3196,
+      "cause": "Routed import: state=RESOURCE_CANCELLED, exit=0; Native completion marker absent; raw receipt retained",
+      "context": "route_observe_20261121_02",
+      "flow_status": "OBSERVATION_INCOMPLETE",
+      "path": "attempts/route_observe_20261121_02/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "a6cc49df83d4f1fac0d22fca38a3bba9aac119e4e3adc699607aba26c41138ff",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 4402,
+      "cause": "Routed route: state=SUCCEEDED, exit=0; **ERROR: (IMPTR-2101):\tLayer M10: Pitch=11520x9 is still less than min width=32000 + min spacing=640.",
+      "context": "route_observe_20261121_03",
+      "flow_status": "OBSERVATION_INCOMPLETE",
+      "path": "attempts/route_observe_20261121_03/FINAL_PHYSICAL_RESULT.json",
+      "sha256": "bd8bfbddb0707a51253635a06cd1f2a577e3cafa8677b1e87048470e1bf3a4d8",
+      "validation_status": "INCOMPLETE_EVIDENCE"
+    },
+    {
+      "bytes": 420,
+      "context": "08_2118_replay_prelaunch",
+      "kind": "prelaunch evidence",
+      "path": "attempts/prior_qualification/08_2118_replay_prelaunch/PRELAUNCH_REJECTION.json",
+      "sha256": "9e28944ff52c79d5643ca33e37da2d5c1c75f21eb7b79a0dbde980b885c06cb5"
+    },
+    {
+      "bytes": 1174,
+      "context": "route_live_map_20261121_01",
+      "kind": "prelaunch evidence",
+      "path": "attempts/route_live_map_20261121_01/SUPERSEDED_BEFORE_LAUNCH.json",
+      "sha256": "6f60d9a979a14df940c8718b624c9f1d29269b1574f84346bd57fd46a3e44c1d"
+    },
+    {
+      "bytes": 1783,
+      "context": "route_observe_20261121_01",
+      "kind": "prelaunch rejection",
+      "path": "attempts/route_observe_20261121_01/dispatch/controller.log",
+      "sha256": "a6fd5a9b8def935176a9a8f0cf71846e067cd9549b8019d9754004d19e5b0e2f"
+    }
+  ],
+  "scope": "Retained physical attempts on the locked AES design and prelaunch outcomes."
+}

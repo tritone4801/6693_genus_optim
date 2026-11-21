@@ -2,18 +2,16 @@
 
 ## 当前结果
 
-四臂综合实验锁定 JOINT_GUIDED 的 `trial_0016`。该设计采用 `forward:explorer_normal`、`inverse:nist_low_depth` 和 MHE，映射面积为 2053.08270 `library_area`，较综合基线下降 7.0129098293%，setup WNS / TNS 为 0.1 / 0 ps。 [综合报告](evidence/aes/synthesis/REPORT.md) · [锁定输入](evidence/aes/synthesis/locked_guided_winner/WINNER.json)
+JOINT_GUIDED 的 `trial_0016` 采用 `forward:explorer_normal`、`inverse:nist_low_depth` 和 MHE（generic medium、map high、opt extreme）。映射面积为 2053.08270 library_area，较综合基线减少 7.0129098293%，综合 setup WNS / TNS 为 0.1 / 0 ps。 [综合报告](evidence/aes/synthesis/REPORT.md) · [赢家输入](evidence/aes/physical/validation_20261121/WINNER_INPUT_LOCK.json)
 
-单赢家物理上下文 `route_frozen_2118_03` 已完成布线、RC 提取和最终等价证明。1 ns 下 setup WNS 为 −29.996 ps，hold WNS 为 −0.725 ps。封存的流程状态为 `ROUTED`，验证状态为 `INCOMPLETE_EVIDENCE`。 [物理报告](evidence/aes/physical/FINAL_REPORT.md) · [原始封存结果](evidence/aes/physical/final/FINAL_PHYSICAL_RESULT.json)
+单赢家物理验证结论为 **FAILED_CONSTRAINTS**，流程状态为 **ROUTED**。冻结的 1 ns 条件下，setup WNS / TNS 为 -29.996 / -2460.840 ps（304 个违例端点），hold 为 -0.725 / -2.855 ps（10 个违例端点）。最终功能单元面积为 2537.51778 library_area。原始 RTL 到实际布线网表的 C2 为 **PASS_PROVEN**，等价比较点 3,019 个。 [最终物理报告](evidence/aes/physical/validation_20261121/FINAL_REPORT.md) · [逐项判定与指标](evidence/aes/physical/validation_20261121/FINAL_PHYSICAL_RESULT.json)
 
-11 月 21 日的单赢家实现已通过楼层规划、电源网格和 CTS 预检。76 个信号引脚全部通过，2,987 个时钟脚全部追溯到主时钟。最终上下文 `route_live_map_20261121_02` 已从锁定的 MHE 网表启动。 [预检结果、最终版本与原生记录](evidence/aes/physical/validation_20261121/)
+全设计几何检查报告 68,352 项，连通性检查报告 2,988 项。电源连通性判定为 **FAILED**。布线后的时钟集合查询返回 0 个脚，早、晚两份逐脚时钟树报告各覆盖 2,987 个脚。 [诊断](evidence/aes/physical/validation_20261121/DIAGNOSIS.md) · [最终设计数据](evidence/aes/physical/validation_20261121/final/winner/output/)
 
 | 内容 | 入口 |
 | --- | --- |
-| 综合、搜索、证明实现 | [auto_vlsi](auto_vlsi/) |
-| 单赢家物理实现、模板与测试源码 | [auto_vlsi_postlock](auto_vlsi_postlock/) · [validate_winner.py](auto_vlsi_postlock/validate_winner.py) |
-| 报告、关键数据、原生收据与复现入口 | [AES 证据索引](evidence/aes/README.md) |
+| 综合、搜索与证明 | [实现](auto_vlsi/) |
+| 单赢家物理实现和测试 | [源码](auto_vlsi_postlock/) · [运行入口](auto_vlsi_postlock/validate_winner.py) |
+| 报告、数据与复现 | [评估证据索引](evidence/aes/README.md) · [原生命令与许可依赖](evidence/aes/physical/validation_20261121/README.md) |
 
-## 复现
-
-仓库保留 AES 流程调用的共享 Genus 模板、物理解析器和模型读取代码。原生执行需要报告所列的 Cadence 工具、许可证和受保护的 ASAP7 输入。 [命令与证据](auto_vlsi/COMMANDS_AND_EVIDENCE.md) · [物理复现](evidence/aes/physical/README.md)
+本次实验覆盖预测性 ASAP7 LVT TT 与绑定的 RC 模型及 Cadence 检查器。原始设计的物理对照未列入本次实验。

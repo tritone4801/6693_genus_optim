@@ -1,0 +1,14 @@
+{
+  "current_native_and_report_files": "evidence/aes/physical/validation_20261121/",
+  "delivery_manifest": "MANIFEST.sha256 is the full expanded evaluation package inventory.",
+  "final_implementation_revision": "e67c37e278fef5e0b41b880c6c0068daa1ece2d8",
+  "final_native_context": "route_live_map_20261121_02",
+  "scope": "Repository locations for the full portable evaluation tree",
+  "shared_logical_prefixes": {
+    "attempts/prior_qualification/": "evidence/aes/physical/attempts/",
+    "attempts/route_frozen_2118_03/": "evidence/aes/physical/final/",
+    "implementation/source/": "Git source tree at e67c37e278fef5e0b41b880c6c0068daa1ece2d8 excluding evidence/",
+    "synthesis/": "evidence/aes/synthesis/",
+    "tests/prior/": "evidence/aes/physical/tests/"
+  }
+}

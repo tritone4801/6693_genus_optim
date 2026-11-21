@@ -1,0 +1,31 @@
+{
+  "context": "route_live_map_20261121_02",
+  "files": [
+    {
+      "bytes": 120,
+      "path": "dispatch_final_driver_20261121_02/driver_identity.json",
+      "sha256": "9c58853804e5106e24592f3f8bfb2aeaa4ac0e296a5c23aa1b30adc1abcb0ad4"
+    },
+    {
+      "bytes": 313,
+      "path": "dispatch_final_driver_20261121_02/final_driver.log",
+      "sha256": "771dfb0f70c9732432ef30e2d02e031c0ea76d0a8e996071d8a2790c5f245a43"
+    },
+    {
+      "bytes": 2788,
+      "path": "dispatch_final_driver_20261121_02/run_final_validation.sh",
+      "sha256": "dac20a3147511e9d96fb33d8a67758b8c4d9c4b10776e50e8b721f351ac189a2"
+    },
+    {
+      "bytes": 2119,
+      "path": "dispatch_live_sequence_20261121_01/run_live_validation.sh",
+      "sha256": "a23b36b0f0768062ffec599ff14b4bcbc9211295ace6f8d40401a5740a6309f2"
+    },
+    {
+      "bytes": 431,
+      "path": "dispatch_live_sequence_20261121_01/sequence.log",
+      "sha256": "59dbf5b3f9406f6fe203f187bb4eca8ce665d96a0aca283d7d35ab87ff198a77"
+    }
+  ],
+  "scope": "Outer dispatcher evidence for native invocation and exit disposition."
+}

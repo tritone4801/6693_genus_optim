@@ -1,0 +1,134 @@
+{
+  "all_net_supply_details": {
+    "by_net_and_object": {
+      "DVDD": {
+        "disconnected special route": 1,
+        "unconnected RESETN terminal (INPUT, SIGNAL)": 2983,
+        "unconnected SETN terminal (INPUT, SIGNAL)": 4
+      },
+      "DVSS": {}
+    },
+    "first_native_record": {
+      "DVDD/disconnected special route": {
+        "line": 3005,
+        "native_detail": "Net DVDD: has special routes with opens at (6.048, 5.916) (342.144, 342.972)"
+      },
+      "DVDD/unconnected RESETN terminal (INPUT, SIGNAL)": {
+        "line": 18,
+        "native_detail": "Net DVDD, Pin Pin: core_result_valid_reg_reg/RESETN; Direction: INPUT; Use: SIGNAL;: has an unconnected terminal at (137.212, 230.616) (138.952, 230.688)"
+      },
+      "DVDD/unconnected SETN terminal (INPUT, SIGNAL)": {
+        "line": 19,
+        "native_detail": "Net DVDD, Pin Pin: core_ready_reg_reg/SETN; Direction: INPUT; Use: SIGNAL;: has an unconnected terminal at (136.996, 232.920) (138.132, 232.992)"
+      }
+    },
+    "report": {
+      "bytes": 470292,
+      "path": "final/winner/output/reports/route/connectivity.rpt",
+      "sha256": "bb684a26f2f76a7d8679a4acf8e134fc59d80be48ca9962b0bce9e0a69128f63"
+    }
+  },
+  "complete_supply_status": "FAILED",
+  "final": {
+    "source": {
+      "bytes": 1979188,
+      "path": "final/stages/winner_innovus/stdout.log",
+      "sha256": "4fd2f3dec11f686ad9cd6f58ec02961b3cc47bcd7b706322113242ece5db2a28"
+    },
+    "warnings": {
+      "NRAG-44": {
+        "count": 11,
+        "messages": {
+          "Track pitch is too small compared with line-2-via pitch.": 18470
+        },
+        "stages": {
+          "cts": 1,
+          "route": 10
+        }
+      },
+      "NRDB-2040": {
+        "count": 1,
+        "messages": {
+          "Rule LEF_DEFAULT doesn't specify any vias that satisfy all of the area rules for layer M2 M3 M4 M5 M6 M7 M8": 18448
+        },
+        "stages": {
+          "cts": 1
+        }
+      },
+      "NRDB-778": {
+        "count": 3,
+        "messages": {
+          "No multicut vias which meet all area rules for LAYER M8 are defined in RULE LEF_DEFAULT. When a LEF MINIMUMCUT rule is defined for a layer, you must define multicut vias for the layer in the LEF file. Edit your LEF file and read it in again.": 18449,
+          "No multicut vias which meet all area rules for LAYER M9 are defined in RULE LEF_DEFAULT. When a LEF MINIMUMCUT rule is defined for a layer, you must define multicut vias for the layer in the LEF file. Edit your LEF file and read it in again.": 18450,
+          "No multicut vias which meet all area rules for LAYER Pad are defined in RULE LEF_DEFAULT. When a LEF MINIMUMCUT rule is defined for a layer, you must define multicut vias for the layer in the LEF file. Edit your LEF file and read it in again.": 18451
+        },
+        "stages": {
+          "cts": 3
+        }
+      }
+    }
+  },
+  "native_typed_supply_status": "PASS",
+  "pdn": {
+    "source": {
+      "bytes": 132704,
+      "path": "attempts/pdn_live_map_20261121_01/stages/winner_innovus/stdout.log",
+      "sha256": "262f9dc8375bbb0b101306087a5bb4a6913ea33cbb66b37707f1592aed1504d6"
+    },
+    "warnings": {}
+  },
+  "scope": "Tagged Innovus and NanoRoute via, wrong-way, floating and off-grid warnings in the recorded raw streams.",
+  "used_vias": {
+    "M2_M1_1": [
+      "M1",
+      "M2",
+      "V1"
+    ],
+    "M3_M2widePWR0p936_1": [
+      "M2",
+      "M3",
+      "V2"
+    ],
+    "M4_M3widePWR0p864_1": [
+      "M3",
+      "M4",
+      "V3"
+    ],
+    "M5_M4widePWR0p864_1": [
+      "M4",
+      "M5",
+      "V4"
+    ],
+    "VIA12": [
+      "M1",
+      "M2",
+      "V1"
+    ],
+    "VIA23": [
+      "M2",
+      "M3",
+      "V2"
+    ],
+    "VIA34": [
+      "M3",
+      "M4",
+      "V3"
+    ],
+    "VIA45": [
+      "M4",
+      "M5",
+      "V4"
+    ],
+    "VIA56": [
+      "M5",
+      "M6",
+      "V5"
+    ],
+    "VIA67": [
+      "M6",
+      "M7",
+      "V6"
+    ]
+  },
+  "via_enclosure_geometry_findings": 5220
+}

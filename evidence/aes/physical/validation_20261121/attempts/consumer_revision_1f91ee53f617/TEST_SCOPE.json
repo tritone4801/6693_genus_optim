@@ -1,0 +1,14 @@
+{
+  "eda_launches": 0,
+  "guard_tests_passed": 2,
+  "guard_tests_skipped": 1,
+  "helpers_cpu_ids": [
+    12,
+    13
+  ],
+  "input_tests_passed": 5,
+  "qualified_successor": "e67c37e278fef5e0b41b880c6c0068daa1ece2d8",
+  "readback_tests_passed": 37,
+  "reason": "The supervisor-loss fixture requires four distinct admitted CPUs. This intermediate parser test used only the two helper CPUs while CTS was running.",
+  "source_revision": "1f91ee53f617f2bb1d4118bfa209821d3322485c"
+}

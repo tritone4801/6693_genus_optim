@@ -1,0 +1,25 @@
+{
+  "affinity": [
+    0,
+    2
+  ],
+  "arguments": [
+    "native",
+    "receipts\\route_live_map_20261121_02.tar.gz",
+    "route_live_map_20261121_02",
+    "final"
+  ],
+  "ended_utc": "2026-11-21T20:08:59.145060+00:00",
+  "native_peak_working_set_bytes": 30601216,
+  "outcome": "SUCCEEDED",
+  "priority": "BelowNormal",
+  "reserved_core_s": null,
+  "sampled_end_rss_bytes": 26681344,
+  "scope": "Single local review/packaging Python process on the Windows workstation",
+  "script": "assemble_current.py",
+  "script_sha256": "d638f2f7b30cb9ec41221c8c917cf9ce0b42ddcf99f0ad8b5f605fea4a6cb275",
+  "started_utc": "2026-11-21T20:08:57.669730+00:00",
+  "system_cpu_s": 0.65625,
+  "user_cpu_s": 0.734375,
+  "wall_s": 1.4689999999245629
+}

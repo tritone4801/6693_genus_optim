@@ -1,0 +1,913 @@
+{
+  "final_native_root": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02",
+  "included_files": [
+    {
+      "bytes": 7721,
+      "export_path": "synthesis/locked_guided_winner/WINNER.json",
+      "sha256": "758836a80f44f4a4f37b1d0b72d0507b9cb64e74772d9af2abba8dcc99bb66f7",
+      "source": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\locked_guided_winner\\WINNER.json"
+    },
+    {
+      "bytes": 12536,
+      "export_path": "synthesis/locked_guided_winner/c1_certificate.json",
+      "sha256": "0ccc4e69d821a50dc78f9bd2f2d91e5f2ffbd394094949ba2e325e9828e55371",
+      "source": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\locked_guided_winner\\c1_certificate.json"
+    },
+    {
+      "bytes": 14187,
+      "export_path": "synthesis/locked_guided_winner/c2_certificate.json",
+      "sha256": "670505be4b7bcd88c2632a9ce6b6653354c05a61461f145269d47b8f4341b34f",
+      "source": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\locked_guided_winner\\c2_certificate.json"
+    },
+    {
+      "bytes": 454214,
+      "export_path": "synthesis/locked_guided_winner/final.sdc",
+      "sha256": "365299ba7ade714868ed88ffa7f57eb1423f9c7e12cb1ead26651d2487dffd55",
+      "source": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\locked_guided_winner\\final.sdc"
+    },
+    {
+      "bytes": 2157503,
+      "export_path": "synthesis/locked_guided_winner/mapped_netlist.v",
+      "sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81",
+      "source": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\locked_guided_winner\\mapped_netlist.v"
+    },
+    {
+      "bytes": 764,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/acceptance/trial_0016/0001/commit_observation.json",
+      "sha256": "4125164935fe33e2bf799d58d29eb35b5b9477839c686e6cb6d68cd82fe5ce4d",
+      "source": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\acceptance\\trial_0016\\0001\\commit_observation.json"
+    },
+    {
+      "bytes": 49020,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/acceptance/trial_0016/0001/validation.json",
+      "sha256": "abade162b15673a73888a03873e0a9c0675abd17bbe50fed7eeb70caed998eed",
+      "source": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\acceptance\\trial_0016\\0001\\validation.json"
+    },
+    {
+      "bytes": 66818,
+      "export_path": "synthesis/raw_study_mirror/common_protocol.json",
+      "sha256": "236cd14ad9993d988613f9899c236181c05f7fd838c8356c206dd037a4c3d497",
+      "source": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\common_protocol.json"
+    },
+    {
+      "bytes": 38481920,
+      "export_path": "synthesis/native_correction_inputs/SOURCE_CAPSULE.tar",
+      "sha256": "8bb68337014f11605a6e131c416b1a40d07e52e8c39b9da3dc0a60e385654ee0",
+      "source": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\native_correction_inputs\\SOURCE_CAPSULE.tar"
+    },
+    {
+      "bytes": 13291520,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/campaign.sqlite3",
+      "sha256": "77444df9821ffe5dce61e63d50cbcd7426304955ab5c5634f9b53be9db1991ec",
+      "source": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\campaign.sqlite3"
+    },
+    {
+      "bytes": 67457,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/protocol.json",
+      "sha256": "106fbf407b31d7008e204e0994e976e68f8fcfe622d23d59688cf3f0855dd9fb",
+      "source": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_CONTINUATION_20261108_R1\\raw_study_mirror\\study\\JOINT_GUIDED\\protocol.json"
+    },
+    {
+      "bytes": 12536,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/consumption/trial_0016/0001/c1.json",
+      "sha256": "0ccc4e69d821a50dc78f9bd2f2d91e5f2ffbd394094949ba2e325e9828e55371",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/consumption/trial_0016/0001/c1.json"
+    },
+    {
+      "bytes": 14187,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/consumption/trial_0016/0001/c2.json",
+      "sha256": "670505be4b7bcd88c2632a9ce6b6653354c05a61461f145269d47b8f4341b34f",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/consumption/trial_0016/0001/c2.json"
+    },
+    {
+      "bytes": 17014,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/c1/binding.json",
+      "sha256": "0f660d529162eabe2bb90122b37101908352d6ea2fc75acf1463f1c4656eb90b",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/c1/binding.json"
+    },
+    {
+      "bytes": 7537,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/c1/proof.do",
+      "sha256": "53a257f4009b2f9bc3fc7dc3260164ea8404f3f429081b6ce998f483c8b43200",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/c1/proof.do"
+    },
+    {
+      "bytes": 16958,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/c2/binding.json",
+      "sha256": "99f8d1039e6f787245b429f454bceed72415a9d1c2e4d2ee63175f8979570328",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/c2/binding.json"
+    },
+    {
+      "bytes": 6693,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/c2/proof.do",
+      "sha256": "519474fa1d011c2833a71f816825137c1d4e6180e0d925053341796704557f7c",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/c2/proof.do"
+    },
+    {
+      "bytes": 18347,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/binding.json",
+      "sha256": "bbf9013874e93c2966d4cb7883f6e9e95de17435fb3ffefc1eadfbff07a6fdf4",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/binding.json"
+    },
+    {
+      "bytes": 10781,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/delays.tsv",
+      "sha256": "f40c494ff9d34cfc56258c5e085fbfd0f501b441e3dba6a4ef5188b6fd22e48f",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/delays.tsv"
+    },
+    {
+      "bytes": 512,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/effective_settings.tsv",
+      "sha256": "99e3023a768b0406a15ea0536b5329a226c09d234c69b67c35648d55477bcda6",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/effective_settings.tsv"
+    },
+    {
+      "bytes": 454214,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/final.sdc",
+      "sha256": "365299ba7ade714868ed88ffa7f57eb1423f9c7e12cb1ead26651d2487dffd55",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/final.sdc"
+    },
+    {
+      "bytes": 2157503,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/final.v",
+      "sha256": "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/final.v"
+    },
+    {
+      "bytes": 1463299,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/leaf_cells.tsv",
+      "sha256": "11fac78bdc1aada180c6b5cf925d78664e9a9788dd2d54e32b6b12dc4076b191",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/leaf_cells.tsv"
+    },
+    {
+      "bytes": 2508,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/ports.tsv",
+      "sha256": "191045fb3aba7680d3ea550404e4618bd95d48b106230d5e2292bf47a16600bd",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/ports.tsv"
+    },
+    {
+      "bytes": 268761,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/reset_exceptions_final.tsv",
+      "sha256": "77408118b50fb71eb2feeed4a749e38d45277db8688c5c8dc1052f606ec0d309",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/reset_exceptions_final.tsv"
+    },
+    {
+      "bytes": 4493,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/scalars.tsv",
+      "sha256": "77f88a3b3d9423b576ade40dfe8edbebe39fa78dcaa3fd0c0eb68139633e59a9",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/scalars.tsv"
+    },
+    {
+      "bytes": 200,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/settings.tsv",
+      "sha256": "241928671d6735dc51e26686711518123ec9f7189609aeacb28028d7987c9ed7",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/jobs/trial_0016/genus/native/settings.tsv"
+    },
+    {
+      "bytes": 895362,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/stages/trial_0016_c1/stdout.log",
+      "sha256": "d939861082b6040bf6620f73e10095ec6f0b9c419b00e83123e3cd00471801ba",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/stages/trial_0016_c1/stdout.log"
+    },
+    {
+      "bytes": 713944,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/stages/trial_0016_c2/stdout.log",
+      "sha256": "24d6fc7e5824c3f1441239f350b9f72c3ee17f551c4eb4879bb8670553728e89",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/stages/trial_0016_c2/stdout.log"
+    },
+    {
+      "bytes": 10489,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/inputs/original/src/rtl/aes_sbox.v",
+      "sha256": "60e7939de3a539176a8514c2e4a477f603173e6ae40512517ed6dfaaa7483fd9",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/inputs/original/src/rtl/aes_sbox.v"
+    },
+    {
+      "bytes": 11471,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/inputs/original/src/rtl/aes_inv_sbox.v",
+      "sha256": "2e64290bf10830008b6cb58427af39e2c6ae9dff5f4cfc282d3afba0cb8dbc35",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/inputs/original/src/rtl/aes_inv_sbox.v"
+    },
+    {
+      "bytes": 12766,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/inputs/original/src/rtl/aes_key_mem.v",
+      "sha256": "d5fbd6124f7b4ac2a50a2dcfaa2a02bfe65f8cb9a387b3488111a257e833ca55",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/inputs/original/src/rtl/aes_key_mem.v"
+    },
+    {
+      "bytes": 14416,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/inputs/original/src/rtl/aes_encipher_block.v",
+      "sha256": "333d985833e52e1072ef7705910ebf7d8788d99c3e97c67c4915e524ef7b7c3f",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/inputs/original/src/rtl/aes_encipher_block.v"
+    },
+    {
+      "bytes": 15644,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/inputs/original/src/rtl/aes_decipher_block.v",
+      "sha256": "ab2bcfd2b665b0a41e2b6eec83c7ea1832094865922a0c7c83a93eed00ef3b13",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/inputs/original/src/rtl/aes_decipher_block.v"
+    },
+    {
+      "bytes": 10557,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/inputs/original/src/rtl/aes_core.v",
+      "sha256": "06259118659263d2cc1e9880854c51a981659841e5e6a6179d536fce6c93aa59",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/inputs/original/src/rtl/aes_core.v"
+    },
+    {
+      "bytes": 8503,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/inputs/original/src/rtl/aes.v",
+      "sha256": "bc52be90d3d1da1ab8cd20a1b126d7e8f55ae4a721e0d478fdf7f901906129cb",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/inputs/original/src/rtl/aes.v"
+    },
+    {
+      "bytes": 3960,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/auto_vlsi_lib/implementations/forward_explorer_normal/circuit.v",
+      "sha256": "a2fc3070b97ac0f1e9fad0a277c8a627538865a30aa7ef0f01b88c71422cb353",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/auto_vlsi_lib/implementations/forward_explorer_normal/circuit.v"
+    },
+    {
+      "bytes": 160,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/auto_vlsi_lib/implementations/forward_explorer_normal/wrapper.v",
+      "sha256": "4df6863d5e9cb420b51c373aaba4d2406f38c69f7cd9a55417de26d7edad2d6d",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/auto_vlsi_lib/implementations/forward_explorer_normal/wrapper.v"
+    },
+    {
+      "bytes": 4266,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/auto_vlsi_lib/implementations/inverse_nist_low_depth/circuit.v",
+      "sha256": "dd7074132988cf2c5a2fd19e22c9cb57e10fe08f32852d95888ed0f1f6e28b45",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/auto_vlsi_lib/implementations/inverse_nist_low_depth/circuit.v"
+    },
+    {
+      "bytes": 10685,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_sbox.v",
+      "sha256": "eef89f6991a5fc83b7757f5bfa2de356b7f3303e0da2b48a94e3ddf9bc5ba216",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_sbox.v"
+    },
+    {
+      "bytes": 11679,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_inv_sbox.v",
+      "sha256": "08627bdb84a1755d5b6ffa12a2db27b1fb6d0efd0602642c8118fa332e026a22",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_inv_sbox.v"
+    },
+    {
+      "bytes": 12766,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_key_mem.v",
+      "sha256": "d5fbd6124f7b4ac2a50a2dcfaa2a02bfe65f8cb9a387b3488111a257e833ca55",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_key_mem.v"
+    },
+    {
+      "bytes": 14416,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_encipher_block.v",
+      "sha256": "333d985833e52e1072ef7705910ebf7d8788d99c3e97c67c4915e524ef7b7c3f",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_encipher_block.v"
+    },
+    {
+      "bytes": 15644,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_decipher_block.v",
+      "sha256": "ab2bcfd2b665b0a41e2b6eec83c7ea1832094865922a0c7c83a93eed00ef3b13",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_decipher_block.v"
+    },
+    {
+      "bytes": 10557,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_core.v",
+      "sha256": "06259118659263d2cc1e9880854c51a981659841e5e6a6179d536fce6c93aa59",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes_core.v"
+    },
+    {
+      "bytes": 8503,
+      "export_path": "synthesis/raw_study_mirror/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes.v",
+      "sha256": "bc52be90d3d1da1ab8cd20a1b126d7e8f55ae4a721e0d478fdf7f901906129cb",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/study/JOINT_GUIDED/candidates/forward_explorer_normal__inverse_nist_low_depth/src/rtl/aes.v"
+    },
+    {
+      "bytes": 41587,
+      "export_path": "WINNER_INPUT_LOCK.json",
+      "sha256": "e722e32ab555d8ae776d1b592cdbe1938bc95741970405c6e09ef618b0772e00",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/e67c37e278fef5e0b41b880c6c0068daa1ece2d8/WINNER_INPUT_LOCK.json"
+    },
+    {
+      "bytes": 53640,
+      "export_path": "final/PHYSICAL_PROTOCOL.json",
+      "sha256": "d67334aa2da02cd3c2c8608cb4936b1f2562cde02bef27f383b31af55f53db1a",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/PHYSICAL_PROTOCOL.json"
+    },
+    {
+      "bytes": 2094520,
+      "export_path": "final/CONSTRAINT_PARITY.json",
+      "sha256": "c06e8e63108c48b3e9d82299622d357f7c87abe6293e6919b5b2fd7ed8822b61",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/CONSTRAINT_PARITY.json"
+    },
+    {
+      "bytes": 23422,
+      "export_path": "final/FINAL_RC_EVIDENCE.json",
+      "sha256": "590787acb00f81f606c8788aeb24ebf05893185f65dad849e07c813dc0d32a52",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/FINAL_RC_EVIDENCE.json"
+    },
+    {
+      "bytes": 1761,
+      "export_path": "final/winner/output/final_rc/annotation_summary.rpt",
+      "sha256": "86bff3ae88a63d7292de83be9c09f5548ceec0eae968c8ce7e7af83ba9ff9f5a",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/final_rc/annotation_summary.rpt"
+    },
+    {
+      "bytes": 311,
+      "export_path": "final/winner/output/final_rc/extraction.tcllist",
+      "sha256": "09d365501a5f147617ab1dc612f4e5f7e72271d153db156c6c9859543e94238f",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/final_rc/extraction.tcllist"
+    },
+    {
+      "bytes": 686565,
+      "export_path": "final/winner/output/final_rc/nets.tcllist",
+      "sha256": "e1da455bf68066e47f1b29fd0756ff3001a9398c805a8619ffa1d4425dde47d8",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/final_rc/nets.tcllist"
+    },
+    {
+      "bytes": 10513872,
+      "export_path": "final/winner/output/final_rc/route.spef",
+      "sha256": "20e9c04994457defc586f02ec5c4c810337eefe1c8082049e0764a04a6a206a7",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/final_rc/route.spef"
+    },
+    {
+      "bytes": 1806,
+      "export_path": "final/winner/output/final_rc/unannotated.rpt",
+      "sha256": "76db3d5500ff16c2cc31f3a93cb3917283fa2846768e97fc987fdd906832bdba",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/final_rc/unannotated.rpt"
+    },
+    {
+      "bytes": 31803,
+      "export_path": "final/winner/output/postroute.db/aes.fp.gz",
+      "sha256": "367ecab3e3621aa3384feb34c10e3655cb833d7604d74e6eb5737e1120fa80a3",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.db/aes.fp.gz"
+    },
+    {
+      "bytes": 3554,
+      "export_path": "final/winner/output/postroute.db/aes.fp.spr.gz",
+      "sha256": "e776375001798b1cad585820eba64b2e59500e07c83e7376f068dd576c70b1c6",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.db/aes.fp.spr.gz"
+    },
+    {
+      "bytes": 2634657,
+      "export_path": "final/winner/output/postroute.db/aes.marker.gz",
+      "sha256": "136445dff0167bcc4a8631581bb24b41eea881495f55803f2dc70ffdd5ff5bae",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.db/aes.marker.gz"
+    },
+    {
+      "bytes": 3763,
+      "export_path": "final/winner/output/postroute.db/aes.metric.gz",
+      "sha256": "cdd2f19ff52a6e25ba976f65338df562ec2c22a856c97c3824e09a98a89ef737",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.db/aes.metric.gz"
+    },
+    {
+      "bytes": 8251,
+      "export_path": "final/winner/output/postroute.db/aes.pg.gz",
+      "sha256": "6bf28295500586baa77b3000613c48e08d85d28a63f7c374e9a11117a97f8235",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.db/aes.pg.gz"
+    },
+    {
+      "bytes": 223513,
+      "export_path": "final/winner/output/postroute.db/aes.place.gz",
+      "sha256": "15ccf9033179b8a8f33b75080934b194e9eae2a336015b1137720336c2decaf0",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.db/aes.place.gz"
+    },
+    {
+      "bytes": 34023,
+      "export_path": "final/winner/output/postroute.db/aes.route.congmap.gz",
+      "sha256": "b4e5be0c4d0bf64c9af15bf2073c42a03dbd01f61959c574d712d549362a8107",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.db/aes.route.congmap.gz"
+    },
+    {
+      "bytes": 2788109,
+      "export_path": "final/winner/output/postroute.db/aes.route.gz",
+      "sha256": "e1cf2278aa642b45bc0708cea6181915f24e7f3d04b0661e625a534c39d148a5",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.db/aes.route.gz"
+    },
+    {
+      "bytes": 755,
+      "export_path": "final/winner/output/postroute.db/aes_power_constraints.tcl",
+      "sha256": "687470e3439beb6ab79127a46c60f3a1eeba1af160b5affcd632acab8bc8210c",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.db/aes_power_constraints.tcl"
+    },
+    {
+      "bytes": 119,
+      "export_path": "final/winner/output/postroute.db/ccopt/clock_trees.bin",
+      "sha256": "7364e2e4a56d4e329eca7da570526008b9bf6bdfbf5969ab4810fb88366babb0",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.db/ccopt/clock_trees.bin"
+    },
+    {
+      "bytes": 9096,
+      "export_path": "final/winner/output/postroute.db/ccopt/skew_groups.bin",
+      "sha256": "382cd0813387f12b67b41643a9cdd64daa268fbc9590b55128cf3f27aca0ec29",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.db/ccopt/skew_groups.bin"
+    },
+    {
+      "bytes": 132030,
+      "export_path": "final/winner/output/postroute.db/mmmc/modes/AV_FUNCTIONAL/AV_FUNCTIONAL.sdc",
+      "sha256": "285728f3a71e2445e8a20697f03368f52a123d4f900f6747d98f3f341b47e82b",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.db/mmmc/modes/AV_FUNCTIONAL/AV_FUNCTIONAL.sdc"
+    },
+    {
+      "bytes": 878116,
+      "export_path": "final/winner/output/postroute.db/mmmc/pathgroup.sdc",
+      "sha256": "ff1c2fe0f76a46be500c12965292f213cfe44d1433a822328020e085690ecf7d",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.db/mmmc/pathgroup.sdc"
+    },
+    {
+      "bytes": 0,
+      "export_path": "final/winner/output/postroute.db/mmmc/views/AV_TT/latency.sdc",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.db/mmmc/views/AV_TT/latency.sdc"
+    },
+    {
+      "bytes": 13269636,
+      "export_path": "final/winner/output/postroute.def",
+      "sha256": "a777e4e1a7a6394b63c08d06840ab86079cfa624db5fc80def90e13459738f49",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.def"
+    },
+    {
+      "bytes": 1010089,
+      "export_path": "final/winner/output/postroute.sdc",
+      "sha256": "67b02e792c3633be2e78b081cfcc21d9b2e2299f7deb5f42cc955cdbecef30bc",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.sdc"
+    },
+    {
+      "bytes": 2437943,
+      "export_path": "final/winner/output/postroute.v",
+      "sha256": "85b27a631647023e5a120d7811ebde8e4999bd1ad1081fa772c43470acd8248d",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute.v"
+    },
+    {
+      "bytes": 2881155,
+      "export_path": "final/winner/output/postroute_pg.v",
+      "sha256": "c21a32a41deb4f2e77ca92ea96914189fa1d3ed52e14b91099ce8ea7d3db01ec",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/postroute_pg.v"
+    },
+    {
+      "bytes": 1918168,
+      "export_path": "final/winner/output/reports/route/analysis_coverage_hold.rpt",
+      "sha256": "e20587441f2daede7aa1a07d0b5810fe2c1d8e4d4681da34ac3e7ad77b2e3381",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/analysis_coverage_hold.rpt"
+    },
+    {
+      "bytes": 3473994,
+      "export_path": "final/winner/output/reports/route/analysis_coverage_setup.rpt",
+      "sha256": "b987c0f5ece682bb0dc2d08bac854c3aebb591429dc13398e2e35bf0e71a358e",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/analysis_coverage_setup.rpt"
+    },
+    {
+      "bytes": 44,
+      "export_path": "final/winner/output/reports/route/analysis_modes.tcllist",
+      "sha256": "db8cb6b145d243393218ae09ec05751a8d43aec1dae34a63caa6c4dc7f224953",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/analysis_modes.tcllist"
+    },
+    {
+      "bytes": 13271601,
+      "export_path": "final/winner/output/reports/route/before_pg_trim.def",
+      "sha256": "1fb9efafecf3257891b9c350ce07d4ac86d9e7bb1e593c41fbc71d71780ea49e",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/before_pg_trim.def"
+    },
+    {
+      "bytes": 1070174,
+      "export_path": "final/winner/output/reports/route/clock_tree_early.rpt",
+      "sha256": "0005e934cdc259d7791d36b8d166f4eee8f808a8eafb2de07c2d3b9caf511825",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/clock_tree_early.rpt"
+    },
+    {
+      "bytes": 1070640,
+      "export_path": "final/winner/output/reports/route/clock_tree_late.rpt",
+      "sha256": "5a2c75281b1cc88be8c252fe0f65d7c8dbb17dfa1a7ea2eea8f9bcc744bf8a95",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/clock_tree_late.rpt"
+    },
+    {
+      "bytes": 879,
+      "export_path": "final/winner/output/reports/route/clock_uncertainty.rpt",
+      "sha256": "31d2629bacb13d86fe55963d94ee02ac442d8687a438b4b65b4fe7eecd8974eb",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/clock_uncertainty.rpt"
+    },
+    {
+      "bytes": 1290,
+      "export_path": "final/winner/output/reports/route/clocks.rpt",
+      "sha256": "9d1735903b3d898f9fc33f12e20b46a6dd41b474b80bd01acda3cf77ca4fe9f9",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/clocks.rpt"
+    },
+    {
+      "bytes": 79,
+      "export_path": "final/winner/output/reports/route/congestion.rpt",
+      "sha256": "be99174e8e11260c0bdfcd3881121ef55bf32892bbd037d9c48f5b19491b2d9d",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/congestion.rpt"
+    },
+    {
+      "bytes": 470292,
+      "export_path": "final/winner/output/reports/route/connectivity.rpt",
+      "sha256": "bb684a26f2f76a7d8679a4acf8e134fc59d80be48ca9962b0bce9e0a69128f63",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/connectivity.rpt"
+    },
+    {
+      "bytes": 34809,
+      "export_path": "final/winner/output/reports/route/constraints.rpt",
+      "sha256": "7e37430fa3d3fc5b96a211e4cc6340bc004ea11f938f41fc005c34c95acba7d0",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/constraints.rpt"
+    },
+    {
+      "bytes": 188010,
+      "export_path": "final/winner/output/reports/route/cts_sinks.tcllist",
+      "sha256": "6b671d7c323ae5a52ee9c7bd1db24a7a18677c193d709728dff5b796fdd9b08a",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/cts_sinks.tcllist"
+    },
+    {
+      "bytes": 1010091,
+      "export_path": "final/winner/output/reports/route/effective.sdc",
+      "sha256": "4aae7262bc7b1cddf4e79311b5406b96431667a8ffba847ebabd7085341515a6",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/effective.sdc"
+    },
+    {
+      "bytes": 52,
+      "export_path": "final/winner/output/reports/route/full_precision_wns.tcllist",
+      "sha256": "8c3364fb2b21adbb095c548bd6744bafb8f7d1abdded57743d0b19ca6bb5df7d",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/full_precision_wns.tcllist"
+    },
+    {
+      "bytes": 10585808,
+      "export_path": "final/winner/output/reports/route/geometry.rpt",
+      "sha256": "08eb612fb8722399f5af3d752d9d873543cbaaa8cb24ac86cf469d5f074fbaeb",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/geometry.rpt"
+    },
+    {
+      "bytes": 3227,
+      "export_path": "final/winner/output/reports/route/geometry_and_pins.tcllist",
+      "sha256": "c8ba815c8a5e9db8ae7f6c6f1ca24ff717ca5b6af4e2a792cdb378e1a4bcfd1d",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/geometry_and_pins.tcllist"
+    },
+    {
+      "bytes": 20950491,
+      "export_path": "final/winner/output/reports/route/hold_paths.rpt",
+      "sha256": "c8731fa884e9bdbc17d88b301a5bd1787b0f325e6544866d757017ff936a5fab",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/hold_paths.rpt"
+    },
+    {
+      "bytes": 842,
+      "export_path": "final/winner/output/reports/route/hold_summary.rpt",
+      "sha256": "98ef4dc4a9e4feea4e6f93da154c05b71d436c110f2ce668315d74985da24bab",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/hold_summary.rpt"
+    },
+    {
+      "bytes": 798018,
+      "export_path": "final/winner/output/reports/route/instances.tcllist",
+      "sha256": "02689198b003d7a4819fe2fa9372237f5e3a915ad39e6c214a59be93eb6181a2",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/instances.tcllist"
+    },
+    {
+      "bytes": 690,
+      "export_path": "final/winner/output/reports/route/max_capacitance.rpt",
+      "sha256": "cf3b15b9397f47262aad8939f5415d8d9145289892b4ac99535918ad42b6e584",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/max_capacitance.rpt"
+    },
+    {
+      "bytes": 854,
+      "export_path": "final/winner/output/reports/route/max_capacitance_all.rpt",
+      "sha256": "9d8eaf6a8d9b2a18118693ae3436f8f02c3d090b9be1a48d2c32ff662bc2e2ba",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/max_capacitance_all.rpt"
+    },
+    {
+      "bytes": 675,
+      "export_path": "final/winner/output/reports/route/max_fanout.rpt",
+      "sha256": "4f77ebb4a8a3ac1f2417a8cd305f5b562940f0b81846a1882e03f32ea45370fe",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/max_fanout.rpt"
+    },
+    {
+      "bytes": 659,
+      "export_path": "final/winner/output/reports/route/max_fanout_all.rpt",
+      "sha256": "52d83d2dc5fb1c9581a14ad4b8b64ab1c428e543233ac5ba6c468e37251d255e",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/max_fanout_all.rpt"
+    },
+    {
+      "bytes": 687,
+      "export_path": "final/winner/output/reports/route/max_transition.rpt",
+      "sha256": "af3574e0f4513f6b55aad022b8ac273d0cc79519e88ccb1e0efb740eb25ac5ae",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/max_transition.rpt"
+    },
+    {
+      "bytes": 839,
+      "export_path": "final/winner/output/reports/route/max_transition_all.rpt",
+      "sha256": "e95c6128a2e2f25ae4ae2275d85d6a5084aec05f423c91bb29a4d111cff2c9cd",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/max_transition_all.rpt"
+    },
+    {
+      "bytes": 1480947,
+      "export_path": "final/winner/output/reports/route/nanoroute_gcells.rpt",
+      "sha256": "c83153cb74f00f2be9dc88a5da1a21c87f7d3676d352e9566890a9872f8d6477",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/nanoroute_gcells.rpt"
+    },
+    {
+      "bytes": 1518,
+      "export_path": "final/winner/output/reports/route/operating_conditions.rpt",
+      "sha256": "9c49b6ddecae615d2d349529b823134065ed52fbd480cf42446c4cb0bdb1bc11",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/operating_conditions.rpt"
+    },
+    {
+      "bytes": 770,
+      "export_path": "final/winner/output/reports/route/pg_connectivity.rpt",
+      "sha256": "4c1c2801581ecd470b8c47a410fa116c548af6831af7248c8626b5a453a259c9",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/pg_connectivity.rpt"
+    },
+    {
+      "bytes": 47164,
+      "export_path": "final/winner/output/reports/route/pg_connectivity_before_trim.rpt",
+      "sha256": "036511b46787153c4df59f392ca11df25677cacf8ba24b3ce4a3cb0812b2332a",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/pg_connectivity_before_trim.rpt"
+    },
+    {
+      "bytes": 591,
+      "export_path": "final/winner/output/reports/route/pg_geometry_after_trim.rpt",
+      "sha256": "216b4ab4c5f6f6cea4e18bad759db23854dcf500a88609d94e53fd02ae57615f",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/pg_geometry_after_trim.rpt"
+    },
+    {
+      "bytes": 1631611,
+      "export_path": "final/winner/output/reports/route/pg_pins.tcllist",
+      "sha256": "a6214fb2e10274b497eccfbb1730d2c89fccd7861687343e9aa8aab35a922e25",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/pg_pins.tcllist"
+    },
+    {
+      "bytes": 820,
+      "export_path": "final/winner/output/reports/route/placement.rpt",
+      "sha256": "a92078de5acf7f988cea88595fa148ed799437bbc5f91b84b9014a42d7ec7482",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/placement.rpt"
+    },
+    {
+      "bytes": 16197,
+      "export_path": "final/winner/output/reports/route/ports.rpt",
+      "sha256": "9df9d1bd8adda6f8bc1008458b8b538d384f6f5ab12a98dbaad5d2d67cd4fa19",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/ports.rpt"
+    },
+    {
+      "bytes": 0,
+      "export_path": "final/winner/output/reports/route/primary_sinks.tcllist",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/primary_sinks.tcllist"
+    },
+    {
+      "bytes": 40,
+      "export_path": "final/winner/output/reports/route/propagated_clock.rpt",
+      "sha256": "ed6d3c3666f9b1e08a72126e67e473ccae9c4fe075464ff0ff9c7f9e9a476689",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/propagated_clock.rpt"
+    },
+    {
+      "bytes": 24,
+      "export_path": "final/winner/output/reports/route/propagated_clock_return.tcllist",
+      "sha256": "77fbb4a590adfee6c42616b251b3c9150d753efce34d523b9e8de307fc272b5e",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/propagated_clock_return.tcllist"
+    },
+    {
+      "bytes": 7091,
+      "export_path": "final/winner/output/reports/route/route_multi_cut.rpt",
+      "sha256": "6111e502cd718ab9be73721bb0ee1b70c73cd4321cec15bc0f65fa0bfed587cf",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/route_multi_cut.rpt"
+    },
+    {
+      "bytes": 8808,
+      "export_path": "final/winner/output/reports/route/route_summary.rpt",
+      "sha256": "756898b2cc27a3181442ff4626008b3ab76172c667f1833add92578f129f9f22",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/route_summary.rpt"
+    },
+    {
+      "bytes": 33695999,
+      "export_path": "final/winner/output/reports/route/setup_paths.rpt",
+      "sha256": "e1ca6d0c4e99d808c1b46d841da9978a9398310683503ef0ba12aa0b29fa6de3",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/setup_paths.rpt"
+    },
+    {
+      "bytes": 869,
+      "export_path": "final/winner/output/reports/route/setup_summary.rpt",
+      "sha256": "eaf3fc770099125b112b40cffc26b55bf48abcf4e0fd2ccfa961d187c2d3ff92",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/setup_summary.rpt"
+    },
+    {
+      "bytes": 130196,
+      "export_path": "final/winner/output/reports/route/summary/aes.main.htm.ascii",
+      "sha256": "519d85694a252ab91e1984f66f621b8528d20a13003b627a426aef237d821b4b",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/summary/aes.main.htm.ascii"
+    },
+    {
+      "bytes": 283321,
+      "export_path": "final/winner/output/reports/route/timing_coverage.rpt",
+      "sha256": "9745731b2b00e6ecd55dc6d36fac48af8413326c068f110e4843fd01eeabfebc",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/timing_coverage.rpt"
+    },
+    {
+      "bytes": 14751328,
+      "export_path": "final/winner/output/reports/route/unconstrained_paths.rpt",
+      "sha256": "f008eaddc7a0c9e1326e0187da8525600bae50777158d152bf4ded789477917e",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/reports/route/unconstrained_paths.rpt"
+    },
+    {
+      "bytes": 876,
+      "export_path": "final/winner/output/semantics/route/clock_uncertainty.rpt",
+      "sha256": "fcc292226144c56935fb9b2057f6c9873491d49ac04b60733edc8b22f4c41e73",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/semantics/route/clock_uncertainty.rpt"
+    },
+    {
+      "bytes": 1287,
+      "export_path": "final/winner/output/semantics/route/clocks.rpt",
+      "sha256": "f1c48de245f3150e6d74d789bcedeaadee1db0c1ff56a630739381d7b27fe022",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/semantics/route/clocks.rpt"
+    },
+    {
+      "bytes": 1010088,
+      "export_path": "final/winner/output/semantics/route/effective.sdc",
+      "sha256": "55bdecefddeb2555679fb686d84bce053b02538b430b97a1697459f092762a8b",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/semantics/route/effective.sdc"
+    },
+    {
+      "bytes": 435039,
+      "export_path": "final/winner/output/semantics/route/objects.tcllist",
+      "sha256": "89c8c4f1f52cafa619f8a3b3e13f5f1064db3f7244769ed4087a568c7623802e",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/semantics/route/objects.tcllist"
+    },
+    {
+      "bytes": 16194,
+      "export_path": "final/winner/output/semantics/route/ports.rpt",
+      "sha256": "0aff47c64d127914aad664317358291f65ab01d2ab37b900129231facaa1b8f1",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/semantics/route/ports.rpt"
+    },
+    {
+      "bytes": 10888,
+      "export_path": "final/winner/output/final_state.tcllist",
+      "sha256": "59f7919852e3cae9036c72c8cc4cf8a2a1a47946e3bf7c56420f60efedcb97a8",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/winner/output/final_state.tcllist"
+    },
+    {
+      "bytes": 141545,
+      "export_path": "final/stages/innovus_capability/receipt.json",
+      "sha256": "93447b8072a89cf0362a4942c47b09c74f220f4f7779b4d898e14d3173ae7884",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/stages/innovus_capability/receipt.json"
+    },
+    {
+      "bytes": 4938,
+      "export_path": "final/stages/innovus_capability/stdout.log",
+      "sha256": "60e79e0d81287d6d63c956fd96ad387b166b264f737a8170c8ce9bf1455e8ea9",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/stages/innovus_capability/stdout.log"
+    },
+    {
+      "bytes": 149717,
+      "export_path": "final/stages/winner_final_c2/receipt.json",
+      "sha256": "eab1200d121a40d5fd0068355cd7db76b7b840344547c4954d568ad2a571f64b",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/stages/winner_final_c2/receipt.json"
+    },
+    {
+      "bytes": 688065,
+      "export_path": "final/stages/winner_final_c2/stdout.log",
+      "sha256": "0dfa22b744ed85b8c6e0826bfbea10b7d6b4656abe36aaf9721e7a7593526b14",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/stages/winner_final_c2/stdout.log"
+    },
+    {
+      "bytes": 3950725,
+      "export_path": "final/stages/winner_innovus/receipt.json",
+      "sha256": "bf3008151e79c5296c7a84482cb63855ca2915bdc7cd0577ae82b4b639cf81b7",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/stages/winner_innovus/receipt.json"
+    },
+    {
+      "bytes": 1979188,
+      "export_path": "final/stages/winner_innovus/stdout.log",
+      "sha256": "4fd2f3dec11f686ad9cd6f58ec02961b3cc47bcd7b706322113242ece5db2a28",
+      "source": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_live_map_20261121_02/stages/winner_innovus/stdout.log"
+    }
+  ],
+  "native_database_export_inventory": "final/EXPORT_SCOPE.json",
+  "parent_synthesis_archive": {
+    "bytes": 80427922,
+    "path": "D:\\Cadence_projects\\6693_PROJECT\\01_CURRENT\\AUTO_VLSI_AES\\AUTO_VLSI_AES_CONT_EVAL_20261109_R1.zip",
+    "sha256": "1881c5d3742b5f03db74ab3d25f0a773257505508e6e74180f0042dc90175000",
+    "url": "https://drive.google.com/file/d/1N_tLkVkpwI1ezbgoQm4vHU3FYoymmAgV/view"
+  },
+  "protected_inputs_and_tools": [
+    {
+      "bytes": 499,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/asap7_identity_none.ccl",
+      "sha256": "390d910fe99da4786b2efe3a87b96e18986e26d6ea80f24fbe4bfdd39c197512"
+    },
+    {
+      "bytes": 22318,
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef",
+      "sha256": "b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e"
+    },
+    {
+      "bytes": 388399,
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef",
+      "sha256": "345483307799712942ba9c40c856707ab2247ca95ffc9e1321b77db1fcab4af7"
+    },
+    {
+      "bytes": 388399,
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef",
+      "sha256": "2b54ea5b087ee7cbfa003446d8ac7d5761e68511221bb9e2b1b3b4d49137dfe6"
+    },
+    {
+      "bytes": 389035,
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef",
+      "sha256": "fbd51cce79384ea312e047a1fe89edd45f2c26c9db7bbc9361bd1e9e7a5e839b"
+    },
+    {
+      "bytes": 4274330,
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz",
+      "sha256": "d71c2cbd8778e331c6dc12538648f37a9064781e8d5b339ac2a29e612dcc3a6a"
+    },
+    {
+      "bytes": 69603,
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz",
+      "sha256": "91af942beed0a3ee641700f8d83c3dddea72df1d8b5b405ab4926d7e39f2f871"
+    },
+    {
+      "bytes": 3844312,
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz",
+      "sha256": "fc057a5767eecb9bcf6ad9b2aff8caf3f8653e757a5e3babea38cbff509caee9"
+    },
+    {
+      "bytes": 249143,
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz",
+      "sha256": "589bdb6a2d30f37695d91197dd51f23f81533791e1d58fcd0e7f9c2fee83b821"
+    },
+    {
+      "bytes": 451970,
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz",
+      "sha256": "dbdf280dc229085ece9eb188f4cc6562fcd860ef00601b2a76ff9b007f696708"
+    },
+    {
+      "bytes": 2369,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/SHA256_ASAP7_MODEL_R7/model_candidate/loader.tcl",
+      "sha256": "a3937cbb2ac63eed8279ad8cc9228362749f38c925a1a959bae7af21b8de78ae"
+    },
+    {
+      "bytes": 67737346,
+      "path": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06",
+      "sha256": "e72a2ae01c97013cb9c385d36e242cd714479d82d8ebb3662692a9d2bc97a9cb"
+    },
+    {
+      "bytes": 22088791,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/technology_store/90f61ab826167d6a8bcdb4fa6c54a4e1cddbfd3e663d1107c752203267947e7f/00_asap7sc7p5t_AO_LVT_TT_nldm_211120.lib",
+      "sha256": "b9b7c4f4f64b068b2d4de127788be966b66a0be733d99ff56cf1e9c389557055"
+    },
+    {
+      "bytes": 308471,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/technology_store/90f61ab826167d6a8bcdb4fa6c54a4e1cddbfd3e663d1107c752203267947e7f/01_asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib",
+      "sha256": "4b0329b76632abf4ef77b92b2e3e08ee91987597920533ba3e3594922650e1c8"
+    },
+    {
+      "bytes": 19868587,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/technology_store/90f61ab826167d6a8bcdb4fa6c54a4e1cddbfd3e663d1107c752203267947e7f/02_asap7sc7p5t_OA_LVT_TT_nldm_211120.lib",
+      "sha256": "03927c1df9e1b14ad9f0401472d4cd5679fb4f62f36f9d32b2d2b2dd7d67bc6b"
+    },
+    {
+      "bytes": 1510902,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/technology_store/90f61ab826167d6a8bcdb4fa6c54a4e1cddbfd3e663d1107c752203267947e7f/03_asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib",
+      "sha256": "26a5c376ff4393059bcf0f34dc0ad0b55ba3f1ded4b960e83063aa7e8e4ae8d2"
+    },
+    {
+      "bytes": 2301259,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_CONTINUATION_20261108_R1/technology_store/90f61ab826167d6a8bcdb4fa6c54a4e1cddbfd3e663d1107c752203267947e7f/04_asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib",
+      "sha256": "df7c34ab724fe36842812ea90580e36a4fa36659c10eee554fc04d5ff3b0b0c6"
+    },
+    {
+      "bytes": 8738,
+      "path": "/tools/cadence/INNOVUS/21.18/bin/innovus",
+      "sha256": "bfb486c27122b924d839ea8eab8c350618040ae1d12ca6532695089e676dd409"
+    },
+    {
+      "bytes": 1122102672,
+      "path": "/tools/cadence/INNOVUS/21.18/tools.lnx86/innovus/bin/64bit/innovus",
+      "sha256": "22f47bd5c03750ec7bc32404d717a7732c18f33e49b4f63c221edc3182bebeea"
+    },
+    {
+      "bytes": 8738,
+      "path": "/tools/cadence/CONFRML/21.20/bin/lec",
+      "sha256": "6f3538a16924fe3aad21f9a7d92ccddf2c078526716809a2ffa16eed54984e2e"
+    },
+    {
+      "bytes": 24526776,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_NATIVE_20261104_06/native_environment/venv/bin/python",
+      "sha256": "9c93d7f8dd479e73165ff69f2269727beb433b0d94e74064e122fdcd5047b0a4"
+    },
+    {
+      "bytes": 20405,
+      "path": "/tools/cadence/INNOVUS/21.18/doc/TCRcom/report_clock_tree_structure.html",
+      "sha256": "e35e8be4e5d8a461de6127783a9edd28279b744979c2b22c580af70a0047d1ec"
+    },
+    {
+      "bytes": 24382,
+      "path": "/tools/cadence/INNOVUS/21.18/doc/TCRcom/report_clock_trees.html",
+      "sha256": "41eec4fdf4c0094292dc7909611f9030a2d387732adba356766404a9f0ec5165"
+    },
+    {
+      "bytes": 21874,
+      "path": "/tools/cadence/INNOVUS/21.18/doc/TCRcom/report_skew_groups.html",
+      "sha256": "5b238b126f83b88d65fafecf8a3c0bcc05e34d48bd2d1d339144f750e4a99c91"
+    },
+    {
+      "bytes": 11235,
+      "path": "/tools/cadence/INNOVUS/21.18/doc/TCRcom/all_registers.html",
+      "sha256": "7100bbbeaa55b8b4d3bdfb3c49c598e7f5b9282e82dc26eafcaf81db32230608"
+    },
+    {
+      "bytes": 8217,
+      "path": "/tools/cadence/INNOVUS/21.18/doc/innovusTCR/dumpNanoCongestArea.html",
+      "sha256": "5027fa141130655695d98a20c300bc45c94cf5fbfcce0d13faa7b3ebcb184786"
+    }
+  ],
+  "schema_version": "auto_vlsi.winner_export_bindings.v1"
+}

@@ -1,0 +1,163 @@
+{
+  "accounting": "Process CPU consumption, reserved core time, native wall time and sampled descendant RSS have separate fields. RSS sampling is a soft envelope.",
+  "aggregate_soft_bytes": 12884901888,
+  "context": "route_live_map_20261121_02",
+  "controller": {
+    "controller_cpu_s_this_generation": 131.22424,
+    "controller_peak_rss_bytes": 251539456,
+    "cpu_pool": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "nice": 10
+  },
+  "cpu_pool": [
+    10,
+    11,
+    12,
+    13
+  ],
+  "helper_allowance_bytes": 1073741824,
+  "host_free_reserve_bytes": 3221225472,
+  "limits": {
+    "capability_s": 180,
+    "cleanup_s": 30,
+    "consume_s": 480,
+    "context_s": 16200,
+    "innovus_s": 13200,
+    "proof_s": 1800
+  },
+  "native_lane": [
+    10,
+    11
+  ],
+  "native_resources": [
+    {
+      "affinity": [
+        10,
+        11
+      ],
+      "measured_cpu_s": 30.499831,
+      "native_wall_s": 40.897549629211426,
+      "observed_nice": 10,
+      "remaining_owned": [],
+      "reserved_core_s": 96.09745628200471,
+      "sampled_peak_rss_sum_bytes": 1589084160,
+      "source": {
+        "bytes": 141545,
+        "path": "final/stages/innovus_capability/receipt.json",
+        "sha256": "93447b8072a89cf0362a4942c47b09c74f220f4f7779b4d898e14d3173ae7884"
+      },
+      "stage": "innovus_capability",
+      "state": "SUCCEEDED",
+      "tagged_native_errors": []
+    },
+    {
+      "affinity": [
+        10,
+        11
+      ],
+      "measured_cpu_s": 66.048212,
+      "native_wall_s": 51.879454135894775,
+      "observed_nice": 10,
+      "remaining_owned": [],
+      "reserved_core_s": 116.2886617560871,
+      "sampled_peak_rss_sum_bytes": 670371840,
+      "source": {
+        "bytes": 149717,
+        "path": "final/stages/winner_final_c2/receipt.json",
+        "sha256": "eab1200d121a40d5fd0068355cd7db76b7b840344547c4954d568ad2a571f64b"
+      },
+      "stage": "winner_final_c2",
+      "state": "SUCCEEDED",
+      "tagged_native_errors": []
+    },
+    {
+      "affinity": [
+        10,
+        11
+      ],
+      "measured_cpu_s": 18840.54375,
+      "native_wall_s": 10748.056285619736,
+      "observed_nice": 10,
+      "remaining_owned": [],
+      "reserved_core_s": 21509.264884931967,
+      "sampled_peak_rss_sum_bytes": 4136570880,
+      "source": {
+        "bytes": 3950725,
+        "path": "final/stages/winner_innovus/receipt.json",
+        "sha256": "bf3008151e79c5296c7a84482cb63855ca2915bdc7cd0577ae82b4b639cf81b7"
+      },
+      "stage": "winner_innovus",
+      "state": "SUCCEEDED",
+      "tagged_native_errors": []
+    }
+  ],
+  "native_tech_ict_extraction_messages": {
+    "#layer[10] tech spc 32000 != ict spc 640.0": {
+      "count": 6,
+      "first_line": 36456,
+      "stages": {
+        "route": 6
+      }
+    },
+    "#layer[1] tech spc 288 != ict spc 464.0": {
+      "count": 6,
+      "first_line": 36442,
+      "stages": {
+        "route": 6
+      }
+    },
+    "#layer[1] tech width 288 != ict width 400.0": {
+      "count": 6,
+      "first_line": 36440,
+      "stages": {
+        "route": 6
+      }
+    },
+    "#layer[4] tech spc 384 != ict spc 288.0": {
+      "count": 6,
+      "first_line": 36446,
+      "stages": {
+        "route": 6
+      }
+    },
+    "#layer[4] tech width 384 != ict width 288.0": {
+      "count": 6,
+      "first_line": 36444,
+      "stages": {
+        "route": 6
+      }
+    },
+    "#layer[6] tech spc 512 != ict spc 384.0": {
+      "count": 6,
+      "first_line": 36450,
+      "stages": {
+        "route": 6
+      }
+    },
+    "#layer[6] tech width 512 != ict width 384.0": {
+      "count": 6,
+      "first_line": 36448,
+      "stages": {
+        "route": 6
+      }
+    },
+    "#layer[8] tech spc 640 != ict spc 512.0": {
+      "count": 6,
+      "first_line": 36454,
+      "stages": {
+        "route": 6
+      }
+    },
+    "#layer[8] tech width 640 != ict width 512.0": {
+      "count": 6,
+      "first_line": 36452,
+      "stages": {
+        "route": 6
+      }
+    }
+  }
+}

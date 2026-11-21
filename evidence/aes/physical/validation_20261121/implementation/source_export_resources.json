@@ -1,0 +1,22 @@
+{
+  "affinity": [
+    0,
+    2
+  ],
+  "arguments": [
+    "e67c37e278fef5e0b41b880c6c0068daa1ece2d8"
+  ],
+  "ended_utc": "2026-11-21T17:05:30.621304+00:00",
+  "native_peak_working_set_bytes": 26734592,
+  "outcome": "SUCCEEDED",
+  "priority": "BelowNormal",
+  "reserved_core_s": null,
+  "sampled_end_rss_bytes": 25333760,
+  "scope": "Single local review/packaging Python process on the Windows workstation",
+  "script": "update_release.py",
+  "script_sha256": "bec7a0fd14c0be96a1f270bc2c7db7ac60c434be19fee71e8c28d3a65a7a9099",
+  "started_utc": "2026-11-21T17:05:30.044509+00:00",
+  "system_cpu_s": 0.203125,
+  "user_cpu_s": 0.046875,
+  "wall_s": 0.5779999999795109
+}

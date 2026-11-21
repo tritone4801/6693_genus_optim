@@ -1,0 +1,52 @@
+{
+  "by_layer": {
+    "EndOfLine": {
+      "M1": 60144,
+      "M4": 1
+    },
+    "MAR": {
+      "M1": 2987
+    },
+    "VIAENCLOSURE": {
+      "V3": 3822,
+      "V5": 1398
+    }
+  },
+  "by_object_type": {
+    "EndOfLine": {
+      "Blockage of Cell": 2987,
+      "Blockage of Cell and Pin of Cell": 10054,
+      "Pin of Cell and Blockage of Cell": 10296,
+      "Pin of Cell and Pin of Cell": 29707,
+      "Regular Wire and Blockage of Cell": 826,
+      "Regular Wire and Pin of Cell": 2888,
+      "Regular Wire and Regular Wire": 1,
+      "Regular Wire and Special Wire": 197,
+      "Special Wire and Blockage of Cell": 986,
+      "Special Wire and Pin of Cell": 2203
+    },
+    "MAR": {
+      "Blockage of Cell": 2987
+    },
+    "VIAENCLOSURE": {
+      "Regular Wire": 5220
+    }
+  },
+  "categories": {
+    "EndOfLine": 60145,
+    "MAR": 2987,
+    "VIAENCLOSURE": 5220
+  },
+  "explicit_records": 68352,
+  "off_grid_or_wrong_way_detail": [],
+  "report": {
+    "bytes": 10585808,
+    "path": "final/winner/output/reports/route/geometry.rpt",
+    "sha256": "08eb612fb8722399f5af3d752d9d873543cbaaa8cb24ac86cf469d5f074fbaeb"
+  },
+  "reported_total": 68352,
+  "same_instance_pin_pairs": {
+    "EndOfLine": 27794
+  },
+  "unclassified": 0
+}

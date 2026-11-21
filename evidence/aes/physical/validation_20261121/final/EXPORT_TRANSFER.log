@@ -1,0 +1,5 @@
+AV_EXPORT_CONTEXT route_live_map_20261121_02
+pid 141864's current affinity list: 12,13
+ 10
+AV_EXPORT_SHA256 92d330e0c33ce336b663b3e046bf846936f3b3a3cceef20db54f065130b23652
+AV_EXPORT_PROCESS user_s=12.11 kernel_s=0.63 elapsed_s=12.50 max_rss_kib=12932
