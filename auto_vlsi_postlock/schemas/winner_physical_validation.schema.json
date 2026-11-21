@@ -55,6 +55,8 @@
         "PDN_QUALIFIED",
         "CTS_PROBED",
         "CTS_QUALIFIED",
+        "OBSERVATION_INCOMPLETE",
+        "OBSERVATION_QUALIFIED",
         "ROUTED"
       ]
     },

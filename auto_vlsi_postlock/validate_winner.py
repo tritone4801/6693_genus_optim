@@ -338,9 +338,16 @@ def main(argv=None):
     consume.add_argument("--staged", type=Path, required=True)
     consume.add_argument("--resume", action="store_true")
     modes.add_parser("readback").add_argument("--root", type=Path, required=True)
+    observe = modes.add_parser("observe-final")
+    for field in ("root", "source", "staged"):
+        observe.add_argument("--"+field, type=Path, required=True)
+    observe.add_argument("--resume", action="store_true")
     args = cli.parse_args(argv)
     if args.mode == "lock":
         print(json.dumps(create_lock(args), sort_keys=True))
+    elif args.mode == "observe-final":
+        from .route_observation import run_qualification
+        print(json.dumps(run_qualification(args), sort_keys=True))
     elif args.mode == "readback":
         path = args.root/"FINAL_PHYSICAL_RESULT.json"
         print(json.dumps(read_json(path if path.is_file() else args.root/"status.json"), sort_keys=True))

@@ -1,0 +1,57 @@
+import sys
+
+import pytest
+
+from R9.physical.admission import parse_def_layers
+from auto_vlsi_postlock.route_observation import def_payload
+
+
+def routed_def(body):
+    return f"""DESIGN aes ;
+UNITS DISTANCE MICRONS 4000 ;
+NETS 1 ;
+- clk {body} ;
+END NETS
+SPECIALNETS 2 ;
+- DVDD + ROUTED M1 32 + SHAPE FOLLOWPIN ( 0 0 ) ( 16 * ) VIA12 + USE POWER ;
+- DVSS + ROUTED M2 32 + SHAPE STRIPE ( 0 0 ) ( * 16 ) VIA12 + USE GROUND ;
+END SPECIALNETS
+"""
+
+
+def test_net_attributes_do_not_hide_later_paths_or_unknown_vias():
+    facts = {"via_layers": {"VIA12": ["M1", "V1", "M2"]}}
+    body = "+ ROUTED M2 ( 0 0 ) VIA12 + SOURCE TIMING + WEIGHT 10 + USE CLOCK"
+    out = parse_def_layers(routed_def(body + " + FIXED M3 ( 0 0 ) ( * 16 )"), facts, top="aes")
+    assert out["wire_layers_by_section"] == {"NETS": ["M2","M3"], "SPECIALNETS":["M1","M2"]}
+    assert out["via_layers"] == {"VIA12":["M1","M2","V1"]}
+    for tail in (" NEW M8 ( 0 0 )", " + ROUTED M1 ( 0 0 )", " UNKNOWN_VIA", " + SOURCE INVALID"):
+        with pytest.raises(ValueError):
+            parse_def_layers(routed_def(body + tail), facts, top="aes")
+
+
+def test_def_payload_ignores_only_native_header_comments(tmp_path):
+    payload = b"VERSION 5.8 ;\nDESIGN aes ;\nEND DESIGN\n"
+    a, b = [tmp_path / name for name in ("original.def", "restored.def")]
+    a.write_bytes(b"# Generated on an earlier day\n" + payload)
+    b.write_bytes(b"# Command: write_def restored.def -routing\n" + payload)
+    assert def_payload(a) == def_payload(b)
+    b.write_bytes(payload.replace(b"aes", b"other"))
+    assert def_payload(a) != def_payload(b)
+    b.write_bytes(b"DESIGN hidden ;\n" + payload)
+    with pytest.raises(ValueError):
+        def_payload(b)
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="physical workflow uses Linux process accounting")
+def test_missing_congestion_cannot_erase_observed_geometry_or_imply_zero(tmp_path):
+    from auto_vlsi_postlock.winner_final import routed_checks
+    (tmp_path / "geometry.rpt").write_text("Verification Complete: 12 Viols\n")
+    (tmp_path / "placement.rpt").write_text("No placement violations found\n")
+    (tmp_path / "congestion.rpt").write_text(
+        "**WARN: (IMPSP-9105): Global router needs be called before using this command.\n")
+    result = routed_checks(tmp_path)
+    assert result["status"] == "INCOMPLETE_EVIDENCE"
+    assert result["checks"]["geometry"]["violations"] == 12
+    assert result["failed_checks"] == ["geometry"]
+    assert set(result["unresolved_checks"]) == {"congestion", "connectivity", "routing"}

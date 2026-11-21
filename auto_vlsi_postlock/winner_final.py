@@ -157,6 +157,38 @@ def store_evidence(root, path, data):
     return file_ref(path)
 
 
+def routed_checks(directory, congestion_readback=None):
+    """Consume each native report independently, retaining measured failures and missing evidence."""
+    directory = Path(directory)
+    checks = {}
+    missing = []
+    violations = []
+    reports = (
+        ("geometry", "geometry.rpt", lambda text: native.parse_zero_check(text, "geometry")),
+        ("placement", "placement.rpt", placement_check),
+        ("connectivity", "connectivity.rpt", connectivity_check),
+        ("routing", "route_summary.rpt", native.parse_route_summary),
+        ("congestion", "congestion.rpt", native.parse_congestion),
+    )
+    for name, filename, parse in reports:
+        path = directory / filename
+        try:
+            if name == "congestion" and congestion_readback is not None:
+                measurement = congestion_readback()
+            else:
+                measurement = parse(path.read_text())
+            if name == "geometry":
+                require(measurement["violations"] < 100000, "Native final geometry reached its report cap")
+            checks[name] = dict(measurement, original_report=file_ref(path))
+            if measurement.get("violations", 0) or measurement.get("total_overflow", 0):
+                violations.append(name)
+        except (ValueError, OSError, KeyError) as error:
+            checks[name] = {"cause": str(error), "original_report": file_ref(path) if path.is_file() else None}
+            missing.append(name)
+    return {"status": "INCOMPLETE_EVIDENCE" if missing else "FAILED" if violations else "PASS",
+            "checks": checks, "failed_checks": violations, "unresolved_checks": missing}
+
+
 def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lock):
     output = bundle/"output"
     directory = output/"reports/route"
@@ -176,9 +208,9 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
             try:
                 result = action()
                 gates[name] = result
-                if result["status"] == "FAILED":
+                if result["status"] == "FAILED" or result.get("failed_checks"):
                     failed.append(name)
-                elif result["status"] != "PASS":
+                if result["status"] not in ("FAILED", "PASS"):
                     missing.append(name)
                 return result
             except (ValueError, OSError, KeyError, IndexError) as error:
@@ -203,7 +235,8 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
         gate("cts_native_coverage", lambda: cts_evidence(bundle, plan, protocol, final=True))
         gate("native_settings", lambda: {"status": "PASS", "settings": check_settings(raw, bundle/"run.tcl", {
             "power_grid_mode": "bound_def" if plan.get("bound_power_grid") else "original_rules_ring_stripe_core_pin_v1",
-            "settings": {"cts_buffers": plan["cts_buffers"], "cts_inverters": plan["cts_inverters"]}}, prefix="av")})
+            "settings": {"cts_buffers": plan["cts_buffers"], "cts_inverters": plan["cts_inverters"]}},
+            prefix="av", final_extraction=True)})
 
         def timing():
             source = Path(plan["source_sdc"]["path"]).read_text()
@@ -250,15 +283,10 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
             return {"status": "FAILED" if any(r["violations"] for r in checks.values()) else "PASS", "checks": checks}
 
         def physical():
-            checks = {"geometry": native.parse_zero_check((directory/"geometry.rpt").read_text(), "geometry")}
-            require(checks["geometry"]["violations"] < 100000, "Native final geometry reached its report cap")
-            checks["placement"] = placement_check((directory/"placement.rpt").read_text())
-            checks["connectivity"] = connectivity_check((directory/"connectivity.rpt").read_text())
-            congestion = native.parse_congestion((directory/"congestion.rpt").read_text())
-            wire = native.parse_route_summary((directory/"route_summary.rpt").read_text())
-            base["metrics"]["wire"] = wire
-            return {"status": "FAILED" if any(c["violations"] for c in checks.values()) or congestion["total_overflow"] else "PASS",
-                    "checks": checks, "congestion": congestion, "routing": wire}
+            result = routed_checks(directory)
+            if "routing" not in result["unresolved_checks"]:
+                base["metrics"]["wire"] = result["checks"]["routing"]
+            return result
 
         def actual_layers():
             vias, definitions = scope_source_vias(plan["platform"]["lefs"])

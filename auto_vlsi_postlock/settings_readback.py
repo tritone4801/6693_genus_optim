@@ -1,6 +1,8 @@
 """Accept uniform typed CTS branch maps without weakening setting equality."""
 from collections import Counter
 from decimal import Decimal
+from pathlib import Path
+import re
 from R9.physical.admission import split_tcl_list
 from R9.physical.settings_readback import canonical_setting as scalar_setting,expected_settings
 
@@ -21,8 +23,21 @@ def canonical_setting(attribute,value):
     return values[0]
 
 
-def check_settings(log,frozen_run_tcl,plan,*,prefix='av'):
-    expected=Counter((a,canonical_setting(a,v)) for a,v in expected_settings(frozen_run_tcl,plan,prefix=prefix))
+def check_settings(log,frozen_run_tcl,plan,*,prefix='av',final_extraction=False):
+    extra = []
+    if final_extraction:
+        script = Path(frozen_run_tcl)
+        source = script.read_text()
+        if (source.splitlines().count('source [file join $av_bundle winner_observe.tcl]') != 1
+                or len(re.findall(r'(?m)^\s*av_extract_final\s*$', source)) != 1):
+            raise ValueError('Final flow must source and invoke the bound extraction procedure once')
+        overlay = (script.parent / 'winner_observe.tcl').read_text()
+        bodies = re.findall(r'(?ms)^proc av_extract_final \{\} \{\r?\n(.*?)^\}\s*$', overlay)
+        if len(bodies) != 1:
+            raise ValueError('Ambiguous or missing final extraction procedure')
+        extra = bodies
+    expected=Counter((a,canonical_setting(a,v)) for a,v in expected_settings(
+        frozen_run_tcl,plan,prefix=prefix,extra_executed_tcl=extra))
     requested=[];observations=[]
     for line in log.splitlines():
         if not line.startswith(prefix.upper()+'_SETTING '):
@@ -43,5 +58,7 @@ def check_settings(log,frozen_run_tcl,plan,*,prefix='av'):
         requested.append((attribute,target))
         observations.append({'attribute':attribute,'requested':wanted,'actual':actual})
     if Counter(requested)!=expected:
-        raise ValueError('Missing, duplicate, foreign or changed frozen setting request')
+        actual = Counter(requested)
+        raise ValueError(f'Missing, duplicate, foreign or changed frozen setting request: '
+                         f'missing={list((expected-actual).elements())}, extra={list((actual-expected).elements())}')
     return {'complete':True,'count':len(observations),'observations':observations}

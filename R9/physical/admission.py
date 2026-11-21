@@ -501,6 +501,7 @@ def parse_def_layers(text, facts, *, top='sha256', require_signal_routing=True):
             require(name not in via_layers or via_layers[name]==layers,'DEF overrides source via layers')
             via_layers[name]=layers
     counts={}; routed_layers=set(); actual_vias=set()
+    wire_layers_by_section={}
     for section,allowed in [('NETS',{f'M{i}' for i in range(2,8)}),('SPECIALNETS',{f'M{i}' for i in range(1,8)})]:
         match=re.search(r'(?m)^\s*'+section+r'\s+(\d+)\s*;(.*?)^\s*END\s+'+section+r'\s*$',text,re.S|re.M)
         require(match is not None,'Missing final DEF '+section)
@@ -511,15 +512,23 @@ def parse_def_layers(text, facts, *, top='sha256', require_signal_routing=True):
         if section=='SPECIALNETS':
             require(set(names)=={'DVDD','DVSS'},'Final DEF omits a required supply')
         routed=0
+        wire_layers=set()
         for name,body in nets:
             if section=='SPECIALNETS': require(name in {'DVDD','DVSS'},'Unexpected special net')
-            segments=re.findall(r'\b(?:ROUTED|FIXED|COVER|NEW)\s+(\S+)(.*?)(?=\b(?:NEW)\s+\S+|$)',body,re.S)
+            # A net may have several wiring clauses, separated by DEF net attributes.
+            # Strip only the complete attribute and its typed operand. Leave every
+            # subsequent route/via token available for validation.
+            body=re.sub(r'(?<!\S)\+\s+SOURCE\s+(?:DIST|NETLIST|TEST|TIMING|USER)(?=\s|$)', ' ', body)
+            body=re.sub(r'(?<!\S)\+\s+WEIGHT\s+\d+(?=\s|$)', ' ', body)
+            body=re.sub(r'(?<!\S)\+\s+USE\s+(?:SIGNAL|CLOCK|POWER|GROUND|TIEOFF|ANALOG|RESET|SCAN)(?=\s|$)', ' ', body)
+            route_start=r'(?:\+\s+(?:ROUTED|FIXED|COVER)|\bNEW)\s+'
+            segments=re.findall(route_start+r'(\S+)(.*?)(?='+route_start+r'|$)',body,re.S)
             if segments: routed+=1
             for layer,path in segments:
                 require(layer in allowed,'Routed layer outside frozen scope: '+layer)
                 routed_layers.add(layer)
+                wire_layers.add(layer)
                 # Remove DEF coordinates, numeric fields, routing modifiers and orientations.
-                path=re.split(r'\+\s+USE\s+(?:SIGNAL|CLOCK|POWER|GROUND|TIEOFF|ANALOG|RESET|SCAN)\b',path,maxsplit=1)[0]
                 path=re.sub(r'\([^)]*\)',' ',path)
                 tokens=path.replace('+',' ').split()
                 keywords={'MASK','SHAPE','STRIPE','RING','FOLLOWPIN','WIDTH','STYLE','TAPER','TAPERRULE',
@@ -531,9 +540,12 @@ def parse_def_layers(text, facts, *, top='sha256', require_signal_routing=True):
                     require(layers and layers.issubset({f'M{i}' for i in range(1,8)}|{f'V{i}' for i in range(1,7)}),'Via reaches forbidden/unmapped layer: '+token)
                     actual_vias.add(token); routed_layers.update(layers)
         counts[section]={'nets':len(nets),'routed_nets':routed}
+        wire_layers_by_section[section]=sorted(wire_layers)
     require((not require_signal_routing or counts['NETS']['routed_nets']>0)
             and counts['SPECIALNETS']['routed_nets']==2,'Missing actual signal or DVDD/DVSS routing')
-    return {'sections':counts,'used_layers':sorted(routed_layers),'used_vias':sorted(actual_vias),
+    return {'sections':counts,'wire_layers_by_section':wire_layers_by_section,
+            'used_layers':sorted(routed_layers),'used_vias':sorted(actual_vias),
+            'via_layers':{name:sorted(via_layers[name]) for name in sorted(actual_vias)},
             'scope':'Actual exported route geometry only; antenna, fill and foundry sign-off not established'}
 
 

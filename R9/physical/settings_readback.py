@@ -22,9 +22,10 @@ def canonical_setting(attribute,value):
         return ('number',Decimal(match[1])*scales[unit])
     return ('list',tuple(split_tcl_list(value)))
 
-def expected_settings(frozen_run_tcl,plan,*,prefix='r9'):
+def expected_settings(frozen_run_tcl,plan,*,prefix='r9',extra_executed_tcl=()):
     path=Path(frozen_run_tcl);source=path.read_text();texts=[source]
     if plan['power_grid_mode']=='original_rules_ring_stripe_core_pin_v1':texts.append((path.parent/'power_grid.tcl').read_text())
+    texts.extend(extra_executed_tcl)
     rows=[]
     for text in texts:
         for match in re.finditer(r'(?m)^\s*'+re.escape(prefix)+r'_set\s+(\w+)\s+([^\r\n]+)\s*$',text):
