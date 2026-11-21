@@ -12,7 +12,7 @@ from .winner_input import LOCKED, require
 from .winner_plan import OVERLAY, bind_native, innovus_install, verified
 
 SCRIPT = OVERLAY / "inspect_route.tcl"
-OBSERVATION_LIMITS = dict(context_s=2000, capability_s=180, innovus_s=1200, proof_s=0,
+OBSERVATION_LIMITS = dict(context_s=2300, capability_s=180, import_s=360, innovus_s=1200, proof_s=0,
                           consume_s=300, cleanup_s=30)
 
 
@@ -118,6 +118,36 @@ def consume_observation(directory, bundle, plan, state):
             "source_final_marker": state["marker"], "clock_sinks": clocks, "placement_and_routing": physical}
 
 
+def qualified_observation(path, final_root):
+    from .winner_owner import sealed_result
+    path = Path(path).resolve()
+    require(path.name == "FINAL_PHYSICAL_RESULT.json" and path.parent.parent == final_root.parent,
+            "Expected a separately sealed sibling observation")
+    observed = sealed_result(path.parent)
+    require(observed and observed == read_json(path) and observed["flow_status"] == "OBSERVATION_QUALIFIED"
+            and observed["input_netlist_sha256"] == LOCKED["mapped_netlist.v"][1]
+            and observed["acceptance"]["within_cutoff"] and "reserved_resources" not in observed,
+            "The native final-state observer has no qualified, drained receipt for this winner")
+    protocol = read_json(verified(observed["physical_protocol"]))
+    require(protocol["script"]["sha256"] == file_ref(SCRIPT)["sha256"],
+            "Native observer script differs from qualification")
+    for stage in ("inspect_import", "inspect_route"):
+        receipt = read_json(verified(observed["stages"][stage]["receipt_ref"]))
+        require(receipt["exit_code"] == 0 and not receipt["remaining_owned"]
+                and receipt["inputs_before"] == receipt["inputs_after"], "Incomplete observation native receipt")
+        verified(receipt["stdout"])
+    prior_path = verified(protocol["source_result"])
+    prior = sealed_result(prior_path.parent)
+    require(prior and prior == read_json(prior_path) and prior["flow_status"] == "ROUTED"
+            and prior["validation_status"] == "INCOMPLETE_EVIDENCE"
+            and {"actual_routing_layers", "native_settings", "placement_and_routing"} <= set(prior["unresolved_gates"])
+            and prior["final_state"]["marker"] == protocol["source_final_marker"],
+            "Observation does not bind the earlier incomplete final route and its diagnosis")
+    return {"observation_result": file_ref(path), "source_result": file_ref(prior_path),
+            "source_protocol": prior["physical_protocol"], "source_marker": protocol["source_final_marker"],
+            "observer_script": file_ref(SCRIPT), "scope": protocol["congestion_scope"]}
+
+
 def run_qualification(args):
     from auto_vlsi.state import BoundedExecutionClock
     from .validate_winner import acquire_lease, guard_qualification, result_base, source_refs
@@ -132,9 +162,11 @@ def run_qualification(args):
             return sealed
         original = read_json(root / "PHYSICAL_PROTOCOL.json")
         clock = original["clock"]
+        diagnosis = original.get("diagnosis")
     else:
         require(not root.exists(), "Observation context exists; use explicit resume")
         clock = new_clock("observation", OBSERVATION_LIMITS)
+        diagnosis = file_ref(args.diagnosis.resolve()) if args.diagnosis else None
         write_json(root.parent / (root.name + "_entry.json"), {"context_id": root.name, "clock": clock,
                    "limits": OBSERVATION_LIMITS, "source": str(source), "phase": "observation"})
     prior = sealed_result(source)
@@ -143,6 +175,13 @@ def run_qualification(args):
             "A durable original routed winner is required for this observation")
     lock = read_json(staged / "WINNER_INPUT_LOCK.json")
     parent, _, _, _ = bind_native(lock, staged)
+    if diagnosis:
+        diagnostic = read_json(verified(diagnosis))
+        require(diagnostic["next_context"] == root.name and diagnostic["reason"] and diagnostic["change"]
+                and diagnostic["input_netlist_sha256"] == LOCKED["mapped_netlist.v"][1],
+                "Retry diagnosis belongs to another context or design")
+        for ref in diagnostic["basis"]:
+            verified(ref)
     phys = read_json(verified(prior["physical_protocol"]))
     parent, lock_mount = bind_runtime_exclusion(parent, phys)
     bundle = source / "winner"
@@ -156,6 +195,7 @@ def run_qualification(args):
     require(file_ref(sys.executable) == tools["python"], "Unexpected native Python")
     for ref in tools.values(): verified(ref)
     frozen = {"context_id": root.name, "phase": "observation", "clock": clock, "parent": phys["parent"],
+              "diagnosis": diagnosis,
               "limits": OBSERVATION_LIMITS, "source_result": file_ref(source/"FINAL_PHYSICAL_RESULT.json"),
               "source_protocol": prior["physical_protocol"], "source_final_marker": state["marker"],
               "source_issue": prior.get("unresolved_gates", []), "original_acceptance": prior["acceptance"],
@@ -174,7 +214,7 @@ def run_qualification(args):
             else:
                 base["physical_protocol"] = file_ref(owner.frozen_path)
                 base["final_netlist_sha256"] = prior["final_netlist_sha256"]
-                observe_native(owner, bundle, plan, state, "INNOVUS_CHECK", import_only=True,
+                observe_native(owner, bundle, plan, state, "INNOVUS_IMPORT", import_only=True,
                                downstream_s=OBSERVATION_LIMITS["innovus_s"] + OBSERVATION_LIMITS["consume_s"])
                 directory, _ = observe_native(owner, bundle, plan, state, "INNOVUS", downstream_s=OBSERVATION_LIMITS["consume_s"])
                 with consumption_clock(owner.store, OBSERVATION_LIMITS["consume_s"]) as cutoff:

@@ -15,7 +15,7 @@ from .physical_plan import port_bits
 from .settings_readback import check_settings
 from .winner_constraints import parse_sdc
 from .winner_input import AREA, require
-from .winner_owner import StageTimeout, acceptance_record, consumption_clock
+from .winner_owner import OwnershipUnresolved, StageTimeout, acceptance_record, consumption_clock
 from .winner_plan import SYNTHESIS, platform_refs, verified
 from .winner_rc import native_state, rc_coverage, timing_metric
 from .winner_sta import analysis_coverage, electrical_check, timing_warnings, unconstrained_paths
@@ -197,6 +197,17 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
     base.update(flow_status="ROUTED", final_netlist_sha256=state["files"]["postroute.v"]["sha256"],
                 final_state=state)
     base["gates"]["execution"] = stage_markers(raw, receipt, plan)
+    observation_directory = None
+    observation_error = None
+    if "observe_s" in owner.limits:
+        from .route_observation import observe_native
+        try:
+            observation_directory, _ = observe_native(owner, bundle, plan, state, "INNOVUS_OBSERVE",
+                    downstream_s=owner.limits["proof_s"] + owner.limits["consume_s"])
+        except OwnershipUnresolved:
+            raise
+        except (ValueError, OSError) as error:
+            observation_error = str(error)
     proof = exact_original_proof(owner, bundle, protocol, resolved, lock)
     base["gates"]["function"] = proof
     with consumption_clock(owner.store, owner.limits["consume_s"]) as cutoff:
@@ -232,7 +243,27 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
         if plan.get("runtime_pad_pitch"):
             gate("runtime_pad_pitch", lambda: runtime_pad_pitch_evidence(bundle, plan, raw))
         gate("extracted_timing", extraction)
-        gate("cts_native_coverage", lambda: cts_evidence(bundle, plan, protocol, final=True))
+        observation = None
+        if "observe_s" in owner.limits:
+            from .route_observation import consume_observation
+            def checkpoint():
+                nonlocal observation
+                require(observation_directory is not None, observation_error or "No final checkpoint observation")
+                observation = consume_observation(observation_directory, bundle, plan, state)
+                return {"status": "PASS", "source_marker": observation["source_final_marker"],
+                        "restored_def": observation["restored_def"], "native_state": observation["state_readback"]}
+            gate("final_checkpoint_readback", checkpoint)
+
+        def clock_sinks():
+            original = cts_evidence(bundle, plan, protocol, final=True)
+            if observation is None:
+                return original
+            post_cts = cts_evidence(bundle, plan, protocol, final=False)
+            traced = observation["clock_sinks"]
+            return {"status": "PASS" if traced["status"] == post_cts["status"] == "PASS" else "FAILED",
+                    "final_timed_primary_collection": traced, "post_cts": post_cts,
+                    "final_unindexed_db_getter": original}
+        gate("cts_native_coverage", clock_sinks)
         gate("native_settings", lambda: {"status": "PASS", "settings": check_settings(raw, bundle/"run.tcl", {
             "power_grid_mode": "bound_def" if plan.get("bound_power_grid") else "original_rules_ring_stripe_core_pin_v1",
             "settings": {"cts_buffers": plan["cts_buffers"], "cts_inverters": plan["cts_inverters"]}},
@@ -283,7 +314,7 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
             return {"status": "FAILED" if any(r["violations"] for r in checks.values()) else "PASS", "checks": checks}
 
         def physical():
-            result = routed_checks(directory)
+            result = observation["placement_and_routing"] if observation else routed_checks(directory)
             if "routing" not in result["unresolved_checks"]:
                 base["metrics"]["wire"] = result["checks"]["routing"]
             return result
