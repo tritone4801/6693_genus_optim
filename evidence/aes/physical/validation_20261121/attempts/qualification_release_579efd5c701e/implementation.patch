@@ -1,0 +1,1048 @@
+diff --git a/R9/physical/admission.py b/R9/physical/admission.py
+index e4309e4..26c80dd 100644
+--- a/R9/physical/admission.py
++++ b/R9/physical/admission.py
+@@ -501,6 +501,7 @@ def parse_def_layers(text, facts, *, top='sha256', require_signal_routing=True):
+             require(name not in via_layers or via_layers[name]==layers,'DEF overrides source via layers')
+             via_layers[name]=layers
+     counts={}; routed_layers=set(); actual_vias=set()
++    wire_layers_by_section={}
+     for section,allowed in [('NETS',{f'M{i}' for i in range(2,8)}),('SPECIALNETS',{f'M{i}' for i in range(1,8)})]:
+         match=re.search(r'(?m)^\s*'+section+r'\s+(\d+)\s*;(.*?)^\s*END\s+'+section+r'\s*$',text,re.S|re.M)
+         require(match is not None,'Missing final DEF '+section)
+@@ -511,15 +512,23 @@ def parse_def_layers(text, facts, *, top='sha256', require_signal_routing=True):
+         if section=='SPECIALNETS':
+             require(set(names)=={'DVDD','DVSS'},'Final DEF omits a required supply')
+         routed=0
++        wire_layers=set()
+         for name,body in nets:
+             if section=='SPECIALNETS': require(name in {'DVDD','DVSS'},'Unexpected special net')
+-            segments=re.findall(r'\b(?:ROUTED|FIXED|COVER|NEW)\s+(\S+)(.*?)(?=\b(?:NEW)\s+\S+|$)',body,re.S)
++            # A net may have several wiring clauses, separated by DEF net attributes.
++            # Strip only the complete attribute and its typed operand. Leave every
++            # subsequent route/via token available for validation.
++            body=re.sub(r'(?<!\S)\+\s+SOURCE\s+(?:DIST|NETLIST|TEST|TIMING|USER)(?=\s|$)', ' ', body)
++            body=re.sub(r'(?<!\S)\+\s+WEIGHT\s+\d+(?=\s|$)', ' ', body)
++            body=re.sub(r'(?<!\S)\+\s+USE\s+(?:SIGNAL|CLOCK|POWER|GROUND|TIEOFF|ANALOG|RESET|SCAN)(?=\s|$)', ' ', body)
++            route_start=r'(?:\+\s+(?:ROUTED|FIXED|COVER)|\bNEW)\s+'
++            segments=re.findall(route_start+r'(\S+)(.*?)(?='+route_start+r'|$)',body,re.S)
+             if segments: routed+=1
+             for layer,path in segments:
+                 require(layer in allowed,'Routed layer outside frozen scope: '+layer)
+                 routed_layers.add(layer)
++                wire_layers.add(layer)
+                 # Remove DEF coordinates, numeric fields, routing modifiers and orientations.
+-                path=re.split(r'\+\s+USE\s+(?:SIGNAL|CLOCK|POWER|GROUND|TIEOFF|ANALOG|RESET|SCAN)\b',path,maxsplit=1)[0]
+                 path=re.sub(r'\([^)]*\)',' ',path)
+                 tokens=path.replace('+',' ').split()
+                 keywords={'MASK','SHAPE','STRIPE','RING','FOLLOWPIN','WIDTH','STYLE','TAPER','TAPERRULE',
+@@ -531,9 +540,12 @@ def parse_def_layers(text, facts, *, top='sha256', require_signal_routing=True):
+                     require(layers and layers.issubset({f'M{i}' for i in range(1,8)}|{f'V{i}' for i in range(1,7)}),'Via reaches forbidden/unmapped layer: '+token)
+                     actual_vias.add(token); routed_layers.update(layers)
+         counts[section]={'nets':len(nets),'routed_nets':routed}
++        wire_layers_by_section[section]=sorted(wire_layers)
+     require((not require_signal_routing or counts['NETS']['routed_nets']>0)
+             and counts['SPECIALNETS']['routed_nets']==2,'Missing actual signal or DVDD/DVSS routing')
+-    return {'sections':counts,'used_layers':sorted(routed_layers),'used_vias':sorted(actual_vias),
++    return {'sections':counts,'wire_layers_by_section':wire_layers_by_section,
++            'used_layers':sorted(routed_layers),'used_vias':sorted(actual_vias),
++            'via_layers':{name:sorted(via_layers[name]) for name in sorted(actual_vias)},
+             'scope':'Actual exported route geometry only; antenna, fill and foundry sign-off not established'}
+ 
+ 
+diff --git a/R9/physical/settings_readback.py b/R9/physical/settings_readback.py
+index 98be6a9..47f1203 100644
+--- a/R9/physical/settings_readback.py
++++ b/R9/physical/settings_readback.py
+@@ -22,9 +22,10 @@ def canonical_setting(attribute,value):
+         return ('number',Decimal(match[1])*scales[unit])
+     return ('list',tuple(split_tcl_list(value)))
+ 
+-def expected_settings(frozen_run_tcl,plan,*,prefix='r9'):
++def expected_settings(frozen_run_tcl,plan,*,prefix='r9',extra_executed_tcl=()):
+     path=Path(frozen_run_tcl);source=path.read_text();texts=[source]
+     if plan['power_grid_mode']=='original_rules_ring_stripe_core_pin_v1':texts.append((path.parent/'power_grid.tcl').read_text())
++    texts.extend(extra_executed_tcl)
+     rows=[]
+     for text in texts:
+         for match in re.finditer(r'(?m)^\s*'+re.escape(prefix)+r'_set\s+(\w+)\s+([^\r\n]+)\s*$',text):
+diff --git a/auto_vlsi_postlock/live_reports.py b/auto_vlsi_postlock/live_reports.py
+new file mode 100644
+index 0000000..ff11678
+--- /dev/null
++++ b/auto_vlsi_postlock/live_reports.py
+@@ -0,0 +1,107 @@
++"""Read the live NanoRoute GCell grid and timed primary-clock inventories."""
++from collections import Counter
++from itertools import pairwise
++from pathlib import Path
++import re
++
++from R9.physical.admission import clean_report, split_tcl_list
++from auto_vlsi.common import file_ref, read_json
++from .winner_input import LOCKED, require
++from .winner_plan import OVERLAY, verified
++
++SCRIPT = OVERLAY / "live_route_reports.tcl"
++
++
++def correction_basis(path, root):
++    from .winner_owner import sealed_result
++    path = Path(path).resolve()
++    require(path.name == "FINAL_PHYSICAL_RESULT.json" and path.parent.parent == root.parent and path.parent != root,
++            "Expected a distinct sibling checkpoint diagnostic")
++    diagnostic = sealed_result(path.parent)
++    require(diagnostic and diagnostic == read_json(path) and diagnostic["phase"] == "observation"
++            and diagnostic["flow_status"] == "OBSERVATION_INCOMPLETE" and "IMPTR-2101" in diagnostic["cause"]
++            and diagnostic["input_netlist_sha256"] == LOCKED["mapped_netlist.v"][1],
++            "Live capture requires the recorded restore failure on the same mapped winner")
++    protocol = read_json(verified(diagnostic["physical_protocol"]))
++    receipt = read_json(verified(diagnostic["stages"]["inspect_route"]["receipt_ref"]))
++    require(not receipt["remaining_owned"] and "IMPTR-2101" in verified(receipt["stdout"]).read_text(),
++            "Missing native restore failure or unresolved ownership")
++    original_path = verified(protocol["source_result"])
++    original = sealed_result(original_path.parent)
++    require(original and original == read_json(original_path) and original["flow_status"] == "ROUTED"
++            and original["validation_status"] == "INCOMPLETE_EVIDENCE" and original["acceptance"]["within_cutoff"]
++            and original["final_state"]["marker"] == protocol["source_final_marker"]
++            and {"native_settings","actual_routing_layers","placement_and_routing"} <= set(original["unresolved_gates"]),
++            "Correction does not bind the original routed winner and its incomplete gates")
++    return {"diagnostic": file_ref(path), "diagnostic_stdout": receipt["stdout"],
++            "source_result": protocol["source_result"], "source_protocol": original["physical_protocol"],
++            "source_marker": protocol["source_final_marker"],
++            "reason": "Checkpoint restore initialized routing with the source Pad pitch before loading the saved map.",
++            "change": "Collect all NanoRoute GCells and STA primary-clock pins in the live qualified implementation."}
++
++
++def nano_overflow(text, def_text):
++    clean_report(text, "live NanoRoute congestion map")
++    require(re.search(r"(?m)^#\s+Design:\s+aes\s*$", text) and
++            re.search(r"(?m)^#\s+Command:\s+eval_legacy \{dumpNanoCongestArea\s+\S+\s+-all\}\s*$", text)
++            and "overflow/remain/total tracks" in text, "Expected the complete native AES NanoRoute map")
++    boundaries = {"X": set(), "Y": set()}
++    ranges = re.findall(r"(?m)^GCELLGRID (X|Y) (-?\d+) DO (\d+) STEP (\d+) ;\s*$", def_text)
++    for axis, first, count, step in ranges:
++        require(int(count) > 0 and int(step) > 0, "Invalid final DEF GCell grid")
++        boundaries[axis].update(int(first) + i * int(step) for i in range(int(count)))
++    x_edges, y_edges = (set(pairwise(sorted(boundaries[axis]))) for axis in ("X", "Y"))
++    require(x_edges and y_edges, "Final DEF has no complete GCell grid")
++    row = re.compile(r"\(\s*(-?\d+),\s*(-?\d+)\)\s+\(\s*(-?\d+),\s*(-?\d+)\)\s+"
++                     r"V:\s*(-?\d+)/(-?\d+)/(\d+)\s+H:\s*(-?\d+)/(-?\d+)/(\d+)")
++    seen = set()
++    overflow = Counter()
++    demand = Counter()
++    hotspots = 0
++    body = text.split("overflow/remain/total tracks",1)[1]
++    for line in body.splitlines():
++        line = line.strip()
++        if not line or set(line) == {"-"}:
++            continue
++        match = row.fullmatch(line)
++        require(match, "Malformed or incomplete native NanoRoute GCell")
++        x0, y0, x1, y1, vo, vr, vt, ho, hr, ht = map(int, match.groups())
++        cell = (x0,y0)
++        require((x0,x1) in x_edges and (y0,y1) in y_edges and cell not in seen,
++                "Duplicate or foreign NanoRoute GCell in final DEF grid")
++        seen.add(cell)
++        for axis, signed, remaining, capacity in (("V",vo,vr,vt),("H",ho,hr,ht)):
++            require(signed <= 0 and remaining <= capacity and -signed >= max(0,-remaining),
++                    "Impossible signed native congestion counters")
++            overflow[axis] -= signed
++            demand[axis] += capacity - remaining
++        hotspots += bool(vo or ho)
++    require(len(seen) == len(x_edges)*len(y_edges) and demand["H"] > 0 and demand["V"] > 0,
++            "Native congestion map is incomplete or has no actual two-axis routing demand")
++    return {"total_overflow":sum(overflow.values()), "horizontal_overflow":overflow["H"],
++            "vertical_overflow":overflow["V"], "horizontal_track_demand":demand["H"],
++            "vertical_track_demand":demand["V"], "gcells":len(seen), "overflowed_gcells":hotspots,
++            "scope":"Entire live final NanoRoute congestion map, signed overflow by layer group at every DEF GCell."}
++
++
++def timed_sinks(output, stage, typed, raw):
++    directory = output / "reports" / stage
++    source = directory / "primary_sinks.tcllist"
++    rows = [split_tcl_list(line) for line in source.read_text().splitlines()]
++    require(all(len(row)==1 for row in rows), "Malformed primary clock pin collection")
++    traced = {row[0] for row in rows}
++    require(len(traced)==len(rows) and raw.splitlines().count(f"AV_LIVE_CLOCK_REPORT {stage} AV_TT primary {len(rows)}")==1,
++            "Duplicate sinks or missing live clock collection marker")
++    native_rows = [split_tcl_list(line) for line in verified(typed["sink_readback"]).read_text().splitlines()]
++    pins = {row[0] for row in native_rows}
++    unexpected_clocks = [r[0] for r in native_rows if split_tcl_list(r[2]) not in ([],["primary"],["AV_TT/primary"])]
++    timing = {}
++    for sense in ("early","late"):
++        path = directory / ("clock_tree_" + sense + ".rpt")
++        report = clean_report(path.read_text(), "live timed clock tree")
++        require("primary" in report and len(report.splitlines()) > len(pins), "Missing native sink tree and slew details")
++        timing[sense] = file_ref(path)
++    return {"status":"PASS" if pins == traced and not unexpected_clocks else "FAILED",
++            "stage":stage, "typed_sinks":len(pins), "traced_primary_sinks":len(traced),
++            "missing":sorted(pins-traced), "unexpected":sorted(traced-pins), "foreign_clocks":unexpected_clocks,
++            "timed_collection":file_ref(source), "native_tree_slew_and_arrival":timing, "unindexed_db_getter":typed}
+diff --git a/auto_vlsi_postlock/prepared/winner_templates_01/inspect_route.tcl b/auto_vlsi_postlock/prepared/winner_templates_01/inspect_route.tcl
+new file mode 100644
+index 0000000..0d0a6e7
+--- /dev/null
++++ b/auto_vlsi_postlock/prepared/winner_templates_01/inspect_route.tcl
+@@ -0,0 +1,73 @@
++# Separate headless process. The owner binds the exact mapped input or routed
++# checkpoint and confines writes to a new observation directory.
++proc inspect_route {} {
++    global env av
++    set base $env(AV_OBSERVE_BUNDLE)
++    set destination $env(AV_OBSERVE_OUT)
++    source [file join $base inputs.tcl]
++    if {[get_db program_version] ne $av(expected_version)} {error "Unexpected Innovus build"}
++    set_multi_cpu_usage -no_cpu_auto_adjustment true -local_cpu 2 -keep_license true
++    set cores [get_multi_cpu_usage -local_cpu]
++    if {$cores != 2} {error "Unexpected native CPU readback"}
++    puts [list AV_OBSERVE_PROGRAM [get_db program_version] $cores $av(plan_sha256)]
++    if {$env(AV_OBSERVE_MODE) eq "import"} {
++        set digest [lindex [exec /usr/bin/sha256sum -- $av(mapped_netlist)] 0]
++        if {$digest ne "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81"} {
++            error "The observation import must use the locked mapped AES"
++        }
++        set_library_unit -time 1ps -cap 1ff
++        set_db design_process_node 7
++        set_db timing_allow_input_delay_on_clock_source false
++        set_db init_power_nets DVDD
++        set_db init_ground_nets DVSS
++        read_mmmc [file join $base mmmc.tcl]
++        read_physical -lefs $av(lefs)
++        read_netlist $av(mapped_netlist)
++        init_design
++        if {[get_db current_design .name] ne "aes"} {error "Unexpected imported design"}
++        puts [list AV_OBSERVE_LOCKED_IMPORT $digest]
++        return
++    }
++    if {$env(AV_OBSERVE_MODE) ne "route"} {error "Unknown observation mode"}
++    set marker [file join $base output final_state.tcllist]
++    set marker_sha [lindex [exec /usr/bin/sha256sum -- $marker] 0]
++    if {$marker_sha ne $env(AV_OBSERVE_MARKER_SHA)} {error "Changed final state marker"}
++    read_db [file join $base output postroute.db]
++    set design [get_db current_design]
++    if {[get_db $design .name] ne "aes" || ![get_db $design .is_detail_routed]} {
++        error "The restored checkpoint is not the routed AES design"
++    }
++    set counts [list [llength [get_db insts]] [llength [get_db nets]] [llength [get_db ports]]]
++    set f [open [file join $destination state.tcllist] {WRONLY CREAT EXCL}]
++    puts $f [list state $marker_sha $av(plan_sha256) [get_db program_version] $cores aes $counts]
++    puts $f [list analysis [get_db analysis_views .name] [get_db rc_corners .name] [get_time_unit] [get_capacitance_unit]]
++    close $f
++    write_def [file join $destination restored.def] -routing
++    report_timing -late -view AV_TT -max_paths 1 > [file join $destination restored_setup.rpt]
++    set primary [get_clocks primary]
++    if {[sizeof_collection $primary] != 1} {error "Ambiguous primary clock"}
++    set traced [all_registers -clock $primary -clock_pins]
++    set f [open [file join $destination primary_sinks.tcllist] {WRONLY CREAT EXCL}]
++    foreach_in_collection pin $traced {puts $f [list [get_object_name $pin]]}
++    close $f
++    # The NanoRoute map belongs to the last global route and may be absent on
++    # restore. Keep the native diagnostic exactly as returned.
++    set nano_file [file join $destination nanoroute_gcells.rpt]
++    set nano_status [catch {eval_legacy [list dumpNanoCongestArea $nano_file -all]} nano_message]
++    set f [open [file join $destination nano_command.tcllist] {WRONLY CREAT EXCL}]
++    puts $f [list dumpNanoCongestArea $nano_status $nano_message]
++    close $f
++    # Obtain the specified Innovus global overflow report on this disposable
++    # copy of the final topology/placement. The original checkpoint, RC, DEF
++    # and proof inputs are read-only and are verified after the native process.
++    route_early_global
++    report_congestion -overflow > [file join $destination overflow.rpt]
++    write_congested_area_report [file join $destination congestion_gcells.rpt] -all
++    puts [list AV_OBSERVE_COMPLETE $marker_sha $av(plan_sha256)]
++}
++if {[catch {inspect_route} diagnostic options]} {
++    puts stderr [list AV_OBSERVE_FATAL $diagnostic]
++    puts stderr [dict get $options -errorinfo]
++    exit 1
++}
++exit 0
+diff --git a/auto_vlsi_postlock/prepared/winner_templates_01/live_route_reports.tcl b/auto_vlsi_postlock/prepared/winner_templates_01/live_route_reports.tcl
+new file mode 100644
+index 0000000..5c28b52
+--- /dev/null
++++ b/auto_vlsi_postlock/prepared/winner_templates_01/live_route_reports.tcl
+@@ -0,0 +1,27 @@
++# Read the live qualified state before its native identity is sealed.
++proc av_live_clock_report {stage} {
++    global av
++    set directory [file join $av(out) reports $stage]
++    set primary [get_clocks primary]
++    av_require {[sizeof_collection $primary] == 1} "Expected the single native primary clock"
++    foreach {check sense} {setup late hold early} {
++        report_clock_tree_structure -check_type $check -delay_type $sense -show_sinks -update_timing \
++            -out_file [file join $directory clock_tree_${sense}.rpt]
++    }
++    set pins [all_registers -clock $primary -clock_pins]
++    set out [open [file join $directory primary_sinks.tcllist] {WRONLY CREAT EXCL}]
++    foreach_in_collection pin $pins {puts $out [list [get_object_name $pin]]}
++    close $out
++    puts [list AV_LIVE_CLOCK_REPORT $stage AV_TT primary [sizeof_collection $pins]]
++}
++
++proc av_live_congestion {} {
++    global av
++    set design [get_db current_design]
++    av_require {[get_db $design .name] eq "aes" && [get_db $design .is_detail_routed]} "Expected detailed-routed AES"
++    av_verify_pad_nominal_pitch live_congestion
++    set target [file join $av(out) reports route nanoroute_gcells.rpt]
++    eval_legacy [list dumpNanoCongestArea $target -all]
++    av_require {[file isfile $target] && [file size $target] > 0} "Missing actual NanoRoute congestion map"
++    puts [list AV_LIVE_NANOROUTE_MAP $av(plan_sha256) [lindex [exec /usr/bin/sha256sum -- $target] 0]]
++}
+diff --git a/auto_vlsi_postlock/route_observation.py b/auto_vlsi_postlock/route_observation.py
+new file mode 100644
+index 0000000..b16842d
+--- /dev/null
++++ b/auto_vlsi_postlock/route_observation.py
+@@ -0,0 +1,214 @@
++"""Owned observations of the exact routed winner checkpoint in a separate process."""
++from pathlib import Path
++import os
++import re
++import socket
++import subprocess
++import sys
++
++from R9.physical import admission as native
++from auto_vlsi.common import ContractError, file_ref, read_json, write_json
++from .winner_input import LOCKED, require
++from .winner_plan import OVERLAY, bind_native, innovus_install, verified
++
++SCRIPT = OVERLAY / "inspect_route.tcl"
++OBSERVATION_LIMITS = dict(context_s=2300, capability_s=180, import_s=360, innovus_s=1200, proof_s=0,
++                          consume_s=300, cleanup_s=30)
++
++
++def bind_runtime_exclusion(parent, prior_protocol):
++    """Resolve a boot-local NFS device number without replacing the existing lock."""
++    from auto_vlsi.resources import lock_identity
++    from auto_vlsi.state import boot_id
++    profile = parent["resource_profile"]
++    historical = profile["shared_lock"]
++    live = lock_identity(historical["path"])
++    if historical == live:
++        return parent, None
++    different = {key for key in historical if historical[key] != live[key]}
++    old_clock = prior_protocol["clock"]
++    require(different == {"dev"} and boot_id() != old_clock["boot_id"]
++            and profile["host"] == socket.getfqdn() and profile["uid"] == os.getuid() == live["uid"],
++            "Shared exclusion differs beyond a boot-local device number")
++    stat = Path(live["path"]).lstat()
++    require(stat.st_size == 0 and max(stat.st_ctime, stat.st_mtime) < old_clock["started_utc"],
++            "The NFS exclusion file no longer has its pre-campaign identity")
++    mount = subprocess.run(["findmnt", "-n", "-t", "nfs,nfs4", "-T", live["canonical_path"],
++                            "-o", "SOURCE,FSROOT,FSTYPE,TARGET"], capture_output=True, text=True,
++                           check=True, timeout=10).stdout.split()
++    require(mount == ["kamino.ee.columbia.edu:/userHome", "/", "nfs4", "/homes"],
++            "Unexpected NFS export for the existing exclusion inode")
++    binding = {"historical": historical, "observed": live, "historical_boot": old_clock["boot_id"],
++               "current_boot": boot_id(), "mount": mount, "ctime_ns": stat.st_ctime_ns,
++               "mtime_ns": stat.st_mtime_ns, "bytes": stat.st_size}
++    return dict(parent, resource_profile=dict(profile, shared_lock=live)), binding
++
++
++def def_payload(path):
++    data = Path(path).read_bytes()
++    start = re.search(rb"(?m)^VERSION [^\r\n]+ ;\r?$", data)
++    require(start and all(line.startswith(b"#") or not line.strip()
++                          for line in data[:start.start()].splitlines()), "Missing native DEF header")
++    return data[start.start():]
++
++
++def observe_native(owner, bundle, plan, state, stage_kind, *, import_only=False, downstream_s):
++    from .validate_winner import stage_ok
++    install = innovus_install(plan["native_release"])
++    mode = "import" if import_only else "route"
++    directory = owner.root / ("observation_" + mode)
++    directory.mkdir(exist_ok=True)
++    exported = read_json(bundle / "plan.json")
++    require(exported["plan"] == plan and exported["plan_sha256"] == state["native_plan_sha256"],
++            "Routed observation plan and checkpoint differ")
++    refs = [file_ref(SCRIPT), file_ref(bundle / "plan.json"), file_ref(owner.frozen_path),
++            state["marker"], owner.tools["innovus_engine"], *plan["source_inputs"], *exported["files"]]
++    if not import_only:
++        refs.extend(state["files"].values())
++    env = {**install["environment"], "AV_OBSERVE_OUT": str(directory),
++           "AV_OBSERVE_MODE": mode, "AV_OBSERVE_BUNDLE": str(bundle),
++           "AV_OBSERVE_MARKER_SHA": state["marker"]["sha256"]}
++    args = [install["launcher"], "-stylus", "-no_gui", "-batch", "-abort_on_error", "-wait", "0",
++            "-files", SCRIPT, "-log", directory / "observe"]
++    receipt, stdout = stage_ok(owner.execute("inspect_" + mode, stage_kind, args, refs, cwd=directory,
++                                             environment=env, downstream_s=downstream_s), "Routed " + mode)
++    program = "AV_OBSERVE_PROGRAM {} 2 {}".format(plan["native_build"], state["native_plan_sha256"])
++    terminal = ("AV_OBSERVE_LOCKED_IMPORT " + LOCKED["mapped_netlist.v"][1] if import_only else
++                "AV_OBSERVE_COMPLETE " + state["marker"]["sha256"] + " " + state["native_plan_sha256"])
++    require(all(stdout.splitlines().count(line) == 1 for line in (program, terminal)),
++            "Observation build, CPU count or source state differs from the owned stage")
++    return directory, receipt
++
++
++def consume_observation(directory, bundle, plan, state):
++    from .winner_final import routed_checks
++    output = bundle / "output"
++    records = [native.split_tcl_list(line) for line in (directory / "state.tcllist").read_text().splitlines()]
++    require(len(records) == 2 and records[0][:6] == ["state", state["marker"]["sha256"],
++            state["native_plan_sha256"], plan["native_build"], "2", "aes"]
++            and records[1][:3] == ["analysis", plan["view"], plan["rc_corner"]],
++            "Native observation has a different final DB, view or corner")
++    require(def_payload(directory / "restored.def") == def_payload(verified(state["files"]["postroute.def"])),
++            "Restored routed DEF differs from the fingerprinted export")
++    typed = [native.split_tcl_list(line)[0] for line in
++             (output / "reports/route/cts_sinks.tcllist").read_text().splitlines()]
++    traced = [native.split_tcl_list(line) for line in (directory / "primary_sinks.tcllist").read_text().splitlines()]
++    require(typed and len(typed) == len(set(typed)) and all(len(row) == 1 for row in traced),
++            "Malformed native clock sink inventories")
++    observed = [row[0] for row in traced]
++    require(len(observed) == len(set(observed)), "Duplicate native register in traced clock collection")
++    clocks = {"status": "PASS" if set(typed) == set(observed) else "FAILED",
++              "typed_clock_pins": len(typed), "traced_primary_clock_pins": len(observed),
++              "missing": sorted(set(typed)-set(observed)), "unexpected": sorted(set(observed)-set(typed)),
++              "inventory": file_ref(directory / "primary_sinks.tcllist")}
++    def overflow():
++        path = directory / "overflow.rpt"
++        report = path.read_text()
++        usage = re.findall(r"(?mi)^\s*Usage\s*:.*?=\s*\(\s*(\d+)\s+(\d+)\s*\)\s*$", report)
++        require(len(usage) == 1 and all(int(n) > 0 for n in usage[0]),
++                "Native congestion report has no positive two-axis routing demand")
++        cells = directory / "congestion_gcells.rpt"
++        require(cells.stat().st_size > 0, "Missing native GCell inventory")
++        return dict(native.parse_congestion(report), native_report=file_ref(path),
++                    native_cells=file_ref(cells), horizontal_usage=int(usage[0][0]),
++                    vertical_usage=int(usage[0][1]), source_marker=state["marker"],
++                    scope="Innovus global routing overflow on the restored final placement and connectivity.")
++    physical = routed_checks(output / "reports/route", overflow)
++    return {"restored_def": file_ref(directory / "restored.def"), "state_readback": file_ref(directory / "state.tcllist"),
++            "source_final_marker": state["marker"], "clock_sinks": clocks, "placement_and_routing": physical}
++
++
++
++
++def run_qualification(args):
++    from auto_vlsi.state import BoundedExecutionClock
++    from .validate_winner import acquire_lease, guard_qualification, result_base, source_refs
++    from .winner_owner import (OwnershipUnresolved, StageTimeout, WinnerOwner, acceptance_record,
++                               consumption_clock, new_clock, recovered_acceptance, sealed_result)
++    from .winner_rc import native_state
++    root, source, staged = [p.resolve() for p in (args.root, args.source, args.staged)]
++    require(root.parent == source.parent and root != source, "Use a new sibling observation context")
++    if args.resume:
++        sealed = sealed_result(root)
++        if sealed:
++            return sealed
++        original = read_json(root / "PHYSICAL_PROTOCOL.json")
++        clock = original["clock"]
++        diagnosis = original.get("diagnosis")
++    else:
++        require(not root.exists(), "Observation context exists; use explicit resume")
++        clock = new_clock("observation", OBSERVATION_LIMITS)
++        diagnosis = file_ref(args.diagnosis.resolve()) if args.diagnosis else None
++        write_json(root.parent / (root.name + "_entry.json"), {"context_id": root.name, "clock": clock,
++                   "limits": OBSERVATION_LIMITS, "source": str(source), "phase": "observation"})
++    prior = sealed_result(source)
++    require(prior and prior["flow_status"] == "ROUTED" and prior["phase"] == "final" and
++            prior["input_netlist_sha256"] == LOCKED["mapped_netlist.v"][1] and prior["acceptance"]["within_cutoff"],
++            "A durable original routed winner is required for this observation")
++    lock = read_json(staged / "WINNER_INPUT_LOCK.json")
++    parent, _, _, _ = bind_native(lock, staged)
++    if diagnosis:
++        diagnostic = read_json(verified(diagnosis))
++        require(diagnostic["next_context"] == root.name and diagnostic["reason"] and diagnostic["change"]
++                and diagnostic["input_netlist_sha256"] == LOCKED["mapped_netlist.v"][1],
++                "Retry diagnosis belongs to another context or design")
++        for ref in diagnostic["basis"]:
++            verified(ref)
++    phys = read_json(verified(prior["physical_protocol"]))
++    parent, lock_mount = bind_runtime_exclusion(parent, phys)
++    bundle = source / "winner"
++    plan = phys["physical_plan"]
++    receipt = read_json(source / "stages/winner_innovus/receipt.json")
++    state = native_state(bundle / "output", read_json(bundle / "plan.json")["plan_sha256"], receipt)
++    require(state == prior["final_state"] and plan["netlist"]["sha256"] == LOCKED["mapped_netlist.v"][1],
++            "Final native checkpoint differs from the earlier seal")
++    implementation = source_refs(lock) + [guard_qualification(staged)]
++    tools = phys["native_tools"]
++    require(file_ref(sys.executable) == tools["python"], "Unexpected native Python")
++    for ref in tools.values(): verified(ref)
++    frozen = {"context_id": root.name, "phase": "observation", "clock": clock, "parent": phys["parent"],
++              "diagnosis": diagnosis,
++              "limits": OBSERVATION_LIMITS, "source_result": file_ref(source/"FINAL_PHYSICAL_RESULT.json"),
++              "source_protocol": prior["physical_protocol"], "source_final_marker": state["marker"],
++              "source_issue": prior.get("unresolved_gates", []), "original_acceptance": prior["acceptance"],
++              "shared_exclusion_mount": lock_mount,
++              "implementation_revision": lock["implementation_revision"], "implementation": implementation,
++              "winner_input_lock": file_ref(staged/"WINNER_INPUT_LOCK.json"), "script": file_ref(SCRIPT),
++              "native_tools": tools, "cpu_pool": parent["resource_profile"]["cpu_pool"], "native_lane": [10, 11],
++              "congestion_scope": "Native global overflow from a disposable copy of the exact routed state."}
++    with acquire_lease(parent["resource_profile"]["shared_lock"], BoundedExecutionClock(clock), args.resume) as lease:
++        owner = WinnerOwner(root, parent, frozen, implementation, tools, create=not args.resume, lease=lease)
++        base = result_base(root.name, "observation")
++        try:
++            if args.resume and (accepted := recovered_acceptance(owner.store)):
++                base, base_acceptance = accepted
++                base["acceptance"] = base_acceptance
++            else:
++                base["physical_protocol"] = file_ref(owner.frozen_path)
++                base["final_netlist_sha256"] = prior["final_netlist_sha256"]
++                observe_native(owner, bundle, plan, state, "INNOVUS_IMPORT", import_only=True,
++                               downstream_s=OBSERVATION_LIMITS["innovus_s"] + OBSERVATION_LIMITS["consume_s"])
++                directory, _ = observe_native(owner, bundle, plan, state, "INNOVUS", downstream_s=OBSERVATION_LIMITS["consume_s"])
++                with consumption_clock(owner.store, OBSERVATION_LIMITS["consume_s"]) as cutoff:
++                    measurement = consume_observation(directory, bundle, plan, state)
++                    base["gates"]["clock_sinks"] = measurement["clock_sinks"]
++                    base["gates"]["placement_and_routing"] = measurement["placement_and_routing"]
++                    base["observation"] = measurement
++                    base["flow_status"] = ("OBSERVATION_QUALIFIED" if not measurement["placement_and_routing"]["unresolved_checks"]
++                                           else "OBSERVATION_INCOMPLETE")
++                    paths = [p for p in root.rglob("*") if p.is_file() and not p.is_symlink()
++                             and not {"tmp", "runtime_home", "acceptance"}.intersection(p.parts)
++                             and not p.name.startswith("campaign.sqlite3")
++                             and p.name not in {"controller.lock", "status.json"}]
++                    refs = [file_ref(p, logical_path=p.relative_to(root).as_posix()) for p in sorted(paths)]
++                    base["acceptance"] = acceptance_record(owner.store, base, refs, cutoff)
++        except OwnershipUnresolved as error:
++            base.update(validation_status="OWNERSHIP_UNRESOLVED", cause=str(error))
++        except StageTimeout as error:
++            base.update(validation_status="TIMEOUT", cause=str(error))
++        except (ContractError, ValueError, OSError) as error:
++            base.update(flow_status="OBSERVATION_INCOMPLETE", cause=str(error))
++        try:
++            return owner.finish(base)
++        finally:
++            owner.close()
+diff --git a/auto_vlsi_postlock/schemas/winner_physical_validation.schema.json b/auto_vlsi_postlock/schemas/winner_physical_validation.schema.json
+index 0d299f5..488091f 100644
+--- a/auto_vlsi_postlock/schemas/winner_physical_validation.schema.json
++++ b/auto_vlsi_postlock/schemas/winner_physical_validation.schema.json
+@@ -55,6 +55,8 @@
+         "PDN_QUALIFIED",
+         "CTS_PROBED",
+         "CTS_QUALIFIED",
++        "OBSERVATION_INCOMPLETE",
++        "OBSERVATION_QUALIFIED",
+         "ROUTED"
+       ]
+     },
+diff --git a/auto_vlsi_postlock/settings_readback.py b/auto_vlsi_postlock/settings_readback.py
+index ff57ea9..ba4b90e 100644
+--- a/auto_vlsi_postlock/settings_readback.py
++++ b/auto_vlsi_postlock/settings_readback.py
+@@ -1,6 +1,8 @@
+ """Accept uniform typed CTS branch maps without weakening setting equality."""
+ from collections import Counter
+ from decimal import Decimal
++from pathlib import Path
++import re
+ from R9.physical.admission import split_tcl_list
+ from R9.physical.settings_readback import canonical_setting as scalar_setting,expected_settings
+ 
+@@ -21,8 +23,21 @@ def canonical_setting(attribute,value):
+     return values[0]
+ 
+ 
+-def check_settings(log,frozen_run_tcl,plan,*,prefix='av'):
+-    expected=Counter((a,canonical_setting(a,v)) for a,v in expected_settings(frozen_run_tcl,plan,prefix=prefix))
++def check_settings(log,frozen_run_tcl,plan,*,prefix='av',final_extraction=False):
++    extra = []
++    if final_extraction:
++        script = Path(frozen_run_tcl)
++        source = script.read_text()
++        if (source.splitlines().count('source [file join $av_bundle winner_observe.tcl]') != 1
++                or len(re.findall(r'(?m)^\s*av_extract_final\s*$', source)) != 1):
++            raise ValueError('Final flow must source and invoke the bound extraction procedure once')
++        overlay = (script.parent / 'winner_observe.tcl').read_text()
++        bodies = re.findall(r'(?ms)^proc av_extract_final \{\} \{\r?\n(.*?)^\}\s*$', overlay)
++        if len(bodies) != 1:
++            raise ValueError('Ambiguous or missing final extraction procedure')
++        extra = bodies
++    expected=Counter((a,canonical_setting(a,v)) for a,v in expected_settings(
++        frozen_run_tcl,plan,prefix=prefix,extra_executed_tcl=extra))
+     requested=[];observations=[]
+     for line in log.splitlines():
+         if not line.startswith(prefix.upper()+'_SETTING '):
+@@ -43,5 +58,7 @@ def check_settings(log,frozen_run_tcl,plan,*,prefix='av'):
+         requested.append((attribute,target))
+         observations.append({'attribute':attribute,'requested':wanted,'actual':actual})
+     if Counter(requested)!=expected:
+-        raise ValueError('Missing, duplicate, foreign or changed frozen setting request')
++        actual = Counter(requested)
++        raise ValueError(f'Missing, duplicate, foreign or changed frozen setting request: '
++                         f'missing={list((expected-actual).elements())}, extra={list((actual-expected).elements())}')
+     return {'complete':True,'count':len(observations),'observations':observations}
+diff --git a/auto_vlsi_postlock/tests/test_cts_readback.py b/auto_vlsi_postlock/tests/test_cts_readback.py
+index a7fe0a5..c5164e2 100644
+--- a/auto_vlsi_postlock/tests/test_cts_readback.py
++++ b/auto_vlsi_postlock/tests/test_cts_readback.py
+@@ -23,3 +23,21 @@ def test_independent_consumer_keeps_missing_duplicate_and_changed_requests_rejec
+     for bad in ('',log+log,log.replace('requested 100ps','requested 99ps')):
+         with pytest.raises(ValueError):
+             check_settings(bad,path,plan)
++
++
++def test_final_extraction_uses_only_the_executed_overlay_procedure(tmp_path):
++    run = tmp_path / 'run.tcl'
++    run.write_text('source [file join $av_bundle winner_observe.tcl]\nav_set design_process_node 7\nav_extract_final\n')
++    (tmp_path / 'winner_observe.tcl').write_text(
++        'proc probe_only {} {\n    av_set cts_max_fanout 32\n}\n'
++        'proc av_extract_final {} {\n    av_set extract_rc_engine post_route\n'
++        '    av_set extract_rc_effort_level medium\n}\n')
++    log = ('AV_SETTING design_process_node requested 7 actual 7\n'
++           'AV_SETTING extract_rc_engine requested post_route actual post_route\n'
++           'AV_SETTING extract_rc_effort_level requested medium actual medium\n')
++    plan = {'power_grid_mode':'bound_def'}
++    assert check_settings(log, run, plan, final_extraction=True)['count'] == 3
++    for bad in (log.splitlines()[0], log + log.splitlines()[-1], log.replace('medium actual medium', 'low actual low'),
++                log + 'AV_SETTING cts_max_fanout requested 32 actual 32\n'):
++        with pytest.raises(ValueError):
++            check_settings(bad, run, plan, final_extraction=True)
+diff --git a/auto_vlsi_postlock/tests/test_routed_observations.py b/auto_vlsi_postlock/tests/test_routed_observations.py
+new file mode 100644
+index 0000000..726641f
+--- /dev/null
++++ b/auto_vlsi_postlock/tests/test_routed_observations.py
+@@ -0,0 +1,107 @@
++import sys
++
++import pytest
++
++from R9.physical.admission import parse_def_layers
++from auto_vlsi_postlock.route_observation import def_payload
++from auto_vlsi_postlock.live_reports import nano_overflow
++from auto_vlsi_postlock.winner_plan import native_template
++
++
++def routed_def(body):
++    return f"""DESIGN aes ;
++UNITS DISTANCE MICRONS 4000 ;
++NETS 1 ;
++- clk {body} ;
++END NETS
++SPECIALNETS 2 ;
++- DVDD + ROUTED M1 32 + SHAPE FOLLOWPIN ( 0 0 ) ( 16 * ) VIA12 + USE POWER ;
++- DVSS + ROUTED M2 32 + SHAPE STRIPE ( 0 0 ) ( * 16 ) VIA12 + USE GROUND ;
++END SPECIALNETS
++"""
++
++
++def test_net_attributes_do_not_hide_later_paths_or_unknown_vias():
++    facts = {"via_layers": {"VIA12": ["M1", "V1", "M2"]}}
++    body = "+ ROUTED M2 ( 0 0 ) VIA12 + SOURCE TIMING + WEIGHT 10 + USE CLOCK"
++    out = parse_def_layers(routed_def(body + " + FIXED M3 ( 0 0 ) ( * 16 )"), facts, top="aes")
++    assert out["wire_layers_by_section"] == {"NETS": ["M2","M3"], "SPECIALNETS":["M1","M2"]}
++    assert out["via_layers"] == {"VIA12":["M1","M2","V1"]}
++    for tail in (" NEW M8 ( 0 0 )", " + ROUTED M1 ( 0 0 )", " UNKNOWN_VIA", " + SOURCE INVALID"):
++        with pytest.raises(ValueError):
++            parse_def_layers(routed_def(body + tail), facts, top="aes")
++
++
++def test_def_payload_ignores_only_native_header_comments(tmp_path):
++    payload = b"VERSION 5.8 ;\nDESIGN aes ;\nEND DESIGN\n"
++    a, b = [tmp_path / name for name in ("original.def", "restored.def")]
++    a.write_bytes(b"# Generated on an earlier day\n" + payload)
++    b.write_bytes(b"# Command: write_def restored.def -routing\n" + payload)
++    assert def_payload(a) == def_payload(b)
++    b.write_bytes(payload.replace(b"aes", b"other"))
++    assert def_payload(a) != def_payload(b)
++    b.write_bytes(b"DESIGN hidden ;\n" + payload)
++    with pytest.raises(ValueError):
++        def_payload(b)
++
++
++def test_complete_signed_nanoroute_map_includes_every_exact_def_cell():
++    grid = "GCELLGRID X -16 DO 3 STEP 32 ;\nGCELLGRID Y 0 DO 2 STEP 16 ;\n"
++    head = '#  Design: aes\n#  Command: eval_legacy {dumpNanoCongestArea /x/map.rpt -all}\nArea Density overflow/remain/total tracks\n----\n'
++    first = '(-16, 0) (16, 16) V: -1/2/5 H: 0/3/4\n'
++    second = '(16, 0) (48, 16) V: 0/3/5 H: -2/-1/4\n'
++    result = nano_overflow(head+first+second, grid)
++    assert (result["gcells"], result["overflowed_gcells"], result["total_overflow"]) == (2,2,3)
++    for bad in (head+first, head+first+first, (head+first+second).replace("(48, 16)","(49, 16)"),
++                (head+first+second).replace("-1/2/5","1/2/5"), head+first+second+"unread tail",
++                (head+first+second).replace(" -all","")):
++        with pytest.raises(ValueError):
++            nano_overflow(bad, grid)
++
++
++def test_live_capture_occurs_before_fingerprinting_without_restoring_the_design():
++    original = native_template().decode()
++    final = native_template(live_reports=True).decode()
++    assert "live_route_reports.tcl" not in original
++    assert "read_db " not in final
++    marker = "        av_final_rc_readback\n        av_live_clock_report route\n        av_live_congestion\n        write_db"
++    assert final.count(marker) == 1 and final.index(marker) < final.index("        av_final_identity")
++    qualify = native_template("qualify", live_reports=True).decode()
++    assert "av_live_clock_report cts" in qualify and "        av_live_congestion" not in qualify
++
++
++@pytest.mark.skipif(sys.platform != "linux", reason="physical workflow uses Linux process accounting")
++def test_missing_congestion_cannot_erase_observed_geometry_or_imply_zero(tmp_path):
++    from auto_vlsi_postlock.winner_final import routed_checks
++    (tmp_path / "geometry.rpt").write_text("Verification Complete: 12 Viols\n")
++    (tmp_path / "placement.rpt").write_text("No placement violations found\n")
++    (tmp_path / "congestion.rpt").write_text(
++        "**WARN: (IMPSP-9105): Global router needs be called before using this command.\n")
++    result = routed_checks(tmp_path)
++    assert result["status"] == "INCOMPLETE_EVIDENCE"
++    assert result["checks"]["geometry"]["violations"] == 12
++    assert result["failed_checks"] == ["geometry"]
++    assert set(result["unresolved_checks"]) == {"congestion", "connectivity", "routing"}
++
++
++@pytest.mark.skipif(sys.platform != "linux", reason="Linux NFS device and boot identities")
++def test_exclusion_remount_requires_stable_inode_and_older_metadata(tmp_path, monkeypatch):
++    from types import SimpleNamespace
++    from auto_vlsi import resources, state
++    from auto_vlsi_postlock import route_observation as module
++    path = tmp_path / "lock"
++    path.touch()
++    live = resources.lock_identity(path)
++    old = dict(live, dev=live["dev"]+1)
++    profile = {"shared_lock": old, "uid": live["uid"], "host": module.socket.getfqdn()}
++    parent = {"resource_profile":profile}
++    original = {"clock":{"boot_id":"first", "started_utc":path.stat().st_ctime+2}}
++    monkeypatch.setattr(state, "boot_id", lambda:"second")
++    monkeypatch.setattr(module.subprocess, "run", lambda *a,**k:SimpleNamespace(
++        stdout="kamino.ee.columbia.edu:/userHome / nfs4 /homes"))
++    updated, evidence = module.bind_runtime_exclusion(parent, original)
++    assert updated["resource_profile"]["shared_lock"] == live
++    assert parent["resource_profile"]["shared_lock"] == old == evidence["historical"]
++    monkeypatch.setattr(resources, "lock_identity", lambda _:dict(live, ino=live["ino"]+1))
++    with pytest.raises(ValueError, match="beyond"):
++        module.bind_runtime_exclusion(parent, original)
+diff --git a/auto_vlsi_postlock/validate_winner.py b/auto_vlsi_postlock/validate_winner.py
+index 1e0d760..6a97e8e 100644
+--- a/auto_vlsi_postlock/validate_winner.py
++++ b/auto_vlsi_postlock/validate_winner.py
+@@ -145,6 +145,8 @@ def run_native(args, *, create):
+                                WinnerOwner, new_clock, recovered_acceptance, sealed_result)
+     from .winner_plan import (PACKAGE, bind_native, innovus_install, liberty_tables, make_plan,
+                               materialize_bundle, qualification_contract, verified)
++    from .route_observation import bind_runtime_exclusion
++    from .live_reports import correction_basis, SCRIPT as live_script
+ 
+     root = args.root.resolve()
+     if create:
+@@ -153,7 +155,9 @@ def run_native(args, *, create):
+         if root.exists():
+             raise FileExistsError(root)
+         retry = timeout_retry_binding(args.retry_from.resolve(), root, phase) if args.retry_from else None
+-        limits = FINAL_ROUTE_TIMEOUT_RETRY if retry else PHASES[phase]
++        correction = correction_basis(args.live_after, root) if getattr(args, "live_after", None) else None
++        require(not (correction and retry), "A live acquisition correction and an unchanged timeout retry are distinct modes")
++        limits = FINAL_ROUTE_TIMEOUT_RETRY if retry or (correction and phase=="final") else PHASES[phase]
+         clock = new_clock(phase, limits)
+         entry = {
+             "schema_version": "auto_vlsi.winner_physical_entry.v1", "context_id": root.name,
+@@ -161,6 +165,8 @@ def run_native(args, *, create):
+         }
+         if retry:
+             entry["retry_after"] = retry
++        if correction:
++            entry["live_capture_after"] = correction
+         write_json(root.parent/(root.name+"_entry.json"), entry)
+         staged = args.staged.resolve()
+         policy_ref = file_ref(args.track_policy.resolve()) if args.track_policy else None
+@@ -185,7 +191,9 @@ def run_native(args, *, create):
+         trim_power_ends = bool(frozen["physical_plan"].get("power_end_trim"))
+         prior_retry = frozen.get("retry_after")
+         retry = timeout_retry_binding(Path(prior_retry["source_context"]), root, phase) if prior_retry else None
+-        limits = FINAL_ROUTE_TIMEOUT_RETRY if retry else PHASES[phase]
++        previous_correction = frozen.get("live_capture_after")
++        correction = correction_basis(verified(previous_correction["diagnostic"]), root) if previous_correction else None
++        limits = FINAL_ROUTE_TIMEOUT_RETRY if retry or (correction and phase=="final") else PHASES[phase]
+         require(limits == frozen["limits"], "Resumed execution profile differs from the original limits")
+         verified(frozen["winner_input_lock"])
+     require(os.name == "posix" and len(os.sched_getaffinity(0)) == 4 and os.getpriority(os.PRIO_PROCESS, 0) >= 10,
+@@ -197,6 +205,9 @@ def run_native(args, *, create):
+     guard_qual = guard_qualification(staged)
+     implementation = source_refs(lock) + [guard_qual]
+     protocol, native, original, parent_refs = bind_native(lock, staged)
++    if correction:
++        previous_protocol = read_json(verified(correction["source_protocol"]))
++        protocol, lock_mount = bind_runtime_exclusion(protocol, previous_protocol)
+     install = innovus_install(innovus_release)
+     for name, value in install["environment"].items():
+         paths = value.split(os.pathsep) if name == "LD_LIBRARY_PATH" else [value]
+@@ -212,6 +223,13 @@ def run_native(args, *, create):
+     plan = make_plan(lock, protocol, native, original, parent_refs, staged, resolved, phase, track_policy,
+                      innovus_release=innovus_release, power_grid_context=power_grid_context,
+                      nominal_pad_pitch=nominal_pad_pitch, trim_power_ends=trim_power_ends)
++    if correction:
++        require(qualification_contract(plan) == previous_protocol["qualification_contract_sha256"],
++                "The live observation changed the previously frozen physical implementation")
++        plan["template_version"] = "winner_14_live_reports"
++        plan["live_reports"] = {"script":file_ref(live_script), "congestion":"dumpNanoCongestArea -all, every DEF GCell",
++                                "clock_sinks":"all_registers -clock primary -clock_pins, live timed AV_TT",
++                                "timed_clock_tree":"report_clock_tree_structure, setup/late and hold/early, show_sinks"}
+     contract_sha256 = qualification_contract(plan)
+     qualification_ref = prerequisite(qualification, phase, policy_ref, contract_sha256)
+     entry_deadline = min(clock["deadline_utc"]-limits["proof_s"]-limits["consume_s"],
+@@ -236,6 +254,16 @@ def run_native(args, *, create):
+                 "A time-limit recovery must use the original frozen physical contract")
+         candidate_protocol["retry_after"] = retry
+         candidate_protocol["innovus_stage_entry_deadline_utc"] = int(entry_deadline)
++    if correction:
++        candidate_protocol["live_capture_after"] = correction
++        candidate_protocol["shared_exclusion_mount"] = lock_mount
++        candidate_protocol["postroute_observation_policy"] = plan["live_reports"]
++        candidate_protocol["innovus_stage_entry_deadline_utc"] = int(entry_deadline)
++        if phase == "final":
++            candidate_protocol["limit_basis"] = {
++                "prior_limits": previous_protocol["limits"],
++                "reason": "The previous complete route required the qualified 13200 s native guard. "
++                          "Live report acquisition runs in that invocation; C2, consumption and cleanup retain their reservations."}
+     if create:
+         frozen = candidate_protocol
+     else:
+@@ -264,6 +292,8 @@ def run_native(args, *, create):
+             common_refs += [qualification_ref] if qualification_ref else []
+             if retry:
+                 common_refs.extend(retry[key] for key in ("source_result", "source_protocol", "guard_receipt", "stdout"))
++            if correction:
++                common_refs.extend(correction[key] for key in ("diagnostic", "source_result", "source_marker", "diagnostic_stdout"))
+             receipt, raw = stage_ok(owner.execute("innovus_capability", "INNOVUS_CHECK",
+                 base_argv + ["-files", str(capability), "-log", str(root/"innovus_capability")],
+                 [file_ref(capability)] + common_refs, cwd=root, environment=install["environment"],
+@@ -331,6 +361,7 @@ def main(argv=None):
+     create.add_argument("--pad-nominal-pitch-override", action="store_true")
+     create.add_argument("--trim-power-ends", action="store_true")
+     create.add_argument("--retry-from", type=Path)
++    create.add_argument("--live-after", type=Path, help="Sealed diagnostic establishing the need for live final-state capture")
+     modes.add_parser("resume").add_argument("--root", type=Path, required=True)
+     consume = modes.add_parser("reconsume-qualification")
+     consume.add_argument("--root", type=Path, required=True)
+@@ -338,9 +369,26 @@ def main(argv=None):
+     consume.add_argument("--staged", type=Path, required=True)
+     consume.add_argument("--resume", action="store_true")
+     modes.add_parser("readback").add_argument("--root", type=Path, required=True)
++    observe = modes.add_parser("observe-final")
++    for field in ("root", "source", "staged"):
++        observe.add_argument("--"+field, type=Path, required=True)
++    observe.add_argument("--diagnosis", type=Path, help="Bound diagnosis and changed configuration for an observation retry")
++    observe.add_argument("--resume", action="store_true")
+     args = cli.parse_args(argv)
+     if args.mode == "lock":
+         print(json.dumps(create_lock(args), sort_keys=True))
++    elif args.mode == "observe-final":
++        from .route_observation import run_qualification
++        try:
++            print(json.dumps(run_qualification(args), sort_keys=True))
++        except (ContractError, OSError, ValueError) as error:
++            root = args.root.resolve()
++            entry = root.parent/(root.name+"_entry.json")
++            if not args.resume and entry.is_file() and not root.exists():
++                write_json(root.parent/(root.name+"_prelaunch_rejected.json"), {
++                    "entry": file_ref(entry), "state": "PRELAUNCH_REJECTED", "cause": str(error),
++                    "observed_utc": time.time(), "native_launches": 0})
++            raise
+     elif args.mode == "readback":
+         path = args.root/"FINAL_PHYSICAL_RESULT.json"
+         print(json.dumps(read_json(path if path.is_file() else args.root/"status.json"), sort_keys=True))
+diff --git a/auto_vlsi_postlock/winner_final.py b/auto_vlsi_postlock/winner_final.py
+index 94b6375..af7fdb0 100644
+--- a/auto_vlsi_postlock/winner_final.py
++++ b/auto_vlsi_postlock/winner_final.py
+@@ -157,6 +157,38 @@ def store_evidence(root, path, data):
+     return file_ref(path)
+ 
+ 
++def routed_checks(directory, congestion_readback=None):
++    """Consume each native report independently, retaining measured failures and missing evidence."""
++    directory = Path(directory)
++    checks = {}
++    missing = []
++    violations = []
++    reports = (
++        ("geometry", "geometry.rpt", lambda text: native.parse_zero_check(text, "geometry")),
++        ("placement", "placement.rpt", placement_check),
++        ("connectivity", "connectivity.rpt", connectivity_check),
++        ("routing", "route_summary.rpt", native.parse_route_summary),
++        ("congestion", "congestion.rpt", native.parse_congestion),
++    )
++    for name, filename, parse in reports:
++        path = directory / filename
++        try:
++            if name == "congestion" and congestion_readback is not None:
++                measurement = congestion_readback()
++            else:
++                measurement = parse(path.read_text())
++            if name == "geometry":
++                require(measurement["violations"] < 100000, "Native final geometry reached its report cap")
++            checks[name] = dict(measurement, original_report=file_ref(path))
++            if measurement.get("violations", 0) or measurement.get("total_overflow", 0):
++                violations.append(name)
++        except (ValueError, OSError, KeyError) as error:
++            checks[name] = {"cause": str(error), "original_report": file_ref(path) if path.is_file() else None}
++            missing.append(name)
++    return {"status": "INCOMPLETE_EVIDENCE" if missing else "FAILED" if violations else "PASS",
++            "checks": checks, "failed_checks": violations, "unresolved_checks": missing}
++
++
+ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lock):
+     output = bundle/"output"
+     directory = output/"reports/route"
+@@ -176,9 +208,9 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
+             try:
+                 result = action()
+                 gates[name] = result
+-                if result["status"] == "FAILED":
++                if result["status"] == "FAILED" or result.get("failed_checks"):
+                     failed.append(name)
+-                elif result["status"] != "PASS":
++                if result["status"] not in ("FAILED", "PASS"):
+                     missing.append(name)
+                 return result
+             except (ValueError, OSError, KeyError, IndexError) as error:
+@@ -200,10 +232,21 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
+         if plan.get("runtime_pad_pitch"):
+             gate("runtime_pad_pitch", lambda: runtime_pad_pitch_evidence(bundle, plan, raw))
+         gate("extracted_timing", extraction)
+-        gate("cts_native_coverage", lambda: cts_evidence(bundle, plan, protocol, final=True))
++        def clock_sinks():
++            original = cts_evidence(bundle, plan, protocol, final=True)
++            if not plan.get("live_reports"):
++                return original
++            from .live_reports import timed_sinks
++            post_cts = cts_evidence(bundle, plan, protocol, final=False)
++            traced = timed_sinks(output, "route", original, raw)
++            traced_cts = timed_sinks(output, "cts", post_cts, raw)
++            return {"status": "PASS" if traced["status"] == traced_cts["status"] == post_cts["status"] == "PASS" else "FAILED",
++                    "final": traced, "post_cts": traced_cts}
++        gate("cts_native_coverage", clock_sinks)
+         gate("native_settings", lambda: {"status": "PASS", "settings": check_settings(raw, bundle/"run.tcl", {
+             "power_grid_mode": "bound_def" if plan.get("bound_power_grid") else "original_rules_ring_stripe_core_pin_v1",
+-            "settings": {"cts_buffers": plan["cts_buffers"], "cts_inverters": plan["cts_inverters"]}}, prefix="av")})
++            "settings": {"cts_buffers": plan["cts_buffers"], "cts_inverters": plan["cts_inverters"]}},
++            prefix="av", final_extraction=True)})
+ 
+         def timing():
+             source = Path(plan["source_sdc"]["path"]).read_text()
+@@ -250,15 +293,19 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
+             return {"status": "FAILED" if any(r["violations"] for r in checks.values()) else "PASS", "checks": checks}
+ 
+         def physical():
+-            checks = {"geometry": native.parse_zero_check((directory/"geometry.rpt").read_text(), "geometry")}
+-            require(checks["geometry"]["violations"] < 100000, "Native final geometry reached its report cap")
+-            checks["placement"] = placement_check((directory/"placement.rpt").read_text())
+-            checks["connectivity"] = connectivity_check((directory/"connectivity.rpt").read_text())
+-            congestion = native.parse_congestion((directory/"congestion.rpt").read_text())
+-            wire = native.parse_route_summary((directory/"route_summary.rpt").read_text())
+-            base["metrics"]["wire"] = wire
+-            return {"status": "FAILED" if any(c["violations"] for c in checks.values()) or congestion["total_overflow"] else "PASS",
+-                    "checks": checks, "congestion": congestion, "routing": wire}
++            def live_congestion():
++                from .live_reports import nano_overflow
++                map_ref = state["files"]["reports/route/nanoroute_gcells.rpt"]
++                require(raw.splitlines().count("AV_LIVE_NANOROUTE_MAP "+plan_sha+" "+map_ref["sha256"]) == 1,
++                        "Live NanoRoute map does not belong to the current native invocation")
++                data = nano_overflow(verified(map_ref).read_text(), verified(state["files"]["postroute.def"]).read_text())
++                database_map = state["files"]["postroute.db/aes.route.congmap.gz"]
++                verified(database_map)
++                return dict(data, full_map=map_ref, native_db_map=database_map, final_marker=state["marker"])
++            result = routed_checks(directory, live_congestion if plan.get("live_reports") else None)
++            if "routing" not in result["unresolved_checks"]:
++                base["metrics"]["wire"] = result["checks"]["routing"]
++            return result
+ 
+         def actual_layers():
+             vias, definitions = scope_source_vias(plan["platform"]["lefs"])
+diff --git a/auto_vlsi_postlock/winner_owner.py b/auto_vlsi_postlock/winner_owner.py
+index fc69f90..fe64cc3 100644
+--- a/auto_vlsi_postlock/winner_owner.py
++++ b/auto_vlsi_postlock/winner_owner.py
+@@ -73,6 +73,8 @@ def recorded_resource_profile(parent, root, limits, qualification_ref):
+         "INNOVUS_CHECK": stage(limits["capability_s"], 2, ("Innovus_Impl_System",)),
+         "INNOVUS": stage(limits["innovus_s"], 6, ("Innovus_Impl_System",)),
+     }
++    if "import_s" in limits:
++        profile["stage_profiles"]["INNOVUS_IMPORT"] = stage(limits["import_s"], 6, ("Innovus_Impl_System",))
+     if limits["proof_s"]:
+         profile["stage_profiles"]["C2"] = stage(limits["proof_s"], 4, original["C2"]["license_features"])
+     return profile
+diff --git a/auto_vlsi_postlock/winner_plan.py b/auto_vlsi_postlock/winner_plan.py
+index c01ec11..45ce719 100644
+--- a/auto_vlsi_postlock/winner_plan.py
++++ b/auto_vlsi_postlock/winner_plan.py
+@@ -155,7 +155,7 @@ def replace_once(text, old, new):
+     return text.replace(old, new, 1)
+ 
+ 
+-def native_template(phase="final"):
++def native_template(phase="final", *, live_reports=False):
+     text = (BASE_TEMPLATES/"run.tcl").read_text()
+     edits = [
+         ("# Matched post-lock physical confirmation; no synthesis or OpenAccess operation.",
+@@ -247,6 +247,13 @@ def native_template(phase="final"):
+     ]
+     for old, new in edits:
+         text = replace_once(text, old, new)
++    if live_reports:
++        text = replace_once(text, 'source [file join $av_bundle winner_observe.tcl]',
++                            'source [file join $av_bundle winner_observe.tcl]\nsource [file join $av_bundle live_route_reports.tcl]')
++        text = replace_once(text, '        av_cts_sinks [file join $av(out) cts_sinks.tcllist]',
++                            '        av_cts_sinks [file join $av(out) cts_sinks.tcllist]\n        av_live_clock_report cts')
++        text = replace_once(text, '        av_final_rc_readback\n        write_db',
++                            '        av_final_rc_readback\n        av_live_clock_report route\n        av_live_congestion\n        write_db')
+     if phase == "qualify":
+         head, tail = text.split("    av_stage route {", 1)
+         text = head + "}\n\n" + tail[tail.index("if {[catch {av_main}"):]
+@@ -281,11 +288,14 @@ def qualification_contract(plan):
+     for field in ("netlist", "source_sdc"):
+         frozen[field] = {k: plan[field][k] for k in ("bytes", "sha256")}
+     frozen["templates"] = {
+-        "flow": sha256(native_template("final")).hexdigest(),
++        "flow": sha256(native_template("final", live_reports=bool(plan.get("live_reports")))).hexdigest(),
+         "power": sha256(native_power_grid()).hexdigest(),
+         "mmmc": file_ref(BASE_TEMPLATES/"mmmc.tcl")["sha256"],
+         "overlay": plan["overlay"]["sha256"],
+     }
++    if plan.get("live_reports"):
++        frozen["live_reports"] = dict(plan["live_reports"], script={
++            key:plan["live_reports"]["script"][key] for key in ("sha256","bytes")})
+     return identity("auto_vlsi.winner_qualification_contract.v1", frozen)
+ 
+ 
+@@ -427,11 +437,15 @@ def materialize_bundle(directory, plan):
+     for row in (plan["track_policy"] or {}).get("replacement", []):
+         lines.append("lappend av(track_replacement) [list "+" ".join(_quote(row[k]) for k in ("layer", "direction", "count", "start", "step"))+"]")
+     durable_bytes(directory/"inputs.tcl", ("\n".join(lines)+"\n").encode("utf-8"))
+-    durable_bytes(directory/"run.tcl", native_template(plan["phase"]))
++    durable_bytes(directory/"run.tcl", native_template(plan["phase"], live_reports=bool(plan.get("live_reports"))))
+     durable_bytes(directory/"power_grid.tcl", native_power_grid())
+     durable_bytes(directory/"mmmc.tcl", (BASE_TEMPLATES/"mmmc.tcl").read_bytes())
+     durable_bytes(directory/"winner_observe.tcl", (OVERLAY/"winner_observe.tcl").read_bytes())
+     files = [file_ref(directory/name) for name in (
+         "inputs.tcl", "run.tcl", "power_grid.tcl", "mmmc.tcl", "winner_observe.tcl", "winner_compat.sdc")]
++    if plan.get("live_reports"):
++        observer = verified(plan["live_reports"]["script"])
++        durable_bytes(directory/"live_route_reports.tcl", observer.read_bytes())
++        files.append(file_ref(directory/"live_route_reports.tcl"))
+     write_json(directory/"plan.json", {"plan": plan, "plan_sha256": plan_sha, "files": files})
+     return plan_sha, files + [file_ref(directory/"plan.json")]
+diff --git a/auto_vlsi_postlock/winner_validation.py b/auto_vlsi_postlock/winner_validation.py
+index b7d57a8..f626f8a 100644
+--- a/auto_vlsi_postlock/winner_validation.py
++++ b/auto_vlsi_postlock/winner_validation.py
+@@ -231,6 +231,8 @@ def runtime_pad_pitch_evidence(bundle, plan, raw):
+     if plan["phase"] in ("qualify", "final"):
+         expected.extend(("place", "cts"))
+     if plan["phase"] == "final":
++        if plan.get("live_reports"):
++            expected.append("live_congestion")
+         expected.append("route")
+     stage_values = re.findall(r"(?m)^AV_PAD_NOMINAL_PITCH_AT (\S+) (\d+)\s*$", raw)
+     require(stage_values == [(stage, after[0]) for stage in expected],
+@@ -372,6 +374,13 @@ def consume_qualification(root, base, bundle, plan, protocol, raw, phase):
+         base["gates"]["cts_native_settings"] = {"status": "PASS", "settings": settings}
+         from .winner_final import cts_evidence
+         base["gates"]["cts_native_coverage"] = cts_evidence(bundle, plan, protocol)
++        if plan.get("live_reports"):
++            from .live_reports import timed_sinks
++            original = base["gates"]["cts_native_coverage"]
++            timed = timed_sinks(bundle/"output", "cts", original, raw)
++            base["gates"]["cts_native_coverage"] = {
++                "status":"PASS" if timed["status"] == original["status"] == "PASS" else "FAILED",
++                "unindexed":original, "timed_collection":timed}
+         if plan.get("power_end_trim"):
+             require(all(raw.splitlines().count(f"AV_PG_TRIM {stage} M1 {{DVDD DVSS}}") == 1
+                         for stage in ("place", "cts")), "Missing exact native M1 supply trim stage markers")

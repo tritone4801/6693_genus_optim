@@ -1,0 +1,102 @@
+{
+  "affinity": [
+    10,
+    11,
+    12,
+    13
+  ],
+  "clock_group_measurements": {
+    "corners": {
+      "early": {
+        "avg_insertion_ps": "174.9",
+        "max_insertion_ps": "214.7",
+        "min_insertion_ps": "132.5",
+        "sd_insertion_ps": "19.8",
+        "skew_ps": "82.2",
+        "worst_leaf_fall_ps": "20.7",
+        "worst_leaf_rise_ps": "22.7",
+        "worst_trunk_fall_ps": "33.2",
+        "worst_trunk_rise_ps": "35.4"
+      },
+      "late": {
+        "avg_insertion_ps": "209.3",
+        "max_insertion_ps": "255.6",
+        "min_insertion_ps": "155.8",
+        "sd_insertion_ps": "23.5",
+        "skew_ps": "99.8",
+        "worst_leaf_fall_ps": "25.4",
+        "worst_leaf_rise_ps": "28.0",
+        "worst_trunk_fall_ps": "38.5",
+        "worst_trunk_rise_ps": "40.9"
+      }
+    },
+    "native_clock_trees": {
+      "bytes": 15800,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_live_map_20261121_01/winner/output/clock_trees.rpt",
+      "sha256": "bb310ae8f604caf831688034bb8b05732ea6da079e262ed232f73470903a37be"
+    },
+    "native_skew_groups": {
+      "bytes": 24225,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_live_map_20261121_01/winner/output/skew_groups.rpt",
+      "sha256": "afd01278d89b0715b7cb2ed68ae70410f9429b24a943ad6f8634fbfa30a28b0f"
+    },
+    "unit": "ps"
+  },
+  "implementation_revision": "e67c37e278fef5e0b41b880c6c0068daa1ece2d8",
+  "measured_primary_pins": {
+    "early": {
+      "earliest_pin": "key_reg_reg[5][16]/CLK",
+      "fastest_slew_pin": "core_keymem_key_mem_reg[8][104]/CLK",
+      "latest_pin": "core_keymem_key_mem_reg[1][109]/CLK",
+      "max_insertion_ps": "214.7",
+      "max_slew_ps": "22.7",
+      "measured_pins": 2987,
+      "min_insertion_ps": "132.5",
+      "min_slew_ps": "8.3",
+      "sink_arrival_spread_ps": "82.2",
+      "slowest_slew_pin": "core_keymem_key_mem_reg[0][62]/CLK"
+    },
+    "late": {
+      "earliest_pin": "key_reg_reg[5][16]/CLK",
+      "fastest_slew_pin": "key_reg_reg[3][8]/CLK",
+      "latest_pin": "core_keymem_prev_key0_reg_reg[29]/CLK",
+      "max_insertion_ps": "255.6",
+      "max_slew_ps": "28.0",
+      "measured_pins": 2987,
+      "min_insertion_ps": "155.8",
+      "min_slew_ps": "10.7",
+      "sink_arrival_spread_ps": "99.8",
+      "slowest_slew_pin": "core_keymem_key_mem_reg[12][17]/CLK"
+    }
+  },
+  "old_general_supply_replay": {
+    "all_net_findings": 2988,
+    "categories": {
+      "IMPVFC-200": {
+        "count": 1,
+        "description": "Special Wires: Pieces of the net are not connected together."
+      },
+      "IMPVFC-96": {
+        "count": 2987,
+        "description": "Terminal(s) are not connected."
+      }
+    },
+    "report": {
+      "bytes": 470286,
+      "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_frozen_2118_03/winner/output/reports/route/connectivity.rpt",
+      "sha256": "efa563f48599cf89acc4b11c62a138f7a73336d3ae18338e6b09af3cec0234c6"
+    },
+    "required_net_findings": {
+      "DVDD": 2988,
+      "DVSS": 0
+    },
+    "required_supply_findings": 2988
+  },
+  "qualification": {
+    "bytes": 23868,
+    "path": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_live_map_20261121_01/FINAL_PHYSICAL_RESULT.json",
+    "sha256": "3a87022c15a9bb3030a65c79f22f11c89fd9aed2071ff02db10c9b5bde843e30"
+  },
+  "qualification_contract_sha256": "2ee4e63152c937347b5f033b6205c1ea844dcde0693de4bb3ea5f22738da93c1",
+  "qualified_native_source": "579efd5c701ecd5d7b29de654d5c99eadb667fc5"
+}

@@ -3,6 +3,7 @@
   "changed_paths": [
     "M\tR9/physical/admission.py",
     "M\tR9/physical/settings_readback.py",
+    "M\tREADME.md",
     "A\tauto_vlsi_postlock/live_reports.py",
     "A\tauto_vlsi_postlock/prepared/winner_templates_01/inspect_route.tcl",
     "A\tauto_vlsi_postlock/prepared/winner_templates_01/live_route_reports.tcl",
@@ -18,9 +19,10 @@
     "M\tauto_vlsi_postlock/winner_validation.py"
   ],
   "native_source_archive": {
-    "bytes": 3297280,
-    "sha256": "6fac575e72a36c2673cc11019a24af8f47849e58fd93df46962bdff23c362362"
+    "bytes": 3307520,
+    "sha256": "ffd6cad71c5554a328c0df3253e5ddf085cd3e366e89037ce6804297b4c8c498"
   },
-  "physical_implementation_revision": "579efd5c701ecd5d7b29de654d5c99eadb667fc5",
+  "physical_implementation_revision": "e67c37e278fef5e0b41b880c6c0068daa1ece2d8",
+  "qualification_revision": "579efd5c701ecd5d7b29de654d5c99eadb667fc5",
   "source_repository": "https://github.com/tritone4801/6693_genus_optim"
 }

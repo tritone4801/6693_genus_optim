@@ -1,0 +1,25 @@
+{
+  "affinity": [
+    0,
+    2
+  ],
+  "arguments": [
+    "native",
+    "receipts\\qualify_live_map_20261121_01.tar.gz",
+    "qualify_live_map_20261121_01",
+    "attempts/qualify_live_map_20261121_01"
+  ],
+  "ended_utc": "2026-11-21T17:03:09.112981+00:00",
+  "native_peak_working_set_bytes": 29765632,
+  "outcome": "SUCCEEDED",
+  "priority": "BelowNormal",
+  "reserved_core_s": null,
+  "sampled_end_rss_bytes": 25567232,
+  "scope": "Single local review/packaging Python process on the Windows workstation",
+  "script": "assemble_current.py",
+  "script_sha256": "d638f2f7b30cb9ec41221c8c917cf9ce0b42ddcf99f0ad8b5f605fea4a6cb275",
+  "started_utc": "2026-11-21T17:03:08.178145+00:00",
+  "system_cpu_s": 0.359375,
+  "user_cpu_s": 0.546875,
+  "wall_s": 0.9379999999655411
+}

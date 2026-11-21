@@ -66,14 +66,28 @@ index 98be6a9..47f1203 100644
      rows=[]
      for text in texts:
          for match in re.finditer(r'(?m)^\s*'+re.escape(prefix)+r'_set\s+(\w+)\s+([^\r\n]+)\s*$',text):
+diff --git a/README.md b/README.md
+index 969405e..85a3801 100644
+--- a/README.md
++++ b/README.md
+@@ -6,6 +6,8 @@
+ 
+ 单赢家物理上下文 `route_frozen_2118_03` 已完成布线、RC 提取和最终等价证明。1 ns 下 setup WNS 为 −29.996 ps，hold WNS 为 −0.725 ps。封存的流程状态为 `ROUTED`，验证状态为 `INCOMPLETE_EVIDENCE`。 [物理报告](evidence/aes/physical/FINAL_REPORT.md) · [原始封存结果](evidence/aes/physical/final/FINAL_PHYSICAL_RESULT.json)
+ 
++11 月 21 日的单赢家验证已通过楼层规划和电源网格预检，两份原生几何报告均为零项，76 个信号引脚全部通过。该版本增加 CTS 和布线后时钟脚读回，并在详细布线数据库中直接导出拥塞图。 [本轮实现与原生记录](evidence/aes/physical/validation_20261121/)
++
+ | 内容 | 入口 |
+ | --- | --- |
+ | 综合、搜索、证明实现 | [auto_vlsi](auto_vlsi/) |
 diff --git a/auto_vlsi_postlock/live_reports.py b/auto_vlsi_postlock/live_reports.py
 new file mode 100644
-index 0000000..ff11678
+index 0000000..2e495bd
 --- /dev/null
 +++ b/auto_vlsi_postlock/live_reports.py
-@@ -0,0 +1,107 @@
+@@ -0,0 +1,184 @@
 +"""Read the live NanoRoute GCell grid and timed primary-clock inventories."""
 +from collections import Counter
++from decimal import Decimal, InvalidOperation
 +from itertools import pairwise
 +from pathlib import Path
 +import re
@@ -158,6 +172,40 @@ index 0000000..ff11678
 +            "scope":"Entire live final NanoRoute congestion map, signed overflow by layer group at every DEF GCell."}
 +
 +
++def measured_primary_tree(report, expected_pins, sense):
++    check = {"early":"hold", "late":"setup"}[sense]
++    command = f"report_clock_tree_structure -check_type {check} -delay_type {sense} -show_sinks -update_timing"
++    require(re.search(r"(?m)^#\s+Command:\s+"+re.escape(command)+r"(?:\s|$)", report)
++            and re.findall(r"(?m)^Clock tree (\S+):\s*$",report)==["primary"]
++            and re.findall(r"(?m)^\s*Total FF:\s*(\d+)\s*$",report)==[str(len(expected_pins))],
++            "Incomplete, wrong-clock or wrong-sense timed tree")
++    factor = {"ps":Decimal(1), "ns":Decimal(1000), "fs":Decimal("0.001")}
++
++    def picoseconds(token):
++        match = re.fullmatch(r"([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)(fs|ps|ns)",token)
++        require(match, "Invalid or unitless native clock sink timing")
++        return Decimal(match[1])*factor[match[2]]
++
++    arrival, slew = {}, {}
++    for line in report.splitlines():
++        if "skew_groups" not in line:
++            continue
++        row = re.search(r"\(L\d+\)\s+(\S+)\s+\(([^()]*)\),\s+at\s+\([^()]+\),\s+slew\s+([^,]+),\s+"
++                        r"skew_groups\s+\{primary/AV_FUNCTIONAL\s+(\S+)\}\s*$",line)
++        require(row and row[1] not in arrival and expected_pins.get(row[1])==row[2],
++                "Unknown, duplicated or wrong-cell native clock sink")
++        pin = row[1]
++        slew[pin], arrival[pin] = picoseconds(row[3]), picoseconds(row[4])
++        require(slew[pin] >= 0, "Negative clock slew")
++    require(arrival and arrival.keys()==expected_pins.keys(), "Incomplete timed primary-clock sink measurements")
++    earliest, latest = min(arrival,key=arrival.get), max(arrival,key=arrival.get)
++    fastest, slowest = min(slew,key=slew.get), max(slew,key=slew.get)
++    return {"measured_pins":len(arrival), "min_insertion_ps":str(arrival[earliest]),
++            "max_insertion_ps":str(arrival[latest]), "sink_arrival_spread_ps":str(arrival[latest]-arrival[earliest]),
++            "min_slew_ps":str(slew[fastest]), "max_slew_ps":str(slew[slowest]),
++            "earliest_pin":earliest,"latest_pin":latest,"fastest_slew_pin":fastest,"slowest_slew_pin":slowest}
++
++
 +def timed_sinks(output, stage, typed, raw):
 +    directory = output / "reports" / stage
 +    source = directory / "primary_sinks.tcllist"
@@ -169,16 +217,58 @@ index 0000000..ff11678
 +    native_rows = [split_tcl_list(line) for line in verified(typed["sink_readback"]).read_text().splitlines()]
 +    pins = {row[0] for row in native_rows}
 +    unexpected_clocks = [r[0] for r in native_rows if split_tcl_list(r[2]) not in ([],["primary"],["AV_TT/primary"])]
-+    timing = {}
++    timing, measured = {}, {}
++    masters = {row[0]:row[1] for row in native_rows}
 +    for sense in ("early","late"):
 +        path = directory / ("clock_tree_" + sense + ".rpt")
 +        report = clean_report(path.read_text(), "live timed clock tree")
-+        require("primary" in report and len(report.splitlines()) > len(pins), "Missing native sink tree and slew details")
++        measured[sense] = measured_primary_tree(report, masters, sense)
 +        timing[sense] = file_ref(path)
 +    return {"status":"PASS" if pins == traced and not unexpected_clocks else "FAILED",
 +            "stage":stage, "typed_sinks":len(pins), "traced_primary_sinks":len(traced),
 +            "missing":sorted(pins-traced), "unexpected":sorted(traced-pins), "foreign_clocks":unexpected_clocks,
-+            "timed_collection":file_ref(source), "native_tree_slew_and_arrival":timing, "unindexed_db_getter":typed}
++            "timed_collection":file_ref(source), "native_tree_slew_and_arrival":timing,
++            "per_sink_timing_summary":measured, "unindexed_db_getter":typed}
++
++
++def post_cts_clock_measurements(output):
++    """Read native per-corner arrival, skew and worst leaf/trunk slew using the bound ps context."""
++    trees = output/"clock_trees.rpt"
++    skew_groups = output/"skew_groups.rpt"
++    slew = clean_report(trees.read_text(), "native clock slews")
++    skew = clean_report(skew_groups.read_text(), "native insertion delays and skew")
++    heading = "Target and measured clock slews (in ps):"
++    require(slew.count(heading) == 1 and skew.count("Skew Group Summary:") == 1
++            and skew.count("Skew Group Min/Max path pins:") == 1, "Missing or ambiguous clock measurement table")
++    slew = slew.split(heading,1)[1]
++    skew = skew.split("Skew Group Summary:",1)[1].split("Skew Group Min/Max path pins:",1)[0]
++    require("Worst Rising" in slew and "Leaf Slew" in slew and "Trunk Slew" in slew
++            and all(label in skew for label in ("Min ID","Max ID","Avg ID","Std.Dev. ID","Skew Target")),
++            "Unrecognized native clock timing measurement columns")
++
++    def values(field_names, tokens):
++        require(len(tokens) == len(field_names), "Incomplete native clock measurements")
++        measured = {}
++        for field, token in zip(field_names,tokens):
++            try:
++                number = Decimal(token.rstrip("*"))
++            except InvalidOperation as error:
++                raise ValueError("Invalid native clock measurement " + field) from error
++            require(number.is_finite(), "Nonfinite native clock measurement " + field)
++            measured[field] = str(number)
++        return measured
++
++    corners = {}
++    for sense in ("early","late"):
++        corner = "AV_DELAY:both."+sense
++        rows = [line.split() for line in slew.splitlines() if line.split()[:1] == [corner]]
++        groups = [line.split() for line in skew.splitlines() if line.split()[:2] == [corner,"primary/AV_FUNCTIONAL"]]
++        require(len(rows) == len(groups) == 1 and len(groups[0]) >= 10, "Missing or duplicate primary timing corner")
++        measured = values(("worst_leaf_rise_ps","worst_leaf_fall_ps","worst_trunk_rise_ps","worst_trunk_fall_ps"),rows[0][1:5])
++        measured.update(values(("min_insertion_ps","max_insertion_ps","avg_insertion_ps","sd_insertion_ps"),groups[0][3:7]))
++        measured.update(values(("skew_ps",),groups[0][9:10]))
++        corners[sense] = measured
++    return {"unit":"ps","corners":corners,"native_clock_trees":file_ref(trees),"native_skew_groups":file_ref(skew_groups)}
 diff --git a/auto_vlsi_postlock/prepared/winner_templates_01/inspect_route.tcl b/auto_vlsi_postlock/prepared/winner_templates_01/inspect_route.tcl
 new file mode 100644
 index 0000000..0d0a6e7
@@ -598,18 +688,82 @@ index a7fe0a5..c5164e2 100644
 +            check_settings(bad, run, plan, final_extraction=True)
 diff --git a/auto_vlsi_postlock/tests/test_routed_observations.py b/auto_vlsi_postlock/tests/test_routed_observations.py
 new file mode 100644
-index 0000000..726641f
+index 0000000..4602a28
 --- /dev/null
 +++ b/auto_vlsi_postlock/tests/test_routed_observations.py
-@@ -0,0 +1,107 @@
+@@ -0,0 +1,171 @@
 +import sys
 +
 +import pytest
 +
 +from R9.physical.admission import parse_def_layers
 +from auto_vlsi_postlock.route_observation import def_payload
-+from auto_vlsi_postlock.live_reports import nano_overflow
++from auto_vlsi_postlock.live_reports import measured_primary_tree, nano_overflow, post_cts_clock_measurements
 +from auto_vlsi_postlock.winner_plan import native_template
++from auto_vlsi_postlock.winner_validation import routed_supply_findings, supply_connectivity
++
++
++def test_supply_findings_include_functional_pins_and_disconnected_special_wires(tmp_path):
++    details = [
++        "Net DVDD, Pin Pin: ff/RESETN; Direction: INPUT; Use: SIGNAL;: has an unconnected terminal at (0, 0)",
++        "Net DVDD: has special routes with opens at (1, 1)",
++        "Net read_data[0], Pin Pin: b/A;: has an unconnected terminal at (2, 2)",
++    ]
++    report = "\n".join(["#  Command: check_connectivity -type all -error 100000 -warning 100000", *details,
++        "Begin Summary", "    2 Problem(s) (IMPVFC-96): Terminal(s) are not connected.",
++        "    1 Problem(s) (IMPVFC-200): Special Wires: Pieces of the net are not connected together.",
++        "    3 total info(s) created.", "End Summary"])
++    result = routed_supply_findings(report, ["DVDD", "DVSS"])
++    assert result["required_net_findings"] == {"DVDD": 2, "DVSS": 0}
++    assert result["all_net_findings"] == 3
++    (tmp_path/"pg_connectivity.rpt").write_text("# Command: check_connectivity -type special -check_pg_ports\n"
++            "Begin Summary\n Found no problems or warnings.\nEnd Summary\n")
++    (tmp_path/"pg_pins.tcllist").write_text("ff ff/VDD power DVDD\nff ff/VSS ground DVSS\n")
++    (tmp_path/"instances.tcllist").write_text("instance\tis_physical\nff\tfalse\n")
++    (tmp_path/"connectivity.rpt").write_text(report)
++    assert supply_connectivity(tmp_path)["status"] == "PASS"
++    full = supply_connectivity(tmp_path, routed_supplies=["DVDD", "DVSS"])
++    assert full["typed_supply_status"] == "PASS" and full["status"] == "FAILED"
++    assert full["general_connectivity"]["required_supply_findings"] == 2
++    for bad in (report.replace(details[1], ""), report.replace("-type all","-type special"),
++                report.replace("Net DVDD:","Net unidentified net:")):
++        with pytest.raises(ValueError):
++            routed_supply_findings(bad, ["DVDD", "DVSS"])
++
++
++def test_clock_measurements_bind_both_corners_and_reject_incomplete_rows(tmp_path):
++    trees = ("Target and measured clock slews (in ps):\nWorst Rising Leaf Slew Trunk Slew\n"
++             "AV_DELAY:both.early 22.7 20.7 35.4 33.2 ignored - ignored -\n"
++             "AV_DELAY:both.late 28.0 25.4 40.9 38.5 explicit 100.0 explicit 100.0\n")
++    skew = ("Skew Group Summary:\nMin ID Max ID Avg ID Std.Dev. ID Skew Target Type\n"
++            "AV_DELAY:both.early primary/AV_FUNCTIONAL - 132.5 214.7 174.9 19.8 ignored - 82.2 -\n"
++            "AV_DELAY:both.late primary/AV_FUNCTIONAL none 155.8 255.6 209.3 23.5 explicit 100.0 99.8 100%\n"
++            "Skew Group Min/Max path pins:\n")
++    (tmp_path/"clock_trees.rpt").write_text(trees)
++    path = tmp_path/"skew_groups.rpt"
++    path.write_text(skew)
++    result = post_cts_clock_measurements(tmp_path)["corners"]
++    assert result["early"]["worst_leaf_rise_ps"] == "22.7" and result["late"]["max_insertion_ps"] == "255.6"
++    for bad in (skew.replace("99.8","NaN"),skew.replace("AV_DELAY:both.late","AV_DELAY:both.early")):
++        path.write_text(bad)
++        with pytest.raises(ValueError):
++            post_cts_clock_measurements(tmp_path)
++
++
++def test_complete_timed_tree_requires_each_typed_pin_master_and_native_units():
++    pins = {"ff1/CLK":"DFF_L","ff2/CLK":"DFF_L"}
++    header = ("# Command: report_clock_tree_structure -check_type setup -delay_type late -show_sinks -update_timing "
++              "-out_file tree.rpt\nClock tree primary:\n Total FF: 2\n")
++    first = r" \_ (L2) ff1/CLK (DFF_L), at (1,2), slew 12.2ps, skew_groups {primary/AV_FUNCTIONAL 145.2ps}"+"\n"
++    second = r" \_ (L3) ff2/CLK (DFF_L), at (3,4), slew 0.013ns, skew_groups {primary/AV_FUNCTIONAL 150000fs}"+"\n"
++    good=header+first+second
++    result=measured_primary_tree(good,pins,"late")
++    assert float(result["max_slew_ps"])==13 and float(result["sink_arrival_spread_ps"])==4.8
++    assert result["earliest_pin"]=="ff1/CLK" and result["latest_pin"]=="ff2/CLK"
++    for bad in (header+first,good+second,good.replace("12.2ps","NaNps"),good.replace("0.013ns","0.013"),
++                good.replace("ff1/CLK (DFF_L)","ff1/CLK (unknown)"),good.replace("-delay_type late","-delay_type early")):
++        with pytest.raises(ValueError):
++            measured_primary_tree(bad,pins,"late")
 +
 +
 +def routed_def(body):
@@ -710,7 +864,7 @@ index 0000000..726641f
 +    with pytest.raises(ValueError, match="beyond"):
 +        module.bind_runtime_exclusion(parent, original)
 diff --git a/auto_vlsi_postlock/validate_winner.py b/auto_vlsi_postlock/validate_winner.py
-index 1e0d760..6a97e8e 100644
+index 1e0d760..87810b6 100644
 --- a/auto_vlsi_postlock/validate_winner.py
 +++ b/auto_vlsi_postlock/validate_winner.py
 @@ -145,6 +145,8 @@ def run_native(args, *, create):
@@ -777,7 +931,7 @@ index 1e0d760..6a97e8e 100644
      contract_sha256 = qualification_contract(plan)
      qualification_ref = prerequisite(qualification, phase, policy_ref, contract_sha256)
      entry_deadline = min(clock["deadline_utc"]-limits["proof_s"]-limits["consume_s"],
-@@ -236,6 +254,16 @@ def run_native(args, *, create):
+@@ -236,6 +254,23 @@ def run_native(args, *, create):
                  "A time-limit recovery must use the original frozen physical contract")
          candidate_protocol["retry_after"] = retry
          candidate_protocol["innovus_stage_entry_deadline_utc"] = int(entry_deadline)
@@ -785,6 +939,13 @@ index 1e0d760..6a97e8e 100644
 +        candidate_protocol["live_capture_after"] = correction
 +        candidate_protocol["shared_exclusion_mount"] = lock_mount
 +        candidate_protocol["postroute_observation_policy"] = plan["live_reports"]
++        if phase == "final":
++            candidate_protocol["final_checker_scope"] = {
++                "power_connectivity": "All typed supply pins and special routing, plus every all-net finding on DVDD or DVSS.",
++                "clock_measurements": "Native primary-clock early/late timing trees, post-CTS insertion delay, skew and slew.",
++                "checker_sources": [file_ref(Path(__file__).with_name(name)) for name in
++                                    ("winner_validation.py", "live_reports.py", "winner_final.py")],
++            }
 +        candidate_protocol["innovus_stage_entry_deadline_utc"] = int(entry_deadline)
 +        if phase == "final":
 +            candidate_protocol["limit_basis"] = {
@@ -794,7 +955,7 @@ index 1e0d760..6a97e8e 100644
      if create:
          frozen = candidate_protocol
      else:
-@@ -264,6 +292,8 @@ def run_native(args, *, create):
+@@ -264,6 +299,8 @@ def run_native(args, *, create):
              common_refs += [qualification_ref] if qualification_ref else []
              if retry:
                  common_refs.extend(retry[key] for key in ("source_result", "source_protocol", "guard_receipt", "stdout"))
@@ -803,7 +964,7 @@ index 1e0d760..6a97e8e 100644
              receipt, raw = stage_ok(owner.execute("innovus_capability", "INNOVUS_CHECK",
                  base_argv + ["-files", str(capability), "-log", str(root/"innovus_capability")],
                  [file_ref(capability)] + common_refs, cwd=root, environment=install["environment"],
-@@ -331,6 +361,7 @@ def main(argv=None):
+@@ -331,6 +368,7 @@ def main(argv=None):
      create.add_argument("--pad-nominal-pitch-override", action="store_true")
      create.add_argument("--trim-power-ends", action="store_true")
      create.add_argument("--retry-from", type=Path)
@@ -811,7 +972,7 @@ index 1e0d760..6a97e8e 100644
      modes.add_parser("resume").add_argument("--root", type=Path, required=True)
      consume = modes.add_parser("reconsume-qualification")
      consume.add_argument("--root", type=Path, required=True)
-@@ -338,9 +369,26 @@ def main(argv=None):
+@@ -338,9 +376,26 @@ def main(argv=None):
      consume.add_argument("--staged", type=Path, required=True)
      consume.add_argument("--resume", action="store_true")
      modes.add_parser("readback").add_argument("--root", type=Path, required=True)
@@ -839,7 +1000,7 @@ index 1e0d760..6a97e8e 100644
          path = args.root/"FINAL_PHYSICAL_RESULT.json"
          print(json.dumps(read_json(path if path.is_file() else args.root/"status.json"), sort_keys=True))
 diff --git a/auto_vlsi_postlock/winner_final.py b/auto_vlsi_postlock/winner_final.py
-index 94b6375..af7fdb0 100644
+index 94b6375..8af5750 100644
 --- a/auto_vlsi_postlock/winner_final.py
 +++ b/auto_vlsi_postlock/winner_final.py
 @@ -157,6 +157,38 @@ def store_evidence(root, path, data):
@@ -893,7 +1054,7 @@ index 94b6375..af7fdb0 100644
                      missing.append(name)
                  return result
              except (ValueError, OSError, KeyError, IndexError) as error:
-@@ -200,10 +232,21 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
+@@ -200,10 +232,28 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
          if plan.get("runtime_pad_pitch"):
              gate("runtime_pad_pitch", lambda: runtime_pad_pitch_evidence(bundle, plan, raw))
          gate("extracted_timing", extraction)
@@ -902,12 +1063,19 @@ index 94b6375..af7fdb0 100644
 +            original = cts_evidence(bundle, plan, protocol, final=True)
 +            if not plan.get("live_reports"):
 +                return original
-+            from .live_reports import timed_sinks
++            from .live_reports import post_cts_clock_measurements, timed_sinks
 +            post_cts = cts_evidence(bundle, plan, protocol, final=False)
 +            traced = timed_sinks(output, "route", original, raw)
 +            traced_cts = timed_sinks(output, "cts", post_cts, raw)
++            cts_timing = post_cts_clock_measurements(output)
++            for sense, summary in cts_timing["corners"].items():
++                per_sink = traced_cts["per_sink_timing_summary"][sense]
++                for field in ("min_insertion_ps","max_insertion_ps"):
++                    a, b = Decimal(summary[field]), Decimal(per_sink[field])
++                    precision = (Decimal(1).scaleb(a.as_tuple().exponent)+Decimal(1).scaleb(b.as_tuple().exponent))/2
++                    require(abs(a-b) <= precision, "Post-CTS sink insertion delay disagrees with the native skew group")
 +            return {"status": "PASS" if traced["status"] == traced_cts["status"] == post_cts["status"] == "PASS" else "FAILED",
-+                    "final": traced, "post_cts": traced_cts}
++                    "final": traced, "post_cts": traced_cts, "post_cts_measurements": cts_timing}
 +        gate("cts_native_coverage", clock_sinks)
          gate("native_settings", lambda: {"status": "PASS", "settings": check_settings(raw, bundle/"run.tcl", {
              "power_grid_mode": "bound_def" if plan.get("bound_power_grid") else "original_rules_ring_stripe_core_pin_v1",
@@ -917,7 +1085,7 @@ index 94b6375..af7fdb0 100644
  
          def timing():
              source = Path(plan["source_sdc"]["path"]).read_text()
-@@ -250,15 +293,19 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
+@@ -250,15 +300,19 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
              return {"status": "FAILED" if any(r["violations"] for r in checks.values()) else "PASS", "checks": checks}
  
          def physical():
@@ -946,6 +1114,17 @@ index 94b6375..af7fdb0 100644
  
          def actual_layers():
              vias, definitions = scope_source_vias(plan["platform"]["lefs"])
+@@ -277,7 +331,9 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
+         for name, action in (("timing", timing), ("electrical", electrical), ("placement_and_routing", physical),
+                              ("actual_routing_layers", actual_layers),
+                              ("power_connectivity", lambda: supply_connectivity(
+-                                 directory, trim_expected=bool(plan.get("power_end_trim")))), ("area", area)):
++                                 directory, trim_expected=bool(plan.get("power_end_trim")),
++                                 routed_supplies=plan["required_supplies"] if plan.get("live_reports") else ())),
++                             ("area", area)):
+             gate(name, action)
+         for ref in platform_refs(protocol):
+             verified(ref)
 diff --git a/auto_vlsi_postlock/winner_owner.py b/auto_vlsi_postlock/winner_owner.py
 index fc69f90..fe64cc3 100644
 --- a/auto_vlsi_postlock/winner_owner.py
@@ -1020,7 +1199,7 @@ index c01ec11..45ce719 100644
      write_json(directory/"plan.json", {"plan": plan, "plan_sha256": plan_sha, "files": files})
      return plan_sha, files + [file_ref(directory/"plan.json")]
 diff --git a/auto_vlsi_postlock/winner_validation.py b/auto_vlsi_postlock/winner_validation.py
-index b7d57a8..f626f8a 100644
+index b7d57a8..e825fa0 100644
 --- a/auto_vlsi_postlock/winner_validation.py
 +++ b/auto_vlsi_postlock/winner_validation.py
 @@ -231,6 +231,8 @@ def runtime_pad_pitch_evidence(bundle, plan, raw):
@@ -1032,7 +1211,58 @@ index b7d57a8..f626f8a 100644
          expected.append("route")
      stage_values = re.findall(r"(?m)^AV_PAD_NOMINAL_PITCH_AT (\S+) (\d+)\s*$", raw)
      require(stage_values == [(stage, after[0]) for stage in expected],
-@@ -372,6 +374,13 @@ def consume_qualification(root, base, bundle, plan, protocol, raw, phase):
+@@ -293,7 +295,27 @@ def placement_check(text):
+             "unplaced_instances": int(unplaced[0]), "native_summary_observed": True}
+ 
+ 
+-def supply_connectivity(directory, *, trim_expected=False):
++def routed_supply_findings(text, supplies):
++    """Reconcile the full connectivity check, including functional pins on a supply net."""
++    require(re.search(r"(?m)^#\s+Command:\s+check_connectivity -type all(?:\s|$)", text),
++            "Expected the complete all-net connectivity report")
++    summary = connectivity_check(text)
++    details = [line.strip() for line in text.split("Begin Summary", 1)[0].splitlines()
++               if line.lstrip().startswith("Net ")]
++    require(len(details) == summary["violations"],
++            "Native per-net connectivity detail does not cover every reported finding")
++    counts = dict.fromkeys(supplies, 0)
++    require(counts and len(counts) == len(supplies), "Missing or duplicate required supply net")
++    for line in details:
++        net = re.match(r"^Net ([^,\s:]+)[,:]", line)
++        require(net, "Cannot attribute a native connectivity finding to its net")
++        if net[1] in counts:
++            counts[net[1]] += 1
++    return {"required_net_findings": counts, "all_net_findings": len(details),
++            "required_supply_findings": sum(counts.values()), "categories": summary.get("categories", {})}
++
++
++def supply_connectivity(directory, *, trim_expected=False, routed_supplies=()):
+     path = directory/"pg_connectivity.rpt"
+     check = connectivity_check(path.read_text(), power_only=True)
+     table = directory/"pg_pins.tcllist"
+@@ -323,10 +345,17 @@ def supply_connectivity(directory, *, trim_expected=False):
+                 "pretrim_check": connectivity_check(before.read_text(), power_only=True),
+                 "pretrim_def": file_ref(directory/"before_pg_trim.def"),
+                 "posttrim_geometry_report": file_ref(geometry), "posttrim_geometry_violations": trim_violations}
+-    return {"status": "FAILED" if check["violations"] or trim_violations or missing or unresolved else "PASS",
+-            "report": file_ref(path), "check": check, "typed_pg_pins": len(pins),
+-            "pin_inventory": file_ref(table), "missing_instance_supplies": missing,
+-            "wrong_or_unresolved_pg_pin_nets": unresolved, "trim": trim}
++    typed_status = "FAILED" if check["violations"] or trim_violations or missing or unresolved else "PASS"
++    result = {"status": typed_status, "report": file_ref(path), "check": check, "typed_pg_pins": len(pins),
++              "pin_inventory": file_ref(table), "missing_instance_supplies": missing,
++              "wrong_or_unresolved_pg_pin_nets": unresolved, "trim": trim}
++    if routed_supplies:
++        all_nets = directory/"connectivity.rpt"
++        general = routed_supply_findings(all_nets.read_text(), routed_supplies)
++        result.update(typed_supply_status=typed_status, general_connectivity=dict(general, report=file_ref(all_nets)))
++        if general["required_supply_findings"]:
++            result["status"] = "FAILED"
++    return result
+ 
+ 
+ def finish_phase(owner, base, bundle, plan, protocol, resolved, receipt, raw, lock, phase):
+@@ -372,6 +401,13 @@ def consume_qualification(root, base, bundle, plan, protocol, raw, phase):
          base["gates"]["cts_native_settings"] = {"status": "PASS", "settings": settings}
          from .winner_final import cts_evidence
          base["gates"]["cts_native_coverage"] = cts_evidence(bundle, plan, protocol)

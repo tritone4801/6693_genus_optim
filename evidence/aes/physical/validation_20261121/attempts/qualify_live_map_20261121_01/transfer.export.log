@@ -1,0 +1,5 @@
+AV_EXPORT_CONTEXT qualify_live_map_20261121_01
+pid 45078's current affinity list: 12,13
+ 10
+AV_EXPORT_SHA256 579e78a47b61d2318e341859297de29c087fa39011be43dffff4b8678ef10250
+AV_EXPORT_PROCESS user_s=6.24 kernel_s=0.38 elapsed_s=6.26 max_rss_kib=13164

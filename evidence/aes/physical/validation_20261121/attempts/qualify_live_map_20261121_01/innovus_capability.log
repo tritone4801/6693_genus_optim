@@ -1,0 +1,78 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v21.18-s099_1, built Tue Jul 18 13:03:50 PDT 2023
+Options:	-stylus -no_gui -batch -abort_on_error -wait 0 -files /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/579efd5c701ecd5d7b29de654d5c99eadb667fc5/source/auto_vlsi_postlock/capability.tcl -log /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_live_map_20261121_01/innovus_capability 
+Date:		Sat Nov 21 11:17:36 2026
+Host:		cadpc12 (x86_64 w/Linux 4.18.0-553.186.1.el8_10.x86_64) (8cores*16cpus*11th Gen Intel(R) Core(TM) i9-11900 @ 2.50GHz 16384KB)
+OS:		Red Hat Enterprise Linux 8.10 (Ootpa)
+
+License:
+		[11:17:36.022425] Configured Lic search path (21.01-s002): 5280@bioeelincad.ee.columbia.edu
+
+		invs	Innovus Implementation System	21.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+
+
+Create and set the environment variable TMPDIR to /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/qualify_live_map_20261121_01/stages/innovus_capability/tmp/innovus_temp_19286_cadpc12_sh4801_enQVES.
+
+Change the soft stacksize limit to 0.2%RAM (127 mbytes). Set global soft_stack_size_limit to change the value.
+
+**INFO:  MMMC transition support version v31-84 
+
+#@ Processing -files option
+@innovus 1> source /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/579efd5c701ecd5d7b29de654d5c99eadb667fc5/source/auto_vlsi_postlock/capability.tcl
+#@ Begin verbose source (pre): source /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/579efd5c701ecd5d7b29de654d5c99eadb667fc5/source/auto_vlsi_postlock/capability.tcl
+@file 1: # Finite native physical startup/command qualification, without a design import.
+@file 2: proc av_capability {} {
+    foreach command {get_db set_db set_multi_cpu_usage get_multi_cpu_usage read_mmmc read_physical read_netlist init_design create_floorplan place_opt_design ccopt_design route_design write_sdc write_netlist} {
+        if {[llength [info commands $command]] != 1} {error "Missing native physical command: $command"}
+    }
+    puts [list AV_PHYSICAL_PROGRAM [get_db program_name] [get_db program_version] [info nameofexecutable]]
+    set_multi_cpu_usage -no_cpu_auto_adjustment true -local_cpu 2 -keep_license true
+    set cpus [get_multi_cpu_usage -local_cpu]
+    puts [list AV_PHYSICAL_CPU_GETTER $cpus]
+    if {![string is integer -strict $cpus] || $cpus != 2} {error "Two native CPUs were not retained"}
+    puts "AV_WRITE_SDC_HELP_BEGIN"
+    write_sdc -help
+    puts "AV_WRITE_SDC_HELP_END"
+    puts "AV_PHYSICAL_CAPABILITY_COMPLETE"
+}
+AV_PHYSICAL_PROGRAM {Innovus Implementation System} 21.18-s099_1 /tools/cadence/INNOVUS/21.18/tools.lnx86/innovus/bin/64bit/innovus
+Setting releaseMultiCpuLicenseMode to false.
+AV_PHYSICAL_CPU_GETTER 2
+AV_WRITE_SDC_HELP_BEGIN
+
+Usage: write_sdc [-help] [<file_name>]
+                 [-exclude_annotated {delays checks transitions}]
+                 [-path_adjust_only] [-path_group_only] [-strict_sdc]
+                 [-view <viewName>]
+
+-help                                    # Prints out the command usage
+<file_name>                              # Specifies the name of the
+                                         # constraints file. (string, optional)
+-exclude_annotated {delays checks transitions}
+                                         # Disables listing of annotated
+                                         # constraints {delays checks
+                                         # transitions} (string, optional)
+-path_adjust_only                        # Exports only set_path_adjust_group
+                                         # and set_path_adjust constraints.
+                                         # (bool, optional)
+-path_group_only                         # Exports only group_path constraints.
+                                         # (bool, optional)
+-strict_sdc                              # set the format to SDC_FORMAT
+                                         # (bool, optional)
+-view <viewName>                         # Specifies a view name to obtain the
+                                         # desired SDC. (string, optional)
+
+
+AV_WRITE_SDC_HELP_END
+AV_PHYSICAL_CAPABILITY_COMPLETE
+@file 16: if {[catch {av_capability} message options]} {...}
+@file 21: exit 0
+
+*** Memory Usage v#1 (Current mem = 954.777M, initial mem = 495.000M) ***
+*** Message Summary: 0 warning(s), 0 error(s)
+
+--- Ending "Innovus" (totcpu=0:00:30.2, real=0:00:39.0, mem=954.8M) ---

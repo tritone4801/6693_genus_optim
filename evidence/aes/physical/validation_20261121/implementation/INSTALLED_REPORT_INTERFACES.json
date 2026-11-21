@@ -1,0 +1,31 @@
+{
+  "build": "21.18-s099_1",
+  "host": "cadpc12.ee.columbia.edu",
+  "sources": [
+    {
+      "bytes": 20405,
+      "path": "/tools/cadence/INNOVUS/21.18/doc/TCRcom/report_clock_tree_structure.html",
+      "sha256": "e35e8be4e5d8a461de6127783a9edd28279b744979c2b22c580af70a0047d1ec"
+    },
+    {
+      "bytes": 24382,
+      "path": "/tools/cadence/INNOVUS/21.18/doc/TCRcom/report_clock_trees.html",
+      "sha256": "41eec4fdf4c0094292dc7909611f9030a2d387732adba356766404a9f0ec5165"
+    },
+    {
+      "bytes": 21874,
+      "path": "/tools/cadence/INNOVUS/21.18/doc/TCRcom/report_skew_groups.html",
+      "sha256": "5b238b126f83b88d65fafecf8a3c0bcc05e34d48bd2d1d339144f750e4a99c91"
+    },
+    {
+      "bytes": 11235,
+      "path": "/tools/cadence/INNOVUS/21.18/doc/TCRcom/all_registers.html",
+      "sha256": "7100bbbeaa55b8b4d3bdfb3c49c598e7f5b9282e82dc26eafcaf81db32230608"
+    },
+    {
+      "bytes": 8217,
+      "path": "/tools/cadence/INNOVUS/21.18/doc/innovusTCR/dumpNanoCongestArea.html",
+      "sha256": "5027fa141130655695d98a20c300bc45c94cf5fbfcce0d13faa7b3ebcb184786"
+    }
+  ]
+}
