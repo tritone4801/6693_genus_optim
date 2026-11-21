@@ -85,6 +85,40 @@ def nano_overflow(text, def_text):
             "scope":"Entire live final NanoRoute congestion map, signed overflow by layer group at every DEF GCell."}
 
 
+def measured_primary_tree(report, expected_pins, sense):
+    check = {"early":"hold", "late":"setup"}[sense]
+    command = f"report_clock_tree_structure -check_type {check} -delay_type {sense} -show_sinks -update_timing"
+    require(re.search(r"(?m)^#\s+Command:\s+"+re.escape(command)+r"(?:\s|$)", report)
+            and re.findall(r"(?m)^Clock tree (\S+):\s*$",report)==["primary"]
+            and re.findall(r"(?m)^\s*Total FF:\s*(\d+)\s*$",report)==[str(len(expected_pins))],
+            "Incomplete, wrong-clock or wrong-sense timed tree")
+    factor = {"ps":Decimal(1), "ns":Decimal(1000), "fs":Decimal("0.001")}
+
+    def picoseconds(token):
+        match = re.fullmatch(r"([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)(fs|ps|ns)",token)
+        require(match, "Invalid or unitless native clock sink timing")
+        return Decimal(match[1])*factor[match[2]]
+
+    arrival, slew = {}, {}
+    for line in report.splitlines():
+        if "skew_groups" not in line:
+            continue
+        row = re.search(r"\(L\d+\)\s+(\S+)\s+\(([^()]*)\),\s+at\s+\([^()]+\),\s+slew\s+([^,]+),\s+"
+                        r"skew_groups\s+\{primary/AV_FUNCTIONAL\s+(\S+)\}\s*$",line)
+        require(row and row[1] not in arrival and expected_pins.get(row[1])==row[2],
+                "Unknown, duplicated or wrong-cell native clock sink")
+        pin = row[1]
+        slew[pin], arrival[pin] = picoseconds(row[3]), picoseconds(row[4])
+        require(slew[pin] >= 0, "Negative clock slew")
+    require(arrival and arrival.keys()==expected_pins.keys(), "Incomplete timed primary-clock sink measurements")
+    earliest, latest = min(arrival,key=arrival.get), max(arrival,key=arrival.get)
+    fastest, slowest = min(slew,key=slew.get), max(slew,key=slew.get)
+    return {"measured_pins":len(arrival), "min_insertion_ps":str(arrival[earliest]),
+            "max_insertion_ps":str(arrival[latest]), "sink_arrival_spread_ps":str(arrival[latest]-arrival[earliest]),
+            "min_slew_ps":str(slew[fastest]), "max_slew_ps":str(slew[slowest]),
+            "earliest_pin":earliest,"latest_pin":latest,"fastest_slew_pin":fastest,"slowest_slew_pin":slowest}
+
+
 def timed_sinks(output, stage, typed, raw):
     directory = output / "reports" / stage
     source = directory / "primary_sinks.tcllist"
@@ -96,16 +130,18 @@ def timed_sinks(output, stage, typed, raw):
     native_rows = [split_tcl_list(line) for line in verified(typed["sink_readback"]).read_text().splitlines()]
     pins = {row[0] for row in native_rows}
     unexpected_clocks = [r[0] for r in native_rows if split_tcl_list(r[2]) not in ([],["primary"],["AV_TT/primary"])]
-    timing = {}
+    timing, measured = {}, {}
+    masters = {row[0]:row[1] for row in native_rows}
     for sense in ("early","late"):
         path = directory / ("clock_tree_" + sense + ".rpt")
         report = clean_report(path.read_text(), "live timed clock tree")
-        require("primary" in report and len(report.splitlines()) > len(pins), "Missing native sink tree and slew details")
+        measured[sense] = measured_primary_tree(report, masters, sense)
         timing[sense] = file_ref(path)
     return {"status":"PASS" if pins == traced and not unexpected_clocks else "FAILED",
             "stage":stage, "typed_sinks":len(pins), "traced_primary_sinks":len(traced),
             "missing":sorted(pins-traced), "unexpected":sorted(traced-pins), "foreign_clocks":unexpected_clocks,
-            "timed_collection":file_ref(source), "native_tree_slew_and_arrival":timing, "unindexed_db_getter":typed}
+            "timed_collection":file_ref(source), "native_tree_slew_and_arrival":timing,
+            "per_sink_timing_summary":measured, "unindexed_db_getter":typed}
 
 
 def post_cts_clock_measurements(output):

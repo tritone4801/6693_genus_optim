@@ -240,8 +240,15 @@ def finish_final(owner, base, bundle, plan, protocol, resolved, receipt, raw, lo
             post_cts = cts_evidence(bundle, plan, protocol, final=False)
             traced = timed_sinks(output, "route", original, raw)
             traced_cts = timed_sinks(output, "cts", post_cts, raw)
+            cts_timing = post_cts_clock_measurements(output)
+            for sense, summary in cts_timing["corners"].items():
+                per_sink = traced_cts["per_sink_timing_summary"][sense]
+                for field in ("min_insertion_ps","max_insertion_ps"):
+                    a, b = Decimal(summary[field]), Decimal(per_sink[field])
+                    precision = (Decimal(1).scaleb(a.as_tuple().exponent)+Decimal(1).scaleb(b.as_tuple().exponent))/2
+                    require(abs(a-b) <= precision, "Post-CTS sink insertion delay disagrees with the native skew group")
             return {"status": "PASS" if traced["status"] == traced_cts["status"] == post_cts["status"] == "PASS" else "FAILED",
-                    "final": traced, "post_cts": traced_cts, "post_cts_measurements": post_cts_clock_measurements(output)}
+                    "final": traced, "post_cts": traced_cts, "post_cts_measurements": cts_timing}
         gate("cts_native_coverage", clock_sinks)
         gate("native_settings", lambda: {"status": "PASS", "settings": check_settings(raw, bundle/"run.tcl", {
             "power_grid_mode": "bound_def" if plan.get("bound_power_grid") else "original_rules_ring_stripe_core_pin_v1",

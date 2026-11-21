@@ -4,7 +4,7 @@ import pytest
 
 from R9.physical.admission import parse_def_layers
 from auto_vlsi_postlock.route_observation import def_payload
-from auto_vlsi_postlock.live_reports import nano_overflow, post_cts_clock_measurements
+from auto_vlsi_postlock.live_reports import measured_primary_tree, nano_overflow, post_cts_clock_measurements
 from auto_vlsi_postlock.winner_plan import native_template
 from auto_vlsi_postlock.winner_validation import routed_supply_findings, supply_connectivity
 
@@ -54,6 +54,22 @@ def test_clock_measurements_bind_both_corners_and_reject_incomplete_rows(tmp_pat
         path.write_text(bad)
         with pytest.raises(ValueError):
             post_cts_clock_measurements(tmp_path)
+
+
+def test_complete_timed_tree_requires_each_typed_pin_master_and_native_units():
+    pins = {"ff1/CLK":"DFF_L","ff2/CLK":"DFF_L"}
+    header = ("# Command: report_clock_tree_structure -check_type setup -delay_type late -show_sinks -update_timing "
+              "-out_file tree.rpt\nClock tree primary:\n Total FF: 2\n")
+    first = r" \_ (L2) ff1/CLK (DFF_L), at (1,2), slew 12.2ps, skew_groups {primary/AV_FUNCTIONAL 145.2ps}"+"\n"
+    second = r" \_ (L3) ff2/CLK (DFF_L), at (3,4), slew 0.013ns, skew_groups {primary/AV_FUNCTIONAL 150000fs}"+"\n"
+    good=header+first+second
+    result=measured_primary_tree(good,pins,"late")
+    assert float(result["max_slew_ps"])==13 and float(result["sink_arrival_spread_ps"])==4.8
+    assert result["earliest_pin"]=="ff1/CLK" and result["latest_pin"]=="ff2/CLK"
+    for bad in (header+first,good+second,good.replace("12.2ps","NaNps"),good.replace("0.013ns","0.013"),
+                good.replace("ff1/CLK (DFF_L)","ff1/CLK (unknown)"),good.replace("-delay_type late","-delay_type early")):
+        with pytest.raises(ValueError):
+            measured_primary_tree(bad,pins,"late")
 
 
 def routed_def(body):
