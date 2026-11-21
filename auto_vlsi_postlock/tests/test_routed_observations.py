@@ -55,3 +55,26 @@ def test_missing_congestion_cannot_erase_observed_geometry_or_imply_zero(tmp_pat
     assert result["checks"]["geometry"]["violations"] == 12
     assert result["failed_checks"] == ["geometry"]
     assert set(result["unresolved_checks"]) == {"congestion", "connectivity", "routing"}
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="Linux NFS device and boot identities")
+def test_exclusion_remount_requires_stable_inode_and_older_metadata(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from auto_vlsi import resources, state
+    from auto_vlsi_postlock import route_observation as module
+    path = tmp_path / "lock"
+    path.touch()
+    live = resources.lock_identity(path)
+    old = dict(live, dev=live["dev"]+1)
+    profile = {"shared_lock": old, "uid": live["uid"], "host": module.socket.getfqdn()}
+    parent = {"resource_profile":profile}
+    original = {"clock":{"boot_id":"first", "started_utc":path.stat().st_ctime+2}}
+    monkeypatch.setattr(state, "boot_id", lambda:"second")
+    monkeypatch.setattr(module.subprocess, "run", lambda *a,**k:SimpleNamespace(
+        stdout="kamino.ee.columbia.edu:/userHome / nfs4 /homes"))
+    updated, evidence = module.bind_runtime_exclusion(parent, original)
+    assert updated["resource_profile"]["shared_lock"] == live
+    assert parent["resource_profile"]["shared_lock"] == old == evidence["historical"]
+    monkeypatch.setattr(resources, "lock_identity", lambda _:dict(live, ino=live["ino"]+1))
+    with pytest.raises(ValueError, match="beyond"):
+        module.bind_runtime_exclusion(parent, original)

@@ -347,7 +347,16 @@ def main(argv=None):
         print(json.dumps(create_lock(args), sort_keys=True))
     elif args.mode == "observe-final":
         from .route_observation import run_qualification
-        print(json.dumps(run_qualification(args), sort_keys=True))
+        try:
+            print(json.dumps(run_qualification(args), sort_keys=True))
+        except (ContractError, OSError, ValueError) as error:
+            root = args.root.resolve()
+            entry = root.parent/(root.name+"_entry.json")
+            if not args.resume and entry.is_file() and not root.exists():
+                write_json(root.parent/(root.name+"_prelaunch_rejected.json"), {
+                    "entry": file_ref(entry), "state": "PRELAUNCH_REJECTED", "cause": str(error),
+                    "observed_utc": time.time(), "native_launches": 0})
+            raise
     elif args.mode == "readback":
         path = args.root/"FINAL_PHYSICAL_RESULT.json"
         print(json.dumps(read_json(path if path.is_file() else args.root/"status.json"), sort_keys=True))

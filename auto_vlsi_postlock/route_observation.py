@@ -1,6 +1,9 @@
 """Owned observations of the exact routed winner checkpoint in a separate process."""
 from pathlib import Path
+import os
 import re
+import socket
+import subprocess
 import sys
 
 from R9.physical import admission as native
@@ -11,6 +14,34 @@ from .winner_plan import OVERLAY, bind_native, innovus_install, verified
 SCRIPT = OVERLAY / "inspect_route.tcl"
 OBSERVATION_LIMITS = dict(context_s=2000, capability_s=180, innovus_s=1200, proof_s=0,
                           consume_s=300, cleanup_s=30)
+
+
+def bind_runtime_exclusion(parent, prior_protocol):
+    """Resolve a boot-local NFS device number without replacing the existing lock."""
+    from auto_vlsi.resources import lock_identity
+    from auto_vlsi.state import boot_id
+    profile = parent["resource_profile"]
+    historical = profile["shared_lock"]
+    live = lock_identity(historical["path"])
+    if historical == live:
+        return parent, None
+    different = {key for key in historical if historical[key] != live[key]}
+    old_clock = prior_protocol["clock"]
+    require(different == {"dev"} and boot_id() != old_clock["boot_id"]
+            and profile["host"] == socket.getfqdn() and profile["uid"] == os.getuid() == live["uid"],
+            "Shared exclusion differs beyond a boot-local device number")
+    stat = Path(live["path"]).lstat()
+    require(stat.st_size == 0 and max(stat.st_ctime, stat.st_mtime) < old_clock["started_utc"],
+            "The NFS exclusion file no longer has its pre-campaign identity")
+    mount = subprocess.run(["findmnt", "-n", "-t", "nfs,nfs4", "-T", live["canonical_path"],
+                            "-o", "SOURCE,FSROOT,FSTYPE,TARGET"], capture_output=True, text=True,
+                           check=True, timeout=10).stdout.split()
+    require(mount == ["kamino.ee.columbia.edu:/userHome", "/", "nfs4", "/homes"],
+            "Unexpected NFS export for the existing exclusion inode")
+    binding = {"historical": historical, "observed": live, "historical_boot": old_clock["boot_id"],
+               "current_boot": boot_id(), "mount": mount, "ctime_ns": stat.st_ctime_ns,
+               "mtime_ns": stat.st_mtime_ns, "bytes": stat.st_size}
+    return dict(parent, resource_profile=dict(profile, shared_lock=live)), binding
 
 
 def def_payload(path):
@@ -113,6 +144,7 @@ def run_qualification(args):
     lock = read_json(staged / "WINNER_INPUT_LOCK.json")
     parent, _, _, _ = bind_native(lock, staged)
     phys = read_json(verified(prior["physical_protocol"]))
+    parent, lock_mount = bind_runtime_exclusion(parent, phys)
     bundle = source / "winner"
     plan = phys["physical_plan"]
     receipt = read_json(source / "stages/winner_innovus/receipt.json")
@@ -127,6 +159,7 @@ def run_qualification(args):
               "limits": OBSERVATION_LIMITS, "source_result": file_ref(source/"FINAL_PHYSICAL_RESULT.json"),
               "source_protocol": prior["physical_protocol"], "source_final_marker": state["marker"],
               "source_issue": prior.get("unresolved_gates", []), "original_acceptance": prior["acceptance"],
+              "shared_exclusion_mount": lock_mount,
               "implementation_revision": lock["implementation_revision"], "implementation": implementation,
               "winner_input_lock": file_ref(staged/"WINNER_INPUT_LOCK.json"), "script": file_ref(SCRIPT),
               "native_tools": tools, "cpu_pool": parent["resource_profile"]["cpu_pool"], "native_lane": [10, 11],
