@@ -1,0 +1,310 @@
+{
+  "archive": {
+    "bytes": 177839931,
+    "earlier_verbose_reports_referenced_by_digest": 42,
+    "md5": "3f2ab9c092f4303327815b60d1446f63",
+    "members": 2756,
+    "name": "AUTO_VLSI_AES_WINNER_PHYSICAL_EVAL_20261121_R1.zip",
+    "sha256": "d41d939a5dd5c7ee9431d0c0974d9d18db9f895923b2b424311cbf0ecbb15291"
+  },
+  "drive": {
+    "desktop_mount_sha256": "d41d939a5dd5c7ee9431d0c0974d9d18db9f895923b2b424311cbf0ecbb15291",
+    "file_id": "1-5Hgs8e48ja9JME4Kg4T7el5J31KUk65",
+    "folder_id": "1W9YH0HtRdIRFvS8N4Pczh0ygitNcXul8",
+    "folder_name": "6693_TRY",
+    "provider_digest_source": "DriveFS user.drive.md5 for the server-assigned file ID; SHA-256 computed by reading that same server ID after the Google Drive web upload completed. Drive API independently confirmed parent and size.",
+    "remote_verified_hashes": {
+      "md5": "3f2ab9c092f4303327815b60d1446f63",
+      "sha256": "d41d939a5dd5c7ee9431d0c0974d9d18db9f895923b2b424311cbf0ecbb15291"
+    },
+    "web_view_link": "https://drive.google.com/file/d/1-5Hgs8e48ja9JME4Kg4T7el5J31KUk65/view"
+  },
+  "evidence_git_revision": "3a32633f4a3f2549a8abec9b22964d7f46b85eea",
+  "final_netlist_sha256": "85b27a631647023e5a120d7811ebde8e4999bd1ad1081fa772c43470acd8248d",
+  "flow_status": "ROUTED",
+  "local_packaging_processes": {
+    "receipts": [
+      {
+        "bytes": 666,
+        "measurement": {
+          "affinity": [
+            0,
+            2
+          ],
+          "native_peak_working_set_bytes": 26734592,
+          "outcome": "SUCCEEDED",
+          "priority": "BelowNormal",
+          "reserved_core_s": null,
+          "sampled_end_rss_bytes": 25333760,
+          "script": "update_release.py",
+          "script_sha256": "bec7a0fd14c0be96a1f270bc2c7db7ac60c434be19fee71e8c28d3a65a7a9099",
+          "system_cpu_s": 0.203125,
+          "user_cpu_s": 0.046875,
+          "wall_s": 0.5779999999795109
+        },
+        "name": "e67c37e278fef5e0b41b880c6c0068daa1ece2d8.source_export.json",
+        "sha256": "02cee67efd95e771661d370dd25521dff76158a0215bd5c8abaf7161a35279e5"
+      },
+      {
+        "bytes": 680,
+        "measurement": {
+          "affinity": [
+            0,
+            2
+          ],
+          "native_peak_working_set_bytes": 37220352,
+          "outcome": "SUCCEEDED",
+          "priority": "BelowNormal",
+          "reserved_core_s": null,
+          "sampled_end_rss_bytes": 34430976,
+          "script": "archive_delivery.py",
+          "script_sha256": "84cbf39bfa18ba5ad5a950394a558c5385c454fe355ab16fbdb090d4bbe55e6e",
+          "system_cpu_s": 3.359375,
+          "user_cpu_s": 65.40625,
+          "wall_s": 69.68799999996554
+        },
+        "name": "final_archive_resources.json",
+        "sha256": "141b0b17a707cf894c9abaff4f382e4369ee3ac1e20467ba5b4e0f85430c7413"
+      },
+      {
+        "bytes": 744,
+        "measurement": {
+          "affinity": [
+            0,
+            2
+          ],
+          "native_peak_working_set_bytes": 47226880,
+          "outcome": "SUCCEEDED",
+          "priority": "BelowNormal",
+          "reserved_core_s": null,
+          "sampled_end_rss_bytes": 35119104,
+          "script": "check_compact_offline.py",
+          "script_sha256": "c7ffb16145ec21e6fccfa0af8cbc39800b86cf1fdcc29679bccd62be44832914",
+          "system_cpu_s": 4.65625,
+          "user_cpu_s": 2.84375,
+          "wall_s": 19.094000000040978
+        },
+        "name": "final_compact_offline.json",
+        "sha256": "92427de5746378daf46b6f93b25128fa28642708024058db32d9dd7962639677"
+      },
+      {
+        "bytes": 619,
+        "measurement": {
+          "affinity": [
+            0,
+            2
+          ],
+          "native_peak_working_set_bytes": 25694208,
+          "outcome": "SUCCEEDED",
+          "priority": "BelowNormal",
+          "reserved_core_s": null,
+          "sampled_end_rss_bytes": 24653824,
+          "script": "include_final_dispatch.py",
+          "script_sha256": "1f486a49b642e9446fccfb97d75983e5bab79884e1aa53776641857f0cc98437",
+          "system_cpu_s": 0.015625,
+          "user_cpu_s": 0.0,
+          "wall_s": 0.0779999999795109
+        },
+        "name": "final_dispatch_reads.json",
+        "sha256": "6acdf1254953c68ab77801061ec5b81e58f6de02e20110e53160d93686b9406d"
+      },
+      {
+        "bytes": 627,
+        "measurement": {
+          "affinity": [
+            0,
+            2
+          ],
+          "native_peak_working_set_bytes": 29339648,
+          "outcome": "SUCCEEDED",
+          "priority": "BelowNormal",
+          "reserved_core_s": null,
+          "sampled_end_rss_bytes": 26787840,
+          "script": "refresh_indices.py",
+          "script_sha256": "d06ccc812fd2dc81b887cc623bbd3d091e5abe4f6ad69fd5b2ddca3222cb1e67",
+          "system_cpu_s": 0.015625,
+          "user_cpu_s": 0.0,
+          "wall_s": 0.045999999972991645
+        },
+        "name": "final_git_indices.json",
+        "sha256": "f1a105bd85e3b2cb14e5bda52a43291ab866e31897c92a95f91ef9ac1f333b20"
+      },
+      {
+        "bytes": 609,
+        "measurement": {
+          "affinity": [
+            0,
+            2
+          ],
+          "native_peak_working_set_bytes": 33075200,
+          "outcome": "SUCCEEDED",
+          "priority": "BelowNormal",
+          "reserved_core_s": null,
+          "sampled_end_rss_bytes": 29159424,
+          "script": "publish_tree.py",
+          "script_sha256": "5a1a2ce7db6ab5699a984d60da9a35c99cc5d7fd4425b40453b54eb5ed64e438",
+          "system_cpu_s": 1.25,
+          "user_cpu_s": 0.703125,
+          "wall_s": 4.671999999904074
+        },
+        "name": "final_git_tree.json",
+        "sha256": "0d449e3753cd7f9eef0934ad375e57a9192a8e57509a9370bf03f1a4e86eb4a2"
+      },
+      {
+        "bytes": 614,
+        "measurement": {
+          "affinity": [
+            0,
+            2
+          ],
+          "native_peak_working_set_bytes": 57532416,
+          "outcome": "SUCCEEDED",
+          "priority": "BelowNormal",
+          "reserved_core_s": null,
+          "sampled_end_rss_bytes": 29073408,
+          "script": "write_handoff.py",
+          "script_sha256": "0ea87a084e9017925707051c0a401054b22aaebe9c0198ed00f2f70c73d8c261",
+          "system_cpu_s": 0.21875,
+          "user_cpu_s": 0.390625,
+          "wall_s": 0.8279999999795109
+        },
+        "name": "final_handoff_runtime.json",
+        "sha256": "67aa7475aa46c97dd9789d2b80bb0f33bcb993d82156b6d342b93aa0f2cacdbc"
+      },
+      {
+        "bytes": 760,
+        "measurement": {
+          "affinity": [
+            0,
+            2
+          ],
+          "native_peak_working_set_bytes": 44625920,
+          "outcome": "SUCCEEDED",
+          "priority": "BelowNormal",
+          "reserved_core_s": null,
+          "sampled_end_rss_bytes": 33038336,
+          "script": "install_delivery.py",
+          "script_sha256": "48d5bf4bacc6ce99b3d352ea028ca2a5086a9f678a7e4f0e56ec68aadc92abf2",
+          "system_cpu_s": 6.328125,
+          "user_cpu_s": 1.5625,
+          "wall_s": 19.5
+        },
+        "name": "final_install_resources.json",
+        "sha256": "29b7d1b631d77bb514430221d66986bcec1dbec92691d973b2a73503d4270220"
+      },
+      {
+        "bytes": 700,
+        "measurement": {
+          "affinity": [
+            0,
+            2
+          ],
+          "native_peak_working_set_bytes": 30576640,
+          "outcome": "SUCCEEDED",
+          "priority": "BelowNormal",
+          "reserved_core_s": null,
+          "sampled_end_rss_bytes": 29528064,
+          "script": "assemble_current.py",
+          "script_sha256": "41ec40ad9a0cfa6088bdea3f644e89e4c0c6ecf71f032376aa45c88b5a467c93",
+          "system_cpu_s": 1.1875,
+          "user_cpu_s": 0.75,
+          "wall_s": 15.89000000001397
+        },
+        "name": "final_manifest_runtime.json",
+        "sha256": "54de2e9dd5add8a1cd499ffd5f620524f5130ae0c61d60568e4611947cd03a1c"
+      },
+      {
+        "bytes": 686,
+        "measurement": {
+          "affinity": [
+            0,
+            2
+          ],
+          "native_peak_working_set_bytes": 43757568,
+          "outcome": "SUCCEEDED",
+          "priority": "BelowNormal",
+          "reserved_core_s": null,
+          "sampled_end_rss_bytes": 31895552,
+          "script": "VERIFY_DELIVERY.py",
+          "script_sha256": "6b02c60516ec5c5ae16a38b58dc8b07228b96aa20e4c83c8de089b76a64b1700",
+          "system_cpu_s": 2.0625,
+          "user_cpu_s": 0.40625,
+          "wall_s": 2.562999999965541
+        },
+        "name": "final_portable_verify.json",
+        "sha256": "a8a8a0667b6fadf895e56070b076623f99dbcddf36334507d421ebaf3288286c"
+      },
+      {
+        "bytes": 616,
+        "measurement": {
+          "affinity": [
+            0,
+            2
+          ],
+          "native_peak_working_set_bytes": 42909696,
+          "outcome": "SUCCEEDED",
+          "priority": "BelowNormal",
+          "reserved_core_s": null,
+          "sampled_end_rss_bytes": 29433856,
+          "script": "finish_delivery.py",
+          "script_sha256": "15dfdcb83bd2547144c8771a14c6290d574ce554a41892539abef39aa8379c58",
+          "system_cpu_s": 0.15625,
+          "user_cpu_s": 0.140625,
+          "wall_s": 1.1880000000819564
+        },
+        "name": "final_report_runtime.json",
+        "sha256": "d78d009889998ab175ad712dd21d7b9ace1ec4b2cb73c3e506c8f532d0c146be"
+      },
+      {
+        "bytes": 768,
+        "measurement": {
+          "affinity": [
+            0,
+            2
+          ],
+          "native_peak_working_set_bytes": 29765632,
+          "outcome": "SUCCEEDED",
+          "priority": "BelowNormal",
+          "reserved_core_s": null,
+          "sampled_end_rss_bytes": 25567232,
+          "script": "assemble_current.py",
+          "script_sha256": "d638f2f7b30cb9ec41221c8c917cf9ce0b42ddcf99f0ad8b5f605fea4a6cb275",
+          "system_cpu_s": 0.359375,
+          "user_cpu_s": 0.546875,
+          "wall_s": 0.9379999999655411
+        },
+        "name": "qualify_live_map_20261121_01.local_export.json",
+        "sha256": "d3cc23b6e359f0c830387fd10e563418ef2a6011f35b336b206fbc9a6ba6b86d"
+      },
+      {
+        "bytes": 731,
+        "measurement": {
+          "affinity": [
+            0,
+            2
+          ],
+          "native_peak_working_set_bytes": 30601216,
+          "outcome": "SUCCEEDED",
+          "priority": "BelowNormal",
+          "reserved_core_s": null,
+          "sampled_end_rss_bytes": 26681344,
+          "script": "assemble_current.py",
+          "script_sha256": "d638f2f7b30cb9ec41221c8c917cf9ce0b42ddcf99f0ad8b5f605fea4a6cb275",
+          "system_cpu_s": 0.65625,
+          "user_cpu_s": 0.734375,
+          "wall_s": 1.4689999999245629
+        },
+        "name": "route_live_map_20261121_02.local_export.json",
+        "sha256": "a4cb4db7dee49fe9045060490c772bfb9772250db45214a7830375d618af7df9"
+      }
+    ],
+    "scope": "Windows workstation, measured packaging helpers. Native EDA costs and the Linux transfer receipt reside in the scientific evidence."
+  },
+  "native_context": "route_live_map_20261121_02",
+  "physical_implementation_revision": "e67c37e278fef5e0b41b880c6c0068daa1ece2d8",
+  "recipe": "MHE",
+  "result_sha256": "611382e33e353a16f83efa08c07eaa377320cbc6a8f796ce6141ddfe999b8158",
+  "schema_version": "auto_vlsi.winner_physical_delivery.v1",
+  "trial_id": "trial_0016",
+  "validation_status": "FAILED_CONSTRAINTS"
+}

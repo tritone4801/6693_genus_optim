@@ -13,5 +13,6 @@ JOINT_GUIDED 的 `trial_0016` 采用 `forward:explorer_normal`、`inverse:nist_l
 | 综合、搜索与证明 | [实现](auto_vlsi/) |
 | 单赢家物理实现和测试 | [源码](auto_vlsi_postlock/) · [运行入口](auto_vlsi_postlock/validate_winner.py) |
 | 报告、数据与复现 | [评估证据索引](evidence/aes/README.md) · [原生命令与许可依赖](evidence/aes/physical/validation_20261121/README.md) |
+| 评估下载 | [Google Drive](https://drive.google.com/file/d/1-5Hgs8e48ja9JME4Kg4T7el5J31KUk65/view) · [交付摘要](evidence/aes/PHYSICAL_DELIVERY_20261121.json) |
 
 本次实验覆盖预测性 ASAP7 LVT TT 与绑定的 RC 模型及 Cadence 检查器。原始设计的物理对照未列入本次实验。

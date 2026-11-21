@@ -12,6 +12,7 @@
 | 最终设计数据 | [网表](physical/validation_20261121/final/winner/output/postroute.v) · [SDC](physical/validation_20261121/final/winner/output/postroute.sdc) · [DEF](physical/validation_20261121/final/winner/output/postroute.def) · [SPEF](physical/validation_20261121/final/winner/output/final_rc/route.spef) |
 | 运行与验收 | [诊断](physical/validation_20261121/DIAGNOSIS.md) · [资源](physical/validation_20261121/EXECUTION_SUMMARY.json) · [提交后时间观察](physical/validation_20261121/final/acceptance/post_commit_observation.json) · [尝试索引](physical/validation_20261121/attempts/ATTEMPT_INDEX.json) |
 | 同一赢家的先前布线 | [原报告](physical/FINAL_REPORT.md) · [封存记录](physical/final/FINAL_PHYSICAL_RESULT.json) |
+| 下载 | [评估包](https://drive.google.com/file/d/1-5Hgs8e48ja9JME4Kg4T7el5J31KUk65/view) · [大小与摘要](PHYSICAL_DELIVERY_20261121.json) |
 
 最终原生上下文为 route_live_map_20261121_02，实现版本为 `e67c37e278fef5e0b41b880c6c0068daa1ece2d8`。赢家的原生设置记录为 MHE。父级综合报告中 HHE 的标注差异已记入诊断。 [设置读回](synthesis/raw_study_mirror/study/JOINT_GUIDED/jobs/trial_0016/genus/native/settings.tsv) · [物理诊断](physical/validation_20261121/DIAGNOSIS.md)
 
