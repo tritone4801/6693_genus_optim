@@ -1,0 +1,281 @@
+{
+  "native_context": "pdn_live_map_20261121_01",
+  "omitted_native_or_external_members": [
+    {
+      "bytes": 145,
+      "link_target": null,
+      "path": "winner/output/import.db/vbin/aes.v.bin",
+      "sha256": "80201d27422617f39491ae44fb157dab990521a7dccfefd1767066bb9989373a"
+    },
+    {
+      "bytes": 8234,
+      "link_target": null,
+      "path": "winner/output/import.db/vbin/aes.v.bin_lib",
+      "sha256": "14116df804fa09a6936ab58877231c86faca7ca47124173c28db4a7ad56cfa56"
+    },
+    {
+      "bytes": 276446,
+      "link_target": null,
+      "path": "winner/output/import.db/vbin/aes.v.bin_0",
+      "sha256": "fb9f0d77a6765d67765e24aae80979a06a3f470707b82b30def8887122d7a03d"
+    },
+    {
+      "bytes": 111256,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.symtbl.gz",
+      "sha256": "7056bff64e6932b8e05d951c34dbfee37e07930e136cd2ed636684df80fb7043"
+    },
+    {
+      "bytes": 30,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.route.congmap.gz",
+      "sha256": "ab7e2c09fb563a2e48ba6584e292edaa4fa8ef5a67966df6e80372f5099e069d"
+    },
+    {
+      "bytes": 57,
+      "link_target": null,
+      "path": "winner/output/import.db/AAE/vaMgrAr.dat",
+      "sha256": "0a0911e16e6dcdc4bf96d0d1aae30bfb63162b376e76b6f28c4235577c77e70f"
+    },
+    {
+      "bytes": 72,
+      "link_target": null,
+      "path": "winner/output/import.db/AAE/persistAaeAr.dat",
+      "sha256": "7530b9f27e05a1ab66cbb57c76044214b0ad6c56b73cf749cb689a46f08731a2"
+    },
+    {
+      "bytes": 26,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.flexmv",
+      "sha256": "d8ccc49edcdb033f7daf7669636340a9f8f53b007bf735b9dfdd5de6ab33fa80"
+    },
+    {
+      "bytes": 29883,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.tcz",
+      "sha256": "c586c4852adda77a0150947a96649657982ab4222d001e24c7e175167fcad68d"
+    },
+    {
+      "bytes": 1388,
+      "link_target": null,
+      "path": "winner/output/import.db/viewDefinition.tcl",
+      "sha256": "8944a37a0ad49256c6f31c6bcfb5069a1e720ace21e164a556216fc89a5ebd27"
+    },
+    {
+      "bytes": 7390,
+      "link_target": null,
+      "path": "winner/output/import.db/gui.pref.tcl",
+      "sha256": "9298cc9f63c983ef03b92d8b5c59ebaf0acb1cb009e9209c8af2ee455831146e"
+    },
+    {
+      "bytes": 702,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.mode",
+      "sha256": "d287f75267813acb8d2f16b474d3290f8d625cab32bcd2b708b2ba734e83a68b"
+    },
+    {
+      "bytes": 401,
+      "link_target": null,
+      "path": "winner/output/import.db/root.post",
+      "sha256": "d42f124c1a756edd8167a7df3b4c8d2a5b7ea3e7811b093002113e5083fae1c7"
+    },
+    {
+      "bytes": 0,
+      "link_target": null,
+      "path": "winner/output/import.db/flow",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "link_target": null,
+      "path": "winner/output/import.db/flowstep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12935,
+      "link_target": null,
+      "path": "winner/output/import.db/user.attrdef",
+      "sha256": "d668fef2e44f14d92e927be0ef39f150af4b4449b114bf2dfe9ecd4798a0fa0a"
+    },
+    {
+      "bytes": 0,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.aae.settings",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 49,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.init",
+      "sha256": "8d91a8f167645732da74beb69d5ecc5911314506858e93203411f6e067ef94f1"
+    },
+    {
+      "bytes": 148082,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.globals",
+      "sha256": "e07c7b27dad03a7804f23021b5bd9883a3518def1ddd6c0fc40715d69c32a37c"
+    },
+    {
+      "bytes": 147256,
+      "link_target": null,
+      "path": "winner/output/import.db/root.init",
+      "sha256": "baa5ed7dca3c53a79386092d95eb3392bb07ba82be4ca4cb5601b582eceb1cca"
+    },
+    {
+      "bytes": 9031,
+      "link_target": null,
+      "path": "winner/output/import.db/inn.cmd.gz",
+      "sha256": "fb2437611f33fd98c8130b9ffe60e628415be9c23eb95cfd0054aed03fefabeb"
+    },
+    {
+      "bytes": 6218,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.fp.gz",
+      "sha256": "8773237e4264cdbdb8dc4a6522d7fec5c897041a1a0003b51b432a3b139ac254"
+    },
+    {
+      "bytes": 312,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.fp.spr.gz",
+      "sha256": "9f9fe5d148b5b5722fe7685b5528792a5cb66b93317f14b822cc1e5d79ec0e25"
+    },
+    {
+      "bytes": 7915,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.pg.gz",
+      "sha256": "5ac5daed0fe13b97f25290fe5aa11767c8f0c6c848d8581cd2588a8f46fe6023"
+    },
+    {
+      "bytes": 0,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.opconds",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 60573,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.place.gz",
+      "sha256": "27e4e85e17e16ccd53958bb995394afa903a5e8ada3d4180c04950d3bdf3a066"
+    },
+    {
+      "bytes": 28614,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.route.gz",
+      "sha256": "7d87c16bcabe281ac3522412ba4f38893a73d8e47af2dbd3f3e21085dc45e899"
+    },
+    {
+      "bytes": 2502,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.prop",
+      "sha256": "7725dc13387d163ade745f22fe1ef27738dbf0b7e42fb58c27c4d3e8e8a224e2"
+    },
+    {
+      "bytes": 3823020,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.techData.gz",
+      "sha256": "3b94438ee9fa41bb7247cdb4e82ac3926b34af927e1daa074d8b110da3e33d00"
+    },
+    {
+      "bytes": 226,
+      "link_target": null,
+      "path": "winner/output/import.db/extraction/extractionSerializerData.bin",
+      "sha256": "8d11bae3c996a37799e6fad23c3b02f10eee0d1d37e52cc09971701a80cbe71c"
+    },
+    {
+      "bytes": 183,
+      "link_target": null,
+      "path": "winner/output/import.db/extraction/extractionMetaData.gz",
+      "sha256": "cc879eb1ea23143273b6121ffcbc05b52bc73310fe9eb5c5d328b4fa75c1c4d2"
+    },
+    {
+      "bytes": 406,
+      "link_target": null,
+      "path": "winner/output/import.db/extraction/extractionRCGridDensityData.gz",
+      "sha256": "b4f5001eca26156b9130a454ea208a9fff67686b32058d516884604d115c825b"
+    },
+    {
+      "bytes": 131,
+      "link_target": null,
+      "path": "winner/output/import.db/extraction/extractionBlkData.gz",
+      "sha256": "1da4168d625b8dc4a39ab2df1ceb38b2afd1bfaee325ac8b7b40ddcfef9fb2bd"
+    },
+    {
+      "bytes": 289,
+      "link_target": null,
+      "path": "winner/output/import.db/extraction/extractionUnitRCData_AV_RC_TYP_4X.gz",
+      "sha256": "78a3c5d75ffd1a88ce0accc24b09dd254292287d5c3f4e746ab1635a2c1cd260"
+    },
+    {
+      "bytes": 701,
+      "link_target": null,
+      "path": "winner/output/import.db/aes_power_constraints.tcl",
+      "sha256": "34f331d6ccc7de1b34c4d094327abed954eaf498f04bc63c9563658a7a3c4eab"
+    },
+    {
+      "bytes": 0,
+      "link_target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef",
+      "path": "winner/output/import.db/libs/lef/asap7_tech_4x_201209.lef"
+    },
+    {
+      "bytes": 0,
+      "link_target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef",
+      "path": "winner/output/import.db/libs/lef/asap7sc7p5t_28_L_4x_220121a.lef"
+    },
+    {
+      "bytes": 0,
+      "link_target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef",
+      "path": "winner/output/import.db/libs/lef/asap7sc7p5t_28_R_4x_220121a.lef"
+    },
+    {
+      "bytes": 0,
+      "link_target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef",
+      "path": "winner/output/import.db/libs/lef/asap7sc7p5t_28_SL_4x_220121a.lef"
+    },
+    {
+      "bytes": 0,
+      "link_target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz",
+      "path": "winner/output/import.db/libs/mmmc/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz"
+    },
+    {
+      "bytes": 0,
+      "link_target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz",
+      "path": "winner/output/import.db/libs/mmmc/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz"
+    },
+    {
+      "bytes": 0,
+      "link_target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz",
+      "path": "winner/output/import.db/libs/mmmc/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz"
+    },
+    {
+      "bytes": 0,
+      "link_target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz",
+      "path": "winner/output/import.db/libs/mmmc/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz"
+    },
+    {
+      "bytes": 0,
+      "link_target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz",
+      "path": "winner/output/import.db/libs/mmmc/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz"
+    },
+    {
+      "bytes": 0,
+      "link_target": "/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06",
+      "path": "winner/output/import.db/libs/mmmc/AV_RC_TYP_4X/qrcTechFile_typ03_scaled4xV06"
+    },
+    {
+      "bytes": 0,
+      "link_target": "/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_live_map_20261121_01/winner/winner_compat.sdc",
+      "path": "winner/output/import.db/libs/mmmc/winner_compat.sdc"
+    },
+    {
+      "bytes": 2181,
+      "link_target": null,
+      "path": "winner/output/import.db/aes.dbinfo",
+      "sha256": "9361d4b256d6bdb68c3e44ef8f64de074dd6a08ba79baae447807cb678937f10"
+    }
+  ],
+  "raw_archive": {
+    "bytes": 2004500,
+    "sha256": "f6bbf7f788dea9f64c83754d074cec58e16288662148b0b05e4b5d2b4788f385"
+  },
+  "scope": "Native working checkpoints and linked licensed technology stay at the bound native location. Exported design data retain their original bytes."
+}

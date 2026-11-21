@@ -1,0 +1,373 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v21.18-s099_1, built Tue Jul 18 13:03:50 PDT 2023
+Options:	-stylus -no_gui -batch -abort_on_error -wait 0 -files /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/b23e0682fe6917a0e53f1b56c042b9678bdd70c4/source/auto_vlsi_postlock/prepared/winner_templates_01/inspect_route.tcl -log /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_observe_20261121_03/observation_import/observe 
+Date:		Sat Nov 21 11:03:48 2026
+Host:		cadpc12 (x86_64 w/Linux 4.18.0-553.186.1.el8_10.x86_64) (8cores*16cpus*11th Gen Intel(R) Core(TM) i9-11900 @ 2.50GHz 16384KB)
+OS:		Red Hat Enterprise Linux 8.10 (Ootpa)
+
+License:
+		[11:03:48.022409] Configured Lic search path (21.01-s002): 5280@bioeelincad.ee.columbia.edu
+
+		invs	Innovus Implementation System	21.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+
+
+Create and set the environment variable TMPDIR to /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_observe_20261121_03/stages/inspect_import/tmp/innovus_temp_10811_cadpc12_sh4801_3j2Z39.
+
+Change the soft stacksize limit to 0.2%RAM (127 mbytes). Set global soft_stack_size_limit to change the value.
+
+**INFO:  MMMC transition support version v31-84 
+
+#@ Processing -files option
+@innovus 1> source /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/b23e0682fe6917a0e53f1b56c042b9678bdd70c4/source/auto_vlsi_postlock/prepared/winner_templates_01/inspect_route.tcl
+#@ Begin verbose source (pre): source /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/b23e0682fe6917a0e53f1b56c042b9678bdd70c4/source/auto_vlsi_postlock/prepared/winner_templates_01/inspect_route.tcl
+@file 1: # Separate headless process. The owner binds the exact mapped input or routed
+@file 2: # checkpoint and confines writes to a new observation directory.
+@file 3: proc inspect_route {} {
+    global env av
+    set base $env(AV_OBSERVE_BUNDLE)
+    set destination $env(AV_OBSERVE_OUT)
+    source [file join $base inputs.tcl]
+    if {[get_db program_version] ne $av(expected_version)} {error "Unexpected Innovus build"}
+    set_multi_cpu_usage -no_cpu_auto_adjustment true -local_cpu 2 -keep_license true
+    set cores [get_multi_cpu_usage -local_cpu]
+    if {$cores != 2} {error "Unexpected native CPU readback"}
+    puts [list AV_OBSERVE_PROGRAM [get_db program_version] $cores $av(plan_sha256)]
+    if {$env(AV_OBSERVE_MODE) eq "import"} {
+        set digest [lindex [exec /usr/bin/sha256sum -- $av(mapped_netlist)] 0]
+        if {$digest ne "8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81"} {
+            error "The observation import must use the locked mapped AES"
+        }
+        set_library_unit -time 1ps -cap 1ff
+        set_db design_process_node 7
+        set_db timing_allow_input_delay_on_clock_source false
+        set_db init_power_nets DVDD
+        set_db init_ground_nets DVSS
+        read_mmmc [file join $base mmmc.tcl]
+        read_physical -lefs $av(lefs)
+        read_netlist $av(mapped_netlist)
+        init_design
+        if {[get_db current_design .name] ne "aes"} {error "Unexpected imported design"}
+        puts [list AV_OBSERVE_LOCKED_IMPORT $digest]
+        return
+    }
+    if {$env(AV_OBSERVE_MODE) ne "route"} {error "Unknown observation mode"}
+    set marker [file join $base output final_state.tcllist]
+    set marker_sha [lindex [exec /usr/bin/sha256sum -- $marker] 0]
+    if {$marker_sha ne $env(AV_OBSERVE_MARKER_SHA)} {error "Changed final state marker"}
+    read_db [file join $base output postroute.db]
+    set design [get_db current_design]
+    if {[get_db $design .name] ne "aes" || ![get_db $design .is_detail_routed]} {
+        error "The restored checkpoint is not the routed AES design"
+    }
+    set counts [list [llength [get_db insts]] [llength [get_db nets]] [llength [get_db ports]]]
+    set f [open [file join $destination state.tcllist] {WRONLY CREAT EXCL}]
+    puts $f [list state $marker_sha $av(plan_sha256) [get_db program_version] $cores aes $counts]
+    puts $f [list analysis [get_db analysis_views .name] [get_db rc_corners .name] [get_time_unit] [get_capacitance_unit]]
+    close $f
+    write_def [file join $destination restored.def] -routing
+    report_timing -late -view AV_TT -max_paths 1 > [file join $destination restored_setup.rpt]
+    set primary [get_clocks primary]
+    if {[sizeof_collection $primary] != 1} {error "Ambiguous primary clock"}
+    set traced [all_registers -clock $primary -clock_pins]
+    set f [open [file join $destination primary_sinks.tcllist] {WRONLY CREAT EXCL}]
+    foreach_in_collection pin $traced {puts $f [list [get_object_name $pin]]}
+    close $f
+    # The NanoRoute map belongs to the last global route and may be absent on
+    # restore. Keep the native diagnostic exactly as returned.
+    set nano_file [file join $destination nanoroute_gcells.rpt]
+    set nano_status [catch {eval_legacy [list dumpNanoCongestArea $nano_file -all]} nano_message]
+    set f [open [file join $destination nano_command.tcllist] {WRONLY CREAT EXCL}]
+    puts $f [list dumpNanoCongestArea $nano_status $nano_message]
+    close $f
+    # Obtain the specified Innovus global overflow report on this disposable
+    # copy of the final topology/placement. The original checkpoint, RC, DEF
+    # and proof inputs are read-only and are verified after the native process.
+    route_early_global
+    report_congestion -overflow > [file join $destination overflow.rpt]
+    write_congested_area_report [file join $destination congestion_gcells.rpt] -all
+    puts [list AV_OBSERVE_COMPLETE $marker_sha $av(plan_sha256)]
+}
+#@ Begin verbose source /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_frozen_2118_03/winner/inputs.tcl (pre)
+@file 1: set av(top) {aes}
+@file 2: set av(port_count) {76}
+@file 3: set av(expected_version) {21.18-s099_1}
+@file 4: set av(innovus_release) {21.18}
+@file 5: set av(plan_sha256) {4e2814526d018ec3a962dc8797b1233d68620bc46a2fa3b2d0ef4167b86ae2e7}
+@file 6: set av(site) {asap7sc7p5t}
+@file 7: set av(phase) {final}
+@file 8: set av(power_grid_mode) {original_rules_ring_stripe_core_pin_v1}
+@file 9: set av(power_grid_def) {}
+@file 10: set av(trim_power_ends) {1}
+@file 11: set av(manufacturing_grid) {.004}
+@file 12: set av(mapped_netlist) {/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/0eda8295a6e9e3752d9f52d4781a5441103bdfea/mapped_netlist.v}
+@file 13: set av(emitted_sdc) {/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_frozen_2118_03/winner/winner_compat.sdc}
+@file 14: set av(QRC) {/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06}
+@file 15: set av(rc_corner) {AV_RC_TYP_4X}
+@file 16: set av(pad_rule_width) {0.16}
+@file 17: set av(pad_pitch_target) {8.16}
+@file 18: set av(pad_pitch_source_dbu) {1280}
+@file 19: set av(pad_pitch_target_dbu) {32640}
+@file 20: set av(pad_pitch_dbu_per_micron) {4000}
+@file 21: set av(track_variant) {width_pitch}
+@file 22: set av(die_box) [list {0} {0} {348.192} {348.84}]
+@file 23: set av(io_box) [list {0} {0} {348.192} {348.84}]
+@file 24: set av(core_box) [list {8.64} {8.64} {339.552} {340.2}]
+@file 25: set av(libs) [list {/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz} {/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz} {/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz} {/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz} {/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz}]
+@file 26: set av(lefs) [list {/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef} {/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef} {/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef} {/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef}]
+@file 27: set av(cts_buffers) [list {BUFx10_ASAP7_75t_L} {BUFx12_ASAP7_75t_L} {BUFx12f_ASAP7_75t_L} {BUFx16f_ASAP7_75t_L} {BUFx24_ASAP7_75t_L} {BUFx2_ASAP7_75t_L} {BUFx3_ASAP7_75t_L} {BUFx4_ASAP7_75t_L} {BUFx4f_ASAP7_75t_L} {BUFx5_ASAP7_75t_L} {BUFx6f_ASAP7_75t_L} {BUFx8_ASAP7_75t_L}]
+@file 28: set av(cts_inverters) [list {CKINVDCx10_ASAP7_75t_L} {CKINVDCx11_ASAP7_75t_L} {CKINVDCx12_ASAP7_75t_L} {CKINVDCx14_ASAP7_75t_L} {CKINVDCx16_ASAP7_75t_L} {CKINVDCx20_ASAP7_75t_L} {CKINVDCx5p33_ASAP7_75t_L} {CKINVDCx6p67_ASAP7_75t_L} {CKINVDCx8_ASAP7_75t_L} {CKINVDCx9p33_ASAP7_75t_L}]
+@file 29: set av(dont_use_cells) [list ]
+@file 30: set av(pins) {}
+@file 31: lappend av(pins) [list {clk} {M4} {0} {25.164}]
+@file 32: lappend av(pins) [list {address[0]} {M4} {0} {41.868}]
+@file 33: lappend av(pins) [list {address[4]} {M4} {0} {58.38}]
+@file 34: lappend av(pins) [list {write_data[0]} {M4} {0} {74.892}]
+@file 35: lappend av(pins) [list {write_data[4]} {M4} {0} {91.596}]
+@file 36: lappend av(pins) [list {write_data[8]} {M4} {0} {108.108}]
+@file 37: lappend av(pins) [list {write_data[12]} {M4} {0} {124.62}]
+@file 38: lappend av(pins) [list {write_data[16]} {M4} {0} {141.324}]
+@file 39: lappend av(pins) [list {write_data[20]} {M4} {0} {157.836}]
+@file 40: lappend av(pins) [list {write_data[24]} {M4} {0} {174.348}]
+@file 41: lappend av(pins) [list {write_data[28]} {M4} {0} {191.052}]
+@file 42: lappend av(pins) [list {read_data[0]} {M4} {0} {207.564}]
+@file 43: lappend av(pins) [list {read_data[4]} {M4} {0} {224.076}]
+@file 44: lappend av(pins) [list {read_data[8]} {M4} {0} {240.78}]
+@file 45: lappend av(pins) [list {read_data[12]} {M4} {0} {257.292}]
+@file 46: lappend av(pins) [list {read_data[16]} {M4} {0} {273.804}]
+@file 47: lappend av(pins) [list {read_data[20]} {M4} {0} {290.508}]
+@file 48: lappend av(pins) [list {read_data[24]} {M4} {0} {307.02}]
+@file 49: lappend av(pins) [list {read_data[28]} {M4} {0} {323.532}]
+@file 50: lappend av(pins) [list {reset_n} {M3} {25.2} {348.84}]
+@file 51: lappend av(pins) [list {address[1]} {M3} {41.76} {348.84}]
+@file 52: lappend av(pins) [list {address[5]} {M3} {58.32} {348.84}]
+@file 53: lappend av(pins) [list {write_data[1]} {M3} {74.88} {348.84}]
+@file 54: lappend av(pins) [list {write_data[5]} {M3} {91.296} {348.84}]
+@file 55: lappend av(pins) [list {write_data[9]} {M3} {107.856} {348.84}]
+@file 56: lappend av(pins) [list {write_data[13]} {M3} {124.416} {348.84}]
+@file 57: lappend av(pins) [list {write_data[17]} {M3} {140.976} {348.84}]
+@file 58: lappend av(pins) [list {write_data[21]} {M3} {157.536} {348.84}]
+@file 59: lappend av(pins) [list {write_data[25]} {M3} {174.096} {348.84}]
+@file 60: lappend av(pins) [list {write_data[29]} {M3} {190.656} {348.84}]
+@file 61: lappend av(pins) [list {read_data[1]} {M3} {207.216} {348.84}]
+@file 62: lappend av(pins) [list {read_data[5]} {M3} {223.776} {348.84}]
+@file 63: lappend av(pins) [list {read_data[9]} {M3} {240.336} {348.84}]
+@file 64: lappend av(pins) [list {read_data[13]} {M3} {256.896} {348.84}]
+@file 65: lappend av(pins) [list {read_data[17]} {M3} {273.312} {348.84}]
+@file 66: lappend av(pins) [list {read_data[21]} {M3} {289.872} {348.84}]
+@file 67: lappend av(pins) [list {read_data[25]} {M3} {306.432} {348.84}]
+@file 68: lappend av(pins) [list {read_data[29]} {M3} {322.992} {348.84}]
+@file 69: lappend av(pins) [list {cs} {M4} {348.192} {25.164}]
+@file 70: lappend av(pins) [list {address[2]} {M4} {348.192} {41.868}]
+@file 71: lappend av(pins) [list {address[6]} {M4} {348.192} {58.38}]
+@file 72: lappend av(pins) [list {write_data[2]} {M4} {348.192} {74.892}]
+@file 73: lappend av(pins) [list {write_data[6]} {M4} {348.192} {91.596}]
+@file 74: lappend av(pins) [list {write_data[10]} {M4} {348.192} {108.108}]
+@file 75: lappend av(pins) [list {write_data[14]} {M4} {348.192} {124.62}]
+@file 76: lappend av(pins) [list {write_data[18]} {M4} {348.192} {141.324}]
+@file 77: lappend av(pins) [list {write_data[22]} {M4} {348.192} {157.836}]
+@file 78: lappend av(pins) [list {write_data[26]} {M4} {348.192} {174.348}]
+@file 79: lappend av(pins) [list {write_data[30]} {M4} {348.192} {191.052}]
+@file 80: lappend av(pins) [list {read_data[2]} {M4} {348.192} {207.564}]
+@file 81: lappend av(pins) [list {read_data[6]} {M4} {348.192} {224.076}]
+@file 82: lappend av(pins) [list {read_data[10]} {M4} {348.192} {240.78}]
+@file 83: lappend av(pins) [list {read_data[14]} {M4} {348.192} {257.292}]
+@file 84: lappend av(pins) [list {read_data[18]} {M4} {348.192} {273.804}]
+@file 85: lappend av(pins) [list {read_data[22]} {M4} {348.192} {290.508}]
+@file 86: lappend av(pins) [list {read_data[26]} {M4} {348.192} {307.02}]
+@file 87: lappend av(pins) [list {read_data[30]} {M4} {348.192} {323.532}]
+@file 88: lappend av(pins) [list {we} {M3} {25.2} {0}]
+@file 89: lappend av(pins) [list {address[3]} {M3} {41.76} {0}]
+@file 90: lappend av(pins) [list {address[7]} {M3} {58.32} {0}]
+@file 91: lappend av(pins) [list {write_data[3]} {M3} {74.88} {0}]
+@file 92: lappend av(pins) [list {write_data[7]} {M3} {91.296} {0}]
+@file 93: lappend av(pins) [list {write_data[11]} {M3} {107.856} {0}]
+@file 94: lappend av(pins) [list {write_data[15]} {M3} {124.416} {0}]
+@file 95: lappend av(pins) [list {write_data[19]} {M3} {140.976} {0}]
+@file 96: lappend av(pins) [list {write_data[23]} {M3} {157.536} {0}]
+@file 97: lappend av(pins) [list {write_data[27]} {M3} {174.096} {0}]
+@file 98: lappend av(pins) [list {write_data[31]} {M3} {190.656} {0}]
+@file 99: lappend av(pins) [list {read_data[3]} {M3} {207.216} {0}]
+@file 100: lappend av(pins) [list {read_data[7]} {M3} {223.776} {0}]
+@file 101: lappend av(pins) [list {read_data[11]} {M3} {240.336} {0}]
+@file 102: lappend av(pins) [list {read_data[15]} {M3} {256.896} {0}]
+@file 103: lappend av(pins) [list {read_data[19]} {M3} {273.312} {0}]
+@file 104: lappend av(pins) [list {read_data[23]} {M3} {289.872} {0}]
+@file 105: lappend av(pins) [list {read_data[27]} {M3} {306.432} {0}]
+@file 106: lappend av(pins) [list {read_data[31]} {M3} {322.992} {0}]
+@file 107: set av(input_bindings) {}
+@file 108: lappend av(input_bindings) [list {/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/0eda8295a6e9e3752d9f52d4781a5441103bdfea/mapped_netlist.v} {8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81} {2157503}]
+@file 109: lappend av(input_bindings) [list {/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/0eda8295a6e9e3752d9f52d4781a5441103bdfea/final.sdc} {365299ba7ade714868ed88ffa7f57eb1423f9c7e12cb1ead26651d2487dffd55} {454214}]
+@file 110: lappend av(input_bindings) [list {/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_frozen_2118_03/winner/winner_compat.sdc} {9ecfcb72ea6a08db59436d86c87ba0af264b47deb7a9d301d469d20befea6206} {454167}]
+@file 111: lappend av(input_bindings) [list {/courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef} {b4827d6695a02d1110a269ccb6818e3f4330925ca01c7fcdf4069d25f479855e} {22318}]
+@file 112: lappend av(input_bindings) [list {/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef} {345483307799712942ba9c40c856707ab2247ca95ffc9e1321b77db1fcab4af7} {388399}]
+@file 113: lappend av(input_bindings) [list {/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef} {2b54ea5b087ee7cbfa003446d8ac7d5761e68511221bb9e2b1b3b4d49137dfe6} {388399}]
+@file 114: lappend av(input_bindings) [list {/courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef} {fbd51cce79384ea312e047a1fe89edd45f2c26c9db7bbc9361bd1e9e7a5e839b} {389035}]
+@file 115: lappend av(input_bindings) [list {/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz} {d71c2cbd8778e331c6dc12538648f37a9064781e8d5b339ac2a29e612dcc3a6a} {4274330}]
+@file 116: lappend av(input_bindings) [list {/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz} {91af942beed0a3ee641700f8d83c3dddea72df1d8b5b405ab4926d7e39f2f871} {69603}]
+@file 117: lappend av(input_bindings) [list {/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz} {fc057a5767eecb9bcf6ad9b2aff8caf3f8653e757a5e3babea38cbff509caee9} {3844312}]
+@file 118: lappend av(input_bindings) [list {/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz} {589bdb6a2d30f37695d91197dd51f23f81533791e1d58fcd0e7f9c2fee83b821} {249143}]
+@file 119: lappend av(input_bindings) [list {/courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz} {dbdf280dc229085ece9eb188f4cc6562fcd860ef00601b2a76ff9b007f696708} {451970}]
+@file 120: lappend av(input_bindings) [list {/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06} {e72a2ae01c97013cb9c385d36e242cd714479d82d8ebb3662692a9d2bc97a9cb} {67737346}]
+@file 121: set av(track_replacement) {}
+@file 122: lappend av(track_replacement) [list {Pad} {X} {43} {0.504} {8.16}]
+@file 123: lappend av(track_replacement) [list {Pad} {Y} {43} {0.528} {8.16}]
+#@ End verbose source /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_frozen_2118_03/winner/inputs.tcl
+Setting releaseMultiCpuLicenseMode to false.
+AV_OBSERVE_PROGRAM 21.18-s099_1 2 4e2814526d018ec3a962dc8797b1233d68620bc46a2fa3b2d0ef4167b86ae2e7
+##  Process: 7             (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+Applying the recommended capacitance filtering threshold values for 7nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.1.
+	These values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.
+	Capacitance filtering mode(extract_rc_cap_filter_mode option of the set_db) is 'relative_and_coupling' for all engines.
+	The accuracy mode for post_route extract_rc_effort_level low extraction will be set to 'high'.
+	Default value for EffortLevel(extract_rc_effort_level option of the set_db) in post_route extraction mode will be 'medium' if Quantus QRC technology file is specified else 'low'.
+#@ Begin verbose source /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_frozen_2118_03/winner/mmmc.tcl (pre)
+@file 1: # Private AV physical preparation. Course reference commit recorded in README.
+@file 2: # One explicit TT view; no glob, alternate VT/corner, or constraint substitution.
+@@file 3: create_library_set -name AV_LVT_TT -timing $av(libs)
+@@file 4: create_opcond -name AV_TT_0p7_25 -process 1 -voltage 0.70 -temperature 25
+@@file 5: create_timing_condition -name AV_TIMING -library_sets AV_LVT_TT -opcond AV_TT_0p7_25
+@@file 6: create_rc_corner -name AV_RC_TYP_4X -qrc_tech $av(QRC)
+@@file 7: create_delay_corner -name AV_DELAY -timing_condition AV_TIMING -rc_corner AV_RC_TYP_4X
+@@file 8: create_constraint_mode -name AV_FUNCTIONAL -sdc_files $av(emitted_sdc)
+@@file 9: create_analysis_view -name AV_TT -constraint_mode AV_FUNCTIONAL -delay_corner AV_DELAY
+@@file 10: set_analysis_view -setup AV_TT -hold AV_TT
+#@ End verbose source /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_frozen_2118_03/winner/mmmc.tcl
+Starting library reading in 'Multi-threaded flow' (with '2' threads)
+
+Threads Configured:2
+Reading AV_LVT_TT timing library /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_LVT_TT_nldm_211120.lib.gz.
+Read 42 cells in library asap7sc7p5t_AO_LVT_TT_nldm_211120.
+Reading AV_LVT_TT timing library /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_LVT_TT_nldm_220122.lib.gz.
+Read 37 cells in library asap7sc7p5t_INVBUF_LVT_TT_nldm_211120.
+Reading AV_LVT_TT timing library /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_LVT_TT_nldm_211120.lib.gz.
+Read 34 cells in library asap7sc7p5t_OA_LVT_TT_nldm_211120.
+Reading AV_LVT_TT timing library /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_LVT_TT_nldm_220123.lib.gz.
+Read 33 cells in library asap7sc7p5t_SEQ_LVT_TT_nldm_220123.
+Reading AV_LVT_TT timing library /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz.
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz, Line 11387)
+**WARN: (TECHLIB-1277):	The attribute 'input_signal_level' has been defined for output pin 'CON'. 'input_signal_level' cannot be defined at this level and is being ignored. (File /courses/ee6693/tech/asap7/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib.gz, Line 14287)
+Read 56 cells in library asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.
+Library reading multithread flow ended.
+
+Loading LEF file /courses/ee6693/tech/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_4x_201209.lef ...
+
+Loading LEF file /courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_L_4x_220121a.lef ...
+Set DBUPerIGU to M1 pitch 576.
+
+Loading LEF file /courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_R_4x_220121a.lef ...
+
+Loading LEF file /courses/ee6693/tech/asap7/asap7sc7p5t_28/LEF/scaled/asap7sc7p5t_28_SL_4x_220121a.lef ...
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+#% Begin Load netlist data ... (date=11/21 11:04:31, mem=952.2M)
+*** Begin netlist parsing (mem=1080.9M) ***
+Created 202 new cells from 5 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilog netlist '/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/0eda8295a6e9e3752d9f52d4781a5441103bdfea/mapped_netlist.v'
+
+*** Memory Usage v#1 (Current mem = 1080.859M, initial mem = 503.000M) ***
+*** End netlist parsing (cpu=0:00:00.2, real=0:00:00.0, mem=1080.9M) ***
+#% End Load netlist data ... (date=11/21 11:04:31, total cpu=0:00:00.2, real=0:00:00.0, peak res=972.3M, current mem=972.3M)
+Top level cell is aes.
+Hooked 202 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell aes ...
+*** Netlist is unique.
+Set DBUPerIGU to techSite asap7sc7p5t width 864.
+** info: there are 637 modules.
+** info: there are 12069 stdCell insts.
+
+*** Memory Usage v#1 (Current mem = 1104.773M, initial mem = 503.000M) ***
+Start create_tracks
+Extraction setup Started 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+Process node set using 'set_design_mode' is less than or equal to 32nm, for which captable file(s) would be ignored as preRoute extraction would instead use technology file. For post_route extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Generating auto layer map file.
+Importing multi-corner technology file(s) for preRoute extraction...
+/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06
+Generating auto layer map file.
+Completed (cpu: 0:00:04.3 real: 0:00:04.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: AV_TT
+    RC-Corner Name        : AV_RC_TYP_4X
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/courses/ee6693/tech/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06'
+Updating RC grid for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+Default value for post_route extraction mode's extract_rc_effort_level (extract_rc_effort_level option of set_db) changed to 'medium'.
+*Info: initialize multi-corner CTS.
+Reading timing constraints file '/workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_frozen_2118_03/winner/winner_compat.sdc' ...
+Current (total cpu=0:00:40.2, real=0:00:48.0, peak res=1329.1M, current mem=1329.1M)
+aes
+Multithreaded Timing Analysis is initialized with 2 threads
+ (File /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/route_frozen_2118_03/winner/winner_compat.sdc, Line 3034).
+
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:02.8, real=0:00:03.0, peak res=1449.1M, current mem=1449.1M)
+Current (total cpu=0:00:43.0, real=0:00:51.0, peak res=1449.1M, current mem=1449.1M)
+Total number of combinational cells: 169
+Total number of sequential cells: 33
+Total number of tristate cells: 0
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: BUFx10_ASAP7_75t_L BUFx12_ASAP7_75t_L BUFx12f_ASAP7_75t_L BUFx16f_ASAP7_75t_L BUFx24_ASAP7_75t_L BUFx2_ASAP7_75t_L BUFx3_ASAP7_75t_L BUFx4_ASAP7_75t_L BUFx5_ASAP7_75t_L BUFx4f_ASAP7_75t_L BUFx6f_ASAP7_75t_L BUFx8_ASAP7_75t_L HB1xp67_ASAP7_75t_L HB2xp67_ASAP7_75t_L
+Total number of usable buffers: 14
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CKINVDCx10_ASAP7_75t_L CKINVDCx12_ASAP7_75t_L CKINVDCx11_ASAP7_75t_L CKINVDCx14_ASAP7_75t_L CKINVDCx16_ASAP7_75t_L CKINVDCx20_ASAP7_75t_L CKINVDCx8_ASAP7_75t_L CKINVDCx5p33_ASAP7_75t_L CKINVDCx6p67_ASAP7_75t_L CKINVDCx9p33_ASAP7_75t_L INVx11_ASAP7_75t_L INVx13_ASAP7_75t_L INVx1_ASAP7_75t_L INVx2_ASAP7_75t_L INVx3_ASAP7_75t_L INVx4_ASAP7_75t_L INVx5_ASAP7_75t_L INVx6_ASAP7_75t_L INVx8_ASAP7_75t_L INVxp67_ASAP7_75t_L INVxp33_ASAP7_75t_L
+Total number of usable inverters: 21
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: HB3xp67_ASAP7_75t_L HB4xp67_ASAP7_75t_L
+Total number of identified usable delay cells: 2
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+AV_OBSERVE_LOCKED_IMPORT 8446dee4cc3d1e593b2cc0e8eca3fa0232dd11078a41be1790d838af1ea29b81
+@file 68: if {[catch {inspect_route} diagnostic options]} {...}
+@file 73: exit 0
+
+*** Memory Usage v#1 (Current mem = 1583.922M, initial mem = 503.000M) ***
+*** Message Summary: 2 warning(s), 0 error(s)
+
+--- Ending "Innovus" (totcpu=0:00:43.2, real=0:00:51.0, mem=1583.9M) ---
+
+Cannot cancel licRecheckThread.
+Lic Summary:
+[11:04:41.347610] Cdslmd servers: bioeelincad
+[11:04:41.347632] Feature usage summary:
+[11:04:41.347632] Innovus_Impl_System
+
+

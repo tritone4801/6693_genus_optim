@@ -6,6 +6,8 @@
 
 单赢家物理上下文 `route_frozen_2118_03` 已完成布线、RC 提取和最终等价证明。1 ns 下 setup WNS 为 −29.996 ps，hold WNS 为 −0.725 ps。封存的流程状态为 `ROUTED`，验证状态为 `INCOMPLETE_EVIDENCE`。 [物理报告](evidence/aes/physical/FINAL_REPORT.md) · [原始封存结果](evidence/aes/physical/final/FINAL_PHYSICAL_RESULT.json)
 
+11 月 21 日的单赢家验证已通过楼层规划和电源网格预检，两份原生几何报告均为零项，76 个信号引脚全部通过。该版本增加 CTS 和布线后时钟脚读回，并在详细布线数据库中直接导出拥塞图。 [本轮实现与原生记录](evidence/aes/physical/validation_20261121/)
+
 | 内容 | 入口 |
 | --- | --- |
 | 综合、搜索、证明实现 | [auto_vlsi](auto_vlsi/) |

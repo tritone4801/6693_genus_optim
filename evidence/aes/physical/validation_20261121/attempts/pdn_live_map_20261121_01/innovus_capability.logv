@@ -1,0 +1,92 @@
+[11/21 11:14:35      0s] 
+[11/21 11:14:35      0s] Cadence Innovus(TM) Implementation System.
+[11/21 11:14:35      0s] Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+[11/21 11:14:35      0s] 
+[11/21 11:14:35      0s] Version:	v21.18-s099_1, built Tue Jul 18 13:03:50 PDT 2023
+[11/21 11:14:35      0s] Options:	-stylus -no_gui -batch -abort_on_error -wait 0 -files /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/579efd5c701ecd5d7b29de654d5c99eadb667fc5/source/auto_vlsi_postlock/capability.tcl -log /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_live_map_20261121_01/innovus_capability 
+[11/21 11:14:35      0s] Date:		Sat Nov 21 11:14:35 2026
+[11/21 11:14:35      0s] Host:		cadpc12 (x86_64 w/Linux 4.18.0-553.186.1.el8_10.x86_64) (8cores*16cpus*11th Gen Intel(R) Core(TM) i9-11900 @ 2.50GHz 16384KB)
+[11/21 11:14:35      0s] OS:		Red Hat Enterprise Linux 8.10 (Ootpa)
+[11/21 11:14:35      0s] 
+[11/21 11:14:35      0s] License:
+[11/21 11:14:35      0s] 		[11:14:35.022393] Configured Lic search path (21.01-s002): 5280@bioeelincad.ee.columbia.edu
+[11/21 11:14:35      0s] 
+[11/21 11:14:35      0s] 		invs	Innovus Implementation System	21.1	checkout succeeded
+[11/21 11:14:35      0s] 		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+[11/21 11:14:50     14s] 
+[11/21 11:14:50     14s] 
+[11/21 11:15:06     24s] Reset Parastics called with the command setExtractRCMode -reset@(#)CDS: Innovus v21.18-s099_1 (64bit) 07/18/2023 13:03 (Linux 3.10.0-693.el7.x86_64)
+[11/21 11:15:12     28s] @(#)CDS: NanoRoute 21.18-s099_1 NR230707-1955/21_18-UB (database version 18.20.605) {superthreading v2.17}
+[11/21 11:15:12     28s] @(#)CDS: AAE 21.18-s017 (64bit) 07/18/2023 (Linux 3.10.0-693.el7.x86_64)
+[11/21 11:15:12     28s] @(#)CDS: CTE 21.18-s022_1 () Jul 11 2023 23:10:24 ( )
+[11/21 11:15:12     28s] @(#)CDS: SYNTECH 21.18-s010_1 () Jul  5 2023 06:32:03 ( )
+[11/21 11:15:12     28s] @(#)CDS: CPE v21.18-s053
+[11/21 11:15:12     28s] @(#)CDS: IQuantus/TQuantus 21.1.1-s966 (64bit) Wed Mar 8 10:22:20 PST 2023 (Linux 3.10.0-693.el7.x86_64)
+[11/21 11:15:12     28s] @(#)CDS: OA 22.60-p087 Thu Feb  9 09:35:26 2023
+[11/21 11:15:12     28s] @(#)CDS: SGN 20.10-d001 (01-Jun-2020) (64 bit executable, Qt5.9.0)
+[11/21 11:15:12     28s] @(#)CDS: RCDB 11.15.0
+[11/21 11:15:12     28s] @(#)CDS: STYLUS 21.12-s019_1 (12/20/2022 05:13 PST)
+[11/21 11:15:12     28s] @(#)CDS: SystemPlanner-21.18-10439 (21.18) (2023-03-01 15:40:03+0800)
+[11/21 11:15:12     28s] Create and set the environment variable TMPDIR to /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_live_map_20261121_01/stages/innovus_capability/tmp/innovus_temp_17424_cadpc12_sh4801_qD1gEv.
+
+[11/21 11:15:12     28s] Create and set the environment variable TMPDIR to /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/contexts/pdn_live_map_20261121_01/stages/innovus_capability/tmp/innovus_temp_17424_cadpc12_sh4801_qD1gEv.
+[11/21 11:15:12     28s] 
+[11/21 11:15:12     28s] Change the soft stacksize limit to 0.2%RAM (127 mbytes). Set global soft_stack_size_limit to change the value.
+[11/21 11:15:15     30s] 
+[11/21 11:15:15     30s] **INFO:  MMMC transition support version v31-84 
+[11/21 11:15:15     30s] 
+[11/21 11:15:15     30s] #@ Processing -files option
+[11/21 11:15:15     30s] @innovus 1> source /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/579efd5c701ecd5d7b29de654d5c99eadb667fc5/source/auto_vlsi_postlock/capability.tcl
+[11/21 11:15:15     30s] #@ Begin verbose source (pre): source /workdir/sh4801_codex_EECS6693_DA1_20261016_R2/AUTO_VLSI_AES_WINNER_PHYSICAL_20261109_R1/releases/579efd5c701ecd5d7b29de654d5c99eadb667fc5/source/auto_vlsi_postlock/capability.tcl
+[11/21 11:15:15     30s] @file 1: # Finite native physical startup/command qualification, without a design import.
+[11/21 11:15:15     30s] @file 2: proc av_capability {} {
+[11/21 11:15:15     30s]     foreach command {get_db set_db set_multi_cpu_usage get_multi_cpu_usage read_mmmc read_physical read_netlist init_design create_floorplan place_opt_design ccopt_design route_design write_sdc write_netlist} {
+[11/21 11:15:15     30s]         if {[llength [info commands $command]] != 1} {error "Missing native physical command: $command"}
+[11/21 11:15:15     30s]     }
+[11/21 11:15:15     30s]     puts [list AV_PHYSICAL_PROGRAM [get_db program_name] [get_db program_version] [info nameofexecutable]]
+[11/21 11:15:15     30s]     set_multi_cpu_usage -no_cpu_auto_adjustment true -local_cpu 2 -keep_license true
+[11/21 11:15:15     30s]     set cpus [get_multi_cpu_usage -local_cpu]
+[11/21 11:15:15     30s]     puts [list AV_PHYSICAL_CPU_GETTER $cpus]
+[11/21 11:15:15     30s]     if {![string is integer -strict $cpus] || $cpus != 2} {error "Two native CPUs were not retained"}
+[11/21 11:15:15     30s]     puts "AV_WRITE_SDC_HELP_BEGIN"
+[11/21 11:15:15     30s]     write_sdc -help
+[11/21 11:15:15     30s]     puts "AV_WRITE_SDC_HELP_END"
+[11/21 11:15:15     30s]     puts "AV_PHYSICAL_CAPABILITY_COMPLETE"
+[11/21 11:15:15     30s] }
+[11/21 11:15:15     30s] AV_PHYSICAL_PROGRAM {Innovus Implementation System} 21.18-s099_1 /tools/cadence/INNOVUS/21.18/tools.lnx86/innovus/bin/64bit/innovus
+[11/21 11:15:15     30s] Setting releaseMultiCpuLicenseMode to false.
+[11/21 11:15:15     30s] AV_PHYSICAL_CPU_GETTER 2
+[11/21 11:15:15     30s] AV_WRITE_SDC_HELP_BEGIN
+[11/21 11:15:15     30s] 
+[11/21 11:15:15     30s] Usage: write_sdc [-help] [<file_name>]
+[11/21 11:15:15     30s]                  [-exclude_annotated {delays checks transitions}]
+[11/21 11:15:15     30s]                  [-path_adjust_only] [-path_group_only] [-strict_sdc]
+[11/21 11:15:15     30s]                  [-view <viewName>]
+[11/21 11:15:15     30s] 
+[11/21 11:15:15     30s] -help                                    # Prints out the command usage
+[11/21 11:15:15     30s] <file_name>                              # Specifies the name of the
+[11/21 11:15:15     30s]                                          # constraints file. (string, optional)
+[11/21 11:15:15     30s] -exclude_annotated {delays checks transitions}
+[11/21 11:15:15     30s]                                          # Disables listing of annotated
+[11/21 11:15:15     30s]                                          # constraints {delays checks
+[11/21 11:15:15     30s]                                          # transitions} (string, optional)
+[11/21 11:15:15     30s] -path_adjust_only                        # Exports only set_path_adjust_group
+[11/21 11:15:15     30s]                                          # and set_path_adjust constraints.
+[11/21 11:15:15     30s]                                          # (bool, optional)
+[11/21 11:15:15     30s] -path_group_only                         # Exports only group_path constraints.
+[11/21 11:15:15     30s]                                          # (bool, optional)
+[11/21 11:15:15     30s] -strict_sdc                              # set the format to SDC_FORMAT
+[11/21 11:15:15     30s]                                          # (bool, optional)
+[11/21 11:15:15     30s] -view <viewName>                         # Specifies a view name to obtain the
+[11/21 11:15:15     30s]                                          # desired SDC. (string, optional)
+[11/21 11:15:15     30s] 
+[11/21 11:15:15     30s] 
+[11/21 11:15:15     30s] AV_WRITE_SDC_HELP_END
+[11/21 11:15:15     30s] AV_PHYSICAL_CAPABILITY_COMPLETE
+[11/21 11:15:15     30s] @file 16: if {[catch {av_capability} message options]} {...}
+[11/21 11:15:15     30s] @file 21: exit 0
+[11/21 11:15:15     30s] 
+[11/21 11:15:15     30s] *** Memory Usage v#1 (Current mem = 955.363M, initial mem = 495.000M) ***
+[11/21 11:15:15     30s] *** Message Summary: 0 warning(s), 0 error(s)
+[11/21 11:15:15     30s] 
+[11/21 11:15:15     30s] --- Ending "Innovus" (totcpu=0:00:30.2, real=0:00:40.0, mem=955.4M) ---
