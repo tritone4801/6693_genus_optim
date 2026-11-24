@@ -26,3 +26,7 @@ Thumbs.db
 /R9/physical/course_design_source/
 /R9/physical_r9_2/course_flow_source/
 /R9/physical_r9_2/course_design_source/
+
+# Local run state and harvested trial results (kept on the cluster)
+/pnr_opt/results/
+/pnr_opt/batch/studies/
