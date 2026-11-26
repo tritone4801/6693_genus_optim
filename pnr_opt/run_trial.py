@@ -155,7 +155,7 @@ def main():
     ap.add_argument("--knobs", default="base")
     ap.add_argument("--density", type=float, default=0.30)
     ap.add_argument("--period", type=int, default=1000)
-    ap.add_argument("--stop", default="route", choices=["cts", "route"])
+    ap.add_argument("--stop", default="route", choices=["syn", "cts", "route"])
     ap.add_argument("--trial_root", default="/workdir/kl3755/aes_pnr/trials")
     ap.add_argument("--result_root", default=os.path.join(HERE, "results"))
     ap.add_argument("--setup_only", action="store_true")
@@ -170,12 +170,13 @@ def main():
     if a.setup_only:
         return
     t0 = time.time()
-    rc = sh(". ./set_paths.sh && make run_pnr-%s" % a.stop, cwd=rundir, log=os.path.join(rundir, "run_make.log"))
+    target = "run_syn" if a.stop == "syn" else "run_pnr-%s" % a.stop
+    rc = sh(". ./set_paths.sh && make %s" % target, cwd=rundir, log=os.path.join(rundir, "run_make.log"))
     info = dict(name=name, design=a.design, knobs=a.knobs, density=a.density, period=a.period, stop=a.stop,
                 rc=rc, wall_s=round(time.time() - t0), host=socket.gethostname(), rundir=rundir)
     harvest(rundir, os.path.join(a.result_root, name), info)
     print(json.dumps(info))
-    if rc == 0:  # everything worth keeping is in artifacts.tar.gz; free /workdir
+    if rc == 0 and a.stop != "syn":  # keep synthesis-only runs (netlist for LEC); else free /workdir
         shutil.rmtree(rundir, ignore_errors=True)
 
 

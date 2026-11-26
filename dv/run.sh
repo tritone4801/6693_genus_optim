@@ -60,10 +60,8 @@ regress() {
   for s in 1 2 3 4 5 6 7 8; do sim aes_rand_test "$s" "$design" +N_OPS=60 || fails=$((fails+1)); done
   for s in 11 12 13 14; do sim aes_reset_test "$s" "$design" || fails=$((fails+1)); done
   sim aes_fsm_reset_test 1 "$design" || fails=$((fails+1))
-  # Known RTL bug AES-1 (see README): init/next written while busy corrupt results.
-  # Run for coverage and tracking; a failure here is expected until the RTL is fixed.
-  if sim aes_busy_test 1 "$design" > /dev/null; then echo "NOTE aes_busy_test now PASSES on $design: bug AES-1 fixed?"
-  else echo "KNOWN-FAIL $design aes_busy_test (bug AES-1)"; fi
+  # Commands written while busy (bug AES-1, fixed in pnr_opt/make_rtl.py; fails on --unfixed RTL).
+  sim aes_busy_test 1 "$design" || fails=$((fails+1))
   cd "$WORK/$design"
   if [ "$SIM" = vcs ]; then
     urg -full64 -dir cov.vdb -format text -report urg_report > urg.log 2>&1 || true

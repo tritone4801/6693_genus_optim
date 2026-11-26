@@ -88,6 +88,11 @@ module aes_core(
   //----------------------------------------------------------------
   reg            init_state;
 
+  // AES-1 fix: forward commands only when the core is idle (init has priority).
+  wire core_idle   = (aes_core_ctrl_reg == CTRL_IDLE);
+  wire keymem_init = init & core_idle;
+  wire core_next   = next & core_idle & ~init;
+
   wire [127 : 0] round_key;
   wire           key_ready;
 
@@ -158,7 +163,7 @@ module aes_core(
 
                      .key(key),
                      .keylen(keylen),
-                     .init(init),
+                     .init(keymem_init),
 
                      .round(muxed_round_nr),
                      .round_key(round_key),
@@ -242,7 +247,7 @@ module aes_core(
       if (encdec)
         begin
           // Encipher operations
-          enc_next        = next;
+          enc_next        = core_next;
           muxed_round_nr  = enc_round_nr;
           muxed_new_block = enc_new_block;
           muxed_ready     = enc_ready;
@@ -250,7 +255,7 @@ module aes_core(
       else
         begin
           // Decipher operations
-          dec_next        = next;
+          dec_next        = core_next;
           muxed_round_nr  = dec_round_nr;
           muxed_new_block = dec_new_block;
           muxed_ready     = dec_ready;

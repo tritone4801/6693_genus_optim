@@ -2,13 +2,15 @@
 // JasperGold properties for the AES top (inputs unconstrained: any bus traffic, any time).
 //  1. Unreachable encodings: justify excluding the case `default` branches that
 //     simulation cannot hit (coverage closure).
-//  2. Bug AES-1: aes_core accepts commands only when idle, but forwards init/next
-//     to key_mem / enc_block / dec_block regardless of its state.
+//  2. Bug AES-1: the commands that reach key_mem / enc_block / dec_block (checked at
+//     those modules' ports) must only arrive while the core FSM is idle.  The vendor
+//     aes_core.v forwards init/next in every state (cex); the fixed RTL proves it.
 
 module aes_core_props (
   input logic       clk, reset_n,
   input logic [1:0] aes_core_ctrl_reg,
-  input logic       init, next, encdec
+  input logic       init, next, encdec,
+  input logic       km_init, enc_go, dec_go   // key_mem.init, enc_block.next, dec_block.next
 );
   default clocking @(posedge clk); endclocking
   default disable iff (!reset_n);
@@ -17,9 +19,11 @@ module aes_core_props (
   // (1) aes_core.v:331 default arm: state 2'h3 is never reached.
   a_core_state_legal: assert property (aes_core_ctrl_reg != 2'h3);
 
-  // (2) AES-1, design-intent check: a command reaches the datapath only while idle.
-  a_init_only_when_idle: assert property (init |-> aes_core_ctrl_reg == CTRL_IDLE);
-  a_next_only_when_idle: assert property (next |-> aes_core_ctrl_reg == CTRL_IDLE);
+  // (2) AES-1: a command reaches the datapath only while idle; a next that arrives
+  //     with an init is dropped (the FSM serves init first).
+  a_init_only_when_idle: assert property (km_init |-> aes_core_ctrl_reg == CTRL_IDLE);
+  a_next_only_when_idle: assert property ((enc_go || dec_go) |-> aes_core_ctrl_reg == CTRL_IDLE && !init);
+  // The bus can still write commands while busy (these stay reachable after the fix).
   c_init_during_next: cover property (init && aes_core_ctrl_reg == CTRL_NEXT);
   c_next_during_init: cover property (next && aes_core_ctrl_reg == CTRL_INIT);
 endmodule
@@ -44,7 +48,8 @@ module aes_round_props (
   a_update_type_legal: assert property (update_type <= 3'h4);
 endmodule
 
-bind aes_core           aes_core_props     u_core_props  (.*);
+bind aes_core           aes_core_props     u_core_props  (.*, .km_init(keymem.init),
+                                                           .enc_go(enc_block.next), .dec_go(dec_block.next));
 bind aes_key_mem        aes_key_mem_props  u_keymem_props(.*);
 bind aes_encipher_block aes_round_props    u_enc_props   (.*);
 bind aes_decipher_block aes_round_props    u_dec_props   (.*);

@@ -195,7 +195,7 @@ package aes_pkg;
             init_key = {key_sh[0], key_sh[1], key_sh[2], key_sh[3], key_sh[4], key_sh[5], key_sh[6], key_sh[7]};
             init_keylen = keylen_sh; have_key = 1; expect_result = 0; ops_since_init = 0;
           end
-          if (t.wdata[1]) predict();
+          if (t.wdata[1] && !t.wdata[0]) predict();   // init+next together: init is served, next dropped
         end
       end else begin
         case (t.addr)
@@ -377,8 +377,9 @@ package aes_pkg;
   //   NEXT_DURING_NEXT : second next 1-3 cycles after the first
   //   INIT_DURING_NEXT : init (same key) while an encryption/decryption runs
   //   NEXT_DURING_INIT : next while the key is still being expanded
+  //   INIT_WITH_NEXT   : init and next in one CTRL write while idle (init served, next dropped)
   // Each scenario is followed by a normal checked operation on the same key.
-  typedef enum {NEXT_DURING_NEXT, INIT_DURING_NEXT, NEXT_DURING_INIT, INIT_DURING_INIT} busy_kind_e;
+  typedef enum {NEXT_DURING_NEXT, INIT_DURING_NEXT, NEXT_DURING_INIT, INIT_DURING_INIT, INIT_WITH_NEXT} busy_kind_e;
   class aes_busy_seq extends aes_base_seq;
     `uvm_object_utils(aes_busy_seq)
     rand busy_kind_e kind;
@@ -408,6 +409,12 @@ package aes_pkg;
           wr(ADDR_CTRL, 32'h1);       // init
           wr(ADDR_CTRL, kind == NEXT_DURING_INIT ? 32'h2 : 32'h1);   // while the key expands
           wait_ready(v);
+        end
+        INIT_WITH_NEXT: begin
+          load_block(blk1);
+          wr(ADDR_CTRL, 32'h3);       // init and next together
+          wait_ready(v);
+          if (v) `uvm_error("BUSY", "INIT_WITH_NEXT: valid set, the next should have been dropped")
         end
         default: begin
           wr(ADDR_CTRL, 32'h1); wait_ready(v);
@@ -491,7 +498,7 @@ package aes_pkg;
     function new(string name, uvm_component parent); super.new(name, parent); endfunction
     task run_phase(uvm_phase phase);
       phase.raise_objection(this); wait_reset_done();
-      for (int k = 0; k < 4; k++)
+      for (int k = 0; k < 5; k++)
         for (int e = 0; e < 2; e++)
           for (int l = 0; l < 2; l++) begin
             aes_busy_seq s = aes_busy_seq::type_id::create("busy");

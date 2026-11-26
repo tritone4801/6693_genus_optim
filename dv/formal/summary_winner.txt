@@ -14,9 +14,9 @@ SUMMARY
            - approved     : 0                   
            - temporary    : 0                   
           assertions      : 6                   
-           - proven       : 4                   ( 66.7% )
+           - proven       : 6                   ( 100.0% )
            - marked_proven: 0                   ( 0.0% )
-           - cex          : 2                   ( 33.3% )
+           - cex          : 0                   ( 0.0% )
            - ar_cex       : 0                   ( 0.0% )
            - undetermined : 0                   ( 0.0% )
            - unprocessed  : 0                   ( 0.0% )
@@ -38,13 +38,13 @@ RESULTS
 ----------------------------------------------------------------------------------------------------------------------
 
 ---[ <embedded> ]-----------------------------------------------------------------------------------------------------
-[1]   aes.core.enc_block.u_enc_props.a_update_type_legal                  proven          Hp     Infinite    0.001 s      
-[2]   aes.core.dec_block.u_dec_props.a_update_type_legal                  proven          Hp     Infinite    0.001 s      
+[1]   aes.core.enc_block.u_enc_props.a_update_type_legal                  proven          N      Infinite    0.002 s      
+[2]   aes.core.dec_block.u_dec_props.a_update_type_legal                  proven          N      Infinite    0.001 s      
 [3]   aes.core.keymem.u_keymem_props.a_keymem_state_legal                 proven          PRE    Infinite    0.000 s      
-[4]   aes.core.u_core_props.a_core_state_legal                            proven          Hp     Infinite    0.001 s      
-[5]   aes.core.u_core_props.a_init_only_when_idle                         cex             Hp            3    0.020 s      
-[6]   aes.core.u_core_props.a_init_only_when_idle:precondition1           covered         Hp            2    0.018 s      
-[7]   aes.core.u_core_props.a_next_only_when_idle                         cex             Hp            3    0.020 s      
-[8]   aes.core.u_core_props.a_next_only_when_idle:precondition1           covered         Hp            2    0.018 s      
-[9]   aes.core.u_core_props.c_init_during_next                            covered         Hp            3    0.020 s      
-[10]  aes.core.u_core_props.c_next_during_init                            covered         Hp            3    0.021 s      
+[4]   aes.core.u_core_props.a_core_state_legal                            proven          N      Infinite    0.000 s      
+[5]   aes.core.u_core_props.a_init_only_when_idle                         proven          PRE    Infinite    0.000 s      
+[6]   aes.core.u_core_props.a_init_only_when_idle:precondition1           covered         N             2    0.028 s      
+[7]   aes.core.u_core_props.a_next_only_when_idle                         proven          PRE    Infinite    0.000 s      
+[8]   aes.core.u_core_props.a_next_only_when_idle:precondition1           covered         N             2    0.000 s      
+[9]   aes.core.u_core_props.c_init_during_next                            covered         N             3    0.000 s      
+[10]  aes.core.u_core_props.c_next_during_init                            covered         N             3    0.000 s      

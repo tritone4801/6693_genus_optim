@@ -7,6 +7,10 @@ winner/   : JOINT_GUIDED trial_0016 RTL = forward S-box -> explorer_normal
             NIST low-depth SLP (aes-sbox-rev-g127-a34-d16-ad4).  The four lookup
             lines in aes_sbox.v / aes_inv_sbox.v are replaced by instances,
             exactly as auto_vlsi/catalog.py plan_materialization does.
+Both trees also get the AES-1 fix in aes_core.v (dv/README.md): init/next are
+forwarded to key_mem and the enc/dec blocks only while the core FSM is IDLE, and
+next is dropped when init arrives in the same cycle (init has priority in the FSM).
+`--unfixed` reproduces the vendor aes_core.v (used for the first P&R sweeps).
 Each new S-box module is checked against the original lookup table on all 256
 inputs with Icarus Verilog (exhaustive => complete for an 8-bit combinational block).
 """
@@ -77,7 +81,30 @@ endmodule
     exe.unlink(); tb.unlink()
 
 
+AES1_PATCHES = [  # (exact vendor text, replacement); each must match exactly once
+    ("  reg            init_state;\n",
+     "  reg            init_state;\n\n"
+     "  // AES-1 fix: forward commands only when the core is idle (init has priority).\n"
+     "  wire core_idle   = (aes_core_ctrl_reg == CTRL_IDLE);\n"
+     "  wire keymem_init = init & core_idle;\n"
+     "  wire core_next   = next & core_idle & ~init;\n"),
+    ("                     .init(init),\n", "                     .init(keymem_init),\n"),
+    ("          enc_next        = next;\n", "          enc_next        = core_next;\n"),
+    ("          dec_next        = next;\n", "          dec_next        = core_next;\n"),
+]
+
+
+def fix_aes1(path):
+    text = path.read_text()
+    for old, new in AES1_PATCHES:
+        if text.count(old) != 1:
+            sys.exit("AES-1 patch: %r matches %d times in %s" % (old, text.count(old), path))
+        text = text.replace(old, new)
+    path.write_text(text)
+
+
 def main():
+    unfixed = "--unfixed" in sys.argv[1:]
     if OUT.exists():
         shutil.rmtree(OUT)
     orig, win = OUT / "original", OUT / "winner"
@@ -93,10 +120,12 @@ def main():
     check_leaf([win / "av_explorer_normal.v"], "av_explorer_normal", SRC / "aes_sbox.v", "aes_sbox", OUT)
     check_leaf([win / "av_inverse_nist_low_depth.v"], "av_inverse_nist_low_depth", SRC / "aes_inv_sbox.v", "aes_inv_sbox", OUT)
     for d in (orig, win):
+        if not unfixed:
+            fix_aes1(d / "aes_core.v")
         order = (["av_explorer_normal.v", "av_inverse_nist_low_depth.v"] if d == win else []) + FILES
         (d / "filelist.txt").write_text("\n".join(order) + "\n")
         subprocess.run(["iverilog", "-o", "/dev/null", "-s", "aes"] + [str(d / f) for f in order], check=True)
-        print(d.name, "elaborates:", len(order), "files")
+        print(d.name, "elaborates:", len(order), "files", "(vendor aes_core)" if unfixed else "(AES-1 fixed)")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,50 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 10
+          assumptions     : 0                   
+           - approved     : 0                   
+           - temporary    : 0                   
+          assertions      : 6                   
+           - proven       : 4                   ( 66.7% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 2                   ( 33.3% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 4                   
+           - unreachable  : 0                   ( 0.0% )
+           - covered      : 4                   ( 100.0% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+----------------------------------------------------------------------------------------------------------------------
+       Name                                                          |    Result    |  Engine  |  Bound  |  Time    
+----------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]-----------------------------------------------------------------------------------------------------
+[1]   aes.core.enc_block.u_enc_props.a_update_type_legal                  proven          Hp     Infinite    0.001 s      
+[2]   aes.core.dec_block.u_dec_props.a_update_type_legal                  proven          Hp     Infinite    0.001 s      
+[3]   aes.core.keymem.u_keymem_props.a_keymem_state_legal                 proven          PRE    Infinite    0.000 s      
+[4]   aes.core.u_core_props.a_core_state_legal                            proven          Hp     Infinite    0.005 s      
+[5]   aes.core.u_core_props.a_init_only_when_idle                         cex             Hp            3    0.039 s      
+[6]   aes.core.u_core_props.a_init_only_when_idle:precondition1           covered         Hp            2    0.037 s      
+[7]   aes.core.u_core_props.a_next_only_when_idle                         cex             Hp            2    0.037 s      
+[8]   aes.core.u_core_props.a_next_only_when_idle:precondition1           covered         Hp            2    0.037 s      
+[9]   aes.core.u_core_props.c_init_during_next                            covered         Hp            3    0.039 s      
+[10]  aes.core.u_core_props.c_next_during_init                            covered         Hp            3    0.042 s      
