@@ -15,6 +15,10 @@ the exact course lines (each pattern must match exactly once) and add a readback
   skewN     CTS target skew N ps (course: 100 ps)
   nousk     useful skew off (course: on in CTS and post-route)
   tdr       timing- and SI-driven routing (course: off)
+  export    write the routed netlist and SDF (min/typ/max) after route; harvest
+            keeps them gzipped in the result directory (for gate-level simulation)
+  hmN       hold target slack N ps for post-CTS/post-route hold fixing (course: 0).
+            With 0 the final route ECO leaves sub-ps reg2reg hold violations.
 
   python run_trial.py --design winner --knobs tie+skew30+tdr --density 0.5
 """
@@ -24,8 +28,10 @@ FLOW_REPO, FLOW_TAG = "git@github.com:cu-adam/cu-adam-flow.git", "adam-flow-da2"
 TEMPLATE_DESIGN_TAG = "design-salsa20-da2"   # only used for its input/ skeleton
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# Genus efforts used by the auto_vlsi study: baseline MHH, winner trial_0016 MHE.
-EFFORTS = {"original": ("medium", "high", "high"), "winner": ("medium", "high", "extreme")}
+# Genus (generic, map, opt) efforts of each design's best auto_vlsi trial: baseline MHH,
+# winner trial_0016 MHE, runners-up as listed in make_rtl.py VARIANTS.
+M, H, E = "medium", "high", "extreme"
+EFFORTS = {"original": (M, H, H), "winner": (M, H, E), "en_cr": (M, H, H), "nd_nd": (M, H, H), "nd_cr": (H, H, E)}
 
 READBACK = 'puts "AES_KNOB %s=[get_db %s]"'
 
@@ -39,6 +45,18 @@ TIE_PLUG = [
     "add_tieoffs",
     'puts "AES_KNOB tie_cells=$tie_cells inserted=[llength [get_db insts -if {.base_cell.name == TIE*}]]"',
     "place_detail",
+]
+
+
+# route_post plug: routed netlist + SDF for gate-level simulation (course 7_export.tcl
+# is never reached: 5_route.tcl exits after route).  Min/typ/max = FF/TT/SS corners.
+# Plugs run in a proc scope where $TOPCELL is not visible: take the name from the design.
+EXPORT_PLUG = [
+    "set aes_top [get_db current_design .name]",
+    "write_netlist $iv::OutDir/$aes_top.funct.v",
+    "write_sdf -edges check_edge -min_view av_normal_min -typical_view av_normal_typ"
+    " -max_view av_normal_max -recompute_delaycal $iv::OutDir/$aes_top.funct.sdf",
+    'puts "AES_KNOB export=[file exists $iv::OutDir/$aes_top.funct.sdf]"',
 ]
 
 
@@ -66,6 +84,17 @@ def script_patches(knob):
 def apply_knobs(rundir, spec):
     plugs = {}
     for k in [x for x in spec.split("+") if x and x != "base"]:
+        if re.fullmatch(r"hm\d+", k):
+            ps = os.path.join(rundir, "input", "project_setup.tcl")
+            t, n = re.subn(r"(?m)^set iv::hold_target_slack\s+\S+$",
+                           "set iv::hold_target_slack          %.3f" % (int(k[2:]) / 1000.0), open(ps).read())
+            assert n == 1, "hold_target_slack not found in project_setup.tcl"
+            open(ps, "w").write(t)
+            plugs.setdefault("route_post", []).append(READBACK % ("opt_hold_target_slack", "opt_hold_target_slack"))
+            continue
+        if k == "export":
+            plugs.setdefault("route_post", []).extend(["# knob export"] + EXPORT_PLUG)
+            continue
         if k == "tie":
             plugs.setdefault("place_post", []).extend(["# knob tie"] + TIE_PLUG)
             continue
@@ -123,6 +152,13 @@ def setup(rundir, design, knobs, density, period):
         assert n == 1, pat
     open(ps, "w").write(t)
 
+    # SystemVerilog sources (Canright packages): the course elaborate step reads plain Verilog.
+    if any(f.endswith(".sv") for f in files):
+        el = os.path.join(rundir, "syn", "scripts", "1_elaborate.tcl")
+        t = open(el).read()
+        assert t.count("read_hdl $gn::VERILOG_LIST") == 1
+        open(el, "w").write(t.replace("read_hdl $gn::VERILOG_LIST", "read_hdl -sv $gn::VERILOG_LIST"))
+
     # Knobs: course-script patches + Innovus plugs
     pdir = os.path.join(inp, "plugs", "innovus")
     os.makedirs(pdir, exist_ok=True)
@@ -142,6 +178,10 @@ def harvest(rundir, resdir, info):
     keep = [p for p in ["run_make.log", "metrics/metrics_all.txt", "input/project_setup.tcl",
                         "input/plugs/innovus", "pnr/scripts", "pnr/report", "syn/report"]
             if os.path.exists(os.path.join(rundir, p))]
+    for f in ["aes.funct.v", "aes.funct.sdf"]:  # knob export
+        p = os.path.join(rundir, "pnr", "output", f)
+        if os.path.exists(p):
+            sh("gzip -c %s > %s" % (p, os.path.join(resdir, f + ".gz")))
     if keep:
         sh("tar czf %s %s" % (os.path.join(resdir, "artifacts.tar.gz"), " ".join(keep)), cwd=rundir)
     tmp = os.path.join(resdir, "trial_info.json.tmp")

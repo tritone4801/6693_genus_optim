@@ -3,6 +3,10 @@
 #   ./run.sh compile [original|winner]                 compile + elaborate once per design
 #   ./run.sh sim <test> <seed> [original|winner] [+plusargs...]
 #   ./run.sh regress [original|winner]                 all tests x seeds, then merged coverage
+#   ./run.sh gls [original|winner] [zero|min|typ|max]  routed netlist at 1 GHz; zero delay or SDF corner
+#
+# Gate-level inputs: $GLS_ROOT/<design>/aes.funct.v[.gz] and aes.funct.sdf[.gz], written by
+# pnr_opt/run_trial.py with the `export` knob (min/typ/max = FF 0.77 V 0 C / TT / SS 0.63 V 100 C).
 #
 # Xcelium 21.09 xmsim crashes (INTERR at time 0, even on a one-line module) on every
 # cadpc/micro host after the kernel update to 4.18.0-553.189.1 (SELinux enforcing); until that
@@ -13,8 +17,12 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 RTL_ROOT="${RTL_ROOT:-$HERE/../pnr_opt/rtl}"
 SIM="${SIM:-xcelium}"
 WORK="${WORK:-/workdir/$USER/aes_dv_$SIM}"
-TB_SRC=("$HERE/model/aes_ref.c" "$HERE/tb/aes_if.sv" "$HERE/tb/aes_pkg.sv" "$HERE/tb/aes_sva.sv" "$HERE/tb/tb_top.sv")
+TB_SRC=("$HERE/model/aes_ref.c" "$HERE/tb/aes_if.sv" "$HERE/tb/aes_tb_pkg.sv" "$HERE/tb/aes_sva.sv" "$HERE/tb/tb_top.sv")
 COV_METRICS="line+cond+fsm+tgl+branch+assert"
+GLS_ROOT="${GLS_ROOT:-$HERE/../pnr_opt/gls}"
+ASAP7_VERILOG="${ASAP7_VERILOG:-/courses/ee6693/tech/asap7/asap7sc7p5t_28/Verilog}"
+GLS_TESTS=("aes_fips_test 1" "aes_reg_test 1" "aes_rand_test 1 +N_OPS=60" "aes_rand_test 2 +N_OPS=60"
+           "aes_rand_test 3 +N_OPS=60" "aes_busy_test 1")
 mode="${1:?mode}"; shift
 
 compile() {
@@ -77,9 +85,54 @@ regress() {
   return $fails
 }
 
+# Gate-level simulation of the routed netlist, VCS only.  1 ns clock (the signoff period),
+# driver skew 0.1 ns, SVA bind off (it uses RTL-internal nets).  zero: no specify/timing
+# checks (functional equivalence of the netlist); min/typ/max: SDF back-annotation with
+# timing checks on, and any timing violation fails the run.
+gls() {
+  local design="${1:-original}" corner="${2:-max}" src="$GLS_ROOT/${1:-original}"
+  local dir="$WORK/gls_${design}_${corner}" fails=0
+  mkdir -p "$dir"; cd "$dir"
+  for f in aes.funct.v aes.funct.sdf; do
+    if [ -f "$src/$f.gz" ]; then gunzip -c "$src/$f.gz" > "$f"; elif [ -f "$src/$f" ]; then cp "$src/$f" .; fi
+  done
+  [ -f aes.funct.v ] || { echo "no netlist in $src"; return 2; }
+  local cells=() timing=(+nospecify +notimingcheck +delay_mode_zero)
+  # Plain sources, not -v: the files share UDPs behind `ifdef guards, which -v lookup misses.
+  for f in "$ASAP7_VERILOG"/*_{RVT,LVT,SLVT}_*.v; do cells+=("$f"); done
+  if [ "$corner" != zero ]; then
+    [ -f aes.funct.sdf ] || { echo "no SDF in $src"; return 2; }
+    timing=(-sdf "$corner:tb_top.dut:aes.funct.sdf" +neg_tchk -negdelay +sdfverbose)
+  fi
+  vcs -full64 -sverilog -ntb_opts uvm-1.2 -timescale=1ns/1ps -override_timescale=1ns/1ps \
+      +define+GATE_LEVEL +define+AES_DRV_SKEW=0.1 -pvalue+tb_top.CLK_PERIOD_NS=1.0 \
+      "${timing[@]}" aes.funct.v "${cells[@]}" "$HERE/model/aes_ref.c" "$HERE/tb/aes_if.sv" \
+      "$HERE/tb/aes_tb_pkg.sv" "$HERE/tb/tb_top.sv" -top tb_top -o simv -l compile.log > /dev/null 2>&1 \
+    || { echo "FAIL compile (see $dir/compile.log)"; grep -E '^Error-' compile.log | head -5; return 1; }
+  [ "$corner" = zero ] || echo "SDF $corner: $(grep -cE '^Warning-\[SDF' compile.log) SDF warnings, \
+$(grep -ciE 'sdf.*error|Error-\[SDF' compile.log) errors"
+  mkdir -p logs
+  for spec in "${GLS_TESTS[@]}"; do
+    set -- $spec
+    local test="$1" seed="$2" log="logs/${1}_${2}.log"; shift 2
+    ./simv +UVM_TESTNAME="$test" +ntb_random_seed="$seed" -l "$log" "$@" > /dev/null 2>&1 || true
+    local viol; viol=$(grep -c 'Timing violation' "$log" || true)
+    if grep -q "UVM TEST PASSED" "$log" && [ "$viol" -eq 0 ] && ! grep -q -E '^Error-|Offending' "$log"; then
+      echo "PASS gls $design $corner $test seed=$seed $(grep -o 'ops predicted.*' "$log" | head -1)"
+    else
+      echo "FAIL gls $design $corner $test seed=$seed  timing violations=$viol  (see $dir/$log)"
+      grep -E 'UVM_(ERROR|FATAL) |Timing violation|Error-' "$log" | head -4 || true
+      fails=$((fails+1))
+    fi
+  done
+  echo "gls $design $corner: $fails failing runs"
+  return $fails
+}
+
 case "$mode" in
   compile) compile "${1:-original}" ;;
   sim)     sim "$@" ;;
   regress) regress "${1:-original}" ;;
+  gls)     gls "${1:-original}" "${2:-max}" ;;
   *) echo "unknown mode $mode"; exit 2 ;;
 esac

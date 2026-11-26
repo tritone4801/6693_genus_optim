@@ -2,8 +2,8 @@
 
 Goal (same as the project's): the smallest timing-feasible implementation, now
 measured after routing.  Objective = core area = placed cell area / density
-(higher density -> smaller die, harder timing/routing).  Feasible = setup WNS >= 0,
-hold WNS >= 0, 0 routing DRC, flow rc == 0.
+(higher density -> smaller die, harder timing/routing).  Feasible = 0 failing
+setup and hold endpoints, 0 routing DRC, flow rc == 0.
 
 Two Gaussian processes on the encoded knobs:
   * area model   (fit on feasible-or-not runs that produced metrics)
@@ -23,6 +23,7 @@ SPACE = {  # knob -> values; order defines the encoding
     "tdr": [0, 1],
     "skew": [20, 30, 50, 100],
     "density": [0.30, 0.40, 0.50, 0.60, 0.70],
+    "hm": [0, 5, 10],          # hold target slack, ps (course default 0)
 }
 
 
@@ -34,7 +35,8 @@ def all_points():
 def knob_string(p):
     """usk=1 is the course default (useful skew on); the knob token is 'nousk' when off."""
     parts = (["tie"] if p["tie"] else []) + ([] if p["usk"] else ["nousk"]) \
-        + (["tdr"] if p["tdr"] else []) + ["skew%d" % p["skew"]]
+        + (["tdr"] if p["tdr"] else []) + ["skew%d" % p["skew"]] \
+        + (["hm%d" % p["hm"]] if p.get("hm") else [])
     return "+".join(parts)
 
 
@@ -45,6 +47,28 @@ def point_key(p):
 def encode(p):
     """Each knob scaled to [0, 1] by its position in the value list."""
     return [SPACE[k].index(p[k]) / max(1, len(SPACE[k]) - 1) for k in SPACE]
+
+
+def _fit(X, y):
+    """GP fit, or None when the data cannot support one: fewer than two points,
+    non-finite values, or (nearly) constant targets.  normalize_y divides by the
+    target std, so two identical margins (e.g. both 0 ps) used to give NaN and
+    crash the whole study."""
+    X, y = np.asarray(X, float), np.asarray(y, float)
+    keep = np.isfinite(y)
+    X, y = X[keep], y[keep]
+    if len(y) < 2 or np.ptp(y) < 1e-6:
+        return None
+    try:
+        return _gp().fit(X, y)
+    except (ValueError, np.linalg.LinAlgError):
+        return None
+
+
+def _const_pfeas(margins, n):
+    """Feasibility guess when no margin model exists: share of feasible runs (smoothed)."""
+    m = [v for v in margins if np.isfinite(v)]
+    return np.full(n, (sum(v >= 0 for v in m) + 1) / (len(m) + 2))
 
 
 def _gp():
@@ -72,7 +96,7 @@ def propose(observations, pending, k, seed=0, n_init=6):
     chosen = []
     # Space-filling start: course defaults first, then random until n_init points exist.
     while len(observations) + len(pending) + len(chosen) < n_init and cands and len(chosen) < k:
-        base = [p for p in cands if p == dict(tie=0, usk=1, tdr=0, skew=100, density=0.30)]
+        base = [p for p in cands if p == dict(tie=0, usk=1, tdr=0, skew=100, density=0.30, hm=0)]
         p = base[0] if base else cands[rng.randrange(len(cands))]
         chosen.append(p)
         cands.remove(p)
@@ -84,22 +108,20 @@ def propose(observations, pending, k, seed=0, n_init=6):
     area_obs = [(encode(p), a) for p, a, _ in observations if a is not None]
     fant_X = [encode(p) for p in pending] + [encode(p) for p in chosen]
     while len(chosen) < k and cands:
-        Xm = np.array(X + fant_X)
-        gm = _gp().fit(np.array(X), np.array(margin)) if len(X) >= 2 else None
-        ga = _gp().fit(np.array([x for x, _ in area_obs]), np.array([a for _, a in area_obs])) if len(area_obs) >= 2 else None
+        gm = _fit(X, margin)
+        ga = _fit([x for x, _ in area_obs], [a for _, a in area_obs])
         # Kriging believer: refit with fantasies at their predicted means.
         if gm is not None and fant_X:
-            fm = gm.predict(np.array(fant_X))
-            gm = _gp().fit(Xm, np.concatenate([margin, fm]))
+            gm = _fit(X + fant_X, np.concatenate([margin, gm.predict(np.array(fant_X))])) or gm
         if ga is not None and fant_X:
-            fa = ga.predict(np.array(fant_X))
-            ga = _gp().fit(np.array([x for x, _ in area_obs] + fant_X), np.concatenate([[a for _, a in area_obs], fa]))
+            ga = _fit([x for x, _ in area_obs] + fant_X,
+                      np.concatenate([[a for _, a in area_obs], ga.predict(np.array(fant_X))])) or ga
         C = np.array([encode(p) for p in cands])
         if gm is not None:
             mu_m, sd_m = gm.predict(C, return_std=True)
             pfeas = _norm_cdf(mu_m / np.maximum(sd_m, 1e-9))
         else:
-            pfeas = np.full(len(cands), 0.5)
+            pfeas = _const_pfeas(margin, len(cands))
         feas_areas = [a for (p, a, m) in observations if a is not None and m >= 0]
         if ga is not None:
             mu_a, sd_a = ga.predict(C, return_std=True)
@@ -134,6 +156,11 @@ def observation_from_metrics(info, m):
     except ValueError:
         return area, -200.0
     margin = min(setup, hold)
+    # WNS is reported to 1 ps, so "-0.000" can hide sub-ps violations: any failing
+    # endpoint makes the run infeasible.
+    feps = sum(float(m.get(k, 0) or 0) for k in ("route.timing.setup.feps", "route.timing.hold.feps"))
+    if feps > 0:
+        margin = min(margin, -0.5)
     if drc > 0:
         margin = min(margin, -20.0 - 10.0 * math.log10(drc))
     return area, margin

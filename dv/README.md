@@ -10,10 +10,10 @@ RTL and the area-optimized winner (trial_0016) from `pnr_opt/rtl/`.
 | Reference model | `model/aes_ref.c` | AES-128/256 from FIPS-197 (S-box derived from GF(2^8) inverse + affine map); DPI-C entry `dpi_aes` |
 | Model self-test | `model/test_aes_ref.c` | FIPS-197 C.1/C.3 and SP 800-38A F.1.1/F.1.5, both directions, plus DPI word order |
 | Interface | `tb/aes_if.sv` | cs/we bus, clocking blocks for driver and monitor |
-| UVM env | `tb/aes_pkg.sv` | bus agent (driver, monitor), op sequence (key → init → block → next → result), scoreboard, coverage, tests |
+| UVM env | `tb/aes_tb_pkg.sv` | bus agent (driver, monitor), op sequence (key → init → block → next → result), scoreboard, coverage, tests |
 | Assertions | `tb/aes_sva.sv` | bound into `aes`: bus X checks, unmapped reads = 0, start/finish protocol, bounded completion, result stability |
 | Formal | `formal/aes_formal.sv`, `formal/aes_formal.tcl` | JasperGold: unreachable-encoding proofs, AES-1 command-gating proofs and covers |
-| Runner | `run.sh` | `compile`, `sim`, `regress` for Xcelium (default) or VCS (`SIM=vcs`) |
+| Runner | `run.sh` | `compile`, `sim`, `regress` for Xcelium (default) or VCS (`SIM=vcs`); `gls` gate-level runs (VCS) |
 
 The scoreboard is black-box: it rebuilds register state from monitored bus traffic,
 latches key/keylen at `CTRL.init`, computes the expected block with the C model at
@@ -107,6 +107,51 @@ mux on the live CONFIG.encdec bit and `result_valid` is not cleared when CONFIG 
 `c_result_changes_while_valid` counts occurrences.
 
 **TB-1 (testbench, fixed): random stimulus never produced AES-128.** See the coverage table above.
+
+## Gate-level simulation (routed netlist + SDF)
+
+The routed netlist and SDF come from `pnr_opt/run_trial.py` with the `export` knob, on the best
+timing-clean P&R setup of each design (tie cells, no useful skew, timing-driven routing,
+50 ps CTS skew target, 5 ps hold margin):
+
+| design | density | setup WNS | hold WNS | failing endpoints | DRC | area | power |
+|---|---|---|---|---|---|---|---|
+| original | 0.70 | +7 ps | +5 ps | 0 | 0 | 43,477 | 9.70 mW |
+| winner | 0.50 | +1 ps | +5 ps | 0 | 0 | 42,835 | 11.51 mW |
+
+```bash
+GLS_ROOT=<dir with original/ and winner/ export results> SIM=vcs ./run.sh gls original max
+```
+
+`gls` runs the netlist with the ASAP7 cell models at 1 ns (the signoff period), driver skew 0.1 ns
+(inside the SDC input-delay window), and the RTL-only SVA bind off. Modes: `zero` (no specify blocks
+or timing checks: functional equivalence of the netlist) and `min`/`typ`/`max` (SDF back-annotation
+with timing checks on; FF 0.77 V 0 C / TT 0.70 V 25 C / SS 0.63 V 100 C). A run fails on any
+scoreboard error or any timing-check violation. Tests: FIPS, register, 3 random seeds x 60 ops, busy.
+
+| design | zero | min (FF) | typ (TT) | max (SS) |
+|---|---|---|---|---|
+| original | 6/6 | 6/6 | 6/6 | 6/6 |
+| winner | 6/6 | 6/6 | 6/6 | 6/6 |
+
+**48/48 runs pass, 0 timing violations, 0 scoreboard errors** (the busy test also confirms the AES-1
+fix survives synthesis and P&R).
+
+Testbench start-up for gate level (all under `GATE_LEVEL`; RTL runs unchanged, 16/16):
+
+| First max-corner result | Cause | Fix |
+|---|---|---|
+| 105 (original) / 92 (winner) setup violations per test, all on the first clock edge (673-744 ps) while reset was asserted | flops start X at time 0; the SS corner needs ~650 ps to settle | clock starts after 5 ns |
+| 1 violation (winner `init_reg_reg`), first edge | bus inputs X until the driver's first clocking-block drive | inputs driven to 0 from time 0, as a bus master holds them in reset |
+| (preventive) | asynchronous reset released on the clock edge | reset released at the falling edge |
+
+SDF annotation: 0 errors, ~22k warnings, all model/SDF mismatches in the ASAP7 cell library rather
+than the design: recovery/removal checks whose conditions the cell models lack (~12k), negative
+recovery/removal values VCS does not support (~10k), negative setup/hold limits that did not converge
+and were clamped at zero (~3k), half-adder IOPATHs missing from the model (744), interconnect to top
+ports (32). Reset recovery/removal is therefore not checked in simulation, and the SDC false-paths `reset_n`, so
+STA does not check it either; the secworks top has no reset synchronizer, so an SoC integration
+would need one (deassertion synchronized to `clk`).
 
 ## Xcelium status
 

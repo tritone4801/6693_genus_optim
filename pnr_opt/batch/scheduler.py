@@ -9,6 +9,10 @@ be stopped and restarted at any time.
 
   python3 scheduler.py --study pnr1 --hosts cadpc08:2,cadpc09:2 --budget 24
   python3 scheduler.py --study dry --hosts cadpc08:2 --budget 6 --fake 30 --poll 10
+  python3 scheduler.py --study rank --hosts cadpc01,cadpc08 --grid winner:tie+skew30@0.5,nd_nd:tie+skew30@0.5
+
+--grid runs a fixed list of design:knobs@density trials (any design) instead of the
+Bayesian optimizer; --budget defaults to the list length.
 
 Every event is appended to <study>/events.csv (time, trial, event, host), which is
 what the speedup-vs-workers analysis uses.
@@ -47,6 +51,15 @@ class Study:
             h, n = item.split(":") if ":" in item else (item, "1")
             self.slots[h] = int(n)
         self.jobs = json.load(open(self.state_path))["jobs"] if os.path.exists(self.state_path) else []
+        self.grid = None
+        if a.grid:
+            self.grid = []
+            for item in a.grid.split(","):
+                dk, dens = item.split("@")
+                design, knobs = dk.split(":")
+                self.grid.append(dict(design=design, knobs=knobs, density=float(dens)))
+            if a.budget is None:
+                a.budget = len(self.grid)
 
     # -- bookkeeping ------------------------------------------------------------
     def save(self):
@@ -115,12 +128,13 @@ class Study:
         return free
 
     def launch(self, point, host):
-        knobs = policy.knob_string(point)
-        name = trial_name(self.a.design, knobs, point["density"], self.a.period)
+        knobs = point.get("knobs") or policy.knob_string(point)
+        design = point.get("design", self.a.design)
+        name = trial_name(design, knobs, point["density"], self.a.period)
         session = "aes_" + name.replace(".", "p")[:80]
         cmd = ("cd %s && %s && python run_trial.py --design %s --knobs %s --density %.2f --period %d "
                "--stop %s --result_root ~/%s --trial_root /workdir/%s/aes_pnr/%s%s > /workdir/%s/aes_pnr/%s.log 2>&1"
-               % (REMOTE_CODE, REMOTE_ENV, self.a.design, knobs, point["density"], self.a.period, self.a.stop,
+               % (REMOTE_CODE, REMOTE_ENV, design, knobs, point["density"], self.a.period, self.a.stop,
                   self.result_root, USER, self.a.study, " --fake %d" % self.a.fake if self.a.fake else "", USER, name))
         remote = "mkdir -p /workdir/%s/aes_pnr/%s && tmux new-session -d -s %s %s" % (
             USER, self.a.study, session, shlex.quote("bash -c " + shlex.quote(cmd)))
@@ -140,7 +154,12 @@ class Study:
         obs = [(j["point"], j.get("area"), j["margin"]) for j in self.jobs if j["status"] == "done"]
         obs += [(j["point"], None, -200.0) for j in self.jobs if j["status"] == "died"]
         pending = [j["point"] for j in self.running()]
-        for point, host in zip(policy.propose(obs, pending, k, seed=self.a.seed), free):
+        if self.grid is not None:
+            started = {json.dumps(j["point"], sort_keys=True) for j in self.jobs}
+            todo = [p for p in self.grid if json.dumps(p, sort_keys=True) not in started][:k]
+        else:
+            todo = policy.propose(obs, pending, k, seed=self.a.seed)
+        for point, host in zip(todo, free):
             self.launch(point, host)
 
     def report(self):
@@ -167,14 +186,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--study", required=True)
     ap.add_argument("--hosts", required=True, help="host:slots,host:slots (cadpc names)")
-    ap.add_argument("--budget", type=int, required=True, help="total trials to launch")
-    ap.add_argument("--design", default="winner", choices=["original", "winner"])
+    ap.add_argument("--budget", type=int, help="total trials to launch (required without --grid)")
+    ap.add_argument("--design", default="winner", choices=["original", "winner", "en_cr", "nd_nd", "nd_cr"])
     ap.add_argument("--period", type=int, default=1000)
     ap.add_argument("--stop", default="route", choices=["cts", "route"])
     ap.add_argument("--poll", type=int, default=300)
     ap.add_argument("--seed", type=int, default=20261123)
     ap.add_argument("--fake", type=int, default=0, help="dry run: trials sleep N s and return synthetic metrics")
-    Study(ap.parse_args()).loop()
+    ap.add_argument("--grid", help="fixed trials design:knobs@density,... instead of the optimizer")
+    a = ap.parse_args()
+    if a.budget is None and not a.grid:
+        ap.error("--budget is required without --grid")
+    Study(a).loop()
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 //   op layer   : aes_op_seq                         (key -> init -> block -> next -> result)
 //   checking   : aes_scoreboard predicts every result with the C model via DPI-C,
 //                tracking the register state from monitored traffic only.
-package aes_pkg;
+package aes_tb_pkg;   // not "aes_pkg": that name is taken by the OpenTitan Canright package
   import uvm_pkg::*;
   `include "uvm_macros.svh"
 

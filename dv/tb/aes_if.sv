@@ -8,10 +8,14 @@ interface aes_if (input logic clk);
   logic [31:0] write_data;
   logic [31:0] read_data;
 
-  // Driver: outputs change 1 ns after the edge; read_data is sampled at the
-  // end of the access cycle (#1step before the next edge).
+  // Driver: outputs change AES_DRV_SKEW ns after the edge (1 ns for RTL at 10 ns;
+  // gate-level at 1 ns uses 0.1, inside the SDC input delay window of 0..200 ps);
+  // read_data is sampled at the end of the access cycle (#1step before the next edge).
+`ifndef AES_DRV_SKEW
+`define AES_DRV_SKEW 1
+`endif
   clocking drv_cb @(posedge clk);
-    default input #1step output #1;
+    default input #1step output #(`AES_DRV_SKEW);
     output cs, we, address, write_data;
     input  read_data;
   endclocking
