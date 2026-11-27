@@ -15,8 +15,9 @@ the exact course lines (each pattern must match exactly once) and add a readback
   skewN     CTS target skew N ps (course: 100 ps)
   nousk     useful skew off (course: on in CTS and post-route)
   tdr       timing- and SI-driven routing (course: off)
-  export    write the routed netlist and SDF (min/typ/max) after route; harvest
-            keeps them gzipped in the result directory (for gate-level simulation)
+  export    write the routed netlist, SDF (min/typ/max) and SPEF per RC corner after
+            route; harvest keeps them gzipped in the result directory and the run
+            directory (routed DB) is kept, for gate-level simulation, STA and power
   hmN       hold target slack N ps for post-CTS/post-route hold fixing (course: 0).
             With 0 the final route ECO leaves sub-ps reg2reg hold violations.
 
@@ -57,6 +58,9 @@ EXPORT_PLUG = [
     "write_sdf -edges check_edge -min_view av_normal_min -typical_view av_normal_typ"
     " -max_view av_normal_max -recompute_delaycal $iv::OutDir/$aes_top.funct.sdf",
     'puts "AES_KNOB export=[file exists $iv::OutDir/$aes_top.funct.sdf]"',
+    # SPEF per RC corner, for signoff STA (Tempus / PrimeTime) outside Innovus.
+    "foreach rc {RC_BEST RC_TYP RC_WORST} {"
+    " write_parasitics -rc_corner $rc -spef_file $iv::OutDir/$aes_top.$rc.spef }",
 ]
 
 
@@ -178,7 +182,7 @@ def harvest(rundir, resdir, info):
     keep = [p for p in ["run_make.log", "metrics/metrics_all.txt", "input/project_setup.tcl",
                         "input/plugs/innovus", "pnr/scripts", "pnr/report", "syn/report"]
             if os.path.exists(os.path.join(rundir, p))]
-    for f in ["aes.funct.v", "aes.funct.sdf"]:  # knob export
+    for f in ["aes.funct.v", "aes.funct.sdf", "aes.RC_BEST.spef", "aes.RC_TYP.spef", "aes.RC_WORST.spef"]:  # knob export
         p = os.path.join(rundir, "pnr", "output", f)
         if os.path.exists(p):
             sh("gzip -c %s > %s" % (p, os.path.join(resdir, f + ".gz")))
@@ -216,7 +220,8 @@ def main():
                 rc=rc, wall_s=round(time.time() - t0), host=socket.gethostname(), rundir=rundir)
     harvest(rundir, os.path.join(a.result_root, name), info)
     print(json.dumps(info))
-    if rc == 0 and a.stop != "syn":  # keep synthesis-only runs (netlist for LEC); else free /workdir
+    # Keep synthesis-only runs (netlist for LEC) and export runs (routed DB for STA/power).
+    if rc == 0 and a.stop != "syn" and "export" not in a.knobs.split("+"):
         shutil.rmtree(rundir, ignore_errors=True)
 
 

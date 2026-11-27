@@ -43,6 +43,20 @@ module tb_top;
     vif.reset_n <= 1'b1;
   end
 
+`ifdef DUMP_SAIF
+  // Switching activity of the DUT for power analysis: from reset release to the end of
+  // the test (zero-delay = functional toggles only; with SDF, glitches are included).
+  initial begin
+    $set_toggle_region(tb_top.dut);
+    @(posedge vif.reset_n);
+    $toggle_start;
+  end
+  final begin
+    $toggle_stop;
+    $toggle_report("aes.saif", 1.0e-12, "tb_top.dut");
+  end
+`endif
+
   initial begin
     uvm_config_db#(virtual aes_if)::set(null, "uvm_test_top*", "vif", vif);
     run_test();

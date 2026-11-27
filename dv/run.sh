@@ -4,6 +4,7 @@
 #   ./run.sh sim <test> <seed> [original|winner] [+plusargs...]
 #   ./run.sh regress [original|winner]                 all tests x seeds, then merged coverage
 #   ./run.sh gls [original|winner] [zero|min|typ|max]  routed netlist at 1 GHz; zero delay or SDF corner
+#   ./run.sh saif [original|winner] [zero|typ]         switching activity (aes.saif) of one random run
 #
 # Gate-level inputs: $GLS_ROOT/<design>/aes.funct.v[.gz] and aes.funct.sdf[.gz], written by
 # pnr_opt/run_trial.py with the `export` knob (min/typ/max = FF 0.77 V 0 C / TT / SS 0.63 V 100 C).
@@ -86,7 +87,10 @@ regress() {
 }
 
 # Gate-level simulation of the routed netlist, VCS only.  1 ns clock (the signoff period),
-# driver skew 0.1 ns, SVA bind off (it uses RTL-internal nets).  zero: no specify/timing
+# driver skew GLS_SKEW (default 0.3 ns): CTS sets the input ports' clock source latency to
+# minus the clock-tree insertion delay (update_io_latency, 126-224 ps here), so STA's input
+# window [0, 200 ps] is relative to the clock at the flops, i.e. [~0.22, ~0.33] ns after the
+# clk pin edge at every corner; 0.3 ns sits inside it for both designs.  SVA bind off (it uses RTL-internal nets).  zero: no specify/timing
 # checks (functional equivalence of the netlist); min/typ/max: SDF back-annotation with
 # timing checks on, and any timing violation fails the run.
 gls() {
@@ -105,13 +109,14 @@ gls() {
     timing=(-sdf "$corner:tb_top.dut:aes.funct.sdf" +neg_tchk -negdelay +sdfverbose)
   fi
   vcs -full64 -sverilog -ntb_opts uvm-1.2 -timescale=1ns/1ps -override_timescale=1ns/1ps \
-      +define+GATE_LEVEL +define+AES_DRV_SKEW=0.1 -pvalue+tb_top.CLK_PERIOD_NS=1.0 \
+      +define+GATE_LEVEL +define+AES_DRV_SKEW=${GLS_SKEW:-0.3} -pvalue+tb_top.CLK_PERIOD_NS=1.0 ${GLS_DEFINES:-} \
       "${timing[@]}" aes.funct.v "${cells[@]}" "$HERE/model/aes_ref.c" "$HERE/tb/aes_if.sv" \
       "$HERE/tb/aes_tb_pkg.sv" "$HERE/tb/tb_top.sv" -top tb_top -o simv -l compile.log > /dev/null 2>&1 \
     || { echo "FAIL compile (see $dir/compile.log)"; grep -E '^Error-' compile.log | head -5; return 1; }
   [ "$corner" = zero ] || echo "SDF $corner: $(grep -cE '^Warning-\[SDF' compile.log) SDF warnings, \
 $(grep -ciE 'sdf.*error|Error-\[SDF' compile.log) errors"
   mkdir -p logs
+  [ -n "${GLS_ONLY:-}" ] && GLS_TESTS=("$GLS_ONLY")
   for spec in "${GLS_TESTS[@]}"; do
     set -- $spec
     local test="$1" seed="$2" log="logs/${1}_${2}.log"; shift 2
@@ -134,5 +139,8 @@ case "$mode" in
   sim)     sim "$@" ;;
   regress) regress "${1:-original}" ;;
   gls)     gls "${1:-original}" "${2:-max}" ;;
+  # Power workload: one random run (200 ops, new key 1/3 of ops, enc/dec, 128/256).
+  saif)    WORK="$WORK/saif" GLS_DEFINES=+define+DUMP_SAIF GLS_ONLY="aes_rand_test 7 +N_OPS=200" \
+             gls "${1:-original}" "${2:-typ}" && ls -la "$WORK/saif/gls_${1:-original}_${2:-typ}/aes.saif" ;;
   *) echo "unknown mode $mode"; exit 2 ;;
 esac

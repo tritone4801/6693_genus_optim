@@ -13,7 +13,7 @@ RTL and the area-optimized winner (trial_0016) from `pnr_opt/rtl/`.
 | UVM env | `tb/aes_tb_pkg.sv` | bus agent (driver, monitor), op sequence (key → init → block → next → result), scoreboard, coverage, tests |
 | Assertions | `tb/aes_sva.sv` | bound into `aes`: bus X checks, unmapped reads = 0, start/finish protocol, bounded completion, result stability |
 | Formal | `formal/aes_formal.sv`, `formal/aes_formal.tcl` | JasperGold: unreachable-encoding proofs, AES-1 command-gating proofs and covers |
-| Runner | `run.sh` | `compile`, `sim`, `regress` for Xcelium (default) or VCS (`SIM=vcs`); `gls` gate-level runs (VCS) |
+| Runner | `run.sh` | `compile`, `sim`, `regress` for Xcelium (default) or VCS (`SIM=vcs`); `gls` gate-level runs and `saif` activity capture (VCS) |
 
 The scoreboard is black-box: it rebuilds register state from monitored bus traffic,
 latches key/keylen at `CTRL.init`, computes the expected block with the C model at
@@ -110,32 +110,39 @@ mux on the live CONFIG.encdec bit and `result_valid` is not cleared when CONFIG 
 
 ## Gate-level simulation (routed netlist + SDF)
 
-The routed netlist and SDF come from `pnr_opt/run_trial.py` with the `export` knob, on the best
-timing-clean P&R setup of each design (tie cells, no useful skew, timing-driven routing,
-50 ps CTS skew target, 5 ps hold margin):
-
-| design | density | setup WNS | hold WNS | failing endpoints | DRC | area | power |
-|---|---|---|---|---|---|---|---|
-| original | 0.70 | +7 ps | +5 ps | 0 | 0 | 43,477 | 9.70 mW |
-| winner | 0.50 | +1 ps | +5 ps | 0 | 0 | 42,835 | 11.51 mW |
+`gls` runs a routed netlist with the ASAP7 cell models at 1 ns (the signoff period), with the
+RTL-only SVA bind off. Modes: `zero` (no specify blocks or timing checks: functional equivalence
+of the netlist) and `min`/`typ`/`max` (SDF back-annotation with timing checks on; FF 0.77 V 0 C /
+TT 0.70 V 25 C / SS 0.63 V 100 C). A run fails on any scoreboard error or any timing-check
+violation. Tests: FIPS, register, 3 random seeds x 60 ops, busy.
 
 ```bash
-GLS_ROOT=<dir with original/ and winner/ export results> SIM=vcs ./run.sh gls original max
+GLS_ROOT=<dir with one subdirectory per netlist> SIM=vcs ./run.sh gls original max
 ```
 
-`gls` runs the netlist with the ASAP7 cell models at 1 ns (the signoff period), driver skew 0.1 ns
-(inside the SDC input-delay window), and the RTL-only SVA bind off. Modes: `zero` (no specify blocks
-or timing checks: functional equivalence of the netlist) and `min`/`typ`/`max` (SDF back-annotation
-with timing checks on; FF 0.77 V 0 C / TT 0.70 V 25 C / SS 0.63 V 100 C). A run fails on any
-scoreboard error or any timing-check violation. Tests: FIPS, register, 3 random seeds x 60 ops, busy.
+**Input drive skew: 0.3 ns after the clock edge (`GLS_SKEW`).** The SDC gives the inputs a
+200 ps max input delay, but CTS (`update_io_latency`) sets the input ports' clock source latency
+to minus the clock-tree insertion delay (126-224 ps, per corner and design). STA therefore times
+the input window relative to the clock at the flops, i.e. roughly [0.22, 0.33] ns after the edge
+at the `clk` pin. An earlier 0.1 ns skew lies before that window: it passed on the sweep netlists
+below but gave 2,556 hold violations at TT on the winner's signoff netlist. At 0.3 ns all
+netlists pass.
 
-| design | zero | min (FF) | typ (TT) | max (SS) |
+| Netlist (`pnr_opt/README.md`) | zero | min (FF) | typ (TT) | max (SS) |
 |---|---|---|---|---|
-| original | 6/6 | 6/6 | 6/6 | 6/6 |
-| winner | 6/6 | 6/6 | 6/6 | 6/6 |
+| sweep best, original d0.70 (route step, skew 0.1 ns) | 6/6 | 6/6 | 6/6 | 6/6 |
+| sweep best, winner d0.50 (route step, skew 0.1 ns) | 6/6 | 6/6 | 6/6 | 6/6 |
+| signoff ECO, original (0 failing paths in Innovus and Tempus) | 6/6 | 6/6 | 6/6 | 6/6 |
+| signoff ECO, winner hm10 (Tempus clean; Innovus 1 hold path at -0.29 ps) | 6/6 | 6/6 | 6/6 | 6/6 |
 
-**48/48 runs pass, 0 timing violations, 0 scoreboard errors** (the busy test also confirms the AES-1
-fix survives synthesis and P&R).
+**All runs pass with 0 timing violations and 0 scoreboard errors** (the busy test also confirms
+the AES-1 fix survives synthesis and P&R). The winner's remaining Innovus hold path is on the FF
+corner, which passes in simulation with SDF.
+
+Switching activity for power (`saif` mode, `DUMP_SAIF`): one random run of 200 ops (new key on 1/3
+of ops, enc/dec, 128/256), toggles recorded in the DUT from reset release to the end of the test.
+`zero` gives functional toggles only; `typ` (SDF) adds glitches. Both pass and annotate 100% of
+nets in Innovus; results are in `pnr_opt/README.md`.
 
 Testbench start-up for gate level (all under `GATE_LEVEL`; RTL runs unchanged, 16/16):
 
