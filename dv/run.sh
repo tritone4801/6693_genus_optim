@@ -5,6 +5,12 @@
 #   ./run.sh regress [original|winner]                 all tests x seeds, then merged coverage
 #   ./run.sh gls [original|winner] [zero|min|typ|max]  routed netlist at 1 GHz; zero delay or SDF corner
 #   ./run.sh saif [original|winner] [zero|typ]         switching activity (aes.saif) of one random run
+# AXI=1: DUT is the AXI4-Lite wrapper (pnr_opt/rtl_ext/aes_axi4l.v) around the same core; the
+# agent drives AXI, the AXI protocol SVA is bound, regress adds aes_axi_strobe_test.
+# LP=1: DUT is aes_lp_top (AXI wrapper + power sequencer, core in a switchable domain), compiled
+# power-aware with dv/upf/aes_lp_top.upf (VCS native low power); regress adds aes_lp_test.
+# PIPE=1: DUT is the fully unrolled AES-128 encryptor (pnr_opt/rtl_ext/aes128_pipe.v) with the
+# design tree's S-box; testbench dv/tb_pipe (streaming agent, latency/ordering scoreboard).
 #
 # Gate-level inputs: $GLS_ROOT/<design>/aes.funct.v[.gz] and aes.funct.sdf[.gz], written by
 # pnr_opt/run_trial.py with the `export` knob (min/typ/max = FF 0.77 V 0 C / TT / SS 0.63 V 100 C).
@@ -18,32 +24,58 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 RTL_ROOT="${RTL_ROOT:-$HERE/../pnr_opt/rtl}"
 SIM="${SIM:-xcelium}"
 WORK="${WORK:-/workdir/$USER/aes_dv_$SIM}"
-TB_SRC=("$HERE/model/aes_ref.c" "$HERE/tb/aes_if.sv" "$HERE/tb/aes_tb_pkg.sv" "$HERE/tb/aes_sva.sv" "$HERE/tb/tb_top.sv")
+RTL_EXT="${RTL_EXT:-$HERE/../pnr_opt/rtl_ext}"
+TB_SRC=("$HERE/model/aes_ref.c" "$HERE/tb/aes_if.sv" "$HERE/tb/axi4l_if.sv" "$HERE/tb/aes_lp_if.sv" "$HERE/tb/aes_tb_pkg.sv"
+        "$HERE/tb/aes_sva.sv" "$HERE/tb/aes_axi4l_sva.sv" "$HERE/upf/aes_pmu_sva.sv" "$HERE/tb/tb_top.sv")
+AXI_DEF=(); SFX=""; TOP=tb_top; COVDUT=aes
+GLS_TB=("$HERE/tb/aes_if.sv" "$HERE/tb/axi4l_if.sv" "$HERE/tb/aes_lp_if.sv" "$HERE/tb/aes_tb_pkg.sv" "$HERE/tb/tb_top.sv")
+# Power workload: one random run (200 ops, new key 1/3 of ops, enc/dec, 128/256).
+SAIF_TEST="aes_rand_test 7 +N_OPS=200"
+if [ "${AXI:-0}" = 1 ]; then AXI_DEF=(+define+AES_AXI); SFX="_axi"; fi
+if [ "${LP:-0}" = 1 ]; then AXI_DEF=(+define+AES_LP -upf "${UPF_FILE:-$HERE/upf/aes_lp_top.upf}"); SFX="_lp"; fi
+if [ "${PIPE:-0}" = 1 ]; then
+  SFX="_pipe"; TOP=tb_pipe_top; COVDUT=aes128_pipe
+  TB_SRC=("$HERE/model/aes_ref.c" "$HERE/tb_pipe/aes_pipe_if.sv" "$HERE/tb_pipe/aes_pipe_tb_pkg.sv"
+          "$HERE/tb_pipe/aes_pipe_sva.sv" "$HERE/tb_pipe/tb_pipe_top.sv")
+  GLS_TB=("$HERE/tb_pipe/aes_pipe_if.sv" "$HERE/tb_pipe/aes_pipe_tb_pkg.sv" "$HERE/tb_pipe/aes_pipe_sva.sv"
+          "$HERE/tb_pipe/tb_pipe_top.sv")
+  # Power workload: pipeline full (1000 blocks back to back, new key on half of them).
+  SAIF_TEST="pipe_rand_test 7 +N_OPS=1000 +B2B"
+fi
 COV_METRICS="line+cond+fsm+tgl+branch+assert"
 GLS_ROOT="${GLS_ROOT:-$HERE/../pnr_opt/gls}"
 ASAP7_VERILOG="${ASAP7_VERILOG:-/courses/ee6693/tech/asap7/asap7sc7p5t_28/Verilog}"
 GLS_TESTS=("aes_fips_test 1" "aes_reg_test 1" "aes_rand_test 1 +N_OPS=60" "aes_rand_test 2 +N_OPS=60"
            "aes_rand_test 3 +N_OPS=60" "aes_busy_test 1")
+[ "${PIPE:-0}" = 1 ] && GLS_TESTS=("pipe_fips_test 1" "pipe_rand_test 1 +N_OPS=300" "pipe_rand_test 2 +N_OPS=300 +B2B"
+                                   "pipe_rand_test 3 +N_OPS=300 +NEWKEY=0" "pipe_reset_test 1")
 mode="${1:?mode}"; shift
 
 compile() {
-  local design="$1" dir="$WORK/$1"
+  local design="$1" dir="$WORK/$1$SFX"
   mkdir -p "$dir"; cd "$dir"
-  sed "s|^|$RTL_ROOT/$design/|" "$RTL_ROOT/$design/filelist.txt" > rtl.f
-  if [ "$SIM" = vcs ]; then
-    vcs -full64 -sverilog -ntb_opts uvm-1.2 -timescale=1ns/1ps -debug_access+all \
-        -cm "$COV_METRICS" -cm_dir cov.vdb \
-        -f rtl.f "${TB_SRC[@]}" -top tb_top -o simv -l compile.log
+  if [ "${PIPE:-0}" = 1 ]; then   # forward S-box sources of the tree + the pipeline
+    grep -E '^(aes_sbox\.v|av_explorer.*\.v)$' "$RTL_ROOT/$design/filelist.txt" | sed "s|^|$RTL_ROOT/$design/|" > rtl.f
+    echo "$RTL_EXT/aes128_pipe.v" >> rtl.f
   else
-    xrun -64bit -sv -uvm -uvmhome CDNS-1.2 -timescale 1ns/1ps -access +rwc -elaborate \
-         -coverage all -covdut aes -f rtl.f "${TB_SRC[@]}" -top tb_top -l compile.log
+    sed "s|^|$RTL_ROOT/$design/|" "$RTL_ROOT/$design/filelist.txt" > rtl.f
+    [ -n "$SFX" ] && echo "$RTL_EXT/aes_axi4l.v" >> rtl.f
+    [ "$SFX" = _lp ] && echo "$RTL_EXT/aes_lp_top.v" >> rtl.f
+  fi
+  if [ "$SIM" = vcs ]; then
+    vcs -full64 -sverilog -ntb_opts uvm-1.2 -timescale=1ns/1ps -debug_access+all "${AXI_DEF[@]}" \
+        -cm "$COV_METRICS" -cm_dir cov.vdb \
+        -f rtl.f "${TB_SRC[@]}" -top $TOP -o simv -l compile.log
+  else
+    xrun -64bit -sv -uvm -uvmhome CDNS-1.2 -timescale 1ns/1ps -access +rwc -elaborate "${AXI_DEF[@]}" \
+         -coverage all -covdut $COVDUT -f rtl.f "${TB_SRC[@]}" -top $TOP -l compile.log
   fi
 }
 
 sim() {
   local test="$1" seed="$2" design="${3:-original}"
   shift 3 || shift $#
-  local dir="$WORK/$design" log="logs/${test}_${seed}.log"
+  local dir="$WORK/$design$SFX" log="logs/${test}_${seed}.log"
   cd "$dir"; mkdir -p logs
   if [ "$SIM" = vcs ]; then
     ./simv +UVM_TESTNAME="$test" +ntb_random_seed="$seed" -cm "$COV_METRICS" \
@@ -54,9 +86,9 @@ sim() {
          -l "$log" "$@" > /dev/null 2>&1 || true
   fi
   if grep -q "UVM TEST PASSED" "$log" && ! grep -q -E '^(xmsim: \*E|\*E,|Error-)|Offending' "$log"; then
-    echo "PASS $design $test seed=$seed $(grep -o 'ops predicted.*' "$log" | head -1)"
+    echo "PASS $design$SFX $test seed=$seed $(grep -oE '(ops predicted|blocks in).*' "$log" | head -1)"
   else
-    echo "FAIL $design $test seed=$seed  (see $dir/$log)"
+    echo "FAIL $design$SFX $test seed=$seed  (see $dir/$log)"
     grep -E 'UVM_(ERROR|FATAL) |\*E,|\*F,|Error-|Offending|failed' "$log" | head -6 || true
     return 1
   fi
@@ -65,13 +97,36 @@ sim() {
 regress() {
   local design="${1:-original}" fails=0
   compile "$design" > /dev/null
+  if [ "${PIPE:-0}" = 1 ]; then pipe_regress "$design"; return $?; fi
   for t in aes_fips_test aes_reg_test; do sim "$t" 1 "$design" || fails=$((fails+1)); done
   for s in 1 2 3 4 5 6 7 8; do sim aes_rand_test "$s" "$design" +N_OPS=60 || fails=$((fails+1)); done
   for s in 11 12 13 14; do sim aes_reset_test "$s" "$design" || fails=$((fails+1)); done
   sim aes_fsm_reset_test 1 "$design" || fails=$((fails+1))
   # Commands written while busy (bug AES-1, fixed in pnr_opt/make_rtl.py; fails on --unfixed RTL).
   sim aes_busy_test 1 "$design" || fails=$((fails+1))
-  cd "$WORK/$design"
+  [ -n "$SFX" ] && { sim aes_axi_strobe_test 1 "$design" || fails=$((fails+1)); }
+  if [ "$SFX" = _lp ]; then for s in 1 2 3; do sim aes_lp_test "$s" "$design" || fails=$((fails+1)); done; fi
+  coverage "$design"
+  echo "regression: $fails failing runs; coverage in $WORK/$design$SFX/coverage_summary.txt"
+  return $fails
+}
+
+# Pipeline: FIPS, mixed-gap random, back-to-back, same-key, resets during traffic.
+pipe_regress() {
+  local design="$1" fails=0
+  sim pipe_fips_test 1 "$design" || fails=$((fails+1))
+  for s in 1 2 3 4; do sim pipe_rand_test "$s" "$design" +N_OPS=500 || fails=$((fails+1)); done
+  for s in 5 6; do sim pipe_rand_test "$s" "$design" +N_OPS=1000 +B2B || fails=$((fails+1)); done
+  sim pipe_rand_test 7 "$design" +N_OPS=300 +NEWKEY=0 || fails=$((fails+1))
+  for s in 11 12 13; do sim pipe_reset_test "$s" "$design" || fails=$((fails+1)); done
+  coverage "$design"
+  echo "regression: $fails failing runs; coverage in $WORK/$design$SFX/coverage_summary.txt"
+  return $fails
+}
+
+coverage() {
+  local design="$1"
+  cd "$WORK/$design$SFX"
   if [ "$SIM" = vcs ]; then
     urg -full64 -dir cov.vdb -format text -report urg_report > urg.log 2>&1 || true
     cp urg_report/dashboard.txt coverage_summary.txt 2>/dev/null || true
@@ -82,8 +137,6 @@ regress() {
       "report -detail -metrics covergroup -all > covergroups.txt" "exit" > imc_merge.tcl
     imc -exec imc_merge.tcl -nocopyright > imc_merge.log 2>&1 || true
   fi
-  echo "regression: $fails failing runs; coverage in $WORK/$design/coverage_summary.txt"
-  return $fails
 }
 
 # Gate-level simulation of the routed netlist, VCS only.  1 ns clock (the signoff period),
@@ -95,10 +148,12 @@ regress() {
 # timing checks on, and any timing violation fails the run.
 gls() {
   local design="${1:-original}" corner="${2:-max}" src="$GLS_ROOT/${1:-original}"
-  local dir="$WORK/gls_${design}_${corner}" fails=0
+  local dir="$WORK/gls_${design}${SFX}_${corner}" fails=0
   mkdir -p "$dir"; cd "$dir"
-  for f in aes.funct.v aes.funct.sdf; do
-    if [ -f "$src/$f.gz" ]; then gunzip -c "$src/$f.gz" > "$f"; elif [ -f "$src/$f" ]; then cp "$src/$f" .; fi
+  # <top>.funct.v / .funct.sdf (run_trial export: top cell name; run_signoff: aes.*), gzipped or not
+  for e in funct.v funct.sdf; do
+    local f; f=$(ls "$src"/*."$e".gz "$src"/*."$e" 2>/dev/null | head -1 || true)
+    case "$f" in *.gz) gunzip -c "$f" > "aes.$e" ;; ?*) cp "$f" "aes.$e" ;; esac
   done
   [ -f aes.funct.v ] || { echo "no netlist in $src"; return 2; }
   local cells=() timing=(+nospecify +notimingcheck +delay_mode_zero)
@@ -106,12 +161,12 @@ gls() {
   for f in "$ASAP7_VERILOG"/*_{RVT,LVT,SLVT}_*.v; do cells+=("$f"); done
   if [ "$corner" != zero ]; then
     [ -f aes.funct.sdf ] || { echo "no SDF in $src"; return 2; }
-    timing=(-sdf "$corner:tb_top.dut:aes.funct.sdf" +neg_tchk -negdelay +sdfverbose)
+    timing=(-sdf "$corner:$TOP.dut:aes.funct.sdf" +neg_tchk -negdelay +sdfverbose)
   fi
   vcs -full64 -sverilog -ntb_opts uvm-1.2 -timescale=1ns/1ps -override_timescale=1ns/1ps \
-      +define+GATE_LEVEL +define+AES_DRV_SKEW=${GLS_SKEW:-0.3} -pvalue+tb_top.CLK_PERIOD_NS=1.0 ${GLS_DEFINES:-} \
-      "${timing[@]}" aes.funct.v "${cells[@]}" "$HERE/model/aes_ref.c" "$HERE/tb/aes_if.sv" \
-      "$HERE/tb/aes_tb_pkg.sv" "$HERE/tb/tb_top.sv" -top tb_top -o simv -l compile.log > /dev/null 2>&1 \
+      +define+GATE_LEVEL +define+AES_DRV_SKEW=${GLS_SKEW:-0.3} -pvalue+$TOP.CLK_PERIOD_NS=1.0 ${GLS_DEFINES:-} \
+      "${AXI_DEF[@]}" "${timing[@]}" aes.funct.v "${cells[@]}" "$HERE/model/aes_ref.c" "${GLS_TB[@]}" \
+      -top $TOP -o simv -l compile.log > /dev/null 2>&1 \
     || { echo "FAIL compile (see $dir/compile.log)"; grep -E '^Error-' compile.log | head -5; return 1; }
   [ "$corner" = zero ] || echo "SDF $corner: $(grep -cE '^Warning-\[SDF' compile.log) SDF warnings, \
 $(grep -ciE 'sdf.*error|Error-\[SDF' compile.log) errors"
@@ -123,14 +178,14 @@ $(grep -ciE 'sdf.*error|Error-\[SDF' compile.log) errors"
     ./simv +UVM_TESTNAME="$test" +ntb_random_seed="$seed" -l "$log" "$@" > /dev/null 2>&1 || true
     local viol; viol=$(grep -c 'Timing violation' "$log" || true)
     if grep -q "UVM TEST PASSED" "$log" && [ "$viol" -eq 0 ] && ! grep -q -E '^Error-|Offending' "$log"; then
-      echo "PASS gls $design $corner $test seed=$seed $(grep -o 'ops predicted.*' "$log" | head -1)"
+      echo "PASS gls $design$SFX $corner $test seed=$seed $(grep -oE '(ops predicted|blocks in).*' "$log" | head -1)"
     else
-      echo "FAIL gls $design $corner $test seed=$seed  timing violations=$viol  (see $dir/$log)"
+      echo "FAIL gls $design$SFX $corner $test seed=$seed  timing violations=$viol  (see $dir/$log)"
       grep -E 'UVM_(ERROR|FATAL) |Timing violation|Error-' "$log" | head -4 || true
       fails=$((fails+1))
     fi
   done
-  echo "gls $design $corner: $fails failing runs"
+  echo "gls $design$SFX $corner: $fails failing runs"
   return $fails
 }
 
@@ -139,8 +194,7 @@ case "$mode" in
   sim)     sim "$@" ;;
   regress) regress "${1:-original}" ;;
   gls)     gls "${1:-original}" "${2:-max}" ;;
-  # Power workload: one random run (200 ops, new key 1/3 of ops, enc/dec, 128/256).
-  saif)    WORK="$WORK/saif" GLS_DEFINES=+define+DUMP_SAIF GLS_ONLY="aes_rand_test 7 +N_OPS=200" \
-             gls "${1:-original}" "${2:-typ}" && ls -la "$WORK/saif/gls_${1:-original}_${2:-typ}/aes.saif" ;;
+  saif)    WORK="$WORK/saif" GLS_DEFINES=+define+DUMP_SAIF GLS_ONLY="$SAIF_TEST" \
+             gls "${1:-original}" "${2:-typ}" && ls -la "$WORK/saif/gls_${1:-original}${SFX}_${2:-typ}/aes.saif" ;;
   *) echo "unknown mode $mode"; exit 2 ;;
 esac

@@ -18,6 +18,7 @@ the exact course lines (each pattern must match exactly once) and add a readback
   export    write the routed netlist, SDF (min/typ/max) and SPEF per RC corner after
             route; harvest keeps them gzipped in the result directory and the run
             directory (routed DB) is kept, for gate-level simulation, STA and power
+  cg        Genus clock-gating insertion with the library ICG cells (course: off)
   hmN       hold target slack N ps for post-CTS/post-route hold fixing (course: 0).
             With 0 the final route ECO leaves sub-ps reg2reg hold violations.
 
@@ -33,6 +34,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # winner trial_0016 MHE, runners-up as listed in make_rtl.py VARIANTS.
 M, H, E = "medium", "high", "extreme"
 EFFORTS = {"original": (M, H, H), "winner": (M, H, E), "en_cr": (M, H, H), "nd_nd": (M, H, H), "nd_cr": (H, H, E)}
+# <design>_axi: the same core inside the AXI4-Lite wrapper rtl_ext/aes_axi4l.v (top aes_axi4l,
+# clock aclk, reset aresetn), same efforts as the bare core.
+# <design>_pipe: fully unrolled AES-128 encryptor rtl_ext/aes128_pipe.v (top aes128_pipe) built
+# from the design tree's forward S-box (200 instances).
+EFFORTS.update({d + "_axi": EFFORTS[d] for d in ("original", "winner")})
+EFFORTS.update({d + "_pipe": EFFORTS[d] for d in ("original", "winner")})
 
 READBACK = 'puts "AES_KNOB %s=[get_db %s]"'
 
@@ -102,6 +109,16 @@ def apply_knobs(rundir, spec):
         if k == "tie":
             plugs.setdefault("place_post", []).extend(["# knob tie"] + TIE_PLUG)
             continue
+        if k == "cg":   # Genus clock-gating insertion (course 1_elaborate.tcl turns it off)
+            el = os.path.join(rundir, "syn", "scripts", "1_elaborate.tcl")
+            t = open(el).read()
+            old = "set_db lp_insert_clock_gating false"
+            assert t.count(old) == 1, "lp_insert_clock_gating line not found"
+            open(el, "w").write(t.replace(old, "# AES knob cg: " + old + "\nset_db lp_insert_clock_gating true\n"
+                                          'puts "AES_KNOB lp_insert_clock_gating=[get_db lp_insert_clock_gating]"'))
+            plugs.setdefault("route_post", []).append(
+                'puts "AES_KNOB icg_cells=[llength [get_db insts -if {.base_cell.name == ICG*}]]"')
+            continue
         for script, old, new in script_patches(k):
             path = os.path.join(rundir, "pnr", "scripts", script)
             lines = open(path).read().split("\n")
@@ -130,21 +147,34 @@ def setup(rundir, design, knobs, density, period):
     inp = os.path.join(rundir, "input")
     assert sh("git fetch -q --tags && git -c advice.detachedHead=false checkout -q %s" % TEMPLATE_DESIGN_TAG, cwd=inp) == 0
 
-    # RTL + SDC
+    # RTL + SDC (the course reads SDC/$TOPCELL.sdc)
+    axi, pipe = design.endswith("_axi"), design.endswith("_pipe")
+    base, top = (design[:-4], "aes_axi4l") if axi else (design[:-5], "aes128_pipe") if pipe else (design, "aes")
     rtl = os.path.join(inp, "RTL")
     shutil.rmtree(rtl)
-    shutil.copytree(os.path.join(HERE, "rtl", design), rtl)
+    shutil.copytree(os.path.join(HERE, "rtl", base), rtl)
     files = open(os.path.join(rtl, "filelist.txt")).read().split()
+    if axi:
+        shutil.copy(os.path.join(HERE, "rtl_ext", "aes_axi4l.v"), rtl)
+        files.append("aes_axi4l.v")
+    if pipe:   # forward S-box sources only, plus the pipeline
+        files = [f for f in files if f == "aes_sbox.v" or f.startswith("av_explorer")] + ["aes128_pipe.v"]
+        shutil.copy(os.path.join(HERE, "rtl_ext", "aes128_pipe.v"), rtl)
     for f in os.listdir(os.path.join(inp, "SDC")):
         if f.endswith(".sdc"):
             os.remove(os.path.join(inp, "SDC", f))
-    shutil.copy(os.path.join(HERE, "design", "aes.sdc"), os.path.join(inp, "SDC", "aes.sdc"))
+    sdc = open(os.path.join(HERE, "design", "aes.sdc")).read()
+    if axi:
+        assert sdc.count("[get_ports reset_n]") == 1
+        sdc = sdc.replace("[get_ports reset_n]", "[get_ports {aresetn core_rst_n}]")
+    open(os.path.join(inp, "SDC", top + ".sdc"), "w").write(sdc)
 
     # project_setup.tcl: same file as salsa20, with top/RTL/clock/efforts/density changed
     ps = os.path.join(inp, "project_setup.tcl")
     t = open(ps).read()
     gen, mapp, opt = EFFORTS[design]
-    subs = [(r"(?m)^set TOPCELL\s+\S+", "set TOPCELL aes"),
+    subs = [(r"(?m)^set TOPCELL\s+\S+", "set TOPCELL " + top),
+            (r"(?m)^set clk_name\s+.*$", 'set clk_name "%s"' % ("aclk" if axi else "clk")),
             (r"(?m)^set gn::VERILOG_LIST .*$", "set gn::VERILOG_LIST [list %s]" % " ".join(files)),
             (r"(?m)^set clk_period\s+\S+", "set clk_period %d" % period),
             (r"(?m)^set vars\(fp,density\)\s+\S+", "set vars(fp,density) %.2f" % density),
@@ -182,10 +212,10 @@ def harvest(rundir, resdir, info):
     keep = [p for p in ["run_make.log", "metrics/metrics_all.txt", "input/project_setup.tcl",
                         "input/plugs/innovus", "pnr/scripts", "pnr/report", "syn/report"]
             if os.path.exists(os.path.join(rundir, p))]
-    for f in ["aes.funct.v", "aes.funct.sdf", "aes.RC_BEST.spef", "aes.RC_TYP.spef", "aes.RC_WORST.spef"]:  # knob export
-        p = os.path.join(rundir, "pnr", "output", f)
-        if os.path.exists(p):
-            sh("gzip -c %s > %s" % (p, os.path.join(resdir, f + ".gz")))
+    out = os.path.join(rundir, "pnr", "output")   # knob export: <top>.funct.v/.sdf, <top>.RC_*.spef
+    for f in sorted(os.listdir(out)) if os.path.isdir(out) else []:
+        if re.search(r"\.(funct\.v|funct\.sdf|RC_\w+\.spef)$", f):
+            sh("gzip -c %s > %s" % (os.path.join(out, f), os.path.join(resdir, f + ".gz")))
     if keep:
         sh("tar czf %s %s" % (os.path.join(resdir, "artifacts.tar.gz"), " ".join(keep)), cwd=rundir)
     tmp = os.path.join(resdir, "trial_info.json.tmp")

@@ -22,13 +22,16 @@ package aes_tb_pkg;   // not "aes_pkg": that name is taken by the OpenTitan Canr
     rand bit [7:0]    addr;
     rand bit [31:0]   wdata;
     rand int unsigned delay;      // idle cycles before the access
-    bit [31:0]        rdata;
+    logic [31:0]      rdata;        // 4-state: an X on the bus must not read as 0
     bit               is_reset;   // monitor-only: reset_n was asserted
+    bit [3:0]         wstrb = 4'hf;  // AXI only: write strobes (aes.v has no byte enables)
+    bit [1:0]         resp;          // AXI only: BRESP / RRESP
     constraint c_delay { delay inside {[0:3]}; }
     `uvm_object_utils_begin(aes_bus_item)
       `uvm_field_int(we, UVM_ALL_ON) `uvm_field_int(addr, UVM_ALL_ON)
       `uvm_field_int(wdata, UVM_ALL_ON) `uvm_field_int(rdata, UVM_ALL_ON)
       `uvm_field_int(is_reset, UVM_ALL_ON)
+      `uvm_field_int(wstrb, UVM_ALL_ON) `uvm_field_int(resp, UVM_ALL_ON)
     `uvm_object_utils_end
     function new(string name = "aes_bus_item"); super.new(name); endfunction
   endclass
@@ -92,18 +95,180 @@ package aes_tb_pkg;   // not "aes_pkg": that name is taken by the OpenTitan Canr
     endtask
   endclass
 
-  // ---------------------------------------------------------------- agent
-  class aes_agent extends uvm_agent;
-    `uvm_component_utils(aes_agent)
-    aes_sequencer sqr; aes_driver drv; aes_monitor mon;
+
+  // ---------------------------------------------------------------- AXI4-Lite driver
+  // One register access per item, through aes_axi4l. Randomized per access: AW/W order
+  // (AW first, W first, together) and gap, BREADY/RREADY asserted early or 0-3 cycles
+  // after VALID (backpressure). A reset aborts the access in progress (the wrapper drops
+  // it): every wait loop also ends when the reset count changes.
+  class aes_axi_driver extends uvm_driver #(aes_bus_item);
+    `uvm_component_utils(aes_axi_driver)
+    virtual axi4l_if vif;
+    int unsigned n_resets, start_resets;
+    function bit aborted(); return n_resets != start_resets || vif.aresetn !== 1'b1; endfunction
     function new(string name, uvm_component parent); super.new(name, parent); endfunction
     function void build_phase(uvm_phase phase);
+      if (!uvm_config_db#(virtual axi4l_if)::get(this, "", "axi_vif", vif)) `uvm_fatal("NOVIF", "no axi_vif")
+    endfunction
+    task idle();
+      vif.drv_cb.awvalid <= 0; vif.drv_cb.wvalid <= 0; vif.drv_cb.arvalid <= 0;
+      vif.drv_cb.bready <= 0;  vif.drv_cb.rready <= 0;
+      vif.drv_cb.awprot <= 0;  vif.drv_cb.arprot <= 0;
+      vif.drv_cb.awaddr <= 0;  vif.drv_cb.araddr <= 0; vif.drv_cb.wdata <= 0; vif.drv_cb.wstrb <= 0;
+    endtask
+    task run_phase(uvm_phase phase);
+      idle();
+      fork forever begin @(negedge vif.aresetn); n_resets++; end join_none
+      forever begin
+        seq_item_port.get_next_item(req);
+        repeat (req.delay) @(vif.drv_cb);
+        while (vif.aresetn !== 1'b1) @(vif.drv_cb);   // no access starts while reset is asserted
+        start_resets = n_resets;
+        if (req.we) do_write(req); else do_read(req);
+        if (aborted()) idle();
+        seq_item_port.item_done();
+      end
+    endtask
+    // Response channel: READY early (before VALID) or 0-3 cycles after VALID.
+    task wait_resp(bit is_b);
+      bit early = $urandom_range(0, 1); int unsigned d = $urandom_range(0, 3);
+      if (early) begin
+        if (is_b) vif.drv_cb.bready <= 1; else vif.drv_cb.rready <= 1;
+        do @(vif.drv_cb); while (!(is_b ? vif.drv_cb.bvalid : vif.drv_cb.rvalid) && !aborted());
+      end else begin
+        do @(vif.drv_cb); while (!(is_b ? vif.drv_cb.bvalid : vif.drv_cb.rvalid) && !aborted());
+        repeat (d) @(vif.drv_cb);
+        if (is_b) vif.drv_cb.bready <= 1; else vif.drv_cb.rready <= 1;
+        @(vif.drv_cb);
+      end
+      if (is_b) vif.drv_cb.bready <= 0; else vif.drv_cb.rready <= 0;
+    endtask
+    task do_write(aes_bus_item t);
+      int unsigned order = $urandom_range(0, 2), gap = $urandom_range(1, 2);
+      @(vif.drv_cb);
+      fork
+        begin
+          if (order == 1) repeat (gap) @(vif.drv_cb);
+          vif.drv_cb.awvalid <= 1; vif.drv_cb.awaddr <= {t.addr, 2'b00};
+          do @(vif.drv_cb); while (!vif.drv_cb.awready && !aborted());
+          vif.drv_cb.awvalid <= 0;
+        end
+        begin
+          if (order == 0) repeat (gap) @(vif.drv_cb);
+          vif.drv_cb.wvalid <= 1; vif.drv_cb.wdata <= t.wdata; vif.drv_cb.wstrb <= t.wstrb;
+          do @(vif.drv_cb); while (!vif.drv_cb.wready && !aborted());
+          vif.drv_cb.wvalid <= 0;
+        end
+      join
+      wait_resp(1);
+      t.resp = vif.drv_cb.bresp;
+    endtask
+    task do_read(aes_bus_item t);
+      @(vif.drv_cb);
+      vif.drv_cb.arvalid <= 1; vif.drv_cb.araddr <= {t.addr, 2'b00};
+      do @(vif.drv_cb); while (!vif.drv_cb.arready && !aborted());
+      vif.drv_cb.arvalid <= 0;
+      wait_resp(0);
+      t.rdata = vif.drv_cb.rdata; t.resp = vif.drv_cb.rresp;
+    endtask
+  endclass
+
+  // ---------------------------------------------------------------- AXI4-Lite monitor
+  // Rebuilds register accesses from the AXI channels (end to end, no DUT internals):
+  // an item per B handshake (with the matching AW/W) and per R handshake (with its AR).
+  class aes_axi_monitor extends uvm_monitor;
+    `uvm_component_utils(aes_axi_monitor)
+    virtual axi4l_if vif;
+    uvm_analysis_port #(aes_bus_item) ap;
+    int cv_order, cv_wait, cv_resp; bit cv_is_b;
+    covergroup cg_axi;
+      option.per_instance = 1;
+      cp_chan  : coverpoint cv_is_b { bins read = {0}; bins write = {1}; }
+      cp_order : coverpoint cv_order iff (cv_is_b) { bins aw_first = {0}; bins w_first = {1}; bins together = {2}; }
+      cp_wait  : coverpoint cv_wait { bins none = {0}; bins one = {1}; bins two_three = {[2:3]}; }
+      cp_resp  : coverpoint cv_resp { bins okay = {0}; bins slverr = {2}; }
+      x_chan_wait : cross cp_chan, cp_wait;
+    endgroup
+    function new(string name, uvm_component parent);
+      super.new(name, parent); ap = new("ap", this); cg_axi = new();
+    endfunction
+    function void build_phase(uvm_phase phase);
+      if (!uvm_config_db#(virtual axi4l_if)::get(this, "", "axi_vif", vif)) `uvm_fatal("NOVIF", "no axi_vif")
+    endfunction
+    task run_phase(uvm_phase phase);
+      bit [7:0] aw_q[$], ar_q[$]; bit [31:0] w_q[$]; bit [3:0] s_q[$]; longint aw_t[$], w_t[$];
+      longint cyc = 0, b_start, r_start; bit b_wait = 0, r_wait = 0, in_reset = 0;
+      forever begin
+        @(vif.mon_cb); cyc++;
+        if (!vif.mon_cb.aresetn) begin
+          if (!in_reset) begin
+            aes_bus_item r = aes_bus_item::type_id::create("reset");
+            r.is_reset = 1; ap.write(r);
+          end
+          in_reset = 1; aw_q.delete(); ar_q.delete(); w_q.delete(); s_q.delete(); aw_t.delete(); w_t.delete();
+          b_wait = 0; r_wait = 0;
+          continue;
+        end
+        in_reset = 0;
+        if (vif.mon_cb.awvalid && vif.mon_cb.awready) begin aw_q.push_back(vif.mon_cb.awaddr[9:2]); aw_t.push_back(cyc); end
+        if (vif.mon_cb.wvalid && vif.mon_cb.wready) begin
+          w_q.push_back(vif.mon_cb.wdata); s_q.push_back(vif.mon_cb.wstrb); w_t.push_back(cyc);
+        end
+        if (vif.mon_cb.arvalid && vif.mon_cb.arready) ar_q.push_back(vif.mon_cb.araddr[9:2]);
+        if (vif.mon_cb.bvalid && !b_wait) begin b_wait = 1; b_start = cyc; end
+        if (vif.mon_cb.rvalid && !r_wait) begin r_wait = 1; r_start = cyc; end
+        if (vif.mon_cb.bvalid && vif.mon_cb.bready) begin
+          aes_bus_item t = aes_bus_item::type_id::create("axi_wr");
+          longint ta, tw;
+          if (!aw_q.size() || !w_q.size()) `uvm_error("AXIMON", "B without an accepted AW and W")
+          else begin
+            t.we = 1; t.addr = aw_q.pop_front(); t.wdata = w_q.pop_front(); t.wstrb = s_q.pop_front();
+            t.resp = vif.mon_cb.bresp; ta = aw_t.pop_front(); tw = w_t.pop_front();
+            cv_is_b = 1; cv_order = (ta < tw) ? 0 : (ta > tw) ? 1 : 2; cv_wait = cyc - b_start; cv_resp = t.resp;
+            cg_axi.sample(); ap.write(t);
+          end
+          b_wait = 0;
+        end
+        if (vif.mon_cb.rvalid && vif.mon_cb.rready) begin
+          aes_bus_item t = aes_bus_item::type_id::create("axi_rd");
+          if (!ar_q.size()) `uvm_error("AXIMON", "R without an accepted AR")
+          else begin
+            t.we = 0; t.addr = ar_q.pop_front(); t.rdata = vif.mon_cb.rdata; t.resp = vif.mon_cb.rresp;
+            cv_is_b = 0; cv_wait = cyc - r_start; cv_resp = t.resp;
+            cg_axi.sample(); ap.write(t);
+          end
+          r_wait = 0;
+        end
+      end
+    endtask
+    function void report_phase(uvm_phase phase);
+      `uvm_info("AXIMON", $sformatf("AXI coverage %.1f%%", cg_axi.get_inst_coverage()), UVM_NONE)
+    endfunction
+  endclass
+
+  // ---------------------------------------------------------------- agent
+  // use_axi (config_db, set by tb_top under AES_AXI): drive and monitor through the
+  // AXI4-Lite wrapper instead of the native cs/we port.
+  class aes_agent extends uvm_agent;
+    `uvm_component_utils(aes_agent)
+    aes_sequencer sqr; uvm_driver #(aes_bus_item) drv; aes_monitor mon; aes_axi_monitor amon;
+    uvm_analysis_port #(aes_bus_item) ap;
+    bit use_axi;
+    function new(string name, uvm_component parent); super.new(name, parent); endfunction
+    function void build_phase(uvm_phase phase);
+      void'(uvm_config_db#(bit)::get(this, "", "use_axi", use_axi));
       sqr = aes_sequencer::type_id::create("sqr", this);
-      drv = aes_driver::type_id::create("drv", this);
-      mon = aes_monitor::type_id::create("mon", this);
+      if (use_axi) begin
+        drv  = aes_axi_driver::type_id::create("drv", this);
+        amon = aes_axi_monitor::type_id::create("amon", this);
+      end else begin
+        drv = aes_driver::type_id::create("drv", this);
+        mon = aes_monitor::type_id::create("mon", this);
+      end
     endfunction
     function void connect_phase(uvm_phase phase);
       drv.seq_item_port.connect(sqr.seq_item_export);
+      ap = use_axi ? amon.ap : mon.ap;
     endfunction
   endclass
 
@@ -116,7 +281,7 @@ package aes_tb_pkg;   // not "aes_pkg": that name is taken by the OpenTitan Canr
     bit         encdec_sh, keylen_sh;
     bit [255:0] init_key;  bit init_keylen;  bit have_key;
     bit [127:0] expected;  bit expect_result;  bit status_valid_seen;
-    int unsigned n_ops, n_compared, n_errors, ops_since_init, ops_since_reset, n_busy_cmds;
+    int unsigned n_ops, n_compared, n_errors, ops_since_init, ops_since_reset, n_busy_cmds, n_slverr;
     // Busy model: a command is accepted only when the core is idle. The scoreboard
     // knows the core is idle once software has read STATUS.ready = 1 after the
     // last accepted command; commands written before that are expected to be ignored.
@@ -168,7 +333,7 @@ package aes_tb_pkg;   // not "aes_pkg": that name is taken by the OpenTitan Canr
       first_op_after_reset = 1; busy = 0;
     endfunction
 
-    function void check_word(string what, bit [31:0] got, bit [31:0] exp);
+    function void check_word(string what, logic [31:0] got, bit [31:0] exp);
       n_compared++;
       if (got !== exp) begin
         n_errors++;
@@ -176,8 +341,32 @@ package aes_tb_pkg;   // not "aes_pkg": that name is taken by the OpenTitan Canr
       end
     endfunction
 
+    // Power-down (aes_lp_top): while the core is off or powering up, reads must return the
+    // isolation clamp value 0 (never X) and writes are lost; the core comes back from reset.
+    bit core_off; int unsigned n_iso_reads;
+    function void set_core_off(bit off);
+      core_off = off; reset_model();
+    endfunction
+
     function void write(aes_bus_item t);
       if (t.is_reset) begin reset_model(); return; end
+      if (core_off) begin
+        if (t.resp !== 2'b00 && !(t.we && t.wstrb != 4'hf)) begin
+          n_errors++; `uvm_error("SB", $sformatf("access %02h while core off answered %0d", t.addr, t.resp))
+        end
+        if (!t.we) begin n_iso_reads++; check_word($sformatf("isolated read %02h", t.addr), t.rdata, 32'h0); end
+        return;
+      end
+      // AXI responses (native port: wstrb = 4'hf, resp = 0 always): a write without all
+      // four strobes must answer SLVERR and change nothing; everything else OKAY.
+      if (t.we && t.wstrb != 4'hf) begin
+        n_slverr++;
+        if (t.resp !== 2'b10) begin n_errors++; `uvm_error("SB", $sformatf("partial-strobe write %02h answered %0d, expected SLVERR", t.addr, t.resp)) end
+        return;
+      end
+      if (t.resp !== 2'b00) begin
+        n_errors++; `uvm_error("SB", $sformatf("%s %02h answered %0d, expected OKAY", t.we ? "write" : "read", t.addr, t.resp))
+      end
       cv_addr = t.addr; cv_we = t.we; cg_reg.sample();
       if (t.we) begin
         if (t.addr inside {[ADDR_KEY0:ADDR_KEY0+7]})       key_sh[t.addr[2:0]] = t.wdata;
@@ -242,6 +431,8 @@ package aes_tb_pkg;   // not "aes_pkg": that name is taken by the OpenTitan Canr
     function void report_phase(uvm_phase phase);
       `uvm_info("SB", $sformatf("ops predicted %0d, words compared %0d, errors %0d, busy cmds %0d, op coverage %.1f%%, reg coverage %.1f%%",
                 n_ops, n_compared, n_errors, n_busy_cmds, cg_op.get_inst_coverage(), cg_reg.get_inst_coverage()), UVM_NONE)
+      if (n_slverr) `uvm_info("SB", $sformatf("partial-strobe writes rejected with SLVERR: %0d", n_slverr), UVM_NONE)
+      if (n_iso_reads) `uvm_info("SB", $sformatf("reads while core powered down (isolated, expect 0): %0d", n_iso_reads), UVM_NONE)
       if (n_errors == 0 && n_compared > 0) `uvm_info("SB", "TEST PASSED", UVM_NONE)
       else `uvm_error("SB", "TEST FAILED")
     endfunction
@@ -257,7 +448,7 @@ package aes_tb_pkg;   // not "aes_pkg": that name is taken by the OpenTitan Canr
       sb = aes_scoreboard::type_id::create("sb", this);
     endfunction
     function void connect_phase(uvm_phase phase);
-      agent.mon.ap.connect(sb.analysis_export);
+      agent.ap.connect(sb.analysis_export);
     endfunction
   endclass
 
@@ -270,6 +461,14 @@ package aes_tb_pkg;   // not "aes_pkg": that name is taken by the OpenTitan Canr
       start_item(t);
       if (!t.randomize() with { we == 1; addr == a; wdata == d; }) `uvm_fatal("RND", "wr")
       if (dly) t.delay = dly;
+      finish_item(t);
+    endtask
+    // AXI only: write with partial strobes (expected: SLVERR, register unchanged)
+    task wr_strb(bit [7:0] a, bit [31:0] d, bit [3:0] strb);
+      aes_bus_item t = aes_bus_item::type_id::create("wr_strb");
+      start_item(t);
+      if (!t.randomize() with { we == 1; addr == a; wdata == d; }) `uvm_fatal("RND", "wr_strb")
+      t.wstrb = strb;
       finish_item(t);
     endtask
     task rd(bit [7:0] a, output bit [31:0] d, input int unsigned dly = 0);
@@ -445,6 +644,47 @@ package aes_tb_pkg;   // not "aes_pkg": that name is taken by the OpenTitan Canr
     endtask
   endclass
 
+
+  // AXI only: partial-strobe writes to every writable register class, interleaved
+  // with real operations. The wrapper must answer SLVERR and leave aes.v untouched:
+  // a write that leaked through would change the key, block, config or start the
+  // core, and the next checked result would mismatch.
+  class aes_axi_strobe_seq extends aes_base_seq;
+    `uvm_object_utils(aes_axi_strobe_seq)
+    function new(string name = "aes_axi_strobe_seq"); super.new(name); endfunction
+    function bit [3:0] bad_strb(); return 4'($urandom_range(0, 14)); endfunction
+    task body();
+      for (int n = 0; n < 6; n++) begin
+        aes_op_seq op = aes_op_seq::type_id::create($sformatf("op%0d", n));
+        if (!op.randomize() with { do_init == (n % 3 == 0); keylen == 0; }) `uvm_fatal("RND", "strobe op")
+        if (n % 3 == 0) op.start(m_sequencer, this);   // fresh key
+        for (int i = 0; i < 8; i++) wr_strb(ADDR_KEY0 + i, $urandom, bad_strb());
+        for (int i = 0; i < 4; i++) wr_strb(ADDR_BLOCK0 + i, $urandom, bad_strb());
+        wr_strb(ADDR_CONFIG, 32'h2, bad_strb());       // would switch to 256-bit keys
+        wr_strb(ADDR_CTRL, 32'h1, bad_strb());         // would re-run init
+        wr_strb(ADDR_CTRL, 32'h2, bad_strb());         // would start an operation
+        if (!op.randomize() with { do_init == 0; keylen == 0; }) `uvm_fatal("RND", "strobe op")
+        op.start(m_sequencer, this);
+      end
+    endtask
+  endclass
+
+
+  // Accesses while the core is powered down: every readable register, plus writes
+  // (lost) to key, block, config and control.
+  class aes_lp_off_seq extends aes_base_seq;
+    `uvm_object_utils(aes_lp_off_seq)
+    function new(string name = "aes_lp_off_seq"); super.new(name); endfunction
+    task body();
+      bit [31:0] d;
+      rd(ADDR_NAME0, d); rd(ADDR_NAME1, d); rd(ADDR_VERSION, d); rd(ADDR_CTRL, d); rd(ADDR_STATUS, d);
+      for (int i = 0; i < 4; i++) rd(ADDR_RESULT0 + i, d);
+      for (int i = 0; i < 8; i++) wr(ADDR_KEY0 + i, $urandom);
+      wr(ADDR_CONFIG, 32'h1); wr(ADDR_CTRL, 32'h1);
+      rd(ADDR_STATUS, d);
+    endtask
+  endclass
+
   // ---------------------------------------------------------------- tests
   class aes_base_test extends uvm_test;
     `uvm_component_utils(aes_base_test)
@@ -506,6 +746,53 @@ package aes_tb_pkg;   // not "aes_pkg": that name is taken by the OpenTitan Canr
             `uvm_info("BUSY", $sformatf("scenario %s encdec=%0d keylen=%0d", s.kind.name(), e, l), UVM_LOW)
             s.start(env.agent.sqr);
           end
+      phase.drop_objection(this);
+    endtask
+  endclass
+
+  class aes_axi_strobe_test extends aes_base_test;
+    `uvm_component_utils(aes_axi_strobe_test)
+    function new(string name, uvm_component parent); super.new(name, parent); endfunction
+    task run_phase(uvm_phase phase);
+      aes_axi_strobe_seq s = aes_axi_strobe_seq::type_id::create("s");
+      aes_fips_seq f = aes_fips_seq::type_id::create("f");
+      phase.raise_objection(this); wait_reset_done(); s.start(env.agent.sqr); f.start(env.agent.sqr);
+      phase.drop_objection(this);
+    endtask
+  endclass
+
+
+  // aes_lp_top only: power the core down and up three times. Before each power-down a
+  // checked operation; while off, reads of every readable register must return the
+  // isolation value 0 and writes are lost; after power-up the core starts from reset
+  // (key gone), STATUS shows ready, and a re-initialized operation must be correct.
+  class aes_lp_test extends aes_base_test;
+    `uvm_component_utils(aes_lp_test)
+    virtual aes_lp_if lp;
+    function new(string name, uvm_component parent); super.new(name, parent); endfunction
+    function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+      if (!uvm_config_db#(virtual aes_lp_if)::get(this, "", "lp_vif", lp)) `uvm_fatal("NOVIF", "no lp_vif")
+    endfunction
+    task run_phase(uvm_phase phase);
+      phase.raise_objection(this); wait_reset_done();
+      for (int n = 0; n < 3; n++) begin
+        aes_rand_seq r = aes_rand_seq::type_id::create($sformatf("r%0d", n));
+        aes_lp_off_seq off = aes_lp_off_seq::type_id::create($sformatf("off%0d", n));
+        r.n_ops = 4; r.start(env.agent.sqr);
+        // power down
+        env.sb.set_core_off(1);
+        @(posedge vif.clk); lp.pwr_down_req <= 1'b1;
+        wait (lp.pwr_state == 3'd2); repeat (2) @(posedge vif.clk);
+        if (lp.core_pwr_en !== 1'b0 || lp.core_iso_en !== 1'b1) `uvm_error("LP", "OFF state: switch closed or isolation off")
+        off.start(env.agent.sqr);           // accesses while off
+        repeat ($urandom_range(5, 50)) @(posedge vif.clk);
+        // power up
+        @(posedge vif.clk); lp.pwr_down_req <= 1'b0;
+        wait (lp.pwr_state == 3'd0); @(posedge vif.clk);
+        env.sb.set_core_off(0);
+        begin aes_fips_seq f = aes_fips_seq::type_id::create($sformatf("f%0d", n)); f.start(env.agent.sqr); end
+      end
       phase.drop_objection(this);
     endtask
   endclass

@@ -1,7 +1,9 @@
 # AES top-level UVM verification
 
 UVM 1.2 environment for the secworks AES top (`aes.v`), run on both the original
-RTL and the area-optimized winner (trial_0016) from `pnr_opt/rtl/`.
+RTL and the area-optimized winner (trial_0016) from `pnr_opt/rtl/`, plus three designs built
+around it in `pnr_opt/rtl_ext/`: an AXI4-Lite wrapper, a low-power top with the core in a
+switchable power domain (UPF), and a fully unrolled AES-128 pipeline.
 
 ## Structure
 
@@ -13,7 +15,10 @@ RTL and the area-optimized winner (trial_0016) from `pnr_opt/rtl/`.
 | UVM env | `tb/aes_tb_pkg.sv` | bus agent (driver, monitor), op sequence (key → init → block → next → result), scoreboard, coverage, tests |
 | Assertions | `tb/aes_sva.sv` | bound into `aes`: bus X checks, unmapped reads = 0, start/finish protocol, bounded completion, result stability |
 | Formal | `formal/aes_formal.sv`, `formal/aes_formal.tcl` | JasperGold: unreachable-encoding proofs, AES-1 command-gating proofs and covers |
-| Runner | `run.sh` | `compile`, `sim`, `regress` for Xcelium (default) or VCS (`SIM=vcs`); `gls` gate-level runs and `saif` activity capture (VCS) |
+| AXI4-Lite | `tb/axi4l_if.sv`, `tb/aes_axi4l_sva.sv`, `formal/axi_formal.tcl` | AXI driver/monitor in the same package; slave-side protocol checks (simulation and JasperGold) |
+| Low power | `tb/aes_lp_if.sv`, `upf/aes_lp_top.upf`, `upf/aes_pmu_sva.sv`, `upf/pmu_formal.tcl`, `upf/clp_check.tcl` | power intent, sequencing assertions and proofs, Conformal Low Power check |
+| Pipeline | `tb_pipe/` | streaming agent, latency/order scoreboard, port-level SVA for `aes128_pipe` |
+| Runner | `run.sh` | `compile`, `sim`, `regress` for Xcelium (default) or VCS (`SIM=vcs`); `gls` gate-level runs and `saif` activity capture (VCS); `AXI=1`, `LP=1`, `PIPE=1` select the other DUTs |
 
 The scoreboard is black-box: it rebuilds register state from monitored bus traffic,
 latches key/keylen at `CTRL.init`, computes the expected block with the C model at
@@ -108,6 +113,98 @@ mux on the live CONFIG.encdec bit and `result_valid` is not cleared when CONFIG 
 
 **TB-1 (testbench, fixed): random stimulus never produced AES-128.** See the coverage table above.
 
+## AXI4-Lite wrapper (`AXI=1`)
+
+`pnr_opt/rtl_ext/aes_axi4l.v` puts the register interface behind an AXI4-Lite slave: one-entry
+AW, W and AR buffers (AW and W in either order), one core access per cycle with alternating
+priority when a read and a write wait together, SLVERR for writes without all four WSTRB bits
+(aes.v has no byte enables), and no combinational path from an AXI input to an AXI output.
+
+The same UVM sequences, scoreboard and coverage run unchanged; only the agent differs. The AXI
+driver randomizes AW/W order (AW first, W first, together) and READY timing (asserted early or
+0-3 cycles after VALID), and the AXI monitor rebuilds each register access from the channels,
+so the scoreboard checks the wrapper end to end. `aes_axi_strobe_test` interleaves partial-strobe
+writes to every writable register with checked operations.
+
+| Check | Result |
+|---|---|
+| UVM regression (native tests + strobe test) | **17/17 per design pass** (34 runs); 90 partial-strobe writes answered SLVERR with no effect |
+| AXI covergroup (channel order, READY wait, response) | 100% |
+| Wrapper code coverage (simulation) | line 100%, branch 100%, condition 86.5%, toggle 94.7% |
+| JasperGold, core black-boxed (any `read_data`) | **16/16 assertions proven** (unbounded), 25/25 covers |
+| Bug injection (5 wrapper mutants) | all 5 caught by JasperGold |
+
+The JasperGold properties: VALID held and payload stable until READY; a response only for an
+accepted request; responses in order with the right payload (shadow FIFOs of accepted AW/W/AR);
+one inner access per OKAY write or read and none for SLVERR; every request answered within 3
+cycles when its response channel is free. Master-side rules are assumptions in formal and
+assertions in simulation (they check the driver). The mutants: wrong BRESP, read and write
+issued together, RVALID dropped under backpressure, wrong address bits, B overwritten under
+backpressure.
+
+The UVM driver keeps one access in flight, so two covers are reached only in formal: a read and a
+write competing in the same cycle, and back-to-back writes every 2 cycles. The condition-coverage
+holes are the same arbitration terms.
+
+Testbench bug found on the way: a reset during an AXI access left the driver waiting forever for
+a response the wrapper had dropped, and an access started while reset was still asserted looked
+accepted (READY is 1 in reset). The driver now aborts the access on reset and starts none while
+reset is asserted.
+
+## Low-power top with UPF (`LP=1`)
+
+`pnr_opt/rtl_ext/aes_lp_top.v`: the AXI wrapper and a power sequencer (`aes_pmu`) are always on;
+the AES core is in a switchable domain (`upf/aes_lp_top.upf`). Its only output, `read_data`, is
+isolated (clamped to 0) while the core is off. There is no retention: after power-up the core
+comes out of reset and software re-initializes the key. Sequence on a sideband request: isolate,
+open the switch; on release, close the switch, hold the core in reset for 4 cycles, release reset,
+remove isolation. The wrapper's new `core_rst_n` input resets the core alone, so the AXI side never
+resets under an active master.
+
+`aes_lp_test` powers the core down and up three times: a checked operation before each power-down;
+while off, reads of every readable register must return 0 (never X) and writes are lost; after
+power-up, a re-initialized FIPS pass must be correct. The scoreboard's read data is 4-state, so an
+X on the bus is a mismatch.
+
+| Check | Tool | Result |
+|---|---|---|
+| Power-aware simulation | VCS native low power (`-upf`) | **20/20 per design pass** (native tests, strobe test, 3 power cycles each); 30 isolated reads per power test all 0 |
+| Sequencing (isolation before switch-off, reset while unpowered, 4-cycle settle, de-isolation last, bounded response) | JasperGold | **8/8 proven**, 2/2 covers |
+| Power intent, static | Genus `read_power_intent` + Conformal Low Power | 0 errors in the intent; 2 library errors (below) |
+| Bug injection | VCS LP + SVA | UPF without isolation: 30 X reads flagged by the scoreboard; no power-up reset: SVA fails, core hangs; isolation after switch-off: SVA fails |
+
+Conformal Low Power found two real errors in the first version of the UPF: the ground net had no
+supply state, so neither supply set was ever fully on in the power-state table. Both are fixed.
+The remaining two errors are the library: ASAP7 has no isolation, retention or power-switch cells
+(`1801_ISO_CELL_UNAVAIL`, `1801_LIB_MISSING_LP_CELL`, `upf/clp_report.txt`). The intent is
+therefore verified in simulation and statically, not implemented in synthesis or P&R.
+
+Sequencer code coverage: line 93.3%, FSM transitions 5/8; the three missed arcs are system resets
+in the middle of a power sequence (ISO, OFF, UP back to ON).
+
+Testbench bug found on the way: `aes_bus_item.rdata` was a 2-state `bit`, so an X read as 0 and the
+no-isolation mutant first passed the scoreboard (only the AXI SVA caught it). It is `logic` now.
+
+## Pipelined AES-128 (`PIPE=1`)
+
+`pnr_opt/rtl_ext/aes128_pipe.v`: fully unrolled AES-128 encryptor, one block per cycle with a new
+key per block, fixed 12-cycle latency, built from the design tree's S-box module (200 S-boxes).
+Each stage is one S-box layer plus MixColumns/AddRoundKey or the key-schedule XOR chain; round key
+r is computed one stage before round r uses it. Only the valid bits are reset.
+
+`tb_pipe/`: driver with random gaps (back to back, 1, 2-5, 6-20 idle cycles, random data while
+idle), monitor of input and output transactions with cycle stamps, scoreboard that predicts every
+ciphertext with the C model and checks order, exact latency and that every accepted block comes
+out (a reset drops what is in flight). Port-level SVA (also bound at gate level): fixed latency,
+empty after reset, no X on a valid output.
+
+| Check | Result |
+|---|---|
+| UVM regression: FIPS-197 / SP 800-38A, 4 x 500 mixed-gap, 2 x 1000 back to back, same-key, 3 x resets in traffic | **11/11 per design pass** (22 runs) |
+| DUT coverage | line 100%, branch 100%, assertions 100%, toggle 97.9% (original) / 99.1% (winner) |
+| Input covergroup (gap x new/same key, block kind) | 100% in the mixed-gap runs |
+| Verilator `-Wall` lint | clean |
+
 ## Gate-level simulation (routed netlist + SDF)
 
 `gls` runs a routed netlist with the ASAP7 cell models at 1 ns (the signoff period), with the
@@ -134,10 +231,26 @@ netlists pass.
 | sweep best, winner d0.50 (route step, skew 0.1 ns) | 6/6 | 6/6 | 6/6 | 6/6 |
 | signoff ECO, original (0 failing paths in Innovus and Tempus) | 6/6 | 6/6 | 6/6 | 6/6 |
 | signoff ECO, winner hm10 (Tempus clean; Innovus 1 hold path at -0.29 ps) | 6/6 | 6/6 | 6/6 | 6/6 |
+| signoff ECO, original + clock gating d0.55 | 6/6 | 6/6 | 6/6 | 6/6 |
+| signoff ECO, winner + clock gating d0.60 | 6/6 | 6/6 | 6/6 | 6/6 |
 
 **All runs pass with 0 timing violations and 0 scoreboard errors** (the busy test also confirms
 the AES-1 fix survives synthesis and P&R). The winner's remaining Innovus hold path is on the FF
 corner, which passes in simulation with SDF.
+
+Pipeline netlists (`PIPE=1`, 5 tests per corner: FIPS, 3 random including back-to-back, reset):
+
+| Netlist | zero | min (FF) | typ (TT) | max (SS) |
+|---|---|---|---|---|
+| original S-box pipeline, signoff ECO pass 3 | 5/5 | 5/5 | 5/5 | 4/5 |
+| winner S-box pipeline, signoff ECO pass 2 | 5/5 | 5/5 | 5/5 | 4/5 |
+
+The SS failures are setup/hold timing checks in `pipe_reset_test` (original: 28 in three
+cycles; winner: 5 in one cycle), with 0 scoreboard errors. Each falls in the cycle where the
+test asserts the asynchronous reset in the middle of traffic. A clearing `v[s-1]` moves the
+stage-s load enable inside the setup/hold window, and the captured value is discarded because
+`v[s]` is reset in the same cycle (`pnr_opt/README.md`). The SAIF for the pipelines is one
+random run of 1,000 blocks back to back.
 
 Switching activity for power (`saif` mode, `DUMP_SAIF`): one random run of 200 ops (new key on 1/3
 of ops, enc/dec, 128/256), toggles recorded in the DUT from reset release to the end of the test.

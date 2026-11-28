@@ -1,0 +1,51 @@
+# Power intent for aes_lp_top (pnr_opt/rtl_ext/aes_lp_top.v), IEEE 1801 (UPF 2.1).
+#
+#   PD_AON  : everything except the AES core - AXI wrapper buffers and response
+#             registers, power sequencer (aes_pmu). Supply VDD, always on.
+#   PD_CORE : u_axi/u_aes, the AES core (registers, key memory, datapath).
+#             Supply VDD_CORE, switched from VDD by sw_core (enable core_pwr_en).
+#
+# Isolation: every PD_CORE output (read_data) is clamped to 0 in the always-on
+# parent while core_iso_en = 1. No retention: the core comes back from reset.
+# Power states: ON (both on) and CORE_OFF (VDD on, VDD_CORE off).
+#
+# Checked statically by Conformal Low Power (through Genus verify_power_structure)
+# and in power-aware simulation (VCS native low power). ASAP7 has no power-switch,
+# isolation or retention cells (CLP: 1801_LIB_MISSING_LP_CELL, 1801_ISO_CELL_UNAVAIL),
+# so it is not implemented in synthesis or place and route.
+upf_version 2.1
+set_design_top aes_lp_top
+
+create_power_domain PD_AON -include_scope
+create_power_domain PD_CORE -elements {u_axi/u_aes}
+
+create_supply_port VDD
+create_supply_port VSS
+create_supply_net  VDD      -domain PD_AON
+create_supply_net  VSS      -domain PD_AON
+create_supply_net  VDD_CORE -domain PD_CORE
+create_supply_net  VSS      -domain PD_CORE -reuse
+connect_supply_net VDD -ports VDD
+connect_supply_net VSS -ports VSS
+
+set_domain_supply_net PD_AON  -primary_power_net VDD      -primary_ground_net VSS
+set_domain_supply_net PD_CORE -primary_power_net VDD_CORE -primary_ground_net VSS
+
+create_power_switch sw_core -domain PD_CORE \
+  -input_supply_port  {vin VDD} \
+  -output_supply_port {vout VDD_CORE} \
+  -control_port       {en core_pwr_en} \
+  -on_state           {on vin {en}} \
+  -off_state          {off {!en}}
+
+set_isolation iso_core -domain PD_CORE -applies_to outputs -clamp_value 0 \
+  -isolation_power_net VDD -isolation_ground_net VSS
+set_isolation_control iso_core -domain PD_CORE \
+  -isolation_signal core_iso_en -isolation_sense high -location parent
+
+add_port_state VDD          -state {ON 0.70}
+add_port_state VSS          -state {GND 0.0}
+add_port_state sw_core/vout -state {ON 0.70} -state {OFF off}
+create_pst aes_pst -supplies {VDD VSS sw_core/vout}
+add_pst_state ON       -pst aes_pst -state {ON GND ON}
+add_pst_state CORE_OFF -pst aes_pst -state {ON GND OFF}

@@ -1,0 +1,6 @@
+1801_ISO_CELL_UNAVAIL: Library does not contain any isolation cell that can be used to implement an isolation strategy without map command
+    Severity: Error      Occurrence: 1
+    1: dv/upf/aes_lp_top.upf:41 For isolation strategy 'PD_CORE.iso_core', library has none of the cells available for implementation
+1801_LIB_MISSING_LP_CELL: No low power cells exist
+    Severity: Error      Occurrence: 1
+    1: This occurrence is reported when there are no low power cells (including standard low power cells and macro cells) in the library database. This could be due to no low power cells are defined or missing -lp option to extract the low power cell attributes from Liberty.

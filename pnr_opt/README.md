@@ -7,11 +7,16 @@ winner (trial_0016 S-boxes). Both trees carry the AES-1 fix (`make_rtl.py`, see 
 | Part | File | What it does |
 |---|---|---|
 | RTL trees | `make_rtl.py` | original, winner and three runner-up S-box pairs; each S-box checked exhaustively (256 inputs) |
+| Designs around the core | `rtl_ext/` | `aes_axi4l.v` (AXI4-Lite wrapper), `aes_lp_top.v` (power sequencer + switchable core, UPF in `dv/upf/`), `aes128_pipe.v` (unrolled AES-128) |
 | One trial | `run_trial.py` | synth → place → CTS → route with P&R knobs, harvests metrics (and netlist/SDF/SPEF with `export`) |
 | Batch search | `batch/scheduler.py`, `batch/policy.py` | parallel trials over cluster hosts in tmux; Bayesian optimization or a fixed grid |
 | Scaling model | `batch/replay.py` | discrete-event replay of a study for a different worker count |
 | Summary | `collect.py` | `results/<trial>/metrics.txt` → `results/summary.csv` |
 | Signoff | `signoff/` | QRC signoff timing, signoff ECO, standalone Tempus STA, SAIF power |
+
+Designs: the five core trees (`original`, `winner`, `en_cr`, `nd_nd`, `nd_cr`), `<core>_axi`
+(the core inside the AXI4-Lite wrapper, top `aes_axi4l`) and `<core>_pipe` (the unrolled
+pipeline built from that tree's forward S-box, top `aes128_pipe`).
 
 ## P&R knobs
 
@@ -26,6 +31,7 @@ of the value the tool used.
 | `nousk` | useful skew off (CTS and post-route) | on |
 | `tdr` | timing- and SI-driven routing | off |
 | `hmN` | hold target slack N ps for hold fixing | 0 |
+| `cg` | Genus clock-gating insertion with the library ICG cells | off |
 | `export` | keep the routed DB; write netlist, min/typ/max SDF, SPEF per RC corner | — |
 
 ## Search
@@ -131,6 +137,147 @@ deeper composite-field S-box logic needs more timing-closure cells, a larger clo
 and glitches about 3× as much. An S-box search that optimizes synthesis area alone picks a
 design that is worse after signoff; the objective needs post-route area, timing margin and
 activity-based power.
+
+## Clock gating
+
+The `cg` knob turns on Genus clock-gating insertion. It inserts 45 ICGs (library `ICGx*` cells)
+on the register banks that have load enables. Both designs then go through the same signoff ECO, gate-level simulation
+(4 corners) and SAIF power flow as above.
+
+| TT power and area | Original | Original + CG | Winner | Winner + CG |
+|---|---|---|---|---|
+| Route recipe | tie+tdr+skew30+hm5, d0.60 | tie+nousk+tdr+skew50+hm10, d0.55 | tie+nousk+tdr+skew50+hm10, d0.60 | same, d0.60 |
+| Synthesis area | 2202.47 | 1970.40 | 2084.05 | 1850.25 |
+| Signoff cell area | 43,929 | 40,570 (−7.6%) | 46,105 | 39,260 (−14.8%) |
+| SAIF + SDF power (mW) | 8.69 | **2.17 (−75%)** | 10.26 | **3.12 (−70%)** |
+| SAIF zero-delay power (mW) | 8.37 | 1.83 | 9.33 | 2.07 |
+| Clock network (mW) | 4.14 | 0.94 | 4.80 | 1.00 |
+| Glitch power (mW) | 0.31 | 0.34 | 0.90 | 1.05 |
+| Signoff setup / hold, Innovus | +6 / +3 ps | +20 / +4 ps | +6 / −0.29 ps | +1 / +4 ps |
+| Signoff setup / hold, Tempus | +7.2 / +4.1 ps | +20.24 / +3.82 ps | +9.6 / +0.41 ps | +2.52 / +3.5 ps |
+| DRC | 0 | **1 (M2 short)** | 0 | 0 |
+| Gate-level sim, 4 corners | 24/24 | 24/24 | 24/24 | 24/24 |
+
+- **Where the power goes:** the AES registers hold their value on most cycles. Without
+  gating, every flop's clock pin and the full clock tree toggle each cycle; with gating,
+  clock-network power drops by 4.4× (original) and 4.8× (winner). The enable muxes in front
+  of the gated flops are no longer needed, which matches the drop in synthesis area.
+- **Clock gating changes the comparison:** with clock gating, original vs winner is
+  2.17 vs 3.12 mW (+44%). The glitch power of the composite-field S-boxes is now a third
+  of the winner's total.
+- **Original + CG DRC:** the hm5 recipe at d0.60 left 3 DRC and a −2 ps hold (4 paths). The winner
+  recipe at d0.60 left 3 DRC after the ECO. At d0.55 timing closes with margin in both
+  tools, but 1 M2 short remains. It is a pin-access hotspot between the fanout buffers of
+  two decoded select nets (AND2 outputs driving 22–27 AOI322/AOI221 cells each). The route
+  step already had 1–4 violations there before any ECO. A routing-only DRC repair
+  (`signoff/innovus_drc_fix.tcl`) and rerouting the two nets both moved the short instead
+  of removing it. Fixing it needs a placement change, such as cell padding around those
+  cells. Winner + CG is DRC-clean.
+- **Winner + CG at d0.55** (same ECO margin) is worse than at d0.60: 1 Tempus hold path at
+  −4.4 ps, cell area 41,464, SAIF + SDF power 3.55 mW. The table keeps d0.60.
+- **Setup margin:** the ECO for the CG runs uses `AES_SETUP_MARGIN=0.020`. Without it,
+  Innovus signoff met setup but Tempus found one path at −5.7 ps (a 17 ps difference in
+  data-path delay on that path).
+
+## AXI4-Lite wrapper
+
+`rtl_ext/aes_axi4l.v` puts the core behind an AXI4-Lite slave. It has one-entry AW/W/AR
+buffers, registered B and R channels, round-robin arbitration between reads and writes,
+and SLVERR on partial-strobe writes. READY depends only on the buffer state, so no input
+reaches an output combinationally. The SVA and formal proof are in `dv/README.md`.
+
+| original, tie+tdr+skew30+hm5, d0.60 | Native core | AXI4-Lite | Δ |
+|---|---|---|---|
+| Synthesis area | 2202.47 | 2247.04 | +2.0% |
+| Route area | 43,222 | 44,798 | +3.6% |
+| Route power (mW, default activity) | 9.34 | 9.57 | +2.5% |
+| Route setup / hold | +5 / +5 ps | +2 / −2 ps (1 endpoint) | — |
+| Route DRC | 0 | 0 | — |
+
+The wrapper costs about 2–4% in area and power. This run was a route-step trial only (no
+`export`), so it has no signoff ECO.
+
+## Power intent (UPF)
+
+`dv/upf/aes_lp_top.upf` puts the AES core and its AXI wrapper (`u_axi`) in a switchable
+domain `PD_CORE`. The power sequencer `aes_pmu` stays in the always-on domain. The intent
+defines the power switch, isolation (clamp 0 at the parent side), port states and a power
+state table (ON, CORE_OFF). It is checked two ways:
+
+- **Statically:** Conformal Low Power (via Genus `verify_power_structure`,
+  `dv/upf/clp_check.tcl`). The check found two bugs in the first version of the UPF: VSS
+  had no port state, and the supply sets never reached a fully-on state. The 2 errors left
+  in `clp_report.txt` are library errors: ASAP7 has no isolation, retention or power-switch
+  cells.
+- **Dynamically:** VCS native low-power simulation (`dv/run.sh` with `LP=1`) and power-cycle
+  tests (`dv/README.md`).
+
+Because the library has none of those cells, the UPF is not implemented through
+synthesis and P&R. It is verified at RTL only.
+
+## Pipelined AES-128
+
+`rtl_ext/aes128_pipe.v` is an unrolled AES-128 encryptor. It has 10 key-expansion stages
+and 11 round stages, takes one block per cycle and has a latency of 12 cycles. Only the
+valid chain `v` is reset. Each stage's data and round-key registers load only when the
+previous stage is valid. Each version is built from the forward S-box of its tree, with
+the same Genus efforts and 1 ns clock. The UVM environment is in `dv/README.md`.
+
+| Synthesis (base knobs) | Original S-box | Winner S-box | Δ |
+|---|---|---|---|
+| Area | 8,384.5 | 5,281.0 | −37% |
+| Cells | 100,748 | 53,159 | −47% |
+| SLVT cells | 469 (95% RVT) | 16,848 (32%) | — |
+| Genus power (mW) | 11.96 | 30.54 | ×2.6 |
+| Leakage (mW) | 0.147 | 1.453 | ×9.9 |
+
+Every round and key stage has its own S-boxes, against a single shared set in the
+iterative core, so S-box area dominates here. The winner's area gain is much larger than in the core. Genus reaches it by swapping
+in SLVT cells to meet 1 GHz through the deeper composite-field logic, so leakage goes up
+about 10×. The table shows Genus power; the P&R power with activity is below.
+
+**Pipeline P&R** (both tie+tdr+skew30+hm5+export, d0.60):
+
+| | Original S-box | Winner S-box | Δ |
+|---|---|---|---|
+| Route step setup / hold, DRC | +3 / +5 ps, 0 | −0.000 ps (1 endpoint) / +5 ps, 0 | — |
+| Signoff ECO passes (hold margin) | 3 (5, 10, 20 ps) | 2 (5, 10 ps) | — |
+| Innovus signoff setup / hold | +1 / +1 ps, 0 failing | +5 / +0 ps, 0 failing | — |
+| Tempus setup / hold | **−2.2 ps (2 paths, SS)** / +2.97 ps | **+7.97 / +0.54 ps, 0 violators** | — |
+| DRC after ECO | 0 | 0 | — |
+| Final density | 68% | 76% | — |
+| Signoff cell area | 155,101 | 107,839 | **−30%** |
+| TT power, default activity (mW) | 20.5 | 68.7 | ×3.4 |
+| TT power, SAIF zero-delay (mW) | 23.7 | 30.5 | +29% |
+| **TT power, SAIF + SDF (mW)** | **30.0** | **92.4** | **×3.1** |
+| Combinational glitch power (mW) | 5.9 | 60.0 | ×10 |
+| Clock network (mW) | 6.9 | 4.9 | −29% |
+| Leakage (mW) | 0.23 | 0.59 | ×2.6 |
+
+- **Area against power:** the winner S-box makes the pipeline 30% smaller after signoff,
+  but its power is 3.1× higher. Functional switching (zero-delay SAIF) is only 29% higher.
+  The rest is glitching. In the unrolled rounds, each composite-field S-box feeds
+  MixColumns and AddRoundKey within the same stage, with no register in between, so its
+  uneven path delays make about 10× as many spurious transitions as the original's. This
+  is the iterative core's trade-off (−5.4% synthesis area, +18% power) in a much stronger form.
+- **Default activity underestimates both pipelines** (by 32% and 26%). In the iterative core
+  it overestimates. A pipeline that takes one block per cycle toggles far more than 0.2 per
+  cycle.
+- **Signoff closure:** the original pipeline needed 3 ECO passes. After each hold fix
+  Innovus reported the hold target met, but the signoff re-time after ECO routing lost up
+  to 17 ps of it. The 20 ps margin closed hold in both tools. Tempus then has 2 setup paths
+  at −2.2 and −1.2 ps (SS, key-expansion registers) that Innovus times at +1 ps. That is
+  within the ≤3.6 ps difference between the two tools seen on the other runs, and they were
+  not iterated further.
+- **Gate-level simulation:** all tests pass at the zero, FF and TT corners on both netlists.
+  At SS, the reset test reports setup/hold violations in single cycles (winner: 5 in one
+  cycle; original: 28 in three cycles), with 0 scoreboard errors. The violations are on
+  `v_reg` and on stage data and key registers. The test asserts the asynchronous reset in
+  the middle of traffic. At SS, a cleared `v[s-1]` reaches the next clock edge inside the
+  setup/hold window of the stage-s load enables. The value captured in that cycle is never
+  used, because `v[s]` is reset in the same cycle. `reset_n` is a false path in the SDC, so
+  STA does not cover this. A design that must take resets during traffic would need reset
+  assertion synchronized to the clock as well as deassertion.
 
 ## Running
 

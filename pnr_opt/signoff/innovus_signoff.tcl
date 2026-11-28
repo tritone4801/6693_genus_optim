@@ -1,5 +1,6 @@
 # Signoff timing and activity-based power on a routed course-flow database.
-# Run by run_signoff.sh in <rundir>/pnr/work.  Env: AES_SAIF_DIR (zero.saif, sdf.saif).
+# Run by run_signoff.sh in <rundir>/pnr/work.  Env: AES_SAIF_DIR (zero.saif, sdf.saif),
+# AES_SAIF_SCOPE (testbench instance of the DUT, default tb_top/dut).
 #
 #  1. Course signoff_qrc: QRC signoff-effort coupled extraction, SI-aware delay calculation,
 #     CPPR; SPEF per RC corner (../output/export_signoff_RC_*.spef) and setup/hold reports.
@@ -32,7 +33,7 @@ aes_power default
 foreach tag {zero sdf} {
     set f $env(AES_SAIF_DIR)/$tag.saif
     if {![file exists $f]} { puts "AES_SIGNOFF missing $f"; continue }
-    read_activity_file -reset -format SAIF -scope tb_top/dut $f
+    read_activity_file -reset -format SAIF -scope [expr {[info exists env(AES_SAIF_SCOPE)] ? $env(AES_SAIF_SCOPE) : "tb_top/dut"}] $f
     aes_power saif_$tag
 }
 puts "AES_SIGNOFF innovus done"
