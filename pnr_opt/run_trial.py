@@ -21,6 +21,13 @@ the exact course lines (each pattern must match exactly once) and add a readback
   cg        Genus clock-gating insertion with the library ICG cells (course: off)
   hmN       hold target slack N ps for post-CTS/post-route hold fixing (course: 0).
             With 0 the final route ECO leaves sub-ps reg2reg hold violations.
+  syncrst   rewrite every `always @(posedge clk or negedge reset_n)` to a synchronous
+            reset.  ASAP7 has no scan flop with an asynchronous reset, so this is the
+            scan-ready baseline that the scan knob's cost is measured against.
+  scanN     muxed-scan insertion in Genus with N chains (needs syncrst): the SDFH scan
+            flops get a liberty test_cell in a rundir-local copy of the SEQ libraries
+            (the ASAP7 liberty has none), flops are mapped to scan cells, chains are
+            stitched after syn_opt, and Modus ATPG inputs are written to syn/output/modus.
 
   python run_trial.py --design winner --knobs tie+skew30+tdr --density 0.5
 """
@@ -39,7 +46,7 @@ EFFORTS = {"original": (M, H, H), "winner": (M, H, E), "en_cr": (M, H, H), "nd_n
 # <design>_pipe: fully unrolled AES-128 encryptor rtl_ext/aes128_pipe.v (top aes128_pipe) built
 # from the design tree's forward S-box (200 instances).
 EFFORTS.update({d + "_axi": EFFORTS[d] for d in ("original", "winner")})
-EFFORTS.update({d + "_pipe": EFFORTS[d] for d in ("original", "winner")})
+EFFORTS.update({d + "_pipe": EFFORTS[d] for d in ("original", "winner", "en_cr", "nd_nd", "nd_cr")})
 
 READBACK = 'puts "AES_KNOB %s=[get_db %s]"'
 
@@ -85,6 +92,72 @@ def PAD_PLUG(n):
     ]
 
 
+PDK_DIGITAL = os.environ.get("PDK_DIGITAL", "/courses/ee6693/tech/asap7/asap7sc7p5t_28")
+COURSE_LIBS = 'set gn::NLDMLIB\t\t"[glob $PDK_DIGITAL/LIB/NLDM/*VT_SS*]"'
+
+# Liberty test_cell for the positive-edge scan flops SDFHx*: the non-scan function written exactly
+# as the DFFHQN cells write it (state IQN, next_state "!D", QN = IQN), so Genus matches DFFHQN ->
+# SDFH; SI/SE are the scan pins and QN carries the inverted scan data.
+TEST_CELL = """    test_cell () {
+      pin (D) { direction : input; }
+      pin (CLK) { direction : input; }
+      pin (SI) { direction : input; signal_type : test_scan_in; }
+      pin (SE) { direction : input; signal_type : test_scan_enable; }
+      ff (IQN, IQNN) { clocked_on : "CLK"; next_state : "!D"; }
+      pin (QN) { direction : output; function : "IQN"; signal_type : test_scan_out_inverted; }
+    }
+"""
+
+
+def write_scan_libs(dst):
+    """Copies of the SS SEQ libraries with a test_cell in every SDFHx* cell."""
+    import glob, gzip
+    os.makedirs(dst, exist_ok=True)
+    srcs = sorted(glob.glob(os.path.join(PDK_DIGITAL, "LIB", "NLDM", "*SEQ_*VT_SS*")))
+    assert srcs, "no SEQ SS libraries under " + PDK_DIGITAL
+    for src in srcs:
+        t, n = re.subn(r"(?m)^(\s*cell \(SDFHx\d+_ASAP7_75t_\w+\) \{\n)", lambda m: m.group(1) + TEST_CELL,
+                       gzip.open(src, "rt").read())
+        assert n >= 4, "%s: %d SDFH cells" % (src, n)
+        with gzip.open(os.path.join(dst, os.path.basename(src)), "wt") as f:
+            f.write(t)
+
+
+def SCAN_MAP_PLUG():   # Genus syn_map_pre: map DFT-clean flops to scan cells
+    return [
+        "set_db dft_scan_style muxed_scan",
+        "set_db dft_prefix DFT_",
+        "define_shift_enable -name SE -active high -create_port scan_en",
+        "define_test_clock -name scan_clk -period 20000 clk",
+        "check_dft_rules > $::gn::reportDir/dft_rules_premap.rpt",
+        "set_db [current_design] .dft_scan_map_mode tdrc_pass",
+        "set_db [current_design] .dft_connect_shift_enable_during_mapping tie_off",
+        "set_db [current_design] .dft_connect_scan_data_pins_during_mapping loopback",
+        'puts "AES_KNOB dft_scan_map_mode=[get_db [current_design] .dft_scan_map_mode]"',
+    ]
+
+
+def SCAN_STITCH_PLUG(n):   # Genus syn_opt_post: stitch N chains, re-optimize, write ATPG inputs
+    vlibs = " ".join(os.path.join(PDK_DIGITAL, "Verilog", "asap7sc7p5t_%s_%s_TT_*.v" % (g, vt))
+                     for g in ("AO", "INVBUF", "OA", "SEQ", "SIMPLE") for vt in ("LVT", "RVT", "SLVT"))
+    return [
+        "set_db [current_design] .dft_min_number_of_scan_chains %d" % n,
+        "connect_scan_chains -auto_create_chains",
+        "syn_opt -incremental",
+        "report_scan_chains > $::gn::reportDir/dft_chains.rpt",
+        "report_scan_registers > $::gn::reportDir/dft_registers.rpt",
+        "check_dft_rules > $::gn::reportDir/dft_rules_final.rpt",
+        "set aes_top [get_db current_design .name]",
+        "write_scandef > $::gn::OutDir/$aes_top.scandef",
+        "set aes_vlibs {}",
+        "foreach p {%s} { set aes_vlibs [concat $aes_vlibs [glob $p]] }" % vlibs,
+        "write_dft_atpg -library $aes_vlibs -directory $::gn::OutDir/modus",
+        # chain count and lengths: report_scan_chains (dft_chains.rpt)
+        'puts "AES_KNOB scan_flops=[llength [get_db insts -if {.base_cell.name == SDFH*}]]'
+        ' flops=[llength [get_db insts -if {.base_cell.is_flop}]]"',
+    ]
+
+
 def script_patches(knob):
     """knob -> [(script, old line, new text)] applied to the course pnr scripts."""
     if re.fullmatch(r"skew\d+", knob):
@@ -107,8 +180,34 @@ def script_patches(knob):
 
 
 def apply_knobs(rundir, spec):
+    """Returns {"innovus.<step>" | "genus.<step>": [plug lines]}."""
     plugs = {}
-    for k in [x for x in spec.split("+") if x and x != "base"]:
+    knobs = [x for x in spec.split("+") if x and x != "base"]
+    for k in knobs:
+        if k == "syncrst":
+            rtl, hits = os.path.join(rundir, "input", "RTL"), 0
+            for f in sorted(os.listdir(rtl)):
+                if f.endswith((".v", ".sv")):
+                    p = os.path.join(rtl, f)
+                    t, n = re.subn(r"always\s*@\s*\(\s*posedge\s+(\w+)\s+or\s+negedge\s+\w+\s*\)",
+                                   r"always @ (posedge \1)", open(p).read())
+                    hits += n
+                    open(p, "w").write(t)
+            assert hits > 0, "syncrst: no async-reset always blocks found"
+            plugs.setdefault("genus.syn_opt_post", []).append('puts "AES_KNOB syncrst_blocks=%d"' % hits)
+            continue
+        if re.fullmatch(r"scan\d+", k):
+            assert "syncrst" in knobs, "scan needs syncrst (ASAP7 has no async-reset scan flop)"
+            write_scan_libs(os.path.join(rundir, "tech", "dftlib"))
+            ts = os.path.join(rundir, "tech", "tech_setup.tcl")
+            t = open(ts).read()
+            assert t.count(COURSE_LIBS) == 1, "tech_setup.tcl NLDMLIB line not found"
+            open(ts, "w").write(t.replace(COURSE_LIBS, "# AES knob scan: " + COURSE_LIBS + "\n"
+                                          "set gn::NLDMLIB [concat [lsearch -all -inline -not [glob $PDK_DIGITAL/LIB/NLDM/*VT_SS*] *SEQ_*]"
+                                          " [glob %s/*.lib.gz]]" % os.path.join(rundir, "tech", "dftlib")))
+            plugs.setdefault("genus.syn_map_pre", []).extend(["# knob " + k] + SCAN_MAP_PLUG())
+            plugs.setdefault("genus.syn_opt_post", []).extend(["# knob " + k] + SCAN_STITCH_PLUG(int(k[4:])))
+            continue
         if re.fullmatch(r"hm\d+", k):
             ps = os.path.join(rundir, "input", "project_setup.tcl")
             t, n = re.subn(r"(?m)^set iv::hold_target_slack\s+\S+$",
@@ -175,7 +274,7 @@ def setup(rundir, design, knobs, density, period):
         shutil.copy(os.path.join(HERE, "rtl_ext", "aes_axi4l.v"), rtl)
         files.append("aes_axi4l.v")
     if pipe:   # forward S-box sources only, plus the pipeline
-        files = [f for f in files if f == "aes_sbox.v" or f.startswith("av_explorer")] + ["aes128_pipe.v"]
+        files = [f for f in files if f == "aes_sbox.v" or f.startswith(("av_explorer", "av_forward"))] + ["aes128_pipe.v"]
         shutil.copy(os.path.join(HERE, "rtl_ext", "aes128_pipe.v"), rtl)
     for f in os.listdir(os.path.join(inp, "SDC")):
         if f.endswith(".sdc"):
@@ -210,11 +309,17 @@ def setup(rundir, design, knobs, density, period):
         assert t.count("read_hdl $gn::VERILOG_LIST") == 1
         open(el, "w").write(t.replace("read_hdl $gn::VERILOG_LIST", "read_hdl -sv $gn::VERILOG_LIST"))
 
-    # Knobs: course-script patches + Innovus plugs
+    # Knobs: course-script patches + Innovus plugs (aes.<step>.tcl) + Genus plugs (<top>.<step>.tcl)
     pdir = os.path.join(inp, "plugs", "innovus")
     os.makedirs(pdir, exist_ok=True)
     for step, lines in apply_knobs(rundir, knobs).items():
-        with open(os.path.join(pdir, "aes.%s.tcl" % step), "w") as f:
+        if step.startswith("genus."):
+            gdir = os.path.join(inp, "plugs", "genus")
+            os.makedirs(gdir, exist_ok=True)
+            path = os.path.join(gdir, "%s.%s.tcl" % (top, step[6:]))
+        else:
+            path = os.path.join(pdir, "aes.%s.tcl" % step)
+        with open(path, "w") as f:
             f.write("# aes_pnr knobs: %s\n" % knobs + "\n".join(lines) + "\n")
 
 
@@ -227,7 +332,8 @@ def harvest(rundir, resdir, info):
         if os.path.exists(p):
             shutil.copy(p, resdir)
     keep = [p for p in ["run_make.log", "metrics/metrics_all.txt", "input/project_setup.tcl",
-                        "input/plugs/innovus", "pnr/scripts", "pnr/report", "syn/report"]
+                        "input/plugs/innovus", "input/plugs/genus", "pnr/scripts", "pnr/report", "syn/report",
+                        "syn/output/modus/logs", "syn/output/modus/coverage.rpt"]
             if os.path.exists(os.path.join(rundir, p))]
     out = os.path.join(rundir, "pnr", "output")   # knob export: <top>.funct.v/.sdf, <top>.RC_*.spef
     for f in sorted(os.listdir(out)) if os.path.isdir(out) else []:

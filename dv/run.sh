@@ -9,6 +9,8 @@
 # agent drives AXI, the AXI protocol SVA is bound, regress adds aes_axi_strobe_test.
 # LP=1: DUT is aes_lp_top (AXI wrapper + power sequencer, core in a switchable domain), compiled
 # power-aware with dv/upf/aes_lp_top.upf (VCS native low power); regress adds aes_lp_test.
+# DBG=1: DUT is aes_axi4l_dbg (AXI wrapper + debug monitor: counters, trace FIFO, APB debug port,
+# AXI-Stream trace port); regress runs the RAL tests and the debug-monitor tests (dv/tb/aes_dbg_pkg.sv).
 # PIPE=1: DUT is the fully unrolled AES-128 encryptor (pnr_opt/rtl_ext/aes128_pipe.v) with the
 # design tree's S-box; testbench dv/tb_pipe (streaming agent, latency/ordering scoreboard).
 #
@@ -25,13 +27,15 @@ RTL_ROOT="${RTL_ROOT:-$HERE/../pnr_opt/rtl}"
 SIM="${SIM:-xcelium}"
 WORK="${WORK:-/workdir/$USER/aes_dv_$SIM}"
 RTL_EXT="${RTL_EXT:-$HERE/../pnr_opt/rtl_ext}"
-TB_SRC=("$HERE/model/aes_ref.c" "$HERE/tb/aes_if.sv" "$HERE/tb/axi4l_if.sv" "$HERE/tb/aes_lp_if.sv" "$HERE/tb/aes_tb_pkg.sv"
-        "$HERE/tb/aes_sva.sv" "$HERE/tb/aes_axi4l_sva.sv" "$HERE/upf/aes_pmu_sva.sv" "$HERE/tb/tb_top.sv")
+TB_SRC=("$HERE/model/aes_ref.c" "$HERE/tb/aes_if.sv" "$HERE/tb/axi4l_if.sv" "$HERE/tb/aes_lp_if.sv" "$HERE/tb/dbg_if.sv"
+        "$HERE/tb/aes_tb_pkg.sv" "$HERE/tb/aes_ral_pkg.sv" "$HERE/tb/aes_dbg_pkg.sv"
+        "$HERE/tb/aes_sva.sv" "$HERE/tb/aes_axi4l_sva.sv" "$HERE/tb/aes_dbg_mon_sva.sv" "$HERE/upf/aes_pmu_sva.sv" "$HERE/tb/tb_top.sv")
 AXI_DEF=(); SFX=""; TOP=tb_top; COVDUT=aes
 GLS_TB=("$HERE/tb/aes_if.sv" "$HERE/tb/axi4l_if.sv" "$HERE/tb/aes_lp_if.sv" "$HERE/tb/aes_tb_pkg.sv" "$HERE/tb/tb_top.sv")
 # Power workload: one random run (200 ops, new key 1/3 of ops, enc/dec, 128/256).
 SAIF_TEST="aes_rand_test 7 +N_OPS=200"
 if [ "${AXI:-0}" = 1 ]; then AXI_DEF=(+define+AES_AXI); SFX="_axi"; fi
+if [ "${DBG:-0}" = 1 ]; then AXI_DEF=(+define+AES_DBG); SFX="_dbg"; fi
 if [ "${LP:-0}" = 1 ]; then AXI_DEF=(+define+AES_LP -upf "${UPF_FILE:-$HERE/upf/aes_lp_top.upf}"); SFX="_lp"; fi
 if [ "${PIPE:-0}" = 1 ]; then
   SFX="_pipe"; TOP=tb_pipe_top; COVDUT=aes128_pipe
@@ -55,12 +59,13 @@ compile() {
   local design="$1" dir="$WORK/$1$SFX"
   mkdir -p "$dir"; cd "$dir"
   if [ "${PIPE:-0}" = 1 ]; then   # forward S-box sources of the tree + the pipeline
-    grep -E '^(aes_sbox\.v|av_explorer.*\.v)$' "$RTL_ROOT/$design/filelist.txt" | sed "s|^|$RTL_ROOT/$design/|" > rtl.f
+    grep -E '^(aes_sbox\.v|av_(explorer|forward).*\.v)$' "$RTL_ROOT/$design/filelist.txt" | sed "s|^|$RTL_ROOT/$design/|" > rtl.f
     echo "$RTL_EXT/aes128_pipe.v" >> rtl.f
   else
     sed "s|^|$RTL_ROOT/$design/|" "$RTL_ROOT/$design/filelist.txt" > rtl.f
     [ -n "$SFX" ] && echo "$RTL_EXT/aes_axi4l.v" >> rtl.f
     [ "$SFX" = _lp ] && echo "$RTL_EXT/aes_lp_top.v" >> rtl.f
+    [ "$SFX" = _dbg ] && printf '%s\n' "$RTL_EXT/aes_dbg_mon.v" "$RTL_EXT/aes_axi4l_dbg.v" >> rtl.f
   fi
   if [ "$SIM" = vcs ]; then
     vcs -full64 -sverilog -ntb_opts uvm-1.2 -timescale=1ns/1ps -debug_access+all "${AXI_DEF[@]}" \
@@ -106,6 +111,14 @@ regress() {
   sim aes_busy_test 1 "$design" || fails=$((fails+1))
   [ -n "$SFX" ] && { sim aes_axi_strobe_test 1 "$design" || fails=$((fails+1)); }
   if [ "$SFX" = _lp ]; then for s in 1 2 3; do sim aes_lp_test "$s" "$design" || fails=$((fails+1)); done; fi
+  # Register model: reset values + RAL-driven operations; AXI: SLVERR writes through RAL.
+  for s in 1 2; do sim aes_ral_test "$s" "$design" || fails=$((fails+1)); done
+  [ -n "$SFX" ] && { sim aes_ral_slverr_test 1 "$design" || fails=$((fails+1)); }
+  if [ "$SFX" = _dbg ]; then
+    for s in 1 2 3 4; do sim aes_dbg_apb_test "$s" "$design" || fails=$((fails+1)); done
+    for s in 1 2 3 4; do sim aes_dbg_stream_test "$s" "$design" || fails=$((fails+1)); done
+    for s in 1 2; do sim aes_dbg_trig_test "$s" "$design" || fails=$((fails+1)); done
+  fi
   coverage "$design"
   echo "regression: $fails failing runs; coverage in $WORK/$design$SFX/coverage_summary.txt"
   return $fails

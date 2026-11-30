@@ -18,7 +18,9 @@ switchable power domain (UPF), and a fully unrolled AES-128 pipeline.
 | AXI4-Lite | `tb/axi4l_if.sv`, `tb/aes_axi4l_sva.sv`, `formal/axi_formal.tcl` | AXI driver/monitor in the same package; slave-side protocol checks (simulation and JasperGold) |
 | Low power | `tb/aes_lp_if.sv`, `upf/aes_lp_top.upf`, `upf/aes_pmu_sva.sv`, `upf/pmu_formal.tcl`, `upf/clp_check.tcl` | power intent, sequencing assertions and proofs, Conformal Low Power check |
 | Pipeline | `tb_pipe/` | streaming agent, latency/order scoreboard, port-level SVA for `aes128_pipe` |
-| Runner | `run.sh` | `compile`, `sim`, `regress` for Xcelium (default) or VCS (`SIM=vcs`); `gls` gate-level runs and `saif` activity capture (VCS); `AXI=1`, `LP=1`, `PIPE=1` select the other DUTs |
+| Register model | `tb/aes_ral_pkg.sv` | UVM RAL block, adapter, explicit predictor, RAL tests (all DUT modes) |
+| Debug monitor | `tb/dbg_if.sv`, `tb/aes_dbg_pkg.sv`, `tb/aes_dbg_mon_sva.sv`, `formal/dbg_formal.tcl`, `formal/dbg_mutants.sh` | APB master, AXI-Stream sink, cycle-level reference model, tests; SVA, proofs and mutants for `aes_dbg_mon` |
+| Runner | `run.sh` | `compile`, `sim`, `regress` for Xcelium (default) or VCS (`SIM=vcs`); `gls` gate-level runs and `saif` activity capture (VCS); `AXI=1`, `LP=1`, `PIPE=1`, `DBG=1` select the other DUTs |
 
 The scoreboard is black-box: it rebuilds register state from monitored bus traffic,
 latches key/keylen at `CTRL.init`, computes the expected block with the C model at
@@ -157,6 +159,105 @@ exposed a second driver bug: after a reset during the AW-to-W gap, the driver ra
 for the aborted access and dropped it a cycle later without a handshake, which the
 master-side SVA (`m_w_hold`) flagged. An aborted access no longer raises VALID, and a reset
 clears the master's VALIDs at once.
+
+## Register model (RAL)
+
+`tb/aes_ral_pkg.sv` models the aes.v register map as a `uvm_reg_block` (word-addressed map)
+and plugs it into the existing agent, so it works on the native port and through the AXI
+wrapper:
+
+- **Access policies from the RTL, not the documentation.** CONFIG (0x0a) is write-only: aes.v
+  returns 0 at its address and shows its two bits in CTRL[3:2]. A `uvm_reg_cbs` on the CONFIG
+  fields updates the CTRL mirror when CONFIG is predicted. CTRL init/next are write-only pulses,
+  KEY and BLOCK are write-only, STATUS is volatile, NAME/VERSION are constants.
+- **Explicit prediction.** `aes_reg_predictor` listens to the agent monitor, so accesses from any
+  sequence keep the mirror current. It drops writes answered with SLVERR (the wrapper never issues
+  them to aes.v) and resets the model on a bus reset. The stock predictor would have updated the
+  mirror on a rejected write.
+- **Adapter.** RAL byte enables become WSTRB and an AXI SLVERR comes back as `UVM_NOT_OK`.
+
+Tests (added to `regress` in every mode):
+
+| Test | What it checks |
+|---|---|
+| `aes_ral_test` | `uvm_reg_hw_reset_seq` on every readable register, then 8 AES operations written through the model (enc/dec x 128/256); RESULT is predicted from the C model and checked with `mirror(UVM_CHECK)`, and CTRL is mirrored to check the CONFIG side effect |
+| `aes_ral_slverr_test` (AXI) | 8 RAL writes to CONFIG with random partial strobes: each returns `UVM_NOT_OK`, the predictor drops it, CTRL still mirrors the last accepted CONFIG; then a FIPS pass |
+
+With the RAL tests the regressions are native 18 runs, AXI 20, DBG 30: **all pass on original and
+winner**. The native regression also passes 18/18 on the synchronous-reset RTL used for scan
+insertion (`pnr_opt/README.md`, Scan insertion and ATPG).
+
+## Debug monitor (`DBG=1`)
+
+`pnr_opt/rtl_ext/aes_dbg_mon.v` is a passive monitor on the AXI4-Lite slave, and
+`aes_axi4l_dbg.v` wraps it with the unchanged `aes_axi4l`. It provides:
+
+- **Counters:** 8 performance counters (cycles, write and read transfers, SLVERR, AW/W stall cycles,
+  AR stall cycles, response backpressure, operations started).
+- **Trace FIFO:** 16 entries of {timestamp, kind, response, address, data[15:0]}, with an
+  address/kind trigger and an overflow counter.
+- **APB3 debug access port:** register reads, and pops the trace (CTRL.stream_en = 0).
+- **AXI-Stream trace output:** drains the trace (stream_en = 1).
+
+The register map is in the RTL header.
+
+The slave accepts the next AW/W (AR) while the previous response is still held, so up to two
+writes and two reads are in flight. The monitor keeps them in two-entry queues. B and R can
+complete in the same cycle, so the FIFO records two entries in one cycle (write first). A
+pending stream beat follows the AXI-Stream rule (TVALID and TDATA held until TREADY):
+
+- clearing stream_en does not withdraw the beat;
+- an APB TRACE_HI read does not pop it;
+- trace_clr clears the FIFO down to that one entry.
+
+Verification:
+
+- **Reference model (`aes_dbg_model`).** A cycle-level model written from the specification, using
+  SV queues instead of pointers. It samples the AXI, APB and AXI-Stream ports through one clocking
+  block and checks every APB read (data and PSLVERR) and every AXI-Stream cycle (TVALID, TDATA,
+  TLAST). The AES scoreboard keeps checking results.
+- **Tests.**
+  - `aes_dbg_apb_test`: trace + counters, with the FIFO drained over APB at random times. It
+    overflows when the drain is slow, and also issues counter and trace clears and unmapped reads.
+  - `aes_dbg_stream_test`: random TREADY, and stream_en toggled and trace_clr issued while beats
+    are pending.
+  - `aes_dbg_trig_test`: write trigger on CTRL, then read trigger on STATUS.
+- **SVA (`aes_dbg_mon_sva.sv`), in simulation and in JasperGold.** In formal the AXI slave in
+  front of the monitor is the real wrapper (core black-boxed), so the in-flight bounds are proven,
+  not assumed. The properties cover:
+  - queue bounds, and B/R pairing with independent shadow queues;
+  - FIFO level, push/pop and overflow accounting, and entry contents;
+  - AXI-Stream hold rules;
+  - APB response rules.
+
+| Check | Result |
+|---|---|
+| UVM regression, `DBG=1` (native + strobe tests, RAL tests, 4 APB + 4 stream + 2 trigger seeds) | **30/30 pass** on original and winner |
+| Reference-model checks per run | 820-910 APB reads in the APB tests (340-380 entries popped, 420-510 dropped on overflow); 910-990 stream beats in the stream tests, with 3-8 clears and 5-9 stream_en clears during a pending beat |
+| Monitor code coverage (`u_dbg`, simulation) | line 91.8%, condition 91.8%, branch 91.7%, toggle 72.1% (upper counter/timestamp bits) |
+| JasperGold, `aes_axi4l_dbg` with aes.v black-boxed | **35/35 assertions proven** (16 wrapper + 19 monitor), 50/50 covers including B+R in one cycle, two writes and two reads in flight, two entries pushed in one cycle, trace_clr with a pending beat |
+| Bug injection (`formal/dbg_mutants.sh`, 7 mutants) | **7/7 caught** |
+
+The mutants (each one a bug class the design has to avoid):
+
+| Mutant | Caught by |
+|---|---|
+| one-entry pairing (B takes the newest write instead of the oldest), writes / reads | `a_b_paired`, `a_r_paired` |
+| trace_clr in the cycle a stream beat leaves: write pointer behind the read pointer | `a_level`, `a_clr_level`, `a_axis_hold` |
+| TVALID withdrawn when stream_en is cleared | `a_axis_hold` |
+| APB pop of an entry pending on the stream | `a_axis_hold` |
+| push without checking room | `a_level` |
+| only one entry recorded when B and R complete together | `a_push_second` |
+
+The first two were real bugs in the first draft of the monitor. They were found in review while
+writing these properties, before any run. The mutants put each one back and show that the proofs
+catch it.
+
+Simulation limits: the UVM AXI driver keeps one access in flight, so B and R never complete in
+the same cycle and the queues never hold two entries in simulation. Those paths are covered and
+proven only in formal (they are most of the monitor's missing line coverage). One testbench bug
+was found: the reference model applied a new CTRL.cnt_en in the same edge as the CTRL write (one
+count early); the RTL was right.
 
 ## Low-power top with UPF (`LP=1`)
 

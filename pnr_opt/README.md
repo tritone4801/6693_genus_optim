@@ -7,12 +7,14 @@ winner (trial_0016 S-boxes). Both trees carry the AES-1 fix (`make_rtl.py`, see 
 | Part | File | What it does |
 |---|---|---|
 | RTL trees | `make_rtl.py` | original, winner and three runner-up S-box pairs; each S-box checked exhaustively (256 inputs) |
-| Designs around the core | `rtl_ext/` | `aes_axi4l.v` (AXI4-Lite wrapper), `aes_lp_top.v` (power sequencer + switchable core, UPF in `dv/upf/`), `aes128_pipe.v` (unrolled AES-128) |
+| Designs around the core | `rtl_ext/` | `aes_axi4l.v` (AXI4-Lite wrapper), `aes_lp_top.v` (power sequencer + switchable core, UPF in `dv/upf/`), `aes128_pipe.v` (unrolled AES-128), `aes_axi4l_dbg.v` + `aes_dbg_mon.v` (debug monitor: counters, trace, APB and AXI-Stream ports; verification in `dv/README.md`) |
 | One trial | `run_trial.py` | synth → place → CTS → route with P&R knobs, harvests metrics (and netlist/SDF/SPEF with `export`) |
 | Batch search | `batch/scheduler.py`, `batch/policy.py` | parallel trials over cluster hosts in tmux; Bayesian optimization or a fixed grid |
 | Scaling model | `batch/replay.py` | discrete-event replay of a study for a different worker count |
 | Summary | `collect.py` | `results/<trial>/metrics.txt` → `results/summary.csv` |
 | Signoff | `signoff/` | QRC signoff timing, signoff ECO, standalone Tempus STA, SAIF power |
+| DFT | `dft/` | Modus ATPG (stuck-at + transition) on scan-inserted netlists, cost/coverage table |
+| Glitch-aware power | `power/` | synthesis + zero-delay/SDF gate-level SAIF + Genus power per design; rankings and Pareto front |
 
 Designs: the five core trees (`original`, `winner`, `en_cr`, `nd_nd`, `nd_cr`), `<core>_axi`
 (the core inside the AXI4-Lite wrapper, top `aes_axi4l`) and `<core>_pipe` (the unrolled
@@ -34,6 +36,8 @@ of the value the tool used.
 | `cg` | Genus clock-gating insertion with the library ICG cells | off |
 | `padN` | N sites of right-side placement padding on pin-dense AOI/OAI 221/222/322 cells | none |
 | `export` | keep the routed DB; write netlist, min/typ/max SDF, SPEF per RC corner | — |
+| `syncrst` | rewrite the asynchronous resets of the RTL as synchronous (scan-ready baseline) | asynchronous |
+| `scanN` | muxed-scan insertion in Genus with N chains, Modus ATPG inputs written (needs `syncrst`) | no scan |
 
 ## Search
 
@@ -138,6 +142,129 @@ deeper composite-field S-box logic needs more timing-closure cells, a larger clo
 and glitches about 3× as much. An S-box search that optimizes synthesis area alone picks a
 design that is worse after signoff; the objective needs post-route area, timing margin and
 activity-based power.
+
+## Glitch-aware S-box selection
+
+The result above says the search objective needs activity-based power, but a post-route
+SAIF+SDF evaluation costs over an hour per design: P&R, signoff ECO, four gate-level corners and
+Innovus power. `power/run_glitch.sh` gets the same signal at synthesis in 6-30 minutes per design on
+the shared hosts (synthesis is most of it):
+
+1. Course-flow synthesis with the design's Genus efforts (`run_trial.py --stop syn`).
+2. The same gate-level workload as the signoff SAIF runs (`dv/run.sh saif`: 200 random ops for the
+   core, 1000 back-to-back blocks for the pipeline), once with zero delay and once with the
+   synthesis SDF. All 20 runs pass the scoreboard.
+3. Genus power at TT (`power/syn_power.tcl`) with default activity, the zero-delay SAIF and the
+   SDF SAIF. 100% of flops and ports are annotated. Glitch power = SDF − zero-delay on the
+   combinational logic.
+
+`power/collect_glitch.py` ranks the variants and computes the Pareto front on (area, SDF power).
+Synthesis has an ideal clock, so these totals have no clock tree. They are for ranking, not for
+comparison with signoff totals.
+
+| Top | S-box | Syn area | P default (mW) | P zero-delay SAIF | P SDF SAIF | Glitch (mW) | Glitch share |
+|---|---|---|---|---|---|---|---|
+| core | original | 2202.5 | 7.01 | 3.89 | **4.10** | 0.187 | 4.6% |
+| core | winner | 2084.1 | 7.69 | 4.01 | 4.59 | 0.551 | 12.0% |
+| core | en_cr | 2084.5 | 7.82 | 4.03 | 4.63 | 0.575 | 12.4% |
+| core | nd_nd | 2075.6 | 7.67 | 4.02 | 4.62 | 0.573 | 12.4% |
+| core | nd_cr | 2078.2 | 7.86 | 4.06 | 4.71 | 0.627 | 13.3% |
+| pipeline | original | 8388.3 | 13.32 | 11.23 | **15.59** | 3.90 | 25.0% |
+| pipeline | winner | 5271.2 | 33.70 | 17.43 | 58.78 | 39.74 | 67.6% |
+| pipeline | en_cr | 5275.0 | 33.75 | 17.45 | 58.87 | 39.81 | 67.6% |
+| pipeline | nd_nd | 4957.0 | 28.33 | 15.16 | 38.09 | 21.88 | 57.4% |
+| pipeline | nd_cr | 4957.0 | 28.31 | 15.14 | 37.97 | 21.77 | 57.3% |
+
+The pipeline uses only the forward S-box, so winner/en_cr and nd_nd/nd_cr are the same pipeline
+(they differ only by synthesis noise).
+
+**The synthesis estimate reproduces the post-route signoff ratios** (signoff numbers from the
+sections above and below):
+
+| Winner vs original | Synthesis estimate | Post-route signoff |
+|---|---|---|
+| Core, SDF-SAIF power | +12% | +18% |
+| Core, glitch power | ×2.9 (0.551 / 0.187) | ×2.9 (0.90 / 0.31) |
+| Pipeline, SDF-SAIF power | ×3.8 | ×3.4 |
+| Pipeline, glitch power | ×10.2 | ×11 |
+
+What a glitch-aware objective changes:
+
+- **Pipeline: the area winner is dominated.** The nist-low-depth forward S-box (nd_*) is smaller
+  than the trial_0016 S-box (4,957 vs 5,271) and has 35% less SDF power (38.0 vs 58.8 mW). On
+  (area, glitch-aware power) the Pareto front is {nd_cr, original}. The area-only search's pick
+  is never the right choice.
+- **Core: the winner stays on the front.** The front is {nd_nd, winner, original}. en_cr is
+  dominated by winner and nd_nd, and nd_cr by nd_nd. The power spread between composite-field
+  variants is small (4.59-4.71 mW). All of them sit 12-15% above the original.
+- **Default activity is not a usable proxy.** It ranks nd_nd ahead of winner on the core, the
+  opposite of the SDF SAIF, and on the pipeline it shrinks winner's ×3.8 power to ×2.5.
+  Zero-delay SAIF misses the glitches, which are 57-68% of the composite-field pipeline power.
+
+So the S-box search should use the SDF-SAIF power at synthesis as its power term. Keep area and
+timing as before, and run P&R and signoff only on the Pareto front. At under half an hour per
+design, that is cheap enough for every candidate the search proposes. The Genus-recipe axis of the
+original search was not re-run here; each variant uses its best recipe from that search.
+
+```bash
+# on a cluster host: synthesis, zero-delay and SDF gate-level SAIF, Genus power
+power/run_glitch.sh nd_cr_pipe
+python3 power/collect_glitch.py results/pwr
+```
+
+## Scan insertion and ATPG
+
+Muxed-scan insertion in Genus and ATPG in Modus 22.12, per S-box variant, on the core at 1 ns.
+Two ASAP7 gaps had to be worked around:
+
+- **No asynchronous-reset scan flop.** The library has SDFH/SDFL (mux-D scan flops) but nothing
+  equivalent to DFFASRHQN, and the secworks RTL resets every register asynchronously. The
+  `syncrst` knob rewrites those always blocks with a synchronous reset. Reset then becomes
+  ordinary data logic, controllable by ATPG. The rewritten RTL passes the same UVM regression,
+  including the four random-reset seeds and the FSM-reset test: **18/18 on original and winner**.
+  This scan-ready baseline is 1.7-3.6% smaller than the async-reset synthesis (DFFHQN instead of
+  DFFASRHQN).
+- **No `test_cell` in the liberty.** Genus could not map any flop to a scan cell (0 of 2,987,
+  DFT-510). The `scanN` knob writes a rundir-local copy of the SEQ libraries with a `test_cell`
+  in each SDFHx cell. That `test_cell` must describe the non-scan function exactly as DFFHQN
+  does (state `IQN`, `next_state "!D"`, QN = IQN). The first version used a true-state flop and
+  was still rejected. The timing and power data are untouched.
+
+Flow: map flops that pass DFT rule checks to scan cells, stitch 8 chains after `syn_opt`,
+incremental re-optimization, then `write_dft_atpg`. `dft/run_modus.sh` runs the Genus-written
+Modus template with dynamic faults added: stuck-at ATPG, then transition-fault ATPG
+(launch-off-capture). All 2,987 flops are scanned, 8 chains of 374, and Modus
+`verify_test_structures` finds 8 controllable and observable chains.
+
+| S-box | Area, sync reset | Area, scan | Δ area | Genus P (mW, SS) Δ | WNS (1 ns) | Faults | Stuck-at TCov | Stuck-at patterns | Transition TCov | Transition patterns |
+|---|---|---|---|---|---|---|---|---|---|---|
+| original | 2165.3 | 2373.7 | +9.6% | +3.1% | met | 159,320 | 99.99% | 324 | 86.78% | 684 |
+| winner | 2030.1 | 2253.5 | +11.0% | +10.5% | met | 140,102 | 99.99% | 131 | 84.06% | 320 |
+| en_cr | 2034.2 | 2258.9 | +11.0% | +7.3% | met | 140,608 | 99.99% | 134 | 84.68% | 328 |
+| nd_nd | 2000.9 | 2223.1 | +11.1% | +16.7% | met | 139,318 | 99.99% | 135 | 85.88% | 327 |
+| nd_cr | 2017.4 | 2241.7 | +11.1% | +10.8% | met | 141,200 | 99.99% | 130 | 85.98% | 334 |
+
+- **Scan cost is about the same for every S-box:** +9.6% to +11.1% area. The scan mux sits on
+  the same 2,987 flops in every variant. The power delta is Genus default-activity power at
+  SS, which shifts with each re-synthesis (+3% to +17%), so it is not a reliable per-variant
+  difference.
+- **Test cost is not the same.** The original's table-lookup S-boxes give 14% more faults and
+  **2.5× the stuck-at patterns** (324 vs 130-135). They also give 2.1× the transition patterns,
+  and test time scales with the pattern count (each pattern shifts 374 bits). The composite-field
+  S-boxes are smaller, regular logic that ATPG covers with far fewer patterns. This is a cost
+  where the area winner is better, and none of the earlier sections showed it.
+- **Transition coverage is 84-87%** with the template's default launch-off-capture settings
+  (no test points, no ATPG tuning). Stuck-at coverage is 99.99% everywhere: 6-17 untested and
+  0-4 redundant faults per design. All five designs have 2,987 scan flops.
+
+Not done: scan stitching is not carried through P&R (the chain order would be reordered after
+placement), no scan compression, no pattern simulation of the Modus vectors.
+
+```bash
+python run_trial.py --design winner --knobs syncrst+scan8 --stop syn   # cluster host
+dft/run_modus.sh <rundir> <out_dir>
+python3 dft/collect_dft.py results/dft
+```
 
 ## Clock gating
 

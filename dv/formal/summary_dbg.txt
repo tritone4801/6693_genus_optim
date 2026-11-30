@@ -1,0 +1,126 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+    Printed on: Monday, Nov30, 2026 05:08:43 PM EST
+
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 92
+          assumptions     : 7                   
+           - approved     : 0                   ( 0.0% )
+           - temporary    : 7                   ( 100.0% )
+          assertions      : 35                  
+           - proven       : 35                  ( 100.0% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 0                   ( 0.0% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 50                  
+           - unreachable  : 0                   ( 0.0% )
+           - covered      : 50                  ( 100.0% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+------------------------------------------------------------------------------------------------------------------------
+       Name                                                            |    Result    |  Engine  |  Bound  |  Time    
+------------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]-------------------------------------------------------------------------------------------------------
+[1]   aes_axi4l_dbg.u_axi.u_axi_sva.m_aw_hold:precondition1                 covered         PRE           1    0.000 s      
+[2]   aes_axi4l_dbg.u_axi.u_axi_sva.m_w_hold:precondition1                  covered         PRE           1    0.000 s      
+[3]   aes_axi4l_dbg.u_axi.u_axi_sva.m_ar_hold:precondition1                 covered         PRE           1    0.000 s      
+[4]   aes_axi4l_dbg.u_axi.u_axi_sva.a_b_hold                                proven          N      Infinite    0.000 s      
+[5]   aes_axi4l_dbg.u_axi.u_axi_sva.a_b_hold:precondition1                  covered         N             5    0.021 s      
+[6]   aes_axi4l_dbg.u_axi.u_axi_sva.a_r_hold                                proven          N      Infinite    0.030 s      
+[7]   aes_axi4l_dbg.u_axi.u_axi_sva.a_r_hold:precondition1                  covered         N             5    0.016 s      
+[8]   aes_axi4l_dbg.u_axi.u_axi_sva.a_b_has_req                             proven          N      Infinite    0.044 s      
+[9]   aes_axi4l_dbg.u_axi.u_axi_sva.a_b_has_req:precondition1               covered         N         3 - 5    0.021 s      
+[10]  aes_axi4l_dbg.u_axi.u_axi_sva.a_r_has_req                             proven          N      Infinite    0.016 s      
+[11]  aes_axi4l_dbg.u_axi.u_axi_sva.a_r_has_req:precondition1               covered         N         3 - 5    0.016 s      
+[12]  aes_axi4l_dbg.u_axi.u_axi_sva.a_depth                                 proven          N      Infinite    0.042 s      
+[13]  aes_axi4l_dbg.u_axi.u_axi_sva.a_valid_known                           proven          PRE    Infinite    0.000 s      
+[14]  aes_axi4l_dbg.u_axi.u_axi_sva.a_bresp                                 proven          N      Infinite    0.049 s      
+[15]  aes_axi4l_dbg.u_axi.u_axi_sva.a_bresp:precondition1                   covered         N         3 - 5    0.021 s      
+[16]  aes_axi4l_dbg.u_axi.u_axi_sva.a_rresp                                 proven          PRE    Infinite    0.000 s      
+[17]  aes_axi4l_dbg.u_axi.u_axi_sva.a_rresp:precondition1                   covered         N         3 - 5    0.016 s      
+[18]  aes_axi4l_dbg.u_axi.u_axi_sva.a_rdata                                 proven          N      Infinite    0.047 s      
+[19]  aes_axi4l_dbg.u_axi.u_axi_sva.a_rdata:precondition1                   covered         N         3 - 5    0.016 s      
+[20]  aes_axi4l_dbg.u_axi.u_axi_sva.a_inner_wr                              proven          AM     Infinite    0.744 s      
+[21]  aes_axi4l_dbg.u_axi.u_axi_sva.a_inner_wr:precondition1                covered         N         3 - 4    0.021 s      
+[22]  aes_axi4l_dbg.u_axi.u_axi_sva.a_inner_rd                              proven          AM     Infinite    0.091 s      
+[23]  aes_axi4l_dbg.u_axi.u_axi_sva.a_inner_rd:precondition1                covered         N         3 - 4    0.021 s      
+[24]  aes_axi4l_dbg.u_axi.u_axi_sva.a_wr_to_b                               proven          N      Infinite    0.000 s      
+[25]  aes_axi4l_dbg.u_axi.u_axi_sva.a_wr_to_b:precondition1                 covered         N         3 - 4    0.021 s      
+[26]  aes_axi4l_dbg.u_axi.u_axi_sva.a_rd_to_r                               proven          Ht     Infinite    0.028 s      
+[27]  aes_axi4l_dbg.u_axi.u_axi_sva.a_rd_to_r:precondition1                 covered         N         3 - 4    0.021 s      
+[28]  aes_axi4l_dbg.u_axi.u_axi_sva.a_no_partial_wr                         proven          N      Infinite    0.033 s      
+[29]  aes_axi4l_dbg.u_axi.u_axi_sva.a_no_partial_wr:precondition1           covered         N         3 - 4    0.021 s      
+[30]  aes_axi4l_dbg.u_axi.u_axi_sva.a_b_live                                proven          AM     Infinite    0.022 s      
+[31]  aes_axi4l_dbg.u_axi.u_axi_sva.a_b_live:precondition1                  covered         N         3 - 4    0.021 s      
+[32]  aes_axi4l_dbg.u_axi.u_axi_sva.a_r_live                                proven          N      Infinite    0.010 s      
+[33]  aes_axi4l_dbg.u_axi.u_axi_sva.a_r_live:precondition1                  covered         N         3 - 4    0.021 s      
+[34]  aes_axi4l_dbg.u_axi.u_axi_sva.c_w_before_aw                           covered         Ht            4    0.055 s      
+[35]  aes_axi4l_dbg.u_axi.u_axi_sva.c_aw_before_w                           covered         Ht            4    0.064 s      
+[36]  aes_axi4l_dbg.u_axi.u_axi_sva.c_aw_w_together                         covered         N             3    0.021 s      
+[37]  aes_axi4l_dbg.u_axi.u_axi_sva.c_wr_rd_contend                         covered         Ht            4    0.072 s      
+[38]  aes_axi4l_dbg.u_axi.u_axi_sva.c_slverr                                covered         Ht            5    0.086 s      
+[39]  aes_axi4l_dbg.u_axi.u_axi_sva.c_b_backpressure                        covered         Bm            7    0.149 s      
+[40]  aes_axi4l_dbg.u_axi.u_axi_sva.c_r_backpressure                        covered         Bm            7    0.156 s      
+[41]  aes_axi4l_dbg.u_axi.u_axi_sva.c_wr_every_2                            covered         Bm            9    0.514 s      
+[42]  aes_axi4l_dbg.u_dbg.u_dbg_sva.m_apb_setup:precondition1               covered         Ht            3    0.034 s      
+[43]  aes_axi4l_dbg.u_dbg.u_dbg_sva.m_apb_end:precondition1                 covered         N             3    0.021 s      
+[44]  aes_axi4l_dbg.u_dbg.u_dbg_sva.m_apb_stable:precondition1              covered         Ht            3    0.034 s      
+[45]  aes_axi4l_dbg.u_dbg.u_dbg_sva.m_apb_enable:precondition1              covered         N             3    0.021 s      
+[46]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_wq_bound                              proven          AM     Infinite    0.088 s      
+[47]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_b_paired                              proven          N      Infinite    1.681 s      
+[48]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_b_paired:precondition1                covered         Ht            5    0.093 s      
+[49]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_r_paired                              proven          AM     Infinite    0.126 s      
+[50]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_r_paired:precondition1                covered         Ht            5    0.104 s      
+[51]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_wq_count                              proven          AM     Infinite    0.035 s      
+[52]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_rq_count                              proven          Mpcustom4  Infinite  1.453 s    
+[53]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_level                                 proven          Mpcustom4  Infinite  1.562 s    
+[54]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_flags                                 proven          PRE    Infinite    0.000 s      
+[55]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_no_pop_empty                          proven          Hp     Infinite    0.102 s      
+[56]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_no_pop_empty:precondition1            covered         Ht            6    0.124 s      
+[57]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_push_room                             proven          Hp     Infinite    0.103 s      
+[58]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_push_room:precondition1               covered         N             3    0.021 s      
+[59]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_level_next                            proven          Mpcustom4  Infinite  1.674 s    
+[60]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_level_next:precondition1              covered         N             3    0.021 s      
+[61]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_ovf_count                             proven          N      Infinite    0.062 s      
+[62]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_ovf_count:precondition1               covered         B            21    0.240 s      
+[63]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_push_first                            proven          Hp     Infinite    4.109 s      
+[64]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_push_first:precondition1              covered         Ht            5    0.113 s      
+[65]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_push_second                           proven          Hp     Infinite    4.109 s      
+[66]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_push_second:precondition1             covered         Ht            6    0.134 s      
+[67]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_clr_level                             proven          Mpcustom4  Infinite  2.365 s    
+[68]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_clr_level:precondition1               covered         Ht            3    0.044 s      
+[69]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_axis_hold                             proven          Hp     Infinite    4.109 s      
+[70]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_axis_hold:precondition1               covered         Ht            6    0.142 s      
+[71]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_axis_last                             proven          PRE    Infinite    0.000 s      
+[72]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_axis_last:precondition1               covered         Ht            6    0.124 s      
+[73]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_axis_off                              proven          PRE    Infinite    0.000 s      
+[74]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_axis_off:precondition1                covered         N             3    0.021 s      
+[75]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_pready                                proven          PRE    Infinite    0.000 s      
+[76]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_pslverr                               proven          PRE    Infinite    0.000 s      
+[77]  aes_axi4l_dbg.u_dbg.u_dbg_sva.a_pslverr:precondition1                 covered         N         3 - 4    0.021 s      
+[78]  aes_axi4l_dbg.u_dbg.u_dbg_sva.c_full                                  covered         B            21    0.163 s      
+[79]  aes_axi4l_dbg.u_dbg.u_dbg_sva.c_overflow                              covered         B       12 - 21    0.240 s      
+[80]  aes_axi4l_dbg.u_dbg.u_dbg_sva.c_b_and_r                               covered         Ht            6    0.134 s      
+[81]  aes_axi4l_dbg.u_dbg.u_dbg_sva.c_two_pushed                            covered         Ht            6    0.134 s      
+[82]  aes_axi4l_dbg.u_dbg.u_dbg_sva.c_two_in_flight                         covered         Bm            7    0.192 s      
+[83]  aes_axi4l_dbg.u_dbg.u_dbg_sva.c_clr_pending                           covered         Ht            6    0.149 s      
+[84]  aes_axi4l_dbg.u_dbg.u_dbg_sva.c_stop_pending                          covered         Bm            7    0.202 s      
+[85]  aes_axi4l_dbg.u_dbg.u_dbg_sva.c_stream_drain                          covered         Ht            6    0.157 s      

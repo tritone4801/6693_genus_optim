@@ -43,6 +43,42 @@ module tb_top;
   end
   bind aes_axi4l aes_axi4l_sva u_axi_sva (.*);
   bind aes_pmu aes_pmu_sva u_pmu_sva (.*);
+`elsif AES_DBG
+  // DUT = AXI4-Lite wrapper + debug monitor (APB debug port, AXI-Stream trace port).
+  apb_if apb (clk);
+  axis_if axis (clk);
+  dbg_obs_if obs (clk);
+  aes_axi4l_dbg dut (
+    .aclk(clk), .aresetn(vif.reset_n), .core_rst_n(1'b1),
+    .s_axi_awaddr(axi.awaddr), .s_axi_awprot(axi.awprot), .s_axi_awvalid(axi.awvalid), .s_axi_awready(axi.awready),
+    .s_axi_wdata(axi.wdata), .s_axi_wstrb(axi.wstrb), .s_axi_wvalid(axi.wvalid), .s_axi_wready(axi.wready),
+    .s_axi_bresp(axi.bresp), .s_axi_bvalid(axi.bvalid), .s_axi_bready(axi.bready),
+    .s_axi_araddr(axi.araddr), .s_axi_arprot(axi.arprot), .s_axi_arvalid(axi.arvalid), .s_axi_arready(axi.arready),
+    .s_axi_rdata(axi.rdata), .s_axi_rresp(axi.rresp), .s_axi_rvalid(axi.rvalid), .s_axi_rready(axi.rready),
+    .dbg_psel(apb.psel), .dbg_penable(apb.penable), .dbg_pwrite(apb.pwrite), .dbg_paddr(apb.paddr),
+    .dbg_pwdata(apb.pwdata), .dbg_prdata(apb.prdata), .dbg_pready(apb.pready), .dbg_pslverr(apb.pslverr),
+    .m_axis_trace_tdata(axis.tdata), .m_axis_trace_tvalid(axis.tvalid),
+    .m_axis_trace_tready(axis.tready), .m_axis_trace_tlast(axis.tlast));
+  always @* begin
+    vif.cs = dut.u_axi.u_aes.cs; vif.we = dut.u_axi.u_aes.we; vif.address = dut.u_axi.u_aes.address;
+    vif.write_data = dut.u_axi.u_aes.write_data; vif.read_data = dut.u_axi.u_aes.read_data;
+  end
+  assign obs.aresetn = vif.reset_n;
+  assign {obs.awaddr, obs.awvalid, obs.awready, obs.wdata, obs.wvalid, obs.wready, obs.bresp, obs.bvalid, obs.bready}
+       = {axi.awaddr, axi.awvalid, axi.awready, axi.wdata, axi.wvalid, axi.wready, axi.bresp, axi.bvalid, axi.bready};
+  assign {obs.araddr, obs.arvalid, obs.arready, obs.rdata, obs.rresp, obs.rvalid, obs.rready}
+       = {axi.araddr, axi.arvalid, axi.arready, axi.rdata, axi.rresp, axi.rvalid, axi.rready};
+  assign {obs.psel, obs.penable, obs.pwrite, obs.paddr, obs.pwdata, obs.prdata, obs.pready, obs.pslverr}
+       = {apb.psel, apb.penable, apb.pwrite, apb.paddr, apb.pwdata, apb.prdata, apb.pready, apb.pslverr};
+  assign {obs.tdata, obs.tvalid, obs.tready, obs.tlast} = {axis.tdata, axis.tvalid, axis.tready, axis.tlast};
+  bind aes aes_sva #(.MAX_BUSY(300)) u_sva (.*);
+  bind aes_axi4l aes_axi4l_sva u_axi_sva (.*);
+  bind aes_dbg_mon aes_dbg_mon_sva #(.DEPTH(DEPTH), .AW(AW)) u_dbg_sva (.*);
+  initial begin
+    uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top*", "apb_vif", apb);
+    uvm_config_db#(virtual axis_if)::set(null, "uvm_test_top*", "axis_vif", axis);
+    uvm_config_db#(virtual dbg_obs_if)::set(null, "uvm_test_top*", "dbg_obs", obs);
+  end
 `elsif AES_AXI
   // DUT = AXI4-Lite wrapper; the UVM agent drives the AXI channels.
   aes_axi4l dut (
@@ -111,6 +147,9 @@ module tb_top;
     uvm_config_db#(virtual axi4l_if)::set(null, "uvm_test_top*", "axi_vif", axi);
     uvm_config_db#(virtual aes_lp_if)::set(null, "uvm_test_top*", "lp_vif", lp);
 `ifdef AES_AXI
+    uvm_config_db#(bit)::set(null, "uvm_test_top*", "use_axi", 1'b1);
+`endif
+`ifdef AES_DBG
     uvm_config_db#(bit)::set(null, "uvm_test_top*", "use_axi", 1'b1);
 `endif
 `ifdef AES_LP
