@@ -19,6 +19,13 @@
 // word): 16 per round + 4 per key-expansion step = 200 in total, so the S-box
 // implementation dominates area and power. Only the valid bits are reset; the
 // data registers load only on a valid stage (an enable, used by clock gating).
+//
+// Reset: reset_n is sampled by a 2-flop synchronizer and clears the valid chain
+// synchronously, so assertion and release both take effect RST_SYNC = 2 cycles after
+// reset_n is sampled, and no register changes off the clock edge. (With an asynchronous
+// clear of v, a reset asserted during traffic moved the stage load enables at an
+// arbitrary time, inside the setup/hold window of the data registers at slow corners.)
+// The clock must run for a reset to take effect.
 //======================================================================
 `default_nettype none
 
@@ -92,9 +99,13 @@ module aes128_pipe (
   wire [128 * LATENCY - 1 : 0]       st_nx;   // slice i: next st[i] (i = 1..11)
   wire [128 * (LATENCY - 1) - 1 : 0] rk_nx;   // slice i: next rk[i] (i = 1..10)
 
-  always @(posedge clk or negedge reset_n) begin
-    if (!reset_n) v <= {LATENCY{1'b0}};
-    else          v <= {v[LATENCY - 2 : 0], in_valid};
+  // Reset synchronizer (no asynchronous clear): rst_sync[1] is reset_n two edges late.
+  reg [1 : 0] rst_sync;
+  always @(posedge clk) rst_sync <= {rst_sync[0], reset_n};
+
+  always @(posedge clk) begin
+    if (!rst_sync[1]) v <= {LATENCY{1'b0}};
+    else              v <= {v[LATENCY - 2 : 0], in_valid};
   end
 
   integer s;

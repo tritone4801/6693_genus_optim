@@ -119,6 +119,9 @@ mux on the live CONFIG.encdec bit and `result_valid` is not cleared when CONFIG 
 AW, W and AR buffers (AW and W in either order), one core access per cycle with alternating
 priority when a read and a write wait together, SLVERR for writes without all four WSTRB bits
 (aes.v has no byte enables), and no combinational path from an AXI input to an AXI output.
+`aresetn` goes through a 2-flop reset synchronizer (asynchronous assert, release on the second
+`aclk` edge), and READY stays low until it releases. Gate-level simulation of the first build,
+which had no synchronizer, found recovery violations at reset release (`pnr_opt/README.md`).
 
 The same UVM sequences, scoreboard and coverage run unchanged; only the agent differs. The AXI
 driver randomizes AW/W order (AW first, W first, together) and READY timing (asserted early or
@@ -130,7 +133,7 @@ writes to every writable register with checked operations.
 |---|---|
 | UVM regression (native tests + strobe test) | **17/17 per design pass** (34 runs); 90 partial-strobe writes answered SLVERR with no effect |
 | AXI covergroup (channel order, READY wait, response) | 100% |
-| Wrapper code coverage (simulation) | line 100%, branch 100%, condition 86.5%, toggle 94.7% |
+| Wrapper code coverage (simulation) | line 100%, branch 100%, condition 86.9%, toggle 94.7% |
 | JasperGold, core black-boxed (any `read_data`) | **16/16 assertions proven** (unbounded), 25/25 covers |
 | Bug injection (5 wrapper mutants) | all 5 caught by JasperGold |
 
@@ -149,7 +152,11 @@ holes are the same arbitration terms.
 Testbench bug found on the way: a reset during an AXI access left the driver waiting forever for
 a response the wrapper had dropped, and an access started while reset was still asserted looked
 accepted (READY is 1 in reset). The driver now aborts the access on reset and starts none while
-reset is asserted.
+reset is asserted. With the synchronizer, READY stays low for 2 cycles after reset. That
+exposed a second driver bug: after a reset during the AW-to-W gap, the driver raised WVALID
+for the aborted access and dropped it a cycle later without a handshake, which the
+master-side SVA (`m_w_hold`) flagged. An aborted access no longer raises VALID, and a reset
+clears the master's VALIDs at once.
 
 ## Low-power top with UPF (`LP=1`)
 
@@ -190,13 +197,17 @@ no-isolation mutant first passed the scoreboard (only the AXI SVA caught it). It
 `pnr_opt/rtl_ext/aes128_pipe.v`: fully unrolled AES-128 encryptor, one block per cycle with a new
 key per block, fixed 12-cycle latency, built from the design tree's S-box module (200 S-boxes).
 Each stage is one S-box layer plus MixColumns/AddRoundKey or the key-schedule XOR chain; round key
-r is computed one stage before round r uses it. Only the valid bits are reset.
+r is computed one stage before round r uses it. Only the valid bits are reset, synchronously,
+through a 2-flop synchronizer: `reset_n` takes effect on the second clock edge (`RST_SYNC=2`).
+The first version cleared `v` asynchronously; its gate-level reset test failed at SS (below).
 
 `tb_pipe/`: driver with random gaps (back to back, 1, 2-5, 6-20 idle cycles, random data while
 idle), monitor of input and output transactions with cycle stamps, scoreboard that predicts every
 ciphertext with the C model and checks order, exact latency and that every accepted block comes
 out (a reset drops what is in flight). Port-level SVA (also bound at gate level): fixed latency,
-empty after reset, no X on a valid output.
+empty after reset, no X on a valid output. The monitor and the SVA model the 2-cycle reset
+delay; a mutant that resets `v` from the first synchronizer flop is caught by both the
+scoreboard and the empty-after-reset assertion.
 
 | Check | Result |
 |---|---|
@@ -233,6 +244,7 @@ netlists pass.
 | signoff ECO, winner hm10 (Tempus clean; Innovus 1 hold path at -0.29 ps) | 6/6 | 6/6 | 6/6 | 6/6 |
 | signoff ECO, original + clock gating d0.55 | 6/6 | 6/6 | 6/6 | 6/6 |
 | signoff ECO, winner + clock gating d0.60 | 6/6 | 6/6 | 6/6 | 6/6 |
+| signoff ECO, original in the AXI4-Lite wrapper (`AXI=1`) | 6/6 | 6/6 | 6/6 | 6/6 |
 
 **All runs pass with 0 timing violations and 0 scoreboard errors** (the busy test also confirms
 the AES-1 fix survives synthesis and P&R). The winner's remaining Innovus hold path is on the FF
@@ -242,15 +254,18 @@ Pipeline netlists (`PIPE=1`, 5 tests per corner: FIPS, 3 random including back-t
 
 | Netlist | zero | min (FF) | typ (TT) | max (SS) |
 |---|---|---|---|---|
-| original S-box pipeline, signoff ECO pass 3 | 5/5 | 5/5 | 5/5 | 4/5 |
-| winner S-box pipeline, signoff ECO pass 2 | 5/5 | 5/5 | 5/5 | 4/5 |
+| original S-box pipeline, d0.60, signoff ECO pass 2 (closed in Innovus and Tempus) | 5/5 | 5/5 | 5/5 | 5/5 |
+| winner S-box pipeline, d0.55, signoff ECO pass 2 (1 FF hold path at -6.5 ps in STA) | 5/5 | 5/5 | 5/5 | 5/5 |
 
-The SS failures are setup/hold timing checks in `pipe_reset_test` (original: 28 in three
-cycles; winner: 5 in one cycle), with 0 scoreboard errors. Each falls in the cycle where the
-test asserts the asynchronous reset in the middle of traffic. A clearing `v[s-1]` moves the
-stage-s load enable inside the setup/hold window, and the captured value is discarded because
-`v[s]` is reset in the same cycle (`pnr_opt/README.md`). The SAIF for the pipelines is one
-random run of 1,000 blocks back to back.
+All runs pass with 0 timing violations and 0 scoreboard errors. With the first,
+asynchronous-reset RTL, `pipe_reset_test` failed at SS on both netlists (original: 28
+setup/hold violations in three cycles; winner: 5 in one cycle), all in the cycle where the
+test asserted reset during traffic: a clearing `v[s-1]` moved the stage-s load enable inside
+the setup/hold window. The synchronous reset removed them (`pnr_opt/README.md`). The winner's
+remaining FF hold path is on a key-schedule bit; simulation at the FF corner does not flag
+it, but STA covers all paths and simulation only the ones the tests exercise, so that
+netlist is not counted as signed off. The SAIF for the pipelines is one random run of 1,000
+blocks back to back.
 
 Switching activity for power (`saif` mode, `DUMP_SAIF`): one random run of 200 ops (new key on 1/3
 of ops, enc/dec, 128/256), toggles recorded in the DUT from reset release to the end of the test.
@@ -269,9 +284,10 @@ SDF annotation: 0 errors, ~22k warnings, all model/SDF mismatches in the ASAP7 c
 than the design: recovery/removal checks whose conditions the cell models lack (~12k), negative
 recovery/removal values VCS does not support (~10k), negative setup/hold limits that did not converge
 and were clamped at zero (~3k), half-adder IOPATHs missing from the model (744), interconnect to top
-ports (32). Reset recovery/removal is therefore not checked in simulation, and the SDC false-paths `reset_n`, so
-STA does not check it either; the secworks top has no reset synchronizer, so an SoC integration
-would need one (deassertion synchronized to `clk`).
+ports (32). Many reset recovery/removal checks are therefore not annotated (the ones that are
+caught the AXI reset-release problem above), and the SDC false-paths `reset_n`, so STA does not
+check it either; the secworks top has no reset synchronizer, so an SoC integration would need
+one (deassertion synchronized to `clk`), as the AXI wrapper and the pipeline now have.
 
 ## Xcelium status
 

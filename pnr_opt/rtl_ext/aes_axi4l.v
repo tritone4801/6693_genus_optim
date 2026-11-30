@@ -13,11 +13,16 @@
 //   answer SLVERR; every other access answers OKAY (unmapped addresses behave
 //   as in aes.v: writes ignored, reads return 0).
 // - No combinational path from any AXI input to any AXI output: the READY
-//   outputs depend only on the buffer state, VALID/data outputs are registered.
+//   outputs depend only on the buffer and reset state, VALID/data outputs are registered.
 // - Throughput: one write (or read) every 2 cycles; latency AW/W accepted ->
 //   BVALID 2 cycles, AR accepted -> RVALID 2 cycles.
 // - core_rst_n: extra reset for the AES core only (power-up sequencing in
 //   aes_lp_top.v); the core is reset by aresetn OR core_rst_n. Tie to 1 if unused.
+// - Reset: aresetn goes through a 2-flop synchronizer (asynchronous assert,
+//   release on the second aclk edge), so the release reaching the ~3,000 reset
+//   pins is a timed recovery path from a flop rather than an untimed port path.
+//   READY is held low until the synchronized reset releases: a master may start
+//   a transfer on the first edge after aresetn rises.
 //======================================================================
 `default_nettype none
 
@@ -77,17 +82,24 @@ module aes_axi4l (
   wire [31:0] write_data = w_data;
   wire [31:0] read_data;
 
-  assign s_axi_awready = !aw_full;
-  assign s_axi_wready  = !w_full;
-  assign s_axi_arready = !ar_full;
+  // Reset synchronizer: rst_n_s releases on the second aclk edge after aresetn rises.
+  reg [1:0] rst_sync;
+  always @(posedge aclk or negedge aresetn)
+    if (!aresetn) rst_sync <= 2'b00;
+    else          rst_sync <= {rst_sync[0], 1'b1};
+  wire rst_n_s = rst_sync[1];
+
+  assign s_axi_awready = !aw_full && rst_n_s;
+  assign s_axi_wready  = !w_full  && rst_n_s;
+  assign s_axi_arready = !ar_full && rst_n_s;
   assign s_axi_bvalid  = bvalid_r;
   assign s_axi_bresp   = bresp_r;
   assign s_axi_rvalid  = rvalid_r;
   assign s_axi_rdata   = rdata_r;
   assign s_axi_rresp   = RESP_OKAY;
 
-  always @(posedge aclk or negedge aresetn) begin
-    if (!aresetn) begin
+  always @(posedge aclk or negedge rst_n_s) begin
+    if (!rst_n_s) begin
       aw_full  <= 1'b0; aw_addr <= 8'h0;
       w_full   <= 1'b0; w_data  <= 32'h0; w_strb <= 4'h0;
       ar_full  <= 1'b0; ar_addr <= 8'h0;
@@ -96,9 +108,9 @@ module aes_axi4l (
       last_wr  <= 1'b0;
     end else begin
       // Accept (READY = !full, so accept and issue never coincide on a channel)
-      if (s_axi_awvalid && !aw_full) begin aw_full <= 1'b1; aw_addr <= s_axi_awaddr[9:2]; end
-      if (s_axi_wvalid  && !w_full)  begin w_full  <= 1'b1; w_data  <= s_axi_wdata; w_strb <= s_axi_wstrb; end
-      if (s_axi_arvalid && !ar_full) begin ar_full <= 1'b1; ar_addr <= s_axi_araddr[9:2]; end
+      if (s_axi_awvalid && s_axi_awready) begin aw_full <= 1'b1; aw_addr <= s_axi_awaddr[9:2]; end
+      if (s_axi_wvalid  && s_axi_wready)  begin w_full  <= 1'b1; w_data  <= s_axi_wdata; w_strb <= s_axi_wstrb; end
+      if (s_axi_arvalid && s_axi_arready) begin ar_full <= 1'b1; ar_addr <= s_axi_araddr[9:2]; end
 
       // Write issue -> B
       if (grant_wr) begin
@@ -125,7 +137,7 @@ module aes_axi4l (
 
   aes u_aes (
     .clk       (aclk),
-    .reset_n   (aresetn & core_rst_n),
+    .reset_n   (rst_n_s & core_rst_n),
     .cs        (cs),
     .we        (we),
     .address   (address),

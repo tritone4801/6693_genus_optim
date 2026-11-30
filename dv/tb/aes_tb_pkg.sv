@@ -118,7 +118,12 @@ package aes_tb_pkg;   // not "aes_pkg": that name is taken by the OpenTitan Canr
     endtask
     task run_phase(uvm_phase phase);
       idle();
-      fork forever begin @(negedge vif.aresetn); n_resets++; end join_none
+      // A reset clears the master's VALIDs at once, as a real master is reset (AXI: VALID low
+      // during reset), so no VALID is dropped later without a handshake.
+      fork forever begin
+        @(negedge vif.aresetn); n_resets++;
+        vif.awvalid = 1'b0; vif.wvalid = 1'b0; vif.arvalid = 1'b0;
+      end join_none
       forever begin
         seq_item_port.get_next_item(req);
         repeat (req.delay) @(vif.drv_cb);
@@ -149,26 +154,31 @@ package aes_tb_pkg;   // not "aes_pkg": that name is taken by the OpenTitan Canr
       fork
         begin
           if (order == 1) repeat (gap) @(vif.drv_cb);
-          vif.drv_cb.awvalid <= 1; vif.drv_cb.awaddr <= {t.addr, 2'b00};
-          do @(vif.drv_cb); while (!vif.drv_cb.awready && !aborted());
-          vif.drv_cb.awvalid <= 0;
+          if (!aborted()) begin   // a reset during the gap ends the access before VALID
+            vif.drv_cb.awvalid <= 1; vif.drv_cb.awaddr <= {t.addr, 2'b00};
+            do @(vif.drv_cb); while (!vif.drv_cb.awready && !aborted());
+            vif.drv_cb.awvalid <= 0;
+          end
         end
         begin
           if (order == 0) repeat (gap) @(vif.drv_cb);
-          vif.drv_cb.wvalid <= 1; vif.drv_cb.wdata <= t.wdata; vif.drv_cb.wstrb <= t.wstrb;
-          do @(vif.drv_cb); while (!vif.drv_cb.wready && !aborted());
-          vif.drv_cb.wvalid <= 0;
+          if (!aborted()) begin
+            vif.drv_cb.wvalid <= 1; vif.drv_cb.wdata <= t.wdata; vif.drv_cb.wstrb <= t.wstrb;
+            do @(vif.drv_cb); while (!vif.drv_cb.wready && !aborted());
+            vif.drv_cb.wvalid <= 0;
+          end
         end
       join
-      wait_resp(1);
+      if (!aborted()) wait_resp(1);
       t.resp = vif.drv_cb.bresp;
     endtask
     task do_read(aes_bus_item t);
       @(vif.drv_cb);
+      if (aborted()) return;
       vif.drv_cb.arvalid <= 1; vif.drv_cb.araddr <= {t.addr, 2'b00};
       do @(vif.drv_cb); while (!vif.drv_cb.arready && !aborted());
       vif.drv_cb.arvalid <= 0;
-      wait_resp(0);
+      if (!aborted()) wait_resp(0);
       t.rdata = vif.drv_cb.rdata; t.resp = vif.drv_cb.rresp;
     endtask
   endclass

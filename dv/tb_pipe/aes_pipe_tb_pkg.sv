@@ -72,9 +72,12 @@ package aes_pipe_tb_pkg;
     endfunction
     task run_phase(uvm_phase phase);
       longint cyc = 0; bit in_reset = 0;
+      bit [1:0] rst_hist = '0;   // the DUT sees reset_n RST_SYNC = 2 edges late (synchronizer)
       forever begin
+        bit rst_eff_n;
         @(vif.mon_cb); cyc++;
-        if (!vif.mon_cb.reset_n) begin
+        rst_eff_n = rst_hist[1]; rst_hist = {rst_hist[0], vif.mon_cb.reset_n};
+        if (!rst_eff_n) begin
           if (!in_reset) begin pipe_item r = pipe_item::type_id::create("reset"); r.is_reset = 1; ap_in.write(r); end
           in_reset = 1; continue;
         end

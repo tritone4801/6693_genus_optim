@@ -71,6 +71,20 @@ EXPORT_PLUG = [
 ]
 
 
+# place_pre plug: right-side padding (in sites) on the pin-dense complex gates, whose M1/M2
+# pin access caused the remaining route shorts (original + clock gating).
+PAD_CELLS = "AOI322* AOI221* AOI222* OAI322* OAI221* OAI222*"
+
+
+def PAD_PLUG(n):
+    return [
+        "set pad_cells {}",
+        "foreach pat {%s} { foreach c [get_db base_cells $pat] { lappend pad_cells [get_db $c .name] } }" % PAD_CELLS,
+        "foreach c $pad_cells { set_cell_padding -cells $c -right_side %d }" % n,
+        'puts "AES_KNOB cell_padding=%d cells=[llength $pad_cells]"' % n,
+    ]
+
+
 def script_patches(knob):
     """knob -> [(script, old line, new text)] applied to the course pnr scripts."""
     if re.fullmatch(r"skew\d+", knob):
@@ -108,6 +122,9 @@ def apply_knobs(rundir, spec):
             continue
         if k == "tie":
             plugs.setdefault("place_post", []).extend(["# knob tie"] + TIE_PLUG)
+            continue
+        if re.fullmatch(r"pad\d+", k):   # N sites of right-side padding on pin-dense AOI/OAI cells
+            plugs.setdefault("place_pre", []).extend(["# knob " + k] + PAD_PLUG(int(k[3:])))
             continue
         if k == "cg":   # Genus clock-gating insertion (course 1_elaborate.tcl turns it off)
             el = os.path.join(rundir, "syn", "scripts", "1_elaborate.tcl")

@@ -7,14 +7,21 @@ module aes_pipe_sva #(parameter int LATENCY = 12) (
   input logic         out_valid,
   input logic [127:0] out_block
 );
+  // The DUT samples reset_n through a 2-flop synchronizer: the reset the pipeline sees
+  // at an edge is reset_n as sampled RST_SYNC edges earlier.
+  localparam int RST_SYNC = 2;
+  logic [RST_SYNC-1:0] rst_hist = '0;
+  always @(posedge clk) rst_hist <= {rst_hist[RST_SYNC-2:0], reset_n};
+  wire rst_eff_n = rst_hist[RST_SYNC-1];
+
   default clocking @(posedge clk); endclocking
-  default disable iff (!reset_n);
+  default disable iff (!rst_eff_n);
 
   // Cycles since reset release (saturating): the latency check needs LATENCY
   // cycles of history inside the same reset period.
   int unsigned since_reset;
-  always_ff @(posedge clk or negedge reset_n)
-    if (!reset_n) since_reset <= 0;
+  always_ff @(posedge clk)
+    if (!rst_eff_n) since_reset <= 0;
     else if (since_reset < LATENCY + 1) since_reset <= since_reset + 1;
 
   // Fixed latency, nothing created or dropped.
