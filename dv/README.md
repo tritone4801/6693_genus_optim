@@ -20,7 +20,9 @@ switchable power domain (UPF), and a fully unrolled AES-128 pipeline.
 | Pipeline | `tb_pipe/` | streaming agent, latency/order scoreboard, port-level SVA for `aes128_pipe` |
 | Register model | `tb/aes_ral_pkg.sv` | UVM RAL block, adapter, explicit predictor, RAL tests (all DUT modes) |
 | Debug monitor | `tb/dbg_if.sv`, `tb/aes_dbg_pkg.sv`, `tb/aes_dbg_mon_sva.sv`, `formal/dbg_formal.tcl`, `formal/dbg_mutants.sh` | APB master, AXI-Stream sink, cycle-level reference model, tests; SVA, proofs and mutants for `aes_dbg_mon` |
-| Runner | `run.sh` | `compile`, `sim`, `regress` for Xcelium (default) or VCS (`SIM=vcs`); `gls` gate-level runs and `saif` activity capture (VCS); `AXI=1`, `LP=1`, `PIPE=1`, `DBG=1` select the other DUTs |
+| JTAG + cross-trigger | `tb/aes_jtag_pkg.sv`, `tb/aes_jtag_sva.sv`, `formal/jtag_formal.tcl`, `formal/jtag_mutants.sh` | JTAG probe on its own clock, debug-bus log, TAP/DBGACC/cross-trigger tests; SVA, two-clock proofs and mutants |
+| DMA subsystem | `tb_dma/`, `tb/aes_dma_sva.sv`, `formal/dma_fv.sv`, `formal/dma_formal.tcl` | CPU AXI4-Lite BFM, AXI4 memory model, C-model scoreboard; protocol, crossbar and DMA checks; formal harnesses |
+| Runner | `run.sh` | `compile`, `sim`, `regress` for Xcelium (default) or VCS (`SIM=vcs`); `gls` gate-level runs and `saif` activity capture (VCS); `AXI=1`, `LP=1`, `PIPE=1`, `DBG=1`, `JTAG=1`, `DMA=1` select the other DUTs |
 
 The scoreboard is black-box: it rebuilds register state from monitored bus traffic,
 latches key/keylen at `CTRL.init`, computes the expected block with the C model at
@@ -235,7 +237,7 @@ Verification:
 | UVM regression, `DBG=1` (native + strobe tests, RAL tests, 4 APB + 4 stream + 2 trigger seeds) | **30/30 pass** on original and winner |
 | Reference-model checks per run | 820-910 APB reads in the APB tests (340-380 entries popped, 420-510 dropped on overflow); 910-990 stream beats in the stream tests, with 3-8 clears and 5-9 stream_en clears during a pending beat |
 | Monitor code coverage (`u_dbg`, simulation) | line 91.8%, condition 91.8%, branch 91.7%, toggle 72.1% (upper counter/timestamp bits) |
-| JasperGold, `aes_axi4l_dbg` with aes.v black-boxed | **35/35 assertions proven** (16 wrapper + 19 monitor), 50/50 covers including B+R in one cycle, two writes and two reads in flight, two entries pushed in one cycle, trace_clr with a pending beat |
+| JasperGold, `aes_axi4l_dbg` with aes.v black-boxed | **37/37 assertions proven** (16 wrapper + 21 monitor, incl. the 2 cross-trigger freeze checks), covers including B+R in one cycle, two writes and two reads in flight, two entries pushed in one cycle, trace_clr with a pending beat |
 | Bug injection (`formal/dbg_mutants.sh`, 7 mutants) | **7/7 caught** |
 
 The mutants (each one a bug class the design has to avoid):
@@ -258,6 +260,134 @@ the same cycle and the queues never hold two entries in simulation. Those paths 
 proven only in formal (they are most of the monitor's missing line coverage). One testbench bug
 was found: the reference model applied a new CTRL.cnt_en in the same edge as the CTRL write (one
 count early); the RTL was right.
+
+## JTAG debug port and cross-trigger (`JTAG=1`)
+
+`pnr_opt/rtl_ext/aes_axi4l_jtag.v` is the debug-monitor design plus three blocks. Register maps
+and protocols are in each RTL header.
+
+- **`aes_jtag_dap.v`: an IEEE 1149.1 TAP with a JTAG-to-APB access port, on its own clock (TCK).**
+  - 16-state TAP and a 4-bit IR: IDCODE (selected in Test-Logic-Reset), BYPASS (and every
+    unused code), and DBGACC.
+  - DBGACC is a 42-bit DR: op (read, write, or poll), address and write data in; busy, PSLVERR,
+    overrun and read data captured out.
+  - Each read or write becomes one APB transfer in the aclk domain through a toggle handshake
+    with 2-flop synchronizers both ways. The request and response buses are read only after their
+    synchronized toggle.
+- **`aes_apb_arb.v`: round-robin arbiter.** It puts the external APB port and the JTAG port on one
+  debug bus. A master that waited still gets a setup phase on the slave side.
+- **`aes_cti.v`: cross-trigger interface.** 4 inputs, 4 channels, 4 sticky outputs, programmed
+  over the debug bus at 0x80-0xFF.
+  - Inputs: monitor trigger match, trace full, SLVERR, and an asynchronous external input.
+  - Outputs: freeze the trace, freeze the counters, an external trigger out, and `dbg_irq`.
+
+Two design fixes came out of verification:
+
+- **Polls must not start accesses.** With the first DR layout every scan was a request, so a poll
+  issued a new read of address 0. A probe that scans faster than the bus round trip (here, no
+  Run-Test/Idle cycles) then saw its own previous poll busy forever. The simulation livelocked;
+  the formal liveness proof did not catch it, because busy did clear between polls. The op field
+  now has a poll code that starts nothing (`a_poll_inert`).
+- **The captured value is a poll.** Capture-DR followed by Update-DR with no shift is a legal TAP
+  walk, and it updates with whatever was captured. The status bits used to sit where the op field
+  is, so `busy = 1` read back as op = read. Status moved up and the captured op is always 00
+  (`a_cap_poll`).
+
+Verification:
+
+- **Testbench (`tb/aes_jtag_pkg.sv`).** A JTAG probe on a 33 ns TCK, asynchronous to the 10 ns
+  aclk: it drives TMS/TDI on the falling edge and samples TDO on the rising edge.
+  - A log of every transfer the JTAG port wins on the debug bus. Each DBGACC result must match
+    exactly one logged transfer with the same request.
+  - The debug-monitor reference model watches the monitor's own APB port behind the arbiter, so it
+    checks JTAG and APB accesses alike, and follows the freeze inputs.
+- **Tests.**
+  - `aes_jtag_tap_test`: IDCODE after reset, IR capture pattern, BYPASS on all 14 non-IDCODE/DBGACC
+    codes, 20 random TMS walks each ended by five TMS = 1, TRST, unshifted scans, then DBGACC
+    reads/writes of both blocks and PSLVERR.
+  - `aes_jtag_dbg_test`: JTAG and the external APB master on the bus at once, during random AES
+    traffic with the trace running. Two seeds use no Run-Test/Idle cycles, so most polls find the
+    port busy.
+  - `aes_cti_test`: the four routing scenarios (trigger match to trace freeze and trigger out;
+    asynchronous input to `dbg_irq`; SLVERR to counter freeze; software pulse), INTACK, and
+    glben = 0.
+- **SVA (`tb/aes_jtag_sva.sv`)** in simulation and in JasperGold with both clocks.
+  - TAP: an independent model of the 1149.1 state diagram; five TMS = 1 reach Test-Logic-Reset;
+    IDCODE reselected; TDO and TDO enable from the falling edge.
+  - Crossing: the APB transfer carries the TCK-side request; exactly one transfer per accepted
+    request; response registers change only while the TCK side is busy; busy always clears.
+  - Arbiter: slave-side APB rules (setup before access, fields stable), routing, round robin as a
+    bounded safety property, no starvation.
+  - Cross-trigger: routing, end-to-end latency, stickiness, INTACK vs a new event, glben.
+
+| Check | Result |
+|---|---|
+| UVM regression, `JTAG=1` (all `DBG=1` tests on the new top + 2 TAP + 4 JTAG/APB + 3 cross-trigger seeds) | **39/39 pass** |
+| `DBG=1` regression after the monitor changes (freeze inputs tied off) | **30/30 pass** |
+| Coverage (simulation) | DAP line 96.4%, branch 96.8%, FSM 67.5% (TAP arcs: the formal model covers all 16 states); arbiter and cross-trigger line and branch 100% |
+| JasperGold, `aes_axi4l_jtag` (aes.v black-boxed), aclk = TCK | **all 175 assertions proven** (TAP, crossing, arbiter, cross-trigger, monitor, AXI wrapper), 193 covers, 16 min |
+| Same, TCK 3x slower / 3x faster than aclk | **all 172 safety assertions proven** (2-3 min each); the three liveness checks (busy clears, both masters served) undetermined after 40 min |
+| Bug injection (`formal/jtag_mutants.sh`, 12 mutants) | **12/12 caught** |
+
+| Mutant | Caught by |
+|---|---|
+| Exit2-DR with TMS = 0 goes to Pause-DR | `a_tap_model` |
+| Test-Logic-Reset does not reselect IDCODE | `a_tlr_idcode` |
+| request accepted while one is in flight | `a_req_hold`, `a_xfer_fields`, `a_one_xfer_a`, `a_rsp_safe`, `a_done_when_idle` |
+| acknowledge in the setup phase, before the slave answers | `a_xfer_fields`, `a_one_xfer_a`, `a_rsp_safe`, `a_done_when_idle` |
+| capture reads the response while it may change | `a_cap_busy` |
+| status bits in the op field of the capture | `a_cap_busy`, `a_cap_poll` |
+| a poll starts a bus access | `a_cap_poll` |
+| arbiter: access phase without a setup phase | `a_s_access`, `a_s_done`, `m_apb_end` |
+| arbiter: fixed priority | `a_rr_m1` |
+| cross-trigger: INTACK wins over a new event | `a_win`, `a_route`, `a_e2e` |
+| cross-trigger: glben ignored | `a_glben` |
+| monitor: trace freeze ignored for reads | `a_freeze_trace` |
+
+Formal does not model metastability: with a one-flop synchronizer the proofs still pass. Synchronizer
+depth and the crossing constraints are checked structurally and in STA (`pnr_opt/README.md`,
+extension tops).
+
+## DMA subsystem (`DMA=1`)
+
+`pnr_opt/rtl_ext/aes_dma_sys.v`: a CPU AXI4-Lite port into a 2x2 AXI4-Lite crossbar. The crossbar's
+slaves are the AES registers (0x000-0x3FF) and the DMA registers (0x400-0x41F); any other address
+gets DECERR. Its second master is the DMA's register port. The DMA (`aes_dma.v`) reads 16-byte
+blocks from memory with AXI4 4-beat INCR bursts, runs each through the core's registers, and
+writes the results back with AXI4 bursts. A reader, the AES sequencer and a writer are decoupled by
+two-block FIFOs. Register map and design notes are in the RTL headers.
+
+Verification:
+
+- **Testbench (`tb_dma/`).**
+  - A CPU BFM (AW and W in random order, random BREADY/RREADY).
+  - An AXI4 memory model with random AR/AW/W ready, gaps between R beats, B delay, and SLVERR
+    injection. It checks the burst form: INCR, 4 x 32 bit, 16-byte aligned, no 4 KB crossing,
+    WLAST.
+  - A scoreboard that checks every destination block against the C model for the key, key length
+    and direction the CPU set.
+- **Tests.**
+  - `dma_basic_test`: 8 transfers of 1-24 blocks with new keys and modes, ideal and slow memory;
+    NBLK = 0; start and SRC written while busy (ignored); partial WSTRB (SLVERR); DECERR; IDs.
+  - `dma_stress_test`: 24-48-block transfers on slow, bursty memory, with CPU reads of both slaves
+    and DECERR reads/writes throughout.
+  - `dma_err_test`: SLVERR on one read word and one write burst (STATUS.err, ERRINFO, irq, every
+    other block correct), then a clean transfer clears ERRINFO.
+- **SVA (`tb/aes_dma_sva.sv`).**
+  - AXI4-Lite protocol on the CPU port and on all four crossbar ports.
+  - Crossbar: routing by address, request/answer integrity per master through shadow copies,
+    DECERR, one transaction per master and per slave, no starvation.
+  - DMA: AXI4 burst rules, FIFO bounds, block-counter order, and data order. The k-th memory read
+    beat is the k-th BLOCK write; the k-th RESULT read is the k-th memory write beat.
+  - The AES wrapper's slave SVA, whose master is now the crossbar.
+
+| Check | Result |
+|---|---|
+| UVM regression, `DMA=1` (4 basic + 3 stress + 2 error seeds) | **9/9 pass, 835 blocks checked against the C model**, 5,964 CPU accesses during transfers (2,060 DECERR) |
+| Throughput, ideal memory | 125.5 cycles per block (core busy 52; see `pnr_opt/README.md`) |
+| Coverage (simulation) | DMA line 96.3%, branch 90.5%; crossbar line 98.8%, branch 100% |
+| JasperGold, crossbar with two free masters and two free slaves | **all 44 assertions proven, liveness included** (every accepted transaction is answered), 73 covers |
+| JasperGold, DMA engine with free CSR master, AES-register slave and AXI4 memory (block counters 4 bits wide) | **43 assertions proven**: AXI4 burst rules, one burst in flight each way, WLAST, FIFO bounds and word accounting, block-counter order, idle after done. The data-order checks are **bounded only**: no counterexample up to 80 cycles (about 2-3 blocks); their helper invariants up to 80-315 cycles. Data integrity over whole transfers is covered in simulation (835 blocks) |
 
 ## Low-power top with UPF (`LP=1`)
 

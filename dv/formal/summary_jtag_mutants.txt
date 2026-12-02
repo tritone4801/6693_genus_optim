@@ -1,0 +1,12 @@
+arb_fixed_prio: a_rr_m1 
+arb_no_setup: a_s_access a_s_done m_apb_end 
+cti_ack_wins: a_e2e a_route a_win 
+cti_no_glben: a_glben 
+dap_cap_op: a_cap_busy a_cap_poll 
+dap_cap_unsafe: a_cap_busy 
+dap_early_ack: a_done_when_idle a_one_xfer_a a_rsp_safe a_xfer_fields 
+dap_no_busy: a_done_when_idle a_one_xfer_a a_req_hold a_rsp_safe a_xfer_fields 
+dap_poll_issues: a_cap_poll 
+mon_freeze_rd: a_freeze_trace 
+tap_exit2: a_tap_model 
+tap_no_idcode: a_tlr_idcode 

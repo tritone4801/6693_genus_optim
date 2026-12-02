@@ -51,6 +51,14 @@
 // stream_en, an APB TRACE_HI read does not pop it, and trace_clr keeps it
 // (the FIFO is cleared down to that one entry). TLAST marks the last entry
 // currently in the FIFO.
+//
+// Cross-trigger hooks (aes_cti.v in aes_axi4l_jtag.v; tied off in aes_axi4l_dbg.v):
+//   freeze_trace = 1: no new trace entries are captured (the FIFO, the stream port
+//                     and the trigger state work as before)
+//   freeze_cnt   = 1: the counters hold
+//   trig_hit   : a completed transaction matches TRIG while trace_en && trig_en
+//   trace_full : the FIFO is full
+//   resp_err   : a B or R handshake with SLVERR in this cycle
 //======================================================================
 `default_nettype none
 
@@ -79,7 +87,13 @@ module aes_dbg_mon #(
   output wire [63:0] m_axis_tdata,
   output wire        m_axis_tvalid,
   input  wire        m_axis_tready,
-  output wire        m_axis_tlast
+  output wire        m_axis_tlast,
+  // cross-trigger hooks
+  input  wire        freeze_trace,
+  input  wire        freeze_cnt,
+  output wire        trig_hit,
+  output wire        trace_full,
+  output wire        resp_err
 );
 
   localparam [31:0] ID = 32'hAE5D_0001;
@@ -139,8 +153,8 @@ module aes_dbg_mon #(
   wire  t_wr = b_fire && wq[0][23:16] == trig[7:0] &&  trig[8];
   wire  t_rd = r_fire && rq[0]        == trig[7:0] && !trig[8];
   wire  arm0 = !trig_en || triggered;
-  wire  c_wr = trace_en && b_fire && (arm0 || t_wr);
-  wire  c_rd = trace_en && r_fire && (arm0 || t_wr || t_rd);
+  wire  c_wr = trace_en && !freeze_trace && b_fire && (arm0 || t_wr);
+  wire  c_rd = trace_en && !freeze_trace && r_fire && (arm0 || t_wr || t_rd);
   wire [1:0]  n_cap  = {1'b0, c_wr} + {1'b0, c_rd};
   wire [AW:0] room   = DEPTH_W - level;
   wire [1:0]  n_push = ({{(AW-1){1'b0}}, n_cap} <= room) ? n_cap : room[1:0];   // room < 2 here
@@ -166,6 +180,10 @@ module aes_dbg_mon #(
                     (awvalid && !awready) || (wvalid && !wready),
                     (b_fire && bresp == 2'b10) || (r_fire && rresp == 2'b10),
                     r_fire, b_fire, 1'b1};
+
+  assign trig_hit   = trace_en && trig_en && (t_wr || t_rd);
+  assign trace_full = full;
+  assign resp_err   = inc[3];
 
   integer i;
   always @(posedge clk or negedge rst_n) begin
@@ -227,7 +245,7 @@ module aes_dbg_mon #(
       // counters
       for (i = 0; i < 8; i = i + 1)
         if (cnt_clr)               cnt[i] <= 32'h0;
-        else if (cnt_en && inc[i]) cnt[i] <= cnt[i] + 32'd1;
+        else if (cnt_en && !freeze_cnt && inc[i]) cnt[i] <= cnt[i] + 32'd1;
     end
   end
 

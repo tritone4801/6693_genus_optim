@@ -1,0 +1,147 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 127
+          assumptions     : 20                  
+           - approved     : 0                   ( 0.0% )
+           - temporary    : 20                  ( 100.0% )
+          assertions      : 48                  
+           - proven       : 43                  ( 89.6% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 0                   ( 0.0% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 5                   ( 10.4% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 59                  
+           - unreachable  : 4                   ( 6.8% )
+           - covered      : 55                  ( 93.2% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+-----------------------------------------------------------------------------------------------------------
+       Name                                               |    Result    |  Engine  |  Bound  |  Time    
+-----------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]------------------------------------------------------------------------------------------
+[1]   dma_fv.dut.u_dma_sva.a_ar_hold                           proven          N      Infinite    0.082 s      
+[2]   dma_fv.dut.u_dma_sva.a_ar_hold:precondition1             covered         N             7    0.019 s      
+[3]   dma_fv.dut.u_dma_sva.a_aw_hold                           proven          AM     Infinite    0.001 s      
+[4]   dma_fv.dut.u_dma_sva.a_aw_hold:precondition1             covered         B            34    0.069 s      
+[5]   dma_fv.dut.u_dma_sva.a_w_hold                            proven          Mpcustom4  Infinite  3.612 s    
+[6]   dma_fv.dut.u_dma_sva.a_w_hold:precondition1              covered         B       12 - 34    0.069 s      
+[7]   dma_fv.dut.u_dma_sva.a_ar_burst                          proven          PRE    Infinite    0.000 s      
+[8]   dma_fv.dut.u_dma_sva.a_ar_burst:precondition1            covered         N         5 - 7    0.019 s      
+[9]   dma_fv.dut.u_dma_sva.a_aw_burst                          proven          PRE    Infinite    0.000 s      
+[10]  dma_fv.dut.u_dma_sva.a_aw_burst:precondition1            covered         B       12 - 34    0.069 s      
+[11]  dma_fv.dut.u_dma_sva.a_wlast                             proven          AM     Infinite    0.021 s      
+[12]  dma_fv.dut.u_dma_sva.a_wlast:precondition1               covered         B       12 - 34    0.069 s      
+[13]  dma_fv.dut.u_dma_sva.a_one_wr                            proven          N      Infinite    0.136 s      
+[14]  dma_fv.dut.u_dma_sva.a_one_wr:precondition1              covered         B       12 - 34    0.069 s      
+[15]  dma_fv.dut.u_dma_sva.a_one_rd                            proven          Mpcustom4  Infinite  0.123 s    
+[16]  dma_fv.dut.u_dma_sva.a_one_rd:precondition1              covered         N         5 - 7    0.019 s      
+[17]  dma_fv.dut.u_dma_sva.e_r_open:precondition1              covered         Ht            8    0.032 s      
+[18]  dma_fv.dut.u_dma_sva.e_rlast:precondition1               covered         Ht            8    0.032 s      
+[19]  dma_fv.dut.u_dma_sva.e_r_hold:precondition1              unreachable     Mpcustom4  Infinite  0.123 s    
+[20]  dma_fv.dut.u_dma_sva.e_b_hold:precondition1              unreachable     N      Infinite    0.007 s      
+[21]  dma_fv.dut.u_dma_sva.e_b_open:precondition1              covered         L       17 - 38    0.345 s      
+[22]  dma_fv.dut.u_dma_sva.a_in_bound                          proven          Mpcustom4  Infinite  3.613 s    
+[23]  dma_fv.dut.u_dma_sva.a_in_pop                            proven          N      Infinite    0.241 s      
+[24]  dma_fv.dut.u_dma_sva.a_in_pop:precondition1              covered         B            12    0.069 s      
+[25]  dma_fv.dut.u_dma_sva.a_out_pop                           proven          AM     Infinite    0.545 s      
+[26]  dma_fv.dut.u_dma_sva.a_out_pop:precondition1             covered         L       17 - 34    0.313 s      
+[27]  dma_fv.dut.u_dma_sva.a_in_push                           proven          N      Infinite    0.075 s      
+[28]  dma_fv.dut.u_dma_sva.a_in_push:precondition1             covered         Ht            8    0.034 s      
+[29]  dma_fv.dut.u_dma_sva.a_out_push                          proven          AM     Infinite    0.309 s      
+[30]  dma_fv.dut.u_dma_sva.a_out_push:precondition1            covered         B       12 - 26    0.069 s      
+[31]  dma_fv.dut.u_dma_sva.a_order                             proven          Hp     Infinite    5.284 s      
+[32]  dma_fv.dut.u_dma_sva.a_order:precondition1               covered         N         5 - 6    0.019 s      
+[33]  dma_fv.dut.u_dma_sva.a_done                              proven          Hp     Infinite    2.095 s      
+[34]  dma_fv.dut.u_dma_sva.a_done:precondition1                covered         B            40    0.117 s      
+[35]  dma_fv.dut.u_dma_sva.a_idle                              proven          Hp     Infinite    5.285 s      
+[36]  dma_fv.dut.u_dma_sva.a_idle:precondition1                covered         Hp            1    0.029 s      
+[37]  dma_fv.dut.u_dma_sva.h_in_ptr                            proven          Mpcustom4  Infinite  0.129 s    
+[38]  dma_fv.dut.u_dma_sva.h_out_ptr                           proven          Mpcustom4  Infinite  0.131 s    
+[39]  dma_fv.dut.u_dma_sva.h_rd_room                           proven          Mpcustom4  Infinite  3.615 s    
+[40]  dma_fv.dut.u_dma_sva.h_rd_room:precondition1             covered         N         5 - 7    0.019 s      
+[41]  dma_fv.dut.u_dma_sva.h_rd_beats                          proven          Mpcustom4  Infinite  0.132 s    
+[42]  dma_fv.dut.u_dma_sva.h_rd_beats:precondition1            covered         Hp            1    0.029 s      
+[43]  dma_fv.dut.u_dma_sva.h_seq_room                          proven          Mpcustom4  Infinite  3.615 s    
+[44]  dma_fv.dut.u_dma_sva.h_seq_room:precondition1            covered         B       12 - 25    0.069 s      
+[45]  dma_fv.dut.u_dma_sva.h_seq_room2                         proven          Mpcustom4  Infinite  3.615 s    
+[46]  dma_fv.dut.u_dma_sva.h_seq_room2:precondition1           covered         B       12 - 13    0.069 s      
+[47]  dma_fv.dut.u_dma_sva.h_w_words                           proven          Mpcustom4  Infinite  3.616 s    
+[48]  dma_fv.dut.u_dma_sva.h_w_words:precondition1             covered         B       12 - 34    0.069 s      
+[49]  dma_fv.dut.u_dma_sva.h_w_idle                            proven          Mpcustom4  Infinite  0.133 s    
+[50]  dma_fv.dut.u_dma_sva.h_w_idle:precondition1              covered         Hp            1    0.029 s      
+[51]  dma_fv.dut.u_dma_sva.h_wr_open                           proven          Mpcustom4  Infinite  3.616 s    
+[52]  dma_fv.dut.u_dma_sva.h_wr_open:precondition1             covered         Hp            1    0.029 s      
+[53]  dma_fv.dut.u_dma_sva.h_rd_open                           proven          Mpcustom4  Infinite  0.134 s    
+[54]  dma_fv.dut.u_dma_sva.h_in_count                          proven          Hp     Infinite    5.285 s      
+[55]  dma_fv.dut.u_dma_sva.h_out_count                         proven          Hp     Infinite    5.285 s      
+[56]  dma_fv.dut.u_dma_sva.h_wr_done                           proven          Hp     Infinite    5.285 s      
+[57]  dma_fv.dut.u_dma_sva.h_sq_bound                          proven          Hp     Infinite    5.285 s      
+[58]  dma_fv.dut.u_dma_sva.h_sq_bound:precondition1            covered         N         5 - 6    0.019 s      
+[59]  dma_fv.dut.u_dma_sva.h_idle                              proven          Hp     Infinite    5.285 s      
+[60]  dma_fv.dut.u_dma_sva.h_idle:precondition1                covered         Hp            1    0.029 s      
+[61]  dma_fv.dut.u_dma_sva.h_n_in                              proven          Hp     Infinite    5.286 s      
+[62]  dma_fv.dut.u_dma_sva.h_pop_blk                           proven          Tri    Infinite    287.416 s    
+[63]  dma_fv.dut.u_dma_sva.h_r_got                             proven          Mpcustom4  Infinite  0.141 s    
+[64]  dma_fv.dut.u_dma_sva.h_r_got:precondition1               covered         Ht            9    0.044 s      
+[65]  dma_fv.dut.u_dma_sva.h_r_held                            undetermined    M        260 -     125.903 s    
+[66]  dma_fv.dut.u_dma_sva.h_r_held:precondition1              covered         Ht            9    0.044 s      
+[67]  dma_fv.dut.u_dma_sva.h_wd                                undetermined    Bm        80 -     3302.595 s   
+[68]  dma_fv.dut.u_dma_sva.h_wd:precondition1                  covered         B       12 - 13    0.069 s      
+[69]  dma_fv.dut.u_dma_sva.h_n_out                             proven          Mpcustom4  Infinite  8.123 s    
+[70]  dma_fv.dut.u_dma_sva.h_res_got                           proven          Mpcustom4  Infinite  0.146 s    
+[71]  dma_fv.dut.u_dma_sva.h_res_got:precondition1             covered         B       12 - 27    0.069 s      
+[72]  dma_fv.dut.u_dma_sva.h_res_held                          undetermined    M        315 -     126.268 s    
+[73]  dma_fv.dut.u_dma_sva.h_res_held:precondition1            covered         B       12 - 27    0.069 s      
+[74]  dma_fv.dut.u_dma_sva.a_blk_data                          undetermined    Bm        80 -     3356.856 s   
+[75]  dma_fv.dut.u_dma_sva.a_blk_data:precondition1            covered         B       12 - 13    0.069 s      
+[76]  dma_fv.dut.u_dma_sva.a_wr_data                           undetermined    Bm        80 -     3439.140 s   
+[77]  dma_fv.dut.u_dma_sva.a_wr_data:precondition1             covered         L       17 - 34    0.313 s      
+[78]  dma_fv.dut.u_dma_sva.c_two_blocks                        covered         L       32 - 72    4.225 s      
+[79]  dma_fv.dut.u_dma_sva.c_overlap                           covered         L            13    0.113 s      
+[80]  dma_fv.csr_chk.g_s.m_aw_hold:precondition1               covered         Ht            2    0.007 s      
+[81]  dma_fv.csr_chk.g_s.m_w_hold:precondition1                covered         Ht            2    0.007 s      
+[82]  dma_fv.csr_chk.g_s.m_ar_hold:precondition1               covered         Ht            2    0.007 s      
+[83]  dma_fv.csr_chk.g_s.a_b_hold                              proven          Mpcustom4  Infinite  0.148 s    
+[84]  dma_fv.csr_chk.g_s.a_b_hold:precondition1                covered         Ht            3    0.016 s      
+[85]  dma_fv.csr_chk.g_s.a_r_hold                              proven          Mpcustom4  Infinite  0.150 s    
+[86]  dma_fv.csr_chk.g_s.a_r_hold:precondition1                covered         Ht            2    0.010 s      
+[87]  dma_fv.csr_chk.g_s.a_b_open                              proven          AM     Infinite    0.030 s      
+[88]  dma_fv.csr_chk.g_s.a_b_open:precondition1                covered         Ht            3    0.016 s      
+[89]  dma_fv.csr_chk.g_s.a_r_open                              proven          Mpcustom4  Infinite  7.733 s    
+[90]  dma_fv.csr_chk.g_s.a_r_open:precondition1                covered         Ht            2    0.007 s      
+[91]  dma_fv.csr_chk.g_s.m_b_live:precondition1                covered         Ht            3    0.016 s      
+[92]  dma_fv.csr_chk.g_s.m_r_live:precondition1                covered         Ht            2    0.007 s      
+[93]  dma_fv.aes_chk.g_m.a_aw_hold                             proven          Mpcustom4  Infinite  3.632 s    
+[94]  dma_fv.aes_chk.g_m.a_aw_hold:precondition1               covered         L            13    0.113 s      
+[95]  dma_fv.aes_chk.g_m.a_w_hold                              proven          Mpcustom4  Infinite  3.632 s    
+[96]  dma_fv.aes_chk.g_m.a_w_hold:precondition1                covered         L            13    0.113 s      
+[97]  dma_fv.aes_chk.g_m.a_ar_hold                             proven          Mpcustom4  Infinite  3.632 s    
+[98]  dma_fv.aes_chk.g_m.a_ar_hold:precondition1               covered         L       16 - 23    0.229 s      
+[99]  dma_fv.aes_chk.g_m.s_b_hold:precondition1                unreachable     N      Infinite    0.219 s      
+[100] dma_fv.aes_chk.g_m.s_r_hold:precondition1                unreachable     Mpcustom4  Infinite  10.714 s   
+[101] dma_fv.aes_chk.g_m.s_b_open:precondition1                covered         B       12 - 14    0.069 s      
+[102] dma_fv.aes_chk.g_m.s_r_open:precondition1                covered         B       12 - 24    0.069 s      
+[103] dma_fv.aes_chk.g_m.s_aw_live:precondition1               covered         B       12 - 13    0.069 s      
+[104] dma_fv.aes_chk.g_m.s_w_live:precondition1                covered         B       12 - 13    0.069 s      
+[105] dma_fv.aes_chk.g_m.s_ar_live:precondition1               covered         B       12 - 23    0.069 s      
+[106] dma_fv.aes_chk.g_m.s_b_live:precondition1                covered         B       12 - 14    0.069 s      
+[107] dma_fv.aes_chk.g_m.s_r_live:precondition1                covered         B       12 - 24    0.069 s      

@@ -100,13 +100,23 @@ wirelength).
 - Conformal LEC RTL vs netlist on every design; exhaustive S-box checks.
 - Gate-level simulation of every signed-off netlist at four corners.
 - Extensions, each verified the same way: AXI4-Lite wrapper (16/16 proofs), UPF low-power top,
-  clock gating (−70% power), debug monitor with APB and AXI-Stream ports (35/35 proofs, 7/7
+  clock gating (−70% power), debug monitor with APB and AXI-Stream ports (37/37 proofs, 7/7
   mutants), UVM register model.
+- JTAG debug port (1149.1 TAP + JTAG-to-APB access port on its own clock) and a cross-trigger
+  interface: multi-clock SDC whose crossing bounds Tempus times on all 58 crossing endpoints
+  (a clock-groups-only SDC times none), Conformal LEC equivalent, 39/39 UVM runs, two-clock
+  JasperGold proofs at three clock ratios, 12/12 mutants caught.
+- DMA subsystem: 2x2 AXI4-Lite crossbar and a block DMA with an AXI4 burst master; 835 blocks
+  checked against the C model under memory backpressure, errors and CPU contention; the crossbar
+  proven in JasperGold, liveness included; LEC equivalent. Details: `README.md` (extension tops)
+  and `../dv/README.md`.
 
 ## Limits
 
 - One clock target (1 GHz) and one corner for power (TT); the glitch-aware estimate has an ideal
   clock, so its totals are for ranking, not for comparison with signoff totals.
+- The JTAG and DMA tops are synthesized and checked pre-layout only (Tempus −18 / −8 ps against
+  Genus +1 ps); they were not taken through P&R and signoff.
 - The core's nd_cr design was not taken through P&R (the pipeline is where the S-box choice
   matters most); the recipe grid covers the pipeline only.
 - No scan compression; the UPF design is RTL-only (ASAP7 has no isolation, retention or switch cells).

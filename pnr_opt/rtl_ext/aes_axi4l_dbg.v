@@ -66,7 +66,8 @@ module aes_axi4l_dbg (
     .psel(dbg_psel), .penable(dbg_penable), .pwrite(dbg_pwrite), .paddr(dbg_paddr),
     .pwdata(dbg_pwdata), .prdata(dbg_prdata), .pready(dbg_pready), .pslverr(dbg_pslverr),
     .m_axis_tdata(m_axis_trace_tdata), .m_axis_tvalid(m_axis_trace_tvalid),
-    .m_axis_tready(m_axis_trace_tready), .m_axis_tlast(m_axis_trace_tlast));
+    .m_axis_tready(m_axis_trace_tready), .m_axis_tlast(m_axis_trace_tlast),
+    .freeze_trace(1'b0), .freeze_cnt(1'b0), .trig_hit(), .trace_full(), .resp_err());
 
 endmodule
 

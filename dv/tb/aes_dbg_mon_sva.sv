@@ -38,7 +38,10 @@ module aes_dbg_mon_sva #(parameter integer DEPTH = 16, parameter integer AW = 4)
   input logic [31:0] ovf,
   input logic [63:0] mem [0:DEPTH-1],
   input logic [63:0] e_wr, e_rd,
-  input logic [AW:0] wptr
+  input logic [AW:0] wptr,
+  // cross-trigger hooks
+  input logic        freeze_trace, freeze_cnt, cnt_clr,
+  input logic [31:0] cnt [0:7]
 );
   default clocking @(posedge clk); endclocking
   default disable iff (!rst_n);
@@ -86,6 +89,10 @@ module aes_dbg_mon_sva #(parameter integer DEPTH = 16, parameter integer AW = 4)
   a_push_first:  assert property (!trace_clr && n_push != 0 |=> mem[$past(wi)] == $past(c_wr ? e_wr : e_rd));
   a_push_second: assert property (!trace_clr && n_push == 2 |=> mem[$past(wi) + 1'b1] == $past(e_rd));
   a_clr_level: assert property (trace_clr |=> level == ($past(m_axis_tvalid && !m_axis_tready) ? 1 : 0) && ovf == 0);
+
+  // ------------------------------------------------ cross-trigger freeze
+  a_freeze_trace: assert property (freeze_trace |-> n_cap == 0);
+  a_freeze_cnt:   assert property (freeze_cnt && !cnt_clr |=> cnt[0] == $past(cnt[0]) && cnt[1] == $past(cnt[1]));
 
   // ------------------------------------------------ AXI-Stream source rules
   a_axis_hold: assert property (m_axis_tvalid && !m_axis_tready |=> m_axis_tvalid && $stable(m_axis_tdata));

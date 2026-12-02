@@ -31,6 +31,7 @@ package aes_dbg_pkg;
     bit [63:0] fifo[$];
     bit [31:0] ts, ovf, cnt[8];
     // statistics / coverage
+    int unsigned n_frozen;
     int unsigned n_apb_rd, n_axis_beats, n_apb_pops, n_dropped, n_both, n_clr_pending, n_stop_pending, n_trig, max_level;
     bit cv_pop_axis, cv_pop_apb, cv_ovf, cv_both, cv_clr_pend, cv_stop_pend, cv_trig, cv_full, cv_slverr;
     covergroup cg;
@@ -125,9 +126,11 @@ package aes_dbg_pkg;
       t_wr = b_f && wq.size() && wq[0][23:16] == trig[7:0] && trig[8];
       t_rd = r_f && rq.size() && rq[0] == trig[7:0] && !trig[8];
       arm0 = !trig_en || triggered;
-      if (trace_en && b_f && (arm0 || t_wr))        cap.push_back({ts, 1'b1, o.cb.bresp, 5'b0, wq[0]});
-      if (trace_en && r_f && (arm0 || t_wr || t_rd)) cap.push_back({ts, 1'b0, o.cb.rresp, 5'b0, rq[0], o.cb.rdata[15:0]});
+      // cross-trigger freeze (aes_axi4l_jtag): no capture, counters hold
+      if (trace_en && !o.cb.freeze_trace && b_f && (arm0 || t_wr))        cap.push_back({ts, 1'b1, o.cb.bresp, 5'b0, wq[0]});
+      if (trace_en && !o.cb.freeze_trace && r_f && (arm0 || t_wr || t_rd)) cap.push_back({ts, 1'b0, o.cb.rresp, 5'b0, rq[0], o.cb.rdata[15:0]});
       if (b_f && r_f) begin n_both++; cv_both = 1; end
+      if (o.cb.freeze_trace && trace_en && (b_f || r_f)) n_frozen++;
       inc = {pair && pair_a == 8'h08 && pair_d[1:0] != 0,
              (o.cb.bvalid && !o.cb.bready) || (o.cb.rvalid && !o.cb.rready),
              o.cb.arvalid && !o.cb.arready,
@@ -166,7 +169,7 @@ package aes_dbg_pkg;
       end
       tv_hold = pending;
       // counters (with the enable of the cycle before this edge)
-      foreach (cnt[i]) if (cnt_clr) cnt[i] = 0; else if (cnt_en && inc[i]) cnt[i]++;
+      foreach (cnt[i]) if (cnt_clr) cnt[i] = 0; else if (cnt_en && !o.cb.freeze_cnt && inc[i]) cnt[i]++;
       // control (last: every update above uses the values before this edge)
       if (ctrl_wr) begin trace_en = pd[0]; stream_en = pd[1]; cnt_en = pd[2]; trig_en = pd[3]; end
       if (apb_wr && pa[7:2] == D_TRIG[7:2]) trig = pd[8:0];
@@ -175,8 +178,8 @@ package aes_dbg_pkg;
     endfunction
 
     function void report_phase(uvm_phase phase);
-      `uvm_info("DBGMOD", $sformatf("checked %0d APB reads, %0d stream beats; %0d APB pops, %0d entries dropped, %0d B+R same cycle, %0d clears with a pending beat, %0d stream stops with a pending beat, %0d triggers, max level %0d, coverage %.1f%%",
-                n_apb_rd, n_axis_beats, n_apb_pops, n_dropped, n_both, n_clr_pending, n_stop_pending, n_trig, max_level, cg.get_inst_coverage()), UVM_NONE)
+      `uvm_info("DBGMOD", $sformatf("checked %0d APB reads, %0d stream beats; %0d APB pops, %0d entries dropped, %0d B+R same cycle, %0d clears with a pending beat, %0d stream stops with a pending beat, %0d triggers, %0d responses not captured (frozen), max level %0d, coverage %.1f%%",
+                n_apb_rd, n_axis_beats, n_apb_pops, n_dropped, n_both, n_clr_pending, n_stop_pending, n_trig, n_frozen, max_level, cg.get_inst_coverage()), UVM_NONE)
     endfunction
   endclass
 

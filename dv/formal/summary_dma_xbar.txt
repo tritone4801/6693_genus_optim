@@ -1,0 +1,161 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 149
+          assumptions     : 28                  
+           - approved     : 0                   ( 0.0% )
+           - temporary    : 28                  ( 100.0% )
+          assertions      : 44                  
+           - proven       : 44                  ( 100.0% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 0                   ( 0.0% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 77                  
+           - unreachable  : 4                   ( 5.2% )
+           - covered      : 73                  ( 94.8% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+----------------------------------------------------------------------------------------------------------------------
+       Name                                                          |    Result    |  Engine  |  Bound  |  Time    
+----------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]-----------------------------------------------------------------------------------------------------
+[1]   xbar_fv.dut.u_xbar_sva.g_mst[0].a_one_w                             proven          N      Infinite    0.007 s      
+[2]   xbar_fv.dut.u_xbar_sva.g_mst[0].a_one_w:precondition1               covered         N             2    0.019 s      
+[3]   xbar_fv.dut.u_xbar_sva.g_mst[1].a_one_w                             proven          N      Infinite    0.004 s      
+[4]   xbar_fv.dut.u_xbar_sva.g_mst[1].a_one_w:precondition1               covered         N             2    0.019 s      
+[5]   xbar_fv.dut.u_xbar_sva.g_mst[0].a_one_r                             proven          N      Infinite    0.000 s      
+[6]   xbar_fv.dut.u_xbar_sva.g_mst[0].a_one_r:precondition1               covered         N             2    0.019 s      
+[7]   xbar_fv.dut.u_xbar_sva.g_mst[1].a_one_r                             proven          N      Infinite    0.000 s      
+[8]   xbar_fv.dut.u_xbar_sva.g_mst[1].a_one_r:precondition1               covered         N             2    0.019 s      
+[9]   xbar_fv.dut.u_xbar_sva.g_mst[0].a_b_has_req                         proven          N      Infinite    0.008 s      
+[10]  xbar_fv.dut.u_xbar_sva.g_mst[0].a_b_has_req:precondition1           covered         N             3    0.004 s      
+[11]  xbar_fv.dut.u_xbar_sva.g_mst[1].a_b_has_req                         proven          N      Infinite    0.011 s      
+[12]  xbar_fv.dut.u_xbar_sva.g_mst[1].a_b_has_req:precondition1           covered         N             3    0.005 s      
+[13]  xbar_fv.dut.u_xbar_sva.g_mst[0].a_r_has_req                         proven          N      Infinite    0.008 s      
+[14]  xbar_fv.dut.u_xbar_sva.g_mst[0].a_r_has_req:precondition1           covered         N             2    0.019 s      
+[15]  xbar_fv.dut.u_xbar_sva.g_mst[1].a_r_has_req                         proven          N      Infinite    0.008 s      
+[16]  xbar_fv.dut.u_xbar_sva.g_mst[1].a_r_has_req:precondition1           covered         N             2    0.019 s      
+[17]  xbar_fv.dut.u_xbar_sva.g_mst[0].a_b_decerr                          proven          N      Infinite    0.039 s      
+[18]  xbar_fv.dut.u_xbar_sva.g_mst[0].a_b_decerr:precondition1            covered         N         2 - 3    0.004 s      
+[19]  xbar_fv.dut.u_xbar_sva.g_mst[1].a_b_decerr                          proven          AM     Infinite    0.035 s      
+[20]  xbar_fv.dut.u_xbar_sva.g_mst[1].a_b_decerr:precondition1            covered         N         2 - 3    0.005 s      
+[21]  xbar_fv.dut.u_xbar_sva.g_mst[0].a_r_decerr                          proven          N      Infinite    0.035 s      
+[22]  xbar_fv.dut.u_xbar_sva.g_mst[0].a_r_decerr:precondition1            covered         N             2    0.019 s      
+[23]  xbar_fv.dut.u_xbar_sva.g_mst[1].a_r_decerr                          proven          N      Infinite    0.046 s      
+[24]  xbar_fv.dut.u_xbar_sva.g_mst[1].a_r_decerr:precondition1            covered         N             2    0.019 s      
+[25]  xbar_fv.dut.u_xbar_sva.g_mst[0].a_b_answer                          proven          AM     Infinite    0.127 s      
+[26]  xbar_fv.dut.u_xbar_sva.g_mst[0].a_b_answer:precondition1            covered         Ht            7    0.155 s      
+[27]  xbar_fv.dut.u_xbar_sva.g_mst[1].a_b_answer                          proven          AM     Infinite    0.074 s      
+[28]  xbar_fv.dut.u_xbar_sva.g_mst[1].a_b_answer:precondition1            covered         Ht            7    0.162 s      
+[29]  xbar_fv.dut.u_xbar_sva.g_mst[0].a_r_answer                          proven          AM     Infinite    0.120 s      
+[30]  xbar_fv.dut.u_xbar_sva.g_mst[0].a_r_answer:precondition1            covered         Ht            6    0.060 s      
+[31]  xbar_fv.dut.u_xbar_sva.g_mst[1].a_r_answer                          proven          AM     Infinite    0.136 s      
+[32]  xbar_fv.dut.u_xbar_sva.g_mst[1].a_r_answer:precondition1            covered         Ht            6    0.065 s      
+[33]  xbar_fv.dut.u_xbar_sva.g_mst[0].a_w_served                          proven          N          (24)    15.277 s     
+[34]  xbar_fv.dut.u_xbar_sva.g_mst[0].a_w_served:precondition1            covered         N             2    0.019 s      
+[35]  xbar_fv.dut.u_xbar_sva.g_mst[1].a_w_served                          proven          N          (26)    13.203 s     
+[36]  xbar_fv.dut.u_xbar_sva.g_mst[1].a_w_served:precondition1            covered         N             2    0.019 s      
+[37]  xbar_fv.dut.u_xbar_sva.g_mst[0].a_r_served                          proven          N          (25)    6.925 s      
+[38]  xbar_fv.dut.u_xbar_sva.g_mst[0].a_r_served:precondition1            covered         N             2    0.019 s      
+[39]  xbar_fv.dut.u_xbar_sva.g_mst[1].a_r_served                          proven          N          (23)    7.175 s      
+[40]  xbar_fv.dut.u_xbar_sva.g_mst[1].a_r_served:precondition1            covered         N             2    0.019 s      
+[41]  xbar_fv.dut.u_xbar_sva.g_mst[0].c_decerr                            covered         N         2 - 3    0.004 s      
+[42]  xbar_fv.dut.u_xbar_sva.g_mst[1].c_decerr                            covered         N         2 - 3    0.005 s      
+[43]  xbar_fv.dut.u_xbar_sva.g_slv[0].a_aw_fwd                            proven          AM     Infinite    0.232 s      
+[44]  xbar_fv.dut.u_xbar_sva.g_slv[0].a_aw_fwd:precondition1              covered         Ht            5    0.025 s      
+[45]  xbar_fv.dut.u_xbar_sva.g_slv[1].a_aw_fwd                            proven          N      Infinite    0.033 s      
+[46]  xbar_fv.dut.u_xbar_sva.g_slv[1].a_aw_fwd:precondition1              covered         Ht            5    0.028 s      
+[47]  xbar_fv.dut.u_xbar_sva.g_slv[0].a_w_fwd                             proven          AM     Infinite    0.542 s      
+[48]  xbar_fv.dut.u_xbar_sva.g_slv[0].a_w_fwd:precondition1               covered         Ht            5    0.028 s      
+[49]  xbar_fv.dut.u_xbar_sva.g_slv[1].a_w_fwd                             proven          N      Infinite    0.106 s      
+[50]  xbar_fv.dut.u_xbar_sva.g_slv[1].a_w_fwd:precondition1               covered         Ht            5    0.028 s      
+[51]  xbar_fv.dut.u_xbar_sva.g_slv[0].a_ar_fwd                            proven          AM     Infinite    0.080 s      
+[52]  xbar_fv.dut.u_xbar_sva.g_slv[0].a_ar_fwd:precondition1              covered         Ht            4    0.011 s      
+[53]  xbar_fv.dut.u_xbar_sva.g_slv[1].a_ar_fwd                            proven          N      Infinite    0.045 s      
+[54]  xbar_fv.dut.u_xbar_sva.g_slv[1].a_ar_fwd:precondition1              covered         Ht            4    0.013 s      
+[55]  xbar_fv.dut.u_xbar_sva.g_slv[0].a_one_sw                            proven          Mpcustom4  Infinite  5.705 s    
+[56]  xbar_fv.dut.u_xbar_sva.g_slv[0].a_one_sw:precondition1              covered         Bm            6    0.065 s      
+[57]  xbar_fv.dut.u_xbar_sva.g_slv[1].a_one_sw                            proven          Mpcustom4  Infinite  1.397 s    
+[58]  xbar_fv.dut.u_xbar_sva.g_slv[1].a_one_sw:precondition1              covered         Bm            6    0.062 s      
+[59]  xbar_fv.dut.u_xbar_sva.g_slv[0].a_one_sr                            proven          N      Infinite    0.018 s      
+[60]  xbar_fv.dut.u_xbar_sva.g_slv[0].a_one_sr:precondition1              covered         Ht            5    0.032 s      
+[61]  xbar_fv.dut.u_xbar_sva.g_slv[1].a_one_sr                            proven          Mpcustom4  Infinite  1.315 s    
+[62]  xbar_fv.dut.u_xbar_sva.g_slv[1].a_one_sr:precondition1              covered         Ht            5    0.035 s      
+[63]  xbar_fv.dut.u_xbar_sva.g_slv[0].c_both_slaves                       covered         Ht            5    0.028 s      
+[64]  xbar_fv.dut.u_xbar_sva.g_slv[1].c_both_slaves                       covered         Ht            5    0.028 s      
+[65]  xbar_fv.dut.u_xbar_sva.c_cross                                      covered         Ht            5    0.039 s      
+[66]  xbar_fv.g_m[0].chk.g_s.m_aw_hold:precondition1                      covered         N             2    0.019 s      
+[67]  xbar_fv.g_m[0].chk.g_s.m_w_hold:precondition1                       covered         N             2    0.019 s      
+[68]  xbar_fv.g_m[0].chk.g_s.m_ar_hold:precondition1                      covered         N             2    0.019 s      
+[69]  xbar_fv.g_m[0].chk.g_s.a_b_hold                                     proven          Mpcustom4  Infinite  0.086 s    
+[70]  xbar_fv.g_m[0].chk.g_s.a_b_hold:precondition1                       covered         N         2 - 3    0.004 s      
+[71]  xbar_fv.g_m[0].chk.g_s.a_r_hold                                     proven          Mpcustom4  Infinite  0.087 s    
+[72]  xbar_fv.g_m[0].chk.g_s.a_r_hold:precondition1                       covered         N             2    0.019 s      
+[73]  xbar_fv.g_m[0].chk.g_s.a_b_open                                     proven          AM     Infinite    0.025 s      
+[74]  xbar_fv.g_m[0].chk.g_s.a_b_open:precondition1                       covered         N             3    0.004 s      
+[75]  xbar_fv.g_m[0].chk.g_s.a_r_open                                     proven          AM     Infinite    0.010 s      
+[76]  xbar_fv.g_m[0].chk.g_s.a_r_open:precondition1                       covered         N             2    0.019 s      
+[77]  xbar_fv.g_m[0].chk.g_s.m_b_live:precondition1                       covered         N             3    0.004 s      
+[78]  xbar_fv.g_m[0].chk.g_s.m_r_live:precondition1                       covered         N             2    0.019 s      
+[79]  xbar_fv.g_m[1].chk.g_s.m_aw_hold:precondition1                      covered         N             2    0.019 s      
+[80]  xbar_fv.g_m[1].chk.g_s.m_w_hold:precondition1                       covered         N             2    0.019 s      
+[81]  xbar_fv.g_m[1].chk.g_s.m_ar_hold:precondition1                      covered         N             2    0.019 s      
+[82]  xbar_fv.g_m[1].chk.g_s.a_b_hold                                     proven          Mpcustom4  Infinite  0.090 s    
+[83]  xbar_fv.g_m[1].chk.g_s.a_b_hold:precondition1                       covered         N         2 - 3    0.005 s      
+[84]  xbar_fv.g_m[1].chk.g_s.a_r_hold                                     proven          Mpcustom4  Infinite  0.090 s    
+[85]  xbar_fv.g_m[1].chk.g_s.a_r_hold:precondition1                       covered         N             2    0.019 s      
+[86]  xbar_fv.g_m[1].chk.g_s.a_b_open                                     proven          AM     Infinite    0.027 s      
+[87]  xbar_fv.g_m[1].chk.g_s.a_b_open:precondition1                       covered         N             3    0.005 s      
+[88]  xbar_fv.g_m[1].chk.g_s.a_r_open                                     proven          AM     Infinite    0.012 s      
+[89]  xbar_fv.g_m[1].chk.g_s.a_r_open:precondition1                       covered         N             2    0.019 s      
+[90]  xbar_fv.g_m[1].chk.g_s.m_b_live:precondition1                       covered         N             3    0.005 s      
+[91]  xbar_fv.g_m[1].chk.g_s.m_r_live:precondition1                       covered         N             2    0.019 s      
+[92]  xbar_fv.g_s[0].chk.g_m.a_aw_hold                                    proven          Mpcustom4  Infinite  5.157 s    
+[93]  xbar_fv.g_s[0].chk.g_m.a_aw_hold:precondition1                      covered         Ht            5    0.043 s      
+[94]  xbar_fv.g_s[0].chk.g_m.a_w_hold                                     proven          Mpcustom4  Infinite  5.158 s    
+[95]  xbar_fv.g_s[0].chk.g_m.a_w_hold:precondition1                       covered         Ht            5    0.044 s      
+[96]  xbar_fv.g_s[0].chk.g_m.a_ar_hold                                    proven          Mpcustom4  Infinite  5.707 s    
+[97]  xbar_fv.g_s[0].chk.g_m.a_ar_hold:precondition1                      covered         Ht            4    0.016 s      
+[98]  xbar_fv.g_s[0].chk.g_m.s_b_hold:precondition1                       unreachable     N      Infinite    0.702 s      
+[99]  xbar_fv.g_s[0].chk.g_m.s_r_hold:precondition1                       unreachable     N      Infinite    0.090 s      
+[100] xbar_fv.g_s[0].chk.g_m.s_b_open:precondition1                       covered         Bm            6    0.122 s      
+[101] xbar_fv.g_s[0].chk.g_m.s_r_open:precondition1                       covered         Ht            5    0.047 s      
+[102] xbar_fv.g_s[0].chk.g_m.s_aw_live:precondition1                      covered         Ht            5    0.025 s      
+[103] xbar_fv.g_s[0].chk.g_m.s_w_live:precondition1                       covered         Ht            5    0.028 s      
+[104] xbar_fv.g_s[0].chk.g_m.s_ar_live:precondition1                      covered         Ht            4    0.011 s      
+[105] xbar_fv.g_s[0].chk.g_m.s_b_live:precondition1                       covered         Bm            6    0.122 s      
+[106] xbar_fv.g_s[0].chk.g_m.s_r_live:precondition1                       covered         Ht            5    0.032 s      
+[107] xbar_fv.g_s[1].chk.g_m.a_aw_hold                                    proven          Mpcustom4  Infinite  0.746 s    
+[108] xbar_fv.g_s[1].chk.g_m.a_aw_hold:precondition1                      covered         Ht            5    0.049 s      
+[109] xbar_fv.g_s[1].chk.g_m.a_w_hold                                     proven          Mpcustom4  Infinite  0.746 s    
+[110] xbar_fv.g_s[1].chk.g_m.a_w_hold:precondition1                       covered         Ht            5    0.052 s      
+[111] xbar_fv.g_s[1].chk.g_m.a_ar_hold                                    proven          Mpcustom4  Infinite  1.315 s    
+[112] xbar_fv.g_s[1].chk.g_m.a_ar_hold:precondition1                      covered         Ht            4    0.021 s      
+[113] xbar_fv.g_s[1].chk.g_m.s_b_hold:precondition1                       unreachable     Mpcustom4  Infinite  16.480 s   
+[114] xbar_fv.g_s[1].chk.g_m.s_r_hold:precondition1                       unreachable     Mpcustom4  Infinite  6.812 s    
+[115] xbar_fv.g_s[1].chk.g_m.s_b_open:precondition1                       covered         Bm            6    0.135 s      
+[116] xbar_fv.g_s[1].chk.g_m.s_r_open:precondition1                       covered         Ht            5    0.058 s      
+[117] xbar_fv.g_s[1].chk.g_m.s_aw_live:precondition1                      covered         Ht            5    0.028 s      
+[118] xbar_fv.g_s[1].chk.g_m.s_w_live:precondition1                       covered         Ht            5    0.028 s      
+[119] xbar_fv.g_s[1].chk.g_m.s_ar_live:precondition1                      covered         Ht            4    0.013 s      
+[120] xbar_fv.g_s[1].chk.g_m.s_b_live:precondition1                       covered         Bm            6    0.135 s      
+[121] xbar_fv.g_s[1].chk.g_m.s_r_live:precondition1                       covered         Ht            5    0.035 s      

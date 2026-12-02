@@ -11,6 +11,11 @@
 # power-aware with dv/upf/aes_lp_top.upf (VCS native low power); regress adds aes_lp_test.
 # DBG=1: DUT is aes_axi4l_dbg (AXI wrapper + debug monitor: counters, trace FIFO, APB debug port,
 # AXI-Stream trace port); regress runs the RAL tests and the debug-monitor tests (dv/tb/aes_dbg_pkg.sv).
+# JTAG=1: DUT is aes_axi4l_jtag (the DBG=1 design plus a JTAG TAP / access port on its own clock,
+# an APB arbiter and a cross-trigger interface); regress adds the JTAG and cross-trigger tests
+# (dv/tb/aes_jtag_pkg.sv) to the DBG=1 set.
+# DMA=1: DUT is aes_dma_sys (CPU AXI4-Lite port -> 2x2 crossbar -> AES registers / DMA registers;
+# DMA AXI4 memory master); testbench dv/tb_dma (CPU BFM, AXI4 memory model, C-model scoreboard).
 # PIPE=1: DUT is the fully unrolled AES-128 encryptor (pnr_opt/rtl_ext/aes128_pipe.v) with the
 # design tree's S-box; testbench dv/tb_pipe (streaming agent, latency/ordering scoreboard).
 #
@@ -28,14 +33,15 @@ SIM="${SIM:-xcelium}"
 WORK="${WORK:-/workdir/$USER/aes_dv_$SIM}"
 RTL_EXT="${RTL_EXT:-$HERE/../pnr_opt/rtl_ext}"
 TB_SRC=("$HERE/model/aes_ref.c" "$HERE/tb/aes_if.sv" "$HERE/tb/axi4l_if.sv" "$HERE/tb/aes_lp_if.sv" "$HERE/tb/dbg_if.sv"
-        "$HERE/tb/aes_tb_pkg.sv" "$HERE/tb/aes_ral_pkg.sv" "$HERE/tb/aes_dbg_pkg.sv"
-        "$HERE/tb/aes_sva.sv" "$HERE/tb/aes_axi4l_sva.sv" "$HERE/tb/aes_dbg_mon_sva.sv" "$HERE/upf/aes_pmu_sva.sv" "$HERE/tb/tb_top.sv")
+        "$HERE/tb/aes_tb_pkg.sv" "$HERE/tb/aes_ral_pkg.sv" "$HERE/tb/aes_dbg_pkg.sv" "$HERE/tb/aes_jtag_pkg.sv"
+        "$HERE/tb/aes_sva.sv" "$HERE/tb/aes_axi4l_sva.sv" "$HERE/tb/aes_dbg_mon_sva.sv" "$HERE/tb/aes_jtag_sva.sv" "$HERE/upf/aes_pmu_sva.sv" "$HERE/tb/tb_top.sv")
 AXI_DEF=(); SFX=""; TOP=tb_top; COVDUT=aes
 GLS_TB=("$HERE/tb/aes_if.sv" "$HERE/tb/axi4l_if.sv" "$HERE/tb/aes_lp_if.sv" "$HERE/tb/aes_tb_pkg.sv" "$HERE/tb/tb_top.sv")
 # Power workload: one random run (200 ops, new key 1/3 of ops, enc/dec, 128/256).
 SAIF_TEST="aes_rand_test 7 +N_OPS=200"
 if [ "${AXI:-0}" = 1 ]; then AXI_DEF=(+define+AES_AXI); SFX="_axi"; fi
 if [ "${DBG:-0}" = 1 ]; then AXI_DEF=(+define+AES_DBG); SFX="_dbg"; fi
+if [ "${JTAG:-0}" = 1 ]; then AXI_DEF=(+define+AES_JTAG); SFX="_jtag"; fi
 if [ "${LP:-0}" = 1 ]; then AXI_DEF=(+define+AES_LP -upf "${UPF_FILE:-$HERE/upf/aes_lp_top.upf}"); SFX="_lp"; fi
 if [ "${PIPE:-0}" = 1 ]; then
   SFX="_pipe"; TOP=tb_pipe_top; COVDUT=aes128_pipe
@@ -45,6 +51,11 @@ if [ "${PIPE:-0}" = 1 ]; then
           "$HERE/tb_pipe/tb_pipe_top.sv")
   # Power workload: pipeline full (1000 blocks back to back, new key on half of them).
   SAIF_TEST="pipe_rand_test 7 +N_OPS=1000 +B2B"
+fi
+if [ "${DMA:-0}" = 1 ]; then
+  SFX="_dma"; TOP=tb_dma_top; COVDUT=aes_dma_sys
+  TB_SRC=("$HERE/model/aes_ref.c" "$HERE/tb_dma/dma_if.sv" "$HERE/tb/aes_sva.sv" "$HERE/tb/aes_axi4l_sva.sv"
+          "$HERE/tb/aes_dma_sva.sv" "$HERE/tb_dma/dma_tb_pkg.sv" "$HERE/tb_dma/tb_dma_top.sv")
 fi
 COV_METRICS="line+cond+fsm+tgl+branch+assert"
 GLS_ROOT="${GLS_ROOT:-$HERE/../pnr_opt/gls}"
@@ -66,6 +77,9 @@ compile() {
     [ -n "$SFX" ] && echo "$RTL_EXT/aes_axi4l.v" >> rtl.f
     [ "$SFX" = _lp ] && echo "$RTL_EXT/aes_lp_top.v" >> rtl.f
     [ "$SFX" = _dbg ] && printf '%s\n' "$RTL_EXT/aes_dbg_mon.v" "$RTL_EXT/aes_axi4l_dbg.v" >> rtl.f
+    [ "$SFX" = _dma ] && printf '%s\n' "$RTL_EXT/aes_axil_xbar.v" "$RTL_EXT/aes_dma.v" "$RTL_EXT/aes_dma_sys.v" >> rtl.f
+    [ "$SFX" = _jtag ] && printf '%s\n' "$RTL_EXT/aes_dbg_mon.v" "$RTL_EXT/aes_jtag_dap.v" "$RTL_EXT/aes_apb_arb.v" \
+                                          "$RTL_EXT/aes_cti.v" "$RTL_EXT/aes_axi4l_jtag.v" >> rtl.f
   fi
   if [ "$SIM" = vcs ]; then
     vcs -full64 -sverilog -ntb_opts uvm-1.2 -timescale=1ns/1ps -debug_access+all "${AXI_DEF[@]}" \
@@ -91,7 +105,7 @@ sim() {
          -l "$log" "$@" > /dev/null 2>&1 || true
   fi
   if grep -q "UVM TEST PASSED" "$log" && ! grep -q -E '^(xmsim: \*E|\*E,|Error-)|Offending' "$log"; then
-    echo "PASS $design$SFX $test seed=$seed $(grep -oE '(ops predicted|blocks in).*' "$log" | head -1)"
+    echo "PASS $design$SFX $test seed=$seed $(grep -oE '(ops predicted|blocks in).*' "$log" | head -1 | cut -c1-200)"
   else
     echo "FAIL $design$SFX $test seed=$seed  (see $dir/$log)"
     grep -E 'UVM_(ERROR|FATAL) |\*E,|\*F,|Error-|Offending|failed' "$log" | head -6 || true
@@ -103,6 +117,7 @@ regress() {
   local design="${1:-original}" fails=0
   compile "$design" > /dev/null
   if [ "${PIPE:-0}" = 1 ]; then pipe_regress "$design"; return $?; fi
+  if [ "${DMA:-0}" = 1 ]; then dma_regress "$design"; return $?; fi
   for t in aes_fips_test aes_reg_test; do sim "$t" 1 "$design" || fails=$((fails+1)); done
   for s in 1 2 3 4 5 6 7 8; do sim aes_rand_test "$s" "$design" +N_OPS=60 || fails=$((fails+1)); done
   for s in 11 12 13 14; do sim aes_reset_test "$s" "$design" || fails=$((fails+1)); done
@@ -114,10 +129,17 @@ regress() {
   # Register model: reset values + RAL-driven operations; AXI: SLVERR writes through RAL.
   for s in 1 2; do sim aes_ral_test "$s" "$design" || fails=$((fails+1)); done
   [ -n "$SFX" ] && { sim aes_ral_slverr_test 1 "$design" || fails=$((fails+1)); }
-  if [ "$SFX" = _dbg ]; then
+  if [ "$SFX" = _dbg ] || [ "$SFX" = _jtag ]; then
     for s in 1 2 3 4; do sim aes_dbg_apb_test "$s" "$design" || fails=$((fails+1)); done
     for s in 1 2 3 4; do sim aes_dbg_stream_test "$s" "$design" || fails=$((fails+1)); done
     for s in 1 2; do sim aes_dbg_trig_test "$s" "$design" || fails=$((fails+1)); done
+  fi
+  if [ "$SFX" = _jtag ]; then
+    for s in 1 2; do sim aes_jtag_tap_test "$s" "$design" || fails=$((fails+1)); done
+    for s in 1 2; do sim aes_jtag_dbg_test "$s" "$design" || fails=$((fails+1)); done
+    # no Run-Test/Idle cycles: most polls find the port busy, some requests overrun
+    for s in 3 4; do sim aes_jtag_dbg_test "$s" "$design" +RTI_IDLE=0 || fails=$((fails+1)); done
+    for s in 1 2 3; do sim aes_cti_test "$s" "$design" || fails=$((fails+1)); done
   fi
   coverage "$design"
   echo "regression: $fails failing runs; coverage in $WORK/$design$SFX/coverage_summary.txt"
@@ -132,6 +154,19 @@ pipe_regress() {
   for s in 5 6; do sim pipe_rand_test "$s" "$design" +N_OPS=1000 +B2B || fails=$((fails+1)); done
   sim pipe_rand_test 7 "$design" +N_OPS=300 +NEWKEY=0 || fails=$((fails+1))
   for s in 11 12 13; do sim pipe_reset_test "$s" "$design" || fails=$((fails+1)); done
+  coverage "$design"
+  echo "regression: $fails failing runs; coverage in $WORK/$design$SFX/coverage_summary.txt"
+  return $fails
+}
+
+# DMA subsystem: register corner cases + transfers on ideal and slow memory, long transfers with
+# CPU traffic (incl. DECERR), memory error injection. +DMA_K picks the beat the data-order
+# assertions follow.
+dma_regress() {
+  local design="$1" fails=0
+  for s in 1 2 3 4; do sim dma_basic_test "$s" "$design" +DMA_K=$((s * 7)) || fails=$((fails+1)); done
+  for s in 5 6 7; do sim dma_stress_test "$s" "$design" +DMA_K=$((s * 11)) || fails=$((fails+1)); done
+  for s in 8 9; do sim dma_err_test "$s" "$design" +DMA_K=$s || fails=$((fails+1)); done
   coverage "$design"
   echo "regression: $fails failing runs; coverage in $WORK/$design$SFX/coverage_summary.txt"
   return $fails

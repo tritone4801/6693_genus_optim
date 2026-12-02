@@ -7,7 +7,8 @@ winner (trial_0016 S-boxes). Both trees carry the AES-1 fix (`make_rtl.py`, see 
 | Part | File | What it does |
 |---|---|---|
 | RTL trees | `make_rtl.py` | original, winner and three runner-up S-box pairs; each S-box checked exhaustively (256 inputs) |
-| Designs around the core | `rtl_ext/` | `aes_axi4l.v` (AXI4-Lite wrapper), `aes_lp_top.v` (power sequencer + switchable core, UPF in `dv/upf/`), `aes128_pipe.v` (unrolled AES-128), `aes_axi4l_dbg.v` + `aes_dbg_mon.v` (debug monitor: counters, trace, APB and AXI-Stream ports; verification in `dv/README.md`) |
+| Designs around the core | `rtl_ext/` | `aes_axi4l.v` (AXI4-Lite wrapper), `aes_lp_top.v` (power sequencer + switchable core, UPF in `dv/upf/`), `aes128_pipe.v` (unrolled AES-128), `aes_axi4l_dbg.v` + `aes_dbg_mon.v` (debug monitor: counters, trace, APB and AXI-Stream ports), `aes_axi4l_jtag.v` (+ JTAG TAP/access port `aes_jtag_dap.v` on its own clock, APB arbiter `aes_apb_arb.v`, cross-trigger `aes_cti.v`), `aes_dma_sys.v` (2x2 AXI4-Lite crossbar `aes_axil_xbar.v` + block DMA `aes_dma.v` with an AXI4 memory master); verification of all of them in `dv/README.md` |
+| Extension tops outside the course flow | `mclk/` | Genus synthesis with the top's own SDC (multi-clock for the JTAG top), Conformal LEC, standalone Tempus STA |
 | One trial | `run_trial.py` | synth → place → CTS → route with P&R knobs, harvests metrics (and netlist/SDF/SPEF with `export`) |
 | Batch search | `batch/scheduler.py`, `batch/policy.py` | parallel trials over cluster hosts in tmux; Bayesian optimization or a fixed grid |
 | Scaling model | `batch/replay.py` | discrete-event replay of a study for a different worker count |
@@ -517,6 +518,72 @@ Glitch power is the SAIF + SDF combinational power minus the zero-delay one.
   new hold violations nearby (1, then 46, 43 and 200 endpoints), and the inserted buffers
   pushed setup to −32 ps. The table keeps the pass-2 result. Gate-level simulation passes
   at all corners on it, but the FF hold path is not signed off.
+
+## Extension tops: multi-clock JTAG debug, DMA subsystem
+
+Two tops built around the AXI4-Lite wrapper (RTL in `rtl_ext/`, verification in `dv/README.md`),
+synthesized outside the course flow (its SDC template has one clock) with `mclk/run_mclk.sh`:
+Genus 21.16 at the SS corner with all VT flavours (as the course flow), Conformal LEC RTL vs
+netlist with the dofile Genus writes, and standalone Tempus 21.16 STA of the netlist.
+
+```bash
+# on a cluster host; results/mclk/<top>_<design>/{syn,sta_design[,sta_groups]}
+TOP=aes_axi4l_jtag bash mclk/run_mclk.sh original
+TOP=aes_dma_sys    bash mclk/run_mclk.sh original
+```
+
+**`aes_axi4l_jtag`: two asynchronous clocks** (`mclk/aes_axi4l_jtag.sdc`). aclk at 1 GHz (bus,
+AES core, monitor, cross-trigger, APB side of the access port) and TCK at 50 MHz (TAP side).
+The only crossings are in the JTAG access port: a request toggle and the 41-bit request bus
+(TCK to aclk), an acknowledge toggle and the 33-bit response bus (aclk to TCK), each bus read
+only after its toggle went through a 2-flop synchronizer; plus the cross-trigger's external
+input, into its own synchronizer.
+
+| Constraint | Why |
+|---|---|
+| `create_clock` aclk 1000 ps, TCK 20000 ps; per-clock uncertainty and transition | aclk budget as the AES signoff SDC |
+| `set_max_delay 1000 -ignore_clock_latency` TCK to aclk and aclk to TCK; `set_false_path -hold` both ways | a bus must settle before its toggle can be seen (two destination edges): bounded to one aclk period on the data path only; no hold relationship between unrelated clocks |
+| TMS/TDI input delay from the **falling** TCK edge, TDO output delay to the rising edge | a JTAG probe drives on the falling edge and samples on the rising one: two half-cycle paths (TDO leaves a falling-edge flop) |
+| `set_false_path` from aresetn, trst_n, core_rst_n, cti_trig_in; to the sticky trigger outputs | asynchronous inputs that only reach synchronizers or reset pins; level outputs for a synchronizing receiver |
+| `set_dont_touch` on the 10 synchronizer flops (Genus script) | keep each synchronizer a plain flop pair |
+
+Why not only `set_clock_groups -asynchronous`: it turns every TCK/aclk path into a false
+path, so nothing bounds the skew between a toggle and the bus it qualifies.
+`mclk/aes_axi4l_jtag_groups.sdc` is that variant, timed on the same netlist for comparison:
+
+| Same netlist, Tempus | Design SDC (max delay) | Clock groups only |
+|---|---|---|
+| TCK to aclk endpoints timed | **24** (request bus + toggle), worst +906.6 ps against 1000 ps | **0** |
+| aclk to TCK endpoints timed | **34** (response bus + toggle), worst +905.6 ps | **0** |
+
+(The request bus has 24 endpoints, not 42: no debug register uses PWDATA[31:16] or PADDR[1:0], so
+Genus removed those flops.)
+
+| Synthesis, SS corner | `aes_axi4l_jtag` | `aes_dma_sys` |
+|---|---|---|
+| Cell area (core / rest) | 3140.8 (1953.9 / 1186.9) | 2806.5 (1953.9 / 852.6) |
+| Genus worst slack | aclk +1.0 ps, TCK group +706.7 ps | aclk +1.5 ps |
+| Conformal LEC, RTL vs netlist | **Equivalent** | **Equivalent** |
+| Tempus, pre-layout (ideal clocks, no parasitics) | setup −18.3 ps on 195 aclk endpoints (from `s_axi_bready` into the monitor's overflow counter); 154 hold | setup −7.9 ps on 9 endpoints (AES core datapath); 318 hold |
+
+What the pre-layout Tempus numbers are and are not:
+
+- The setup misses are the Genus/Tempus delay-calculation gap (Genus +1 ps, Tempus −18 ps on the
+  same netlist), on a design that already sits at zero slack in the 1 GHz SS corner. Not signed
+  off; the next step would be the P&R + signoff ECO flow used for the other tops.
+- Hold, recovery and removal before CTS are not meaningful: the reset-synchronizer outputs drive
+  ~3,000 reset pins through one gate (Genus leaves that net for P&R to buffer, like the clock),
+  so the STA script treats the nets on SET/RESET pins as ideal. Without that, Tempus reported
+  −73 ns recovery on them.
+
+**`aes_dma_sys`: one clock** (`mclk/aes_dma_sys.sdc`, the AES signoff budget at 1 GHz). DMA throughput
+in simulation with an ideal memory is **125.5 cycles per 16-byte block**. The AES core is busy
+52 of them (core `ready` low per block, measured in the same run); the other ~73 are register
+traffic, about 10 AXI4-Lite transactions per block
+(4 BLOCK writes, CTRL.next, STATUS polls, 4 RESULT reads), each crossing the crossbar one at a time.
+Memory reads and writes overlap with it (two-block FIFOs). A streaming data port into the core,
+as in `aes128_pipe.v`, would remove that overhead; the register-port DMA is what the existing core
+allows.
 
 ## Running
 

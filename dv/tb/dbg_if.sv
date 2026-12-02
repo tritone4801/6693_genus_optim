@@ -27,11 +27,13 @@ interface dbg_obs_if (input logic clk);
   logic [7:0]  paddr;
   logic [63:0] tdata;
   logic        tvalid, tready, tlast;
+  logic        freeze_trace, freeze_cnt;   // cross-trigger hooks (0 in aes_axi4l_dbg)
   clocking cb @(posedge clk);
     default input #1step;
     input aresetn, awaddr, araddr, wdata, rdata, pwdata, prdata, bresp, rresp,
           awvalid, awready, wvalid, wready, bvalid, bready, arvalid, arready, rvalid, rready,
-          psel, penable, pwrite, pslverr, pready, paddr, tdata, tvalid, tready, tlast;
+          psel, penable, pwrite, pslverr, pready, paddr, tdata, tvalid, tready, tlast,
+          freeze_trace, freeze_cnt;
   endclocking
 endinterface
 
@@ -45,5 +47,27 @@ interface axis_if (input logic aclk);
   clocking mon_cb @(posedge aclk);
     default input #1step;
     input tdata, tvalid, tready, tlast;
+  endclocking
+endinterface
+
+// JTAG port of aes_axi4l_jtag (TCK comes from tb_top). The driver changes TMS/TDI
+// on the falling edge and samples TDO on the rising edge, as a JTAG probe does.
+interface jtag_if (input logic tck);
+  logic trst_n, tms, tdi, tdo, tdo_en;
+endinterface
+
+// Debug bus behind the arbiter of aes_axi4l_jtag (observed only) and the
+// cross-trigger pins.
+interface dbgbus_if (input logic clk);
+  logic        psel, penable, pwrite, pready, pslverr;
+  logic [7:0]  paddr;
+  logic [31:0] pwdata, prdata;
+  logic [1:0]  gnt;
+  logic        cti_trig_in, cti_trig_out, dbg_irq;
+  logic [3:0]  trig_out;
+  clocking cb @(posedge clk);
+    default input #1step;
+    input psel, penable, pwrite, pready, pslverr, paddr, pwdata, prdata, gnt,
+          cti_trig_out, dbg_irq, trig_out;
   endclocking
 endinterface
