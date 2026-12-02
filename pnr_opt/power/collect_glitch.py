@@ -84,3 +84,39 @@ for top in ("core", "pipeline"):
     for v, by in dom.items():
         if by:
             print("  %-32s %s dominated by %s" % ("", v, ", ".join(by)))
+
+# ---------------------------------------------------------------- recipe grid (run_grid.py)
+# Directories <design>__e<GMO>: every design x Genus recipe evaluated by run_glitch.sh.
+grid = []
+for name in sorted(os.listdir(RES)):
+    if "__e" not in name or not os.path.exists(os.path.join(RES, name, "power_sdf.rpt")):
+        continue
+    design, rec = name.split("__e")
+    d = os.path.join(RES, name)
+    p = {k: rows_of(os.path.join(d, "power_%s.rpt" % k)) for k in ("default", "zero", "sdf")}
+    wns = metric(os.path.join(d, "syn_metrics.txt"), "syn.timing.setup.wns")
+    grid.append(dict(design=design, recipe=rec, area=metric(os.path.join(d, "syn_metrics.txt"), "syn.design.area"),
+                     wns_ps=wns, p_default=p["default"]["Subtotal"] * 1e3, p_zero=p["zero"]["Subtotal"] * 1e3,
+                     p_sdf=p["sdf"]["Subtotal"] * 1e3, glitch=(p["sdf"]["logic"] - p["zero"]["logic"]) * 1e3))
+if grid:
+    with open(os.path.join(RES, "grid_summary.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(grid[0]))
+        w.writeheader()
+        w.writerows(grid)
+    feas = [g for g in grid if g["wns_ps"] is not None and g["wns_ps"] >= 0]
+    front = sorted([g for g in feas if not any(o is not g and o["area"] <= g["area"] and o["p_sdf"] <= g["p_sdf"]
+                    and (o["area"] < g["area"] or o["p_sdf"] < g["p_sdf"]) for o in feas)], key=lambda g: g["area"])
+    print("\nrecipe grid: %d points, %d meet 1 ns at synthesis" % (len(grid), len(feas)))
+    print("| design | recipe | area | P SDF (mW) | glitch (mW) | P default |")
+    print("|---|---|---|---|---|---|")
+    for d in sorted({g["design"] for g in grid}):
+        gs = [g for g in grid if g["design"] == d]
+        for lab, g in (("min area", min(gs, key=lambda g: g["area"])), ("min P_sdf", min(gs, key=lambda g: g["p_sdf"]))):
+            print("| %s (%s) | %s | %.1f | %.2f | %.2f | %.2f |" % (d, lab, g["recipe"], g["area"], g["p_sdf"], g["glitch"], g["p_default"]))
+        print("|   spread over 12 recipes |  | %.1f-%.1f | %.2f-%.2f | | |" % (min(g["area"] for g in gs), max(g["area"] for g in gs),
+                                                                       min(g["p_sdf"] for g in gs), max(g["p_sdf"] for g in gs)))
+    print("Pareto front (area, P_sdf) over all designs x recipes:")
+    for g in front:
+        print("  %s %s area %.1f P_sdf %.2f mW" % (g["design"], g["recipe"], g["area"], g["p_sdf"]))
+    a_best = min(feas, key=lambda g: g["area"])
+    print("area-only pick: %s %s (P_sdf %.2f mW)" % (a_best["design"], a_best["recipe"], a_best["p_sdf"]))

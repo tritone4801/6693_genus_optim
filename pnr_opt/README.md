@@ -37,7 +37,8 @@ of the value the tool used.
 | `padN` | N sites of right-side placement padding on pin-dense AOI/OAI 221/222/322 cells | none |
 | `export` | keep the routed DB; write netlist, min/typ/max SDF, SPEF per RC corner | — |
 | `syncrst` | rewrite the asynchronous resets of the RTL as synchronous (scan-ready baseline) | asynchronous |
-| `scanN` | muxed-scan insertion in Genus with N chains, Modus ATPG inputs written (needs `syncrst`) | no scan |
+| `scanN` | muxed-scan insertion in Genus with N chains, Modus ATPG inputs written (needs `syncrst`); in P&R the scan DEF is loaded so placement reorders the chains | no scan |
+| `noreorder` | keep the Genus scan order in placement (`place_global_reorder_scan` off) | reorder on |
 
 ## Search
 
@@ -203,8 +204,48 @@ What a glitch-aware objective changes:
 
 So the S-box search should use the SDF-SAIF power at synthesis as its power term. Keep area and
 timing as before, and run P&R and signoff only on the Pareto front. At under half an hour per
-design, that is cheap enough for every candidate the search proposes. The Genus-recipe axis of the
-original search was not re-run here; each variant uses its best recipe from that search.
+design, that is cheap enough for every candidate the search proposes.
+
+### Recipe grid: S-box x Genus recipe, glitch-aware
+
+`power/run_grid.py` runs `run_glitch.sh` over the pipeline's three distinct forward S-boxes and
+the 12 Genus recipes of the area search (generic {M,H} x map {M,H} x opt {M,H,E},
+`auto_vlsi/contracts.py`), one job per cluster host: 36 points, all meeting 1 ns at synthesis.
+
+![Pipeline area vs glitch-aware power](docs/pareto_pipeline.png)
+
+| Forward S-box | Area over 12 recipes | SDF power over 12 recipes (mW) | Best recipe |
+|---|---|---|---|
+| original (table) | 8,388-8,907 | 15.6-25.2 | map high (HHH, HHM, MHH, MHM) |
+| trial_0016 (area winner) | 5,271-5,353 | 58.7-59.0 | any (spread 0.5%) |
+| nist low-depth (nd_cr) | 4,874-4,958 | 34.5-38.1 | map medium, opt extreme (HME, MME) |
+
+- **Only map effort matters.** Generic effort never changes the result and opt effort changes it
+  by under 1%. **Map effort works in opposite directions on different S-boxes.** With map effort
+  medium instead of high, the original's pipeline grows 6% and its SDF power rises 62% (glitch
+  power doubles, 3.9 to 7.9 mW). For nd_cr, medium is the better setting: 1.7% smaller and 9% less
+  power. The best recipe depends on the S-box, so S-box and recipe have to be searched jointly.
+- **Pareto front** (area, SDF power): nd_cr with map medium / opt extreme, and the original with
+  map high. The trial_0016 S-box is dominated under every recipe.
+- The grid's MHH run of the original reproduces the earlier single run (15.59 mW, area 8,388.3).
+
+### Signoff of the glitch-aware pick
+
+The nd_cr pipeline through the same flow as the original and winner pipelines (tie+tdr+skew30+hm5,
+signoff ECO with setup/hold margin 10/20 ps, Tempus, 4-corner gate-level simulation, Innovus power
+with SDF SAIF at TT):
+
+| Pipeline (density) | Signoff | Cell area | TT power, SDF SAIF | Glitch | GLS |
+|---|---|---|---|---|---|
+| original (0.60) | clean after 2 ECO passes | 151,831 | 28.5 mW | 5.8 mW | 20/20 |
+| trial_0016 winner (0.55) | 1 hold path at −6.5 ps after 2 passes; stuck at −17 ps setup at 0.60 | 112,962 | 96.3 mW | 62.3 mW | 20/20 |
+| **nd_cr (0.60)** | **clean after 1 pass**: Innovus +8 / +1 ps, Tempus +11.2 / +2.75 ps | **94,619** | **55.8 mW** | 29.6 mW | 20/20 |
+| **nd_cr (0.55)** | **clean after 1 pass**: Innovus +11 / +8 ps, Tempus +10.3 / +6.8 ps | 94,533 | 55.4 mW | 29.4 mW | 20/20 |
+
+The glitch-aware pick is **16% smaller and 42% lower power than the area winner, and signs off at
+both densities in one ECO pass** where the winner never fully closed. Against the original it is
+38% smaller at 2.0x the power: a real trade-off point, not a dominated one. The synthesis-stage
+estimate predicted −35% power vs the winner and x2.4 vs the original.
 
 ```bash
 # on a cluster host: synthesis, zero-delay and SDF gate-level SAIF, Genus power
@@ -257,8 +298,45 @@ Modus template with dynamic faults added: stuck-at ATPG, then transition-fault A
   (no test points, no ATPG tuning). Stuck-at coverage is 99.99% everywhere: 6-17 untested and
   0-4 redundant faults per design. All five designs have 2,987 scan flops.
 
-Not done: scan stitching is not carried through P&R (the chain order would be reordered after
-placement), no scan compression, no pattern simulation of the Modus vectors.
+### Pattern simulation
+
+`dft/sim_patterns.sh` writes the committed Modus tests as Verilog and simulates them on the scan
+netlist with VCS (the Genus template uses Xcelium, which crashes here; the Cadence-only `$shm_*`
+waveform calls are stripped). Zero delay, TT cell models, every scan-out and output compared.
+
+| S-box | Tests (stuck-at + transition) | Parallel (scan state forced) | Serial (full shift through the chains) |
+|---|---|---|---|
+| original | 1,008 | 0 miscompares | 0 miscompares |
+| winner | 451 | 0 miscompares (1,352,817 compares) | 0 miscompares |
+| en_cr | 462 | 0 | 0 |
+| nd_nd | 462 | 0 | 0 |
+| nd_cr | 464 | 0 | 0 |
+
+### Scan through P&R
+
+The scan netlists through the same P&R recipe as the non-scan ones (tie+tdr+skew30+hm5, density
+0.60, 1 ns). The `scanN` knob now also loads the Genus scan DEF before placement, so the course
+setting `place_global_reorder_scan` can reorder the chains (all sections FLOATING, 8 chains traced,
+sanity check passed); `noreorder` keeps the Genus order for comparison.
+
+| Design | Placed area | Route wirelength | Setup / hold at route (failing paths) | DRC |
+|---|---|---|---|---|
+| original, sync reset, no scan | 43,826 | 418,231 | +9 / +3 ps | 0 |
+| original, scan, reordered | 48,817 (+11.4%) | 506,786 (+21%) | +7 / +5 ps | 0 |
+| winner, sync reset, no scan | 42,014 | 363,682 | +4 / +5 ps | 0 |
+| winner, scan, reordered | 48,073 (+14.4%) | 516,194 (+42%) | +1 / −2 ps (2 hold) | 0 |
+| winner, scan, Genus order | 50,408 (+20.0%) | 566,741 (+56%) | −0 / −36 ps (3 setup, 27 hold) | 0 |
+
+- **Placement reordering cuts the winner's scan cost from +20% to +14.4% area** and brings hold
+  from −36 ps (27 paths) to −2 ps (2 paths): the Genus chain order, made without placement,
+  strings flops across the die and the hold fixer pays for the long shift paths.
+- **After P&R, scan costs the winner more than the original** (+14.4% vs +11.4% area, +42% vs +21%
+  wirelength). The cause was not isolated; it is the same direction as the winner's harder
+  timing closure without scan.
+- Both designs are timed in shift and functional mode at 1 GHz (no case analysis on `scan_en`), a
+  conservative choice: a real tester shifts slower.
+
+Not done: no scan compression; the scan designs were taken to route, not through signoff ECO.
 
 ```bash
 python run_trial.py --design winner --knobs syncrst+scan8 --stop syn   # cluster host

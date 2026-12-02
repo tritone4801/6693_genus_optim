@@ -171,6 +171,9 @@ def script_patches(knob):
                 ("4_cts.tcl", "set_db opt_useful_skew_post_route true", "set_db opt_useful_skew_post_route false"),
                 ("4_cts.tcl", "set_db opt_useful_skew_pre_cts true", "set_db opt_useful_skew_pre_cts false"),
                 ("5_route.tcl", "set_db opt_useful_skew true", "set_db opt_useful_skew false")]
+    if knob == "noreorder":   # keep the Genus scan order (to measure what placement reordering buys)
+        return [("3_place.tcl", "set_db place_global_reorder_scan 1",
+                 "set_db place_global_reorder_scan 0\n" + READBACK % ("place_global_reorder_scan", "place_global_reorder_scan"))]
     if knob == "tdr":
         return [("5_route.tcl", "set_db route_design_with_timing_driven false",
                  "set_db route_design_with_timing_driven true\n"
@@ -207,6 +210,12 @@ def apply_knobs(rundir, spec):
                                           " [glob %s/*.lib.gz]]" % os.path.join(rundir, "tech", "dftlib")))
             plugs.setdefault("genus.syn_map_pre", []).extend(["# knob " + k] + SCAN_MAP_PLUG())
             plugs.setdefault("genus.syn_opt_post", []).extend(["# knob " + k] + SCAN_STITCH_PLUG(int(k[4:])))
+            # P&R: the course 3_place.tcl sets place_global_reorder_scan, which needs the scan DEF
+            plugs.setdefault("place_pre", []).extend([
+                "# knob %s: scan DEF from Genus, so placement can reorder the chains" % k,
+                "read_def ../../syn/output/[get_db current_design .name].scandef",
+                "report_scan_chain > ../report/scan_chains_preplace.rpt"])
+            plugs.setdefault("route_post", []).append("report_scan_chain > ../report/scan_chains_route.rpt")
             continue
         if re.fullmatch(r"hm\d+", k):
             ps = os.path.join(rundir, "input", "project_setup.tcl")
@@ -254,7 +263,7 @@ def sh(cmd, cwd=None, log=None):
     return r.returncode
 
 
-def setup(rundir, design, knobs, density, period):
+def setup(rundir, design, knobs, density, period, efforts=None):
     if os.path.exists(rundir):
         shutil.rmtree(rundir)
     assert sh("git clone -q -c advice.detachedHead=false --single-branch --branch %s %s %s"
@@ -288,7 +297,7 @@ def setup(rundir, design, knobs, density, period):
     # project_setup.tcl: same file as salsa20, with top/RTL/clock/efforts/density changed
     ps = os.path.join(inp, "project_setup.tcl")
     t = open(ps).read()
-    gen, mapp, opt = EFFORTS[design]
+    gen, mapp, opt = efforts or EFFORTS[design]
     subs = [(r"(?m)^set TOPCELL\s+\S+", "set TOPCELL " + top),
             (r"(?m)^set clk_name\s+.*$", 'set clk_name "%s"' % ("aclk" if axi else "clk")),
             (r"(?m)^set gn::VERILOG_LIST .*$", "set gn::VERILOG_LIST [list %s]" % " ".join(files)),
@@ -353,17 +362,24 @@ def main():
     ap.add_argument("--density", type=float, default=0.30)
     ap.add_argument("--period", type=int, default=1000)
     ap.add_argument("--stop", default="route", choices=["syn", "cts", "route"])
+    ap.add_argument("--efforts", help="Genus generic/map/opt efforts as 3 letters M/H/E (default: the design's"
+                    " best recipe from the area search); added to the trial name")
     ap.add_argument("--trial_root", default="/workdir/kl3755/aes_pnr/trials")
     ap.add_argument("--result_root", default=os.path.join(HERE, "results"))
     ap.add_argument("--setup_only", action="store_true")
     ap.add_argument("--fake", type=int, default=0, help="scheduler dry run: sleep N s, write synthetic metrics")
     a = ap.parse_args()
     name = "%s__%s__d%.2f__p%d" % (a.design, a.knobs.replace("+", "-"), a.density, a.period)
+    eff = None
+    if a.efforts:
+        assert re.fullmatch(r"[MH][MH][MHE]", a.efforts), "efforts: generic M|H, map M|H, opt M|H|E"
+        eff = tuple({"M": M, "H": H, "E": E}[c] for c in a.efforts)
+        name += "__e" + a.efforts
     rundir = os.path.join(a.trial_root, name)
     if a.fake:
         return fake_trial(a, name)
     os.makedirs(a.trial_root, exist_ok=True)
-    setup(rundir, a.design, a.knobs, a.density, a.period)
+    setup(rundir, a.design, a.knobs, a.density, a.period, eff)
     if a.setup_only:
         return
     t0 = time.time()
