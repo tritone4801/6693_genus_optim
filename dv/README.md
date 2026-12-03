@@ -308,6 +308,11 @@ Verification:
   - `aes_jtag_dbg_test`: JTAG and the external APB master on the bus at once, during random AES
     traffic with the trace running. Two seeds use no Run-Test/Idle cycles, so most polls find the
     port busy.
+  - `aes_jtag_gls_test`: both debug masters during AES traffic, checked from the top-level ports
+    only (written for the flat gate-level netlist): APB writes and reads back the monitor's TRIG,
+    JTAG writes and reads back the cross-trigger's INEN/OUTEN, reads both ID registers and the
+    cycle counter (which must increase), then PSLVERR on unmapped words and a final TRIG read by
+    both masters.
   - `aes_cti_test`: the four routing scenarios (trigger match to trace freeze and trigger out;
     asynchronous input to `dbg_irq`; SLVERR to counter freeze; software pulse), INTACK, and
     glben = 0.
@@ -322,7 +327,7 @@ Verification:
 
 | Check | Result |
 |---|---|
-| UVM regression, `JTAG=1` (all `DBG=1` tests on the new top + 2 TAP + 4 JTAG/APB + 3 cross-trigger seeds) | **39/39 pass** |
+| UVM regression, `JTAG=1` (all `DBG=1` tests on the new top + 2 TAP + 4 JTAG/APB + 3 cross-trigger seeds + 2 ports-only JTAG/APB) | **41/41 pass** |
 | `DBG=1` regression after the monitor changes (freeze inputs tied off) | **30/30 pass** |
 | Coverage (simulation) | DAP line 96.4%, branch 96.8%, FSM 67.5% (TAP arcs: the formal model covers all 16 states); arbiter and cross-trigger line and branch 100% |
 | JasperGold, `aes_axi4l_jtag` (aes.v black-boxed), aclk = TCK | **all 175 assertions proven** (TAP, crossing, arbiter, cross-trigger, monitor, AXI wrapper), 193 covers, 16 min |
@@ -497,6 +502,34 @@ remaining FF hold path is on a key-schedule bit; simulation at the FF corner doe
 it, but STA covers all paths and simulation only the ones the tests exercise, so that
 netlist is not counted as signed off. The SAIF for the pipelines is one random run of 1,000
 blocks back to back.
+
+JTAG top netlist (`JTAG=1`, two clocks; P&R and signoff in `pnr_opt/README.md`), 6 tests per
+corner: TAP, `aes_jtag_gls_test` x 2 (one with no Run-Test/Idle cycles), cross-trigger, FIPS,
+random 60 ops:
+
+| Netlist | zero | min (FF) | typ (TT) | max (SS) |
+|---|---|---|---|---|
+| synthesis netlist (Genus, standalone two-clock flow) | 6/6 | — | — | — |
+| route step, useful skew on, d0.55 (before signoff; route-step SDF) | — | — | — | 6/6 |
+| **signoff ECO pass 2, useful skew off, d0.55 (closed in Innovus and Tempus)** | **6/6** | **6/6** | **6/6** | **6/6** |
+
+All runs pass with 0 timing violations and 0 scoreboard errors. What differs for this top:
+
+- **Ports only.** The flat netlist has no debug-bus probe or monitor hierarchy, so under
+  `GATE_LEVEL` the debug-monitor reference model, the debug-bus log and the SVA binds are not
+  built. The AES scoreboard checks the AXI side; the JTAG and APB side is checked by values read
+  back (`aes_jtag_gls_test`), and `cti_trig_out` / `dbg_irq` are ports.
+- **First synchronizer stages.** Their inputs change asynchronously to their clock by design,
+  so a setup/hold violation there is expected, and the cell model would turn it into X. The
+  runner removes the SDF timing checks of the three data synchronizers' first stages
+  (`GLS_ASYNC_FF`, default `u_dap_req_sync_reg[0] u_dap_ack_sync_reg[0]
+  u_cti_async_sync_reg[0]`) and stops if any is missing from the SDF. Every other flop,
+  including both second stages, keeps its checks.
+- **Clocks and drive.** TCK runs at 20 ns, the SDC period (`GLS_TCK_NS`); the APB and AXI-Stream
+  drivers use the same drive skew as the AXI bus (`AES_DRV_SKEW`); TRST is released on a falling
+  TCK edge, half a period from the rising one (also in RTL runs).
+- **SDF annotation:** 0 errors, ~28k warnings, the same ASAP7 model/SDF mismatch categories as
+  below.
 
 Switching activity for power (`saif` mode, `DUMP_SAIF`): one random run of 200 ops (new key on 1/3
 of ops, enc/dec, 128/256), toggles recorded in the DUT from reset release to the end of the test.

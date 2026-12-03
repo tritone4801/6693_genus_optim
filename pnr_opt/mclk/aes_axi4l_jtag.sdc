@@ -48,6 +48,22 @@ set_max_delay $ACLK_PER -from [get_clocks aclk] -to [get_clocks tck]  -ignore_cl
 set_false_path -hold -from [get_clocks tck]  -to [get_clocks aclk]
 set_false_path -hold -from [get_clocks aclk] -to [get_clocks tck]
 
+# ---------------------------------------------------------------- synchronizers
+# The first stage of a synchronizer may go metastable; the time it gets to resolve is
+# the clock period minus the delay to the second stage. Bound that delay so placement
+# keeps the two stages together (without this, the first P&R put the CTI input
+# synchronizer's stages 178 um apart: 568 ps left of 1000, vs ~790 ps for the others).
+# 250 ps: an adjacent pair needs ~210 ps at the slow corner (clock-to-Q + setup of the
+# async-reset flop); 100 ps was tried first and is infeasible (Genus -23 / -174 ps).
+# The clock uncertainty still applies to a max-delay path, so the tck-domain pair (the
+# JTAG acknowledge synchronizer, 200 ps tck setup uncertainty) gets 250 + 200 ps.
+set s0 [get_cells -hierarchical -filter {is_sequential == true} *sync_reg?0?]
+set s1 [get_cells -hierarchical -filter {is_sequential == true} *sync_reg?1?]
+set t0 [get_cells -hierarchical -filter {is_sequential == true} *ack_sync_reg?0?]
+set t1 [get_cells -hierarchical -filter {is_sequential == true} *ack_sync_reg?1?]
+set_max_delay 250 -ignore_clock_latency -from [remove_from_collection $s0 $t0] -to [remove_from_collection $s1 $t1]
+set_max_delay 450 -ignore_clock_latency -from $t0 -to $t1
+
 # ---------------------------------------------------------------- aclk ports
 set jtag_in  [get_ports {tms tdi}]
 set async_in [get_ports {aresetn core_rst_n trst_n cti_trig_in}]

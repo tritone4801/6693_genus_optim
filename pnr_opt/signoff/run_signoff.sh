@@ -28,6 +28,7 @@ tempus -stylus -no_gui -files "$HERE/tempus_sta.tcl" -log signoff_tempus.log
 mkdir -p "$OUT"
 cp ../report/aes_power_*.rpt ../report/tempus_*.rpt "$OUT"/
 cp ../report/signoff*.summary* "$OUT"/ 2>/dev/null || true
+cp ../report/signoff_synchronizers.rpt "$OUT"/ 2>/dev/null || true
 [ "${ECO:-0}" = 1 ] && cp -r ../report/eco.rpt ../report/eco.verifyGeometry.rpt ../report/eco.connectivity.rpt "$OUT"/ 2>/dev/null || true
 gzip -c ../output/aes.signoff.v > "$OUT"/aes.funct.v.gz; gzip -c ../output/aes.signoff.sdf > "$OUT"/aes.funct.sdf.gz
-grep -h -E 'AES_(SIGNOFF|ECO|HOLD)' hold_eco_innovus.log* eco_innovus.log* signoff_innovus.log* signoff_tempus.log* 2>/dev/null | sort -u
+grep -h -E 'AES_(SIGNOFF|ECO|HOLD)' hold_eco_innovus.log* eco_innovus.log* signoff_innovus.log* signoff_tempus.log* 2>/dev/null | sort -u || true

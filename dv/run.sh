@@ -41,7 +41,11 @@ GLS_TB=("$HERE/tb/aes_if.sv" "$HERE/tb/axi4l_if.sv" "$HERE/tb/aes_lp_if.sv" "$HE
 SAIF_TEST="aes_rand_test 7 +N_OPS=200"
 if [ "${AXI:-0}" = 1 ]; then AXI_DEF=(+define+AES_AXI); SFX="_axi"; fi
 if [ "${DBG:-0}" = 1 ]; then AXI_DEF=(+define+AES_DBG); SFX="_dbg"; fi
-if [ "${JTAG:-0}" = 1 ]; then AXI_DEF=(+define+AES_JTAG); SFX="_jtag"; fi
+if [ "${JTAG:-0}" = 1 ]; then
+  AXI_DEF=(+define+AES_JTAG); SFX="_jtag"
+  GLS_TB=("$HERE/tb/aes_if.sv" "$HERE/tb/axi4l_if.sv" "$HERE/tb/aes_lp_if.sv" "$HERE/tb/dbg_if.sv" "$HERE/tb/aes_tb_pkg.sv"
+          "$HERE/tb/aes_dbg_pkg.sv" "$HERE/tb/aes_jtag_pkg.sv" "$HERE/tb/tb_top.sv")
+fi
 if [ "${LP:-0}" = 1 ]; then AXI_DEF=(+define+AES_LP -upf "${UPF_FILE:-$HERE/upf/aes_lp_top.upf}"); SFX="_lp"; fi
 if [ "${PIPE:-0}" = 1 ]; then
   SFX="_pipe"; TOP=tb_pipe_top; COVDUT=aes128_pipe
@@ -62,6 +66,8 @@ GLS_ROOT="${GLS_ROOT:-$HERE/../pnr_opt/gls}"
 ASAP7_VERILOG="${ASAP7_VERILOG:-/courses/ee6693/tech/asap7/asap7sc7p5t_28/Verilog}"
 GLS_TESTS=("aes_fips_test 1" "aes_reg_test 1" "aes_rand_test 1 +N_OPS=60" "aes_rand_test 2 +N_OPS=60"
            "aes_rand_test 3 +N_OPS=60" "aes_busy_test 1")
+[ "${JTAG:-0}" = 1 ] && GLS_TESTS=("aes_jtag_tap_test 1" "aes_jtag_gls_test 1" "aes_jtag_gls_test 2 +RTI_IDLE=0"
+                                   "aes_cti_test 1" "aes_fips_test 1" "aes_rand_test 1 +N_OPS=60")
 [ "${PIPE:-0}" = 1 ] && GLS_TESTS=("pipe_fips_test 1" "pipe_rand_test 1 +N_OPS=300" "pipe_rand_test 2 +N_OPS=300 +B2B"
                                    "pipe_rand_test 3 +N_OPS=300 +NEWKEY=0" "pipe_reset_test 1")
 mode="${1:?mode}"; shift
@@ -140,6 +146,9 @@ regress() {
     # no Run-Test/Idle cycles: most polls find the port busy, some requests overrun
     for s in 3 4; do sim aes_jtag_dbg_test "$s" "$design" +RTI_IDLE=0 || fails=$((fails+1)); done
     for s in 1 2 3; do sim aes_cti_test "$s" "$design" || fails=$((fails+1)); done
+    # the gate-level test (top-level ports only) on RTL too
+    sim aes_jtag_gls_test 1 "$design" || fails=$((fails+1))
+    sim aes_jtag_gls_test 2 "$design" +RTI_IDLE=0 || fails=$((fails+1))
   fi
   coverage "$design"
   echo "regression: $fails failing runs; coverage in $WORK/$design$SFX/coverage_summary.txt"
@@ -210,10 +219,59 @@ gls() {
   if [ "$corner" != zero ]; then
     [ -f aes.funct.sdf ] || { echo "no SDF in $src"; return 2; }
     timing=(-sdf "$corner:$TOP.dut:aes.funct.sdf" +neg_tchk -negdelay +sdfverbose)
+    # JTAG top: the first stage of each data synchronizer samples a signal from the other
+    # clock domain (or a pin), so its setup/hold checks fail by design and its notifier would
+    # make it X. Their SDF TIMINGCHECK entries are dropped (the model's own limits are 0);
+    # every other flop, the reset synchronizers included, keeps its checks.
+    if [ "$SFX" = _jtag ]; then
+      python3 - aes.funct.sdf "${GLS_ASYNC_FF:-u_dap_req_sync_reg[0] u_dap_ack_sync_reg[0] u_cti_async_sync_reg[0]}" <<'PY'
+import re, sys
+path, names = sys.argv[1], sys.argv[2].split()
+txt = open(path).read()
+out, hit, pos = [], [], 0
+# walk the CELL blocks by parenthesis depth; SDF escapes [ ] in names, compared unescaped
+cells = [m.start() for m in re.finditer(r"\(CELL\b", txt)]
+for k, s in enumerate(cells):
+    d, j = 0, s
+    while True:
+        c = txt[j]
+        if c == "(": d += 1
+        elif c == ")":
+            d -= 1
+            if d == 0: break
+        j += 1
+    block = txt[s:j + 1]
+    inst = re.search(r"\(INSTANCE\s+([^)]*)\)", block)
+    inst = inst.group(1).strip().replace("\\", "") if inst else ""
+    out.append(txt[pos:s])
+    if inst in names:
+        tc = block.find("(TIMINGCHECK")
+        if tc >= 0:
+            d2, e = 0, tc
+            while True:
+                c = block[e]
+                if c == "(": d2 += 1
+                elif c == ")":
+                    d2 -= 1
+                    if d2 == 0: break
+                e += 1
+            block = block[:tc] + block[e + 1:]
+            hit.append(inst)
+    out.append(block)
+    pos = j + 1
+out.append(txt[pos:])
+open(path, "w").write("".join(out))
+print("SDF: timing checks removed on %d first-stage synchronizer flops: %s" % (len(hit), " ".join(hit)))
+missing = [x for x in names if x not in hit]
+if missing: sys.exit("SDF: synchronizer instances not found: " + " ".join(missing))
+PY
+    fi
   fi
+  local extra=()
+  [ "$SFX" = _jtag ] && extra=(-pvalue+$TOP.TCK_PERIOD_NS=${GLS_TCK_NS:-20.0})
   vcs -full64 -sverilog -ntb_opts uvm-1.2 -timescale=1ns/1ps -override_timescale=1ns/1ps \
       +define+GATE_LEVEL +define+AES_DRV_SKEW=${GLS_SKEW:-0.3} -pvalue+$TOP.CLK_PERIOD_NS=1.0 ${GLS_DEFINES:-} \
-      "${AXI_DEF[@]}" "${timing[@]}" aes.funct.v "${cells[@]}" "$HERE/model/aes_ref.c" "${GLS_TB[@]}" \
+      "${AXI_DEF[@]}" "${extra[@]}" "${timing[@]}" aes.funct.v "${cells[@]}" "$HERE/model/aes_ref.c" "${GLS_TB[@]}" \
       -top $TOP -o simv -l compile.log > /dev/null 2>&1 \
     || { echo "FAIL compile (see $dir/compile.log)"; grep -E '^Error-' compile.log | head -5; return 1; }
   [ "$corner" = zero ] || echo "SDF $corner: $(grep -cE '^Warning-\[SDF' compile.log) SDF warnings, \

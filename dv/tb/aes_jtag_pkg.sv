@@ -9,6 +9,9 @@
 //    request (end-to-end check across both clock crossings).
 //  - tests: TAP (IDCODE, IR capture, BYPASS, unknown codes, TMS and TRST reset),
 //    JTAG accesses concurrent with APB and AES traffic, cross-trigger scenarios.
+// GATE_LEVEL (flat routed netlist, ports only): the debug-bus log and the monitor
+// model are not available; accesses are checked by the values read back over JTAG
+// and APB (aes_jtag_gls_test is written for that), cti_trig_out / dbg_irq are ports.
 package aes_jtag_pkg;
   import uvm_pkg::*;
   `include "uvm_macros.svh"
@@ -67,6 +70,8 @@ package aes_jtag_pkg;
     task tms_seq(bit [31:0] bits, int n); bit x; for (int i = 0; i < n; i++) tclk(bits[i], 0, x); endtask
     task idle(int n = 2); tms_seq(0, n); endtask
     task trst(); @(negedge j.tck); j.trst_n = 0; repeat (2) @(negedge j.tck); j.trst_n = 1; endtask
+    // TRST released on a falling TCK edge, half a period from the rising edge (recovery/removal)
+    task trst_release(); @(negedge j.tck); j.trst_n = 1; endtask
     task tlr(); tms_seq(32'h1f, 5); idle(1); endtask    // to Test-Logic-Reset, then Run-Test/Idle
 
     // from Run-Test/Idle, back to Run-Test/Idle
@@ -117,6 +122,9 @@ package aes_jtag_pkg;
     // exactly one bus transfer per access, in order, carrying this request
     function void check_log(bit wr, bit [7:0] a, bit [31:0] d, bit [31:0] rd, bit err);
       dbg_xfer_t t;
+`ifdef GATE_LEVEL
+      return;   // no debug-bus probe in the flat netlist
+`endif
       if (log.q.size() != 1) begin
         `uvm_error("JTAG", $sformatf("DBGACC %s 0x%02h: %0d bus transfers logged, expected 1", wr ? "write" : "read", a, log.q.size()))
         if (!log.q.size()) return;
@@ -150,7 +158,7 @@ package aes_jtag_pkg;
     endfunction
     function void connect_phase(uvm_phase phase); jtag.log = log; endfunction
     // TRST is held from time 0 (tb_top) and released after the bus reset
-    task jtag_start(); bit [3:0] x; jtag.j.trst_n = 1; jtag.idle(2); jtag.shift_ir(IR_DBGACC, x); endtask
+    task jtag_start(); bit [3:0] x; jtag.trst_release(); jtag.idle(2); jtag.shift_ir(IR_DBGACC, x); endtask
     task expect_eq(string what, bit [31:0] got, bit [31:0] exp);
       if (got !== exp) `uvm_error("CHECK", $sformatf("%s = %h, expected %h", what, got, exp))
     endtask
@@ -180,7 +188,7 @@ package aes_jtag_pkg;
     task run_phase(uvm_phase phase);
       bit [3:0] cap; bit [31:0] d; bit e;
       phase.raise_objection(this); wait_reset_done();
-      jtag.j.trst_n = 1; jtag.idle(1);
+      jtag.trst_release(); jtag.idle(1);
       check_idcode("after TRST");
       check_bypass(IR_BYPASS);
       for (int c = 0; c < 16; c++) if (c != IR_IDCODE && c != IR_DBGACC) check_bypass(c[3:0]);
@@ -281,7 +289,9 @@ package aes_jtag_pkg;
       apb.write(D_CTRL, C_TRACE | C_CNT | C_TRIG);
       fork traffic(); wait_out("cti_trig_out (A)", 0, 1_000_000); join_any
       @(posedge vif.clk);
+`ifndef GATE_LEVEL   // internal; the frozen trace level below checks it from the ports
       if (!bus.trig_out[0]) `uvm_error("CTI", "trace not frozen with cti_trig_out")
+`endif
       wait (traffic_done);
       apb.read(D_STATUS, d); lvl = d[4:0];
       if (!d[8]) `uvm_error("CTI", "monitor trigger not recorded")
@@ -307,7 +317,9 @@ package aes_jtag_pkg;
       apb.write(D_CTRL, C_TRACE | C_CNT);
       begin aes_axi_strobe_seq s = aes_axi_strobe_seq::type_id::create("strb"); s.start(env.agent.sqr); end
       repeat (4) @(posedge vif.clk);
+`ifndef GATE_LEVEL   // internal; the counter reads below check it from the ports
       if (!bus.trig_out[1]) `uvm_error("CTI", "counters not frozen after SLVERR")
+`endif
       apb.read(D_CNT0, c0); repeat (50) @(posedge vif.clk); apb.read(D_CNT0, c1);
       expect_eq("cycle counter while frozen", c1, c0);
       jtag.write(X_ACK, 4'b0010);
@@ -322,6 +334,51 @@ package aes_jtag_pkg;
       if (bus.dbg_irq) `uvm_error("CTI", "APPPULSE set dbg_irq with glben = 0")
       read_all(); drain_apb();
       check_log_empty();
+      phase.drop_objection(this);
+    endtask
+  endclass
+
+  // Both debug masters and AES traffic at once, checked from the ports only (written
+  // for gate-level runs, passes on RTL too). Each master owns its registers: APB
+  // writes and reads back the monitor's TRIG; JTAG writes and reads back the CTI's
+  // INEN / OUTEN (channel gate off, so they act on nothing), reads both ID registers
+  // and the monitor's cycle counter, which must increase from read to read.
+  class aes_jtag_gls_test extends aes_jtag_base_test;
+    `uvm_component_utils(aes_jtag_gls_test)
+    function new(string name, uvm_component parent); super.new(name, parent); endfunction
+    task run_phase(uvm_phase phase);
+      bit [31:0] d, cyc, last_cyc = 0; bit e; bit [15:0] v16; bit [8:0] v9;
+      int unsigned n_apb = 0, n_jtag = 0;
+      phase.raise_objection(this); wait_reset_done();
+      jtag_start();
+      apb.write(D_CTRL, C_TRACE | C_CNT);
+      fork
+        traffic();
+        while (!traffic_done) begin
+          v9 = $urandom; apb.write(D_TRIG, v9); apb.read(D_TRIG, d); expect_eq("TRIG via APB", d, v9);
+          apb.read(D_ID, d); expect_eq("monitor ID via APB", d, MON_ID);
+          n_apb += 3;
+          repeat ($urandom_range(0, 20)) @(posedge vif.clk);
+        end
+        while (!traffic_done) begin
+          case ($urandom_range(0, 4))
+            0: begin jtag.read(D_ID, d); expect_eq("monitor ID via JTAG", d, MON_ID); end
+            1: begin jtag.read(X_ID, d); expect_eq("CTI ID via JTAG", d, CTI_ID); end
+            2: begin v16 = $urandom; jtag.write(X_INEN, v16); jtag.read(X_INEN, d); expect_eq("CTI INEN", d, v16); n_jtag++; end
+            3: begin v16 = $urandom; jtag.write(X_OUTEN, v16); jtag.read(X_OUTEN, d); expect_eq("CTI OUTEN", d, v16); n_jtag++; end
+            4: begin
+                 jtag.read(D_CNT0, cyc);
+                 if (cyc <= last_cyc) `uvm_error("CHECK", $sformatf("cycle counter via JTAG went %0d -> %0d", last_cyc, cyc))
+                 last_cyc = cyc;
+               end
+          endcase
+          n_jtag++;
+        end
+      join
+      jtag.acc(0, 8'h1c, 0, d, e); if (!e) `uvm_error("CHECK", "unmapped monitor word: no PSLVERR via JTAG")
+      jtag.acc(1, 8'hc0, 1, d, e); if (!e) `uvm_error("CHECK", "unmapped CTI word: no PSLVERR via JTAG")
+      jtag.read(D_TRIG, d); apb.read(D_TRIG, cyc); expect_eq("TRIG seen by JTAG and APB", d, cyc);
+      `uvm_info("JTAG", $sformatf("ports-only check: %0d JTAG and %0d APB accesses during AES traffic", n_jtag, n_apb), UVM_NONE)
       phase.drop_objection(this);
     endtask
   endclass

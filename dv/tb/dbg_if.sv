@@ -1,11 +1,16 @@
 // APB debug access port and AXI-Stream trace port of aes_axi4l_dbg (testbench side).
+// Driver outputs change AES_DRV_SKEW ns after the edge (as aes_if/axi4l_if: 1 ns for RTL,
+// set below the 1 ns period for gate-level runs).
+`ifndef AES_DRV_SKEW
+`define AES_DRV_SKEW 1
+`endif
 interface apb_if (input logic pclk);
   logic        psel, penable, pwrite;
   logic [7:0]  paddr;
   logic [31:0] pwdata, prdata;
   logic        pready, pslverr;
   clocking drv_cb @(posedge pclk);
-    default input #1step output #1;
+    default input #1step output #(`AES_DRV_SKEW);
     output psel, penable, pwrite, paddr, pwdata;
     input  prdata, pready, pslverr;
   endclocking
@@ -41,7 +46,7 @@ interface axis_if (input logic aclk);
   logic [63:0] tdata;
   logic        tvalid, tready, tlast;
   clocking drv_cb @(posedge aclk);
-    default input #1step output #1;
+    default input #1step output #(`AES_DRV_SKEW);
     output tready;
   endclocking
   clocking mon_cb @(posedge aclk);

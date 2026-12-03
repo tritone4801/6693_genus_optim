@@ -12,7 +12,7 @@ foreach v {min typ max} {
 regsub {(create_delay_corner)} $m "$pre\\1" m
 set f [open ../output/mmmc_tempus.tcl w]; puts $f $m; close $f
 read_mmmc ../output/mmmc_tempus.tcl
-read_netlist ../output/aes.signoff.v
+read_netlist ../output/aes.signoff.v -top $TOPCELL
 init_design
 foreach rc {RC_BEST RC_TYP RC_WORST} {
     read_spef -rc_corner $rc ../output/export_signoff_$rc.spef
@@ -47,7 +47,27 @@ foreach {check flag} {setup -late hold -early} {
         report_timing $flag -view $view -max_paths 1 -path_type summary > ../report/tempus_${check}_$view.rpt
     }
 }
-report_timing -late -to core_dec_block_block_w2_reg_reg[3]/D -view av_normal_max -path_type full_clock > ../report/tempus_corr_path.rpt
+if {$TOPCELL eq "aes"} {
+    report_timing -late -to core_dec_block_block_w2_reg_reg[3]/D -view av_normal_max -path_type full_clock > ../report/tempus_corr_path.rpt
+}
+# Multi-clock tops (aes_axi4l_jtag): every clock pair, the crossing paths (set_max_delay,
+# clock latency ignored) and what is left untimed, after layout with signoff parasitics.
+if {[sizeof_collection [get_clocks *]] > 1} {
+    report_clocks > ../report/tempus_clocks.rpt
+    check_timing -verbose > ../report/tempus_check_timing.rpt
+    report_analysis_coverage > ../report/tempus_coverage.rpt
+    report_analysis_coverage -verbose untested -check_type setup > ../report/tempus_coverage_untested_setup.rpt
+    foreach {f t} {aclk aclk tck tck tck aclk aclk tck} {
+        report_timing -late  -from [get_clocks $f] -to [get_clocks $t] -max_paths 100 -path_type summary > ../report/tempus_setup_${f}_to_${t}.rpt
+        report_timing -late  -from [get_clocks $f] -to [get_clocks $t] -max_paths 1 -path_type full_clock > ../report/tempus_setup_${f}_to_${t}_worst.rpt
+        report_timing -early -from [get_clocks $f] -to [get_clocks $t] -max_paths 1 -path_type summary > ../report/tempus_hold_${f}_to_${t}.rpt
+    }
+    # every path out of the JTAG request / response registers, whatever the constraints say
+    report_timing -late -unconstrained -from [get_cells {*req_addr_reg* *req_wdata_reg* *req_wnr_reg*}] \
+        -max_paths 100 -path_type summary > ../report/tempus_cdc_req_paths.rpt
+    report_timing -late -unconstrained -from [get_cells {*rsp_rdata_reg* *rsp_err_reg*}] \
+        -max_paths 100 -path_type summary > ../report/tempus_cdc_rsp_paths.rpt
+}
 report_analysis_summary > ../report/tempus_analysis_summary.rpt
 puts "AES_SIGNOFF tempus done"
 exit

@@ -69,19 +69,30 @@ module tb_top;
     .m_axis_trace_tready(axis.tready), .m_axis_trace_tlast(axis.tlast),
     .tck(tck), .trst_n(jtag.trst_n), .tms(jtag.tms), .tdi(jtag.tdi), .tdo(jtag.tdo), .tdo_en(jtag.tdo_en),
     .cti_trig_in(dbus.cti_trig_in), .cti_trig_out(dbus.cti_trig_out), .dbg_irq(dbus.dbg_irq));
-  always @* begin
-    vif.cs = dut.u_axi.u_aes.cs; vif.we = dut.u_axi.u_aes.we; vif.address = dut.u_axi.u_aes.address;
-    vif.write_data = dut.u_axi.u_aes.write_data; vif.read_data = dut.u_axi.u_aes.read_data;
-  end
   assign obs.aresetn = vif.reset_n;
   assign {obs.awaddr, obs.awvalid, obs.awready, obs.wdata, obs.wvalid, obs.wready, obs.bresp, obs.bvalid, obs.bready}
        = {axi.awaddr, axi.awvalid, axi.awready, axi.wdata, axi.wvalid, axi.wready, axi.bresp, axi.bvalid, axi.bready};
   assign {obs.araddr, obs.arvalid, obs.arready, obs.rdata, obs.rresp, obs.rvalid, obs.rready}
        = {axi.araddr, axi.arvalid, axi.arready, axi.rdata, axi.rresp, axi.rvalid, axi.rready};
+  assign {obs.tdata, obs.tvalid, obs.tready, obs.tlast} = {axis.tdata, axis.tvalid, axis.tready, axis.tlast};
+`ifdef GATE_LEVEL
+  // Flat netlist: only ports. The debug-monitor reference model and the debug-bus log
+  // are not built (aes_dbg_pkg / aes_jtag_pkg); the tests check values read back over
+  // JTAG and APB, the AES scoreboard checks the AXI side, and cti_trig_out / dbg_irq
+  // are ports.
+  assign {obs.psel, obs.penable, obs.pwrite, obs.paddr, obs.pwdata, obs.prdata, obs.pready, obs.pslverr}
+       = {apb.psel, apb.penable, apb.pwrite, apb.paddr, apb.pwdata, apb.prdata, apb.pready, apb.pslverr};
+  assign {obs.freeze_trace, obs.freeze_cnt} = 2'b00;
+  assign {dbus.psel, dbus.penable, dbus.pwrite, dbus.pready, dbus.pslverr, dbus.paddr, dbus.pwdata, dbus.prdata, dbus.gnt} = '0;
+  assign dbus.trig_out = '0;
+`else
+  always @* begin
+    vif.cs = dut.u_axi.u_aes.cs; vif.we = dut.u_axi.u_aes.we; vif.address = dut.u_axi.u_aes.address;
+    vif.write_data = dut.u_axi.u_aes.write_data; vif.read_data = dut.u_axi.u_aes.read_data;
+  end
   assign {obs.psel, obs.penable, obs.pwrite, obs.paddr, obs.pwdata, obs.prdata, obs.pready, obs.pslverr}
        = {dut.u_dbg.psel, dut.u_dbg.penable, dut.u_dbg.pwrite, dut.u_dbg.paddr, dut.u_dbg.pwdata,
           dut.u_dbg.prdata, dut.u_dbg.pready, dut.u_dbg.pslverr};
-  assign {obs.tdata, obs.tvalid, obs.tready, obs.tlast} = {axis.tdata, axis.tvalid, axis.tready, axis.tlast};
   assign {obs.freeze_trace, obs.freeze_cnt} = {dut.u_dbg.freeze_trace, dut.u_dbg.freeze_cnt};
   assign {dbus.psel, dbus.penable, dbus.pwrite, dbus.pready, dbus.pslverr, dbus.paddr, dbus.pwdata, dbus.prdata, dbus.gnt}
        = {dut.u_arb.s_psel, dut.u_arb.s_penable, dut.u_arb.s_pwrite, dut.u_arb.s_pready, dut.u_arb.s_pslverr,
@@ -93,6 +104,7 @@ module tb_top;
   bind aes_jtag_dap aes_jtag_dap_sva u_dap_sva (.*);
   bind aes_apb_arb aes_apb_arb_sva u_arb_sva (.*);
   bind aes_cti aes_cti_sva u_cti_sva (.*);
+`endif
   initial begin
     uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top*", "apb_vif", apb);
     uvm_config_db#(virtual axis_if)::set(null, "uvm_test_top*", "axis_vif", axis);
@@ -169,7 +181,11 @@ module tb_top;
 `ifdef GATE_LEVEL
     // Bus inputs at a defined idle value from time 0 (not X until the driver's first
     // clocking-block drive), as a real bus master holds them during reset.
-`ifdef AES_AXI
+`ifdef AES_JTAG
+    axi.awvalid = 0; axi.wvalid = 0; axi.arvalid = 0; axi.bready = 0; axi.rready = 0;
+    axi.awaddr = '0; axi.araddr = '0; axi.wdata = '0; axi.wstrb = '0; axi.awprot = '0; axi.arprot = '0;
+    apb.psel = 0; apb.penable = 0; apb.pwrite = 0; apb.paddr = '0; apb.pwdata = '0; axis.tready = 0;
+`elsif AES_AXI
     axi.awvalid = 0; axi.wvalid = 0; axi.arvalid = 0; axi.bready = 0; axi.rready = 0;
     axi.awaddr = '0; axi.araddr = '0; axi.wdata = '0; axi.wstrb = '0; axi.awprot = '0; axi.arprot = '0;
 `else

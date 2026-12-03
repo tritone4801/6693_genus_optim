@@ -238,7 +238,9 @@ package aes_dbg_pkg;
     function new(string name, uvm_component parent); super.new(name, parent); endfunction
     function void build_phase(uvm_phase phase);
       super.build_phase(phase);
+`ifndef GATE_LEVEL   // the model observes the monitor's own APB port, not a port of the flat netlist
       model = aes_dbg_model::type_id::create("model", this);
+`endif
       apb = aes_apb_master::type_id::create("apb", this);
       sink = aes_axis_sink::type_id::create("sink", this);
       void'($value$plusargs("N_OPS=%d", n_ops));

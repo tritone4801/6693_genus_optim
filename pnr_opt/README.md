@@ -18,14 +18,22 @@ winner (trial_0016 S-boxes). Both trees carry the AES-1 fix (`make_rtl.py`, see 
 | Glitch-aware power | `power/` | synthesis + zero-delay/SDF gate-level SAIF + Genus power per design; rankings and Pareto front |
 
 Designs: the five core trees (`original`, `winner`, `en_cr`, `nd_nd`, `nd_cr`), `<core>_axi`
-(the core inside the AXI4-Lite wrapper, top `aes_axi4l`) and `<core>_pipe` (the unrolled
-pipeline built from that tree's forward S-box, top `aes128_pipe`).
+(the core inside the AXI4-Lite wrapper, top `aes_axi4l`), `<core>_pipe` (the unrolled
+pipeline built from that tree's forward S-box, top `aes128_pipe`) and `<core>_jtag` (the
+two-clock JTAG debug top `aes_axi4l_jtag`, with its own SDC; see the extension section).
 
 ## P&R knobs
 
 The course scripts set CTS skew, useful skew and routing mode after the `<step>_pre` plug
 hooks, so `run_trial.py` patches the exact course lines and prints an `AES_KNOB` readback
 of the value the tool used.
+
+Innovus plugs are written as `<top>.<step>.tcl`, the name the course flow sources. Before
+the JTAG top they were always written as `aes.<step>.tcl`, so for the `_axi` and `_pipe` tops
+the plug-based knobs were skipped without an error: `tie` (tie cells) and the netlist/SDF
+writes of `export` did not run there; their tie-offs are wired to the supply as in the course
+default. The patched course lines (`skewN`, `nousk`, `tdr`, `hmN`) did apply. The `_axi` and
+`_pipe` results below are from those runs.
 
 | Knob | Meaning | Course default |
 |---|---|---|
@@ -545,7 +553,8 @@ input, into its own synchronizer.
 | `set_max_delay 1000 -ignore_clock_latency` TCK to aclk and aclk to TCK; `set_false_path -hold` both ways | a bus must settle before its toggle can be seen (two destination edges): bounded to one aclk period on the data path only; no hold relationship between unrelated clocks |
 | TMS/TDI input delay from the **falling** TCK edge, TDO output delay to the rising edge | a JTAG probe drives on the falling edge and samples on the rising one: two half-cycle paths (TDO leaves a falling-edge flop) |
 | `set_false_path` from aresetn, trst_n, core_rst_n, cti_trig_in; to the sticky trigger outputs | asynchronous inputs that only reach synchronizers or reset pins; level outputs for a synchronizing receiver |
-| `set_dont_touch` on the 10 synchronizer flops (Genus script) | keep each synchronizer a plain flop pair |
+| `set_dont_touch` on the 10 synchronizer flops (Genus script; Genus and Innovus plugs in P&R) | keep each synchronizer a plain flop pair |
+| `set_max_delay 250 -ignore_clock_latency` from each synchronizer's first stage to its second; 450 for the acknowledge synchronizer (TCK) | the time a metastable first stage gets to resolve is the clock period minus this wire and setup; without a bound the first P&R put the cross-trigger synchronizer's stages 178 µm apart (568 ps left of 1000, ~790 ps for the others). 100 ps was infeasible in Genus (−23 / −174 ps); TCK's 200 ps setup uncertainty applies on top of the 250 ps |
 
 Why not only `set_clock_groups -asynchronous`: it turns every TCK/aclk path into a false
 path, so nothing bounds the skew between a toggle and the bus it qualifies.
@@ -554,23 +563,23 @@ path, so nothing bounds the skew between a toggle and the bus it qualifies.
 | Same netlist, Tempus | Design SDC (max delay) | Clock groups only |
 |---|---|---|
 | TCK to aclk endpoints timed | **24** (request bus + toggle), worst +906.6 ps against 1000 ps | **0** |
-| aclk to TCK endpoints timed | **34** (response bus + toggle), worst +905.6 ps | **0** |
+| aclk to TCK endpoints timed | **34** (response bus + toggle), worst +905.8 ps | **0** |
 
 (The request bus has 24 endpoints, not 42: no debug register uses PWDATA[31:16] or PADDR[1:0], so
 Genus removed those flops.)
 
 | Synthesis, SS corner | `aes_axi4l_jtag` | `aes_dma_sys` |
 |---|---|---|
-| Cell area (core / rest) | 3140.8 (1953.9 / 1186.9) | 2806.5 (1953.9 / 852.6) |
-| Genus worst slack | aclk +1.0 ps, TCK group +706.7 ps | aclk +1.5 ps |
+| Cell area (core / rest) | 3143.4 (1953.2 / 1190.3) | 2806.5 (1953.9 / 852.6) |
+| Genus worst slack | aclk 0.0 ps, TCK group +175.9 ps (the 450 ps synchronizer bound) | aclk +1.5 ps |
 | Conformal LEC, RTL vs netlist | **Equivalent** | **Equivalent** |
-| Tempus, pre-layout (ideal clocks, no parasitics) | setup −18.3 ps on 195 aclk endpoints (from `s_axi_bready` into the monitor's overflow counter); 154 hold | setup −7.9 ps on 9 endpoints (AES core datapath); 318 hold |
+| Tempus, pre-layout (ideal clocks, no parasitics) | setup −9.8 ps on 24 aclk endpoints (from `s_axi_rready` into the monitor's overflow counter); 156 hold | setup −7.9 ps on 9 endpoints (AES core datapath); 318 hold |
 
 What the pre-layout Tempus numbers are and are not:
 
-- The setup misses are the Genus/Tempus delay-calculation gap (Genus +1 ps, Tempus −18 ps on the
-  same netlist), on a design that already sits at zero slack in the 1 GHz SS corner. Not signed
-  off; the next step would be the P&R + signoff ECO flow used for the other tops.
+- The setup misses are the Genus/Tempus delay-calculation gap (Genus 0 ps, Tempus −10 ps on the
+  same netlist), on a design that already sits at zero slack in the 1 GHz SS corner. The JTAG
+  top is signed off after P&R below.
 - Hold, recovery and removal before CTS are not meaningful: the reset-synchronizer outputs drive
   ~3,000 reset pins through one gate (Genus leaves that net for P&R to buffer, like the clock),
   so the STA script treats the nets on SET/RESET pins as ideal. Without that, Tempus reported
@@ -584,6 +593,51 @@ traffic, about 10 AXI4-Lite transactions per block
 Memory reads and writes overlap with it (two-block FIFOs). A streaming data port into the core,
 as in `aes128_pipe.v`, would remove that overhead; the register-port DMA is what the existing core
 allows.
+
+### P&R and signoff of `aes_axi4l_jtag`
+
+`run_trial.py --design original_jtag` runs the course flow on the JTAG top with the two-clock
+SDC above. CTS builds both clocks in one run (`create_clock_tree_spec -keep_all_sdc_clocks`):
+two skew groups, and no clock path crosses between them. Signoff (`signoff/run_signoff.sh`)
+adds a Tempus report per clock pair, the crossing path reports, and
+`signoff_synchronizers.rpt`: placement distance and signoff slack from each synchronizer's
+first stage to its second.
+
+| d0.55, final SDC | useful skew on (tie+tdr+skew30+hm5) | **useful skew off (tie+nousk+tdr+skew50+hm10)** |
+|---|---|---|
+| Route step setup / hold, DRC | +1 / +3 ps, 0 | 0 / +7 ps, 0 |
+| Signoff ECO passes (setup / hold margin) | 3 (5/5, 15/15, 10/25 ps) | 2 (10/20 ps both) |
+| Innovus signoff setup / hold | +1 / −5 ps (3 hold paths) | **+8 / +1 ps, 0 failing** |
+| Tempus setup / hold | −9.6 / −2.7 ps (6 / 1 violators) | **+5.05 / +2.60 ps, 0 violators** |
+| DRC after ECO | 0 | **0** |
+| Signoff cell area | 71,616 | 70,001 |
+
+- **Useful skew does not close here, as for the winner core above.** The failing endpoints
+  (key memory, debug-monitor memory) capture on clock branches ~100 ps later than their
+  launch, so they are tight on setup and hold at once. Each ECO pass moved the failures between
+  the two, and a targeted hold-cell ECO (664 cells) ended at −126 ps setup. With useful skew
+  off, those branches are never built, and 2 ECO passes close it.
+- **CTS (slow corner, late):** aclk 4,565 sinks, insertion 308–362 ps, skew 54.4 ps against a
+  50 ps target; TCK 115 sinks, insertion 26–44 ps, skew 18.7 ps.
+- **Crossings after layout** (Tempus, extracted parasitics, slow corner): TCK to aclk worst
+  +815.8 ps and aclk to TCK +816.3 ps against the 1000 ps bound, request-bus data paths
+  107–160 ps and response-bus data paths 32–141 ps; no cross-clock hold check (false path).
+- **Synchronizers after layout:** all 5 pairs 0.2–3.2 µm apart, stage-to-stage slack
+  +12.5 to +292 ps (the DAP request pair is the tightest against its 250 ps bound).
+- Coverage: 4,677 of 4,680 setup checks and 4,675 of 4,680 hold checks met, 0 violated. The
+  3 untested setup checks are first synchronizer stages: the two reset synchronizers (D tied
+  high) and the cross-trigger input (false path from an asynchronous port).
+- Route-step power (default activity, TT): 15.26 mW.
+
+Gate-level simulation of the signoff netlist with the signoff SDF:
+
+| Corner | zero | min (FF) | typ (TT) | max (SS) |
+|---|---|---|---|---|
+| tests passing (TAP, ports-only JTAG + APB x 2, cross-trigger, FIPS, random) | 6/6 | 6/6 | 6/6 | 6/6 |
+
+0 timing violations and 0 scoreboard errors at every corner (`JTAG=1` in `dv/README.md`: the
+first stage of each data synchronizer has its SDF timing checks removed, since its input is
+asynchronous by design).
 
 ## Running
 

@@ -22,6 +22,24 @@ foreach v {min typ max} { write_sdc -view av_normal_$v ../output/aes.signoff_$v.
 write_sdf -edges check_edge -min_view av_normal_min -typical_view av_normal_typ -max_view av_normal_max \
     -recompute_delaycal ../output/aes.signoff.sdf
 
+# Synchronizers (multi-clock tops): placement distance and signoff slack from each first stage
+# to its second stage (the resolution time a metastable first stage gets).
+set aes_s0 [get_db insts -if {.name == *sync_reg*0*}]
+if {[llength $aes_s0]} {
+    set f [open ../report/signoff_synchronizers.rpt w]
+    puts $f [format "%-40s %-40s %8s %8s %10s" first_stage second_stage dx_um dy_um slack_ps]
+    foreach i $aes_s0 {
+        set n [get_db $i .name]
+        if {![regsub {sync_reg(.)0(.)} $n {sync_reg\11\2} n1] || ![llength [set j [get_db insts $n1]]]} { continue }
+        set p [report_timing -from $n -to $n1 -max_paths 1 -collection]
+        set s [expr {[sizeof_collection $p] ? [get_db $p .slack] : "n/a"}]
+        puts $f [format "%-40s %-40s %8.2f %8.2f %10s" $n $n1 [expr {abs([get_db $i .location.x] - [get_db $j .location.x])}] \
+                     [expr {abs([get_db $i .location.y] - [get_db $j .location.y])}] $s]
+    }
+    close $f
+    puts "AES_SIGNOFF synchronizers [llength $aes_s0]"
+}
+
 set_db power_handle_glitch true
 proc aes_power {tag} {
     foreach view {av_normal_typ av_normal_max} {

@@ -47,6 +47,25 @@ EFFORTS = {"original": (M, H, H), "winner": (M, H, E), "en_cr": (M, H, H), "nd_n
 # from the design tree's forward S-box (200 instances).
 EFFORTS.update({d + "_axi": EFFORTS[d] for d in ("original", "winner")})
 EFFORTS.update({d + "_pipe": EFFORTS[d] for d in ("original", "winner", "en_cr", "nd_nd", "nd_cr")})
+# <design>_jtag: the AXI4-Lite wrapper plus debug monitor, JTAG TAP/access port, APB arbiter and
+# cross-trigger (rtl_ext/aes_axi4l_jtag.v, top aes_axi4l_jtag): two asynchronous clocks, aclk 1 GHz
+# and tck 50 MHz, constrained by mclk/aes_axi4l_jtag.sdc (crossings bounded by set_max_delay).
+EFFORTS.update({d + "_jtag": EFFORTS[d] for d in ("original", "winner")})
+JTAG_EXT = ["aes_axi4l.v", "aes_dbg_mon.v", "aes_jtag_dap.v", "aes_apb_arb.v", "aes_cti.v", "aes_axi4l_jtag.v"]
+
+# Synchronizer flops (*sync_reg*: CDC toggles, CTI input, reset synchronizers) stay plain flop
+# pairs: dont_touch after elaboration in Genus and before placement in Innovus (no sizing, cloning
+# or logic between the stages).  The Innovus readback counts them.
+SYNC_GENUS_PLUG = [   # unmapped after elaboration: set_dont_touch, not the .dont_touch attribute
+    "set aes_syncs [get_cells -hierarchical -filter {is_sequential == true} *sync_reg*]",
+    "set_dont_touch $aes_syncs",
+    'puts "AES_KNOB sync_dont_touch_genus=[sizeof_collection $aes_syncs]"',
+]
+SYNC_INNOVUS_PLUG = [
+    "set aes_syncs [get_db insts -if {.name == *sync_reg*}]",
+    "foreach i $aes_syncs { set_dont_touch [get_db $i .name] true }",
+    'puts "AES_KNOB sync_dont_touch=[llength $aes_syncs] [lsort [get_db $aes_syncs .name]]"',
+]
 
 READBACK = 'puts "AES_KNOB %s=[get_db %s]"'
 
@@ -273,8 +292,9 @@ def setup(rundir, design, knobs, density, period, efforts=None):
     assert sh("git fetch -q --tags && git -c advice.detachedHead=false checkout -q %s" % TEMPLATE_DESIGN_TAG, cwd=inp) == 0
 
     # RTL + SDC (the course reads SDC/$TOPCELL.sdc)
-    axi, pipe = design.endswith("_axi"), design.endswith("_pipe")
-    base, top = (design[:-4], "aes_axi4l") if axi else (design[:-5], "aes128_pipe") if pipe else (design, "aes")
+    axi, pipe, jtag = design.endswith("_axi"), design.endswith("_pipe"), design.endswith("_jtag")
+    base, top = ((design[:-4], "aes_axi4l") if axi else (design[:-5], "aes128_pipe") if pipe
+                 else (design[:-5], "aes_axi4l_jtag") if jtag else (design, "aes"))
     rtl = os.path.join(inp, "RTL")
     shutil.rmtree(rtl)
     shutil.copytree(os.path.join(HERE, "rtl", base), rtl)
@@ -285,6 +305,10 @@ def setup(rundir, design, knobs, density, period, efforts=None):
     if pipe:   # forward S-box sources only, plus the pipeline
         files = [f for f in files if f == "aes_sbox.v" or f.startswith(("av_explorer", "av_forward"))] + ["aes128_pipe.v"]
         shutil.copy(os.path.join(HERE, "rtl_ext", "aes128_pipe.v"), rtl)
+    if jtag:
+        for f in JTAG_EXT:
+            shutil.copy(os.path.join(HERE, "rtl_ext", f), rtl)
+        files += JTAG_EXT
     for f in os.listdir(os.path.join(inp, "SDC")):
         if f.endswith(".sdc"):
             os.remove(os.path.join(inp, "SDC", f))
@@ -292,6 +316,9 @@ def setup(rundir, design, knobs, density, period, efforts=None):
     if axi:
         assert sdc.count("[get_ports reset_n]") == 1
         sdc = sdc.replace("[get_ports reset_n]", "[get_ports {aresetn core_rst_n}]")
+    if jtag:   # the two-clock SDC of the standalone flow, in the course's ps/fF units
+        sdc = ("# from pnr_opt/mclk/aes_axi4l_jtag.sdc\nset_asap7_units\n"
+               + open(os.path.join(HERE, "mclk", "aes_axi4l_jtag.sdc")).read())
     open(os.path.join(inp, "SDC", top + ".sdc"), "w").write(sdc)
 
     # project_setup.tcl: same file as salsa20, with top/RTL/clock/efforts/density changed
@@ -299,7 +326,7 @@ def setup(rundir, design, knobs, density, period, efforts=None):
     t = open(ps).read()
     gen, mapp, opt = efforts or EFFORTS[design]
     subs = [(r"(?m)^set TOPCELL\s+\S+", "set TOPCELL " + top),
-            (r"(?m)^set clk_name\s+.*$", 'set clk_name "%s"' % ("aclk" if axi else "clk")),
+            (r"(?m)^set clk_name\s+.*$", 'set clk_name "%s"' % ("aclk" if axi or jtag else "clk")),
             (r"(?m)^set gn::VERILOG_LIST .*$", "set gn::VERILOG_LIST [list %s]" % " ".join(files)),
             (r"(?m)^set clk_period\s+\S+", "set clk_period %d" % period),
             (r"(?m)^set vars\(fp,density\)\s+\S+", "set vars(fp,density) %.2f" % density),
@@ -318,16 +345,22 @@ def setup(rundir, design, knobs, density, period, efforts=None):
         assert t.count("read_hdl $gn::VERILOG_LIST") == 1
         open(el, "w").write(t.replace("read_hdl $gn::VERILOG_LIST", "read_hdl -sv $gn::VERILOG_LIST"))
 
-    # Knobs: course-script patches + Innovus plugs (aes.<step>.tcl) + Genus plugs (<top>.<step>.tcl)
+    # Knobs: course-script patches + Innovus and Genus plugs (<top>.<step>.tcl)
     pdir = os.path.join(inp, "plugs", "innovus")
     os.makedirs(pdir, exist_ok=True)
-    for step, lines in apply_knobs(rundir, knobs).items():
+    plugs = apply_knobs(rundir, knobs)
+    if jtag:
+        plugs.setdefault("genus.elab_post", []).extend(["# synchronizers"] + SYNC_GENUS_PLUG)
+        plugs.setdefault("place_pre", []).extend(["# synchronizers"] + SYNC_INNOVUS_PLUG)
+    for step, lines in plugs.items():
         if step.startswith("genus."):
             gdir = os.path.join(inp, "plugs", "genus")
             os.makedirs(gdir, exist_ok=True)
             path = os.path.join(gdir, "%s.%s.tcl" % (top, step[6:]))
         else:
-            path = os.path.join(pdir, "aes.%s.tcl" % step)
+            # the course sources $iv::PLUG_DIR/$TOPCELL.<step>.tcl: named after the top, or the plug
+            # is silently skipped (it was, before this fix, for the _axi and _pipe tops)
+            path = os.path.join(pdir, "%s.%s.tcl" % (top, step))
         with open(path, "w") as f:
             f.write("# aes_pnr knobs: %s\n" % knobs + "\n".join(lines) + "\n")
 
