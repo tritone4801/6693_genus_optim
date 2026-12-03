@@ -1,0 +1,5 @@
+policy,trials stopped,infeasible stopped,feasible stopped,hours saved,share of all trial hours
+CTS hold WNS (rule),18,17 of 46,1,16.2,12.0%
+"CTS WNS, worse of setup/hold (rule)",18,17 of 46,1,16.2,12.0%
+expected route violations from the endpoint model (rule),14,13 of 46,1,13.2,9.7%
+logistic regression on CTS features,45,42 of 46,3,35.9,26.4%

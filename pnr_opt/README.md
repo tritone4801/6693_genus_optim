@@ -15,6 +15,7 @@ winner (trial_0016 S-boxes). Both trees carry the AES-1 fix (`make_rtl.py`, see 
 | Summary | `collect.py` | `results/<trial>/metrics.txt` → `results/summary.csv` |
 | Signoff | `signoff/` | QRC signoff timing, signoff ECO, standalone Tempus STA, SAIF power |
 | DFT | `dft/` | Modus ATPG (stuck-at + transition) on scan-inserted netlists, cost/coverage table |
+| Timing prediction | `predict/` | which endpoints and trials will fail after routing, from synthesis and CTS-stage data; stop-after-CTS policy (see `predict/README.md`) |
 | Glitch-aware power | `power/` | synthesis + zero-delay/SDF gate-level SAIF + Genus power per design; rankings and Pareto front |
 
 Designs: the five core trees (`original`, `winner`, `en_cr`, `nd_nd`, `nd_cr`), `<core>_axi`

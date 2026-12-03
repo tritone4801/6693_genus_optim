@@ -1,0 +1,92 @@
+{
+  "setup": {
+    "baseline: synth slack": {
+      "roc_auc": 0.7661,
+      "avg_precision": 0.0694,
+      "positives": 6841,
+      "rows": 188178
+    },
+    "baseline: CTS slack": {
+      "roc_auc": 0.9466,
+      "avg_precision": 0.6605,
+      "positives": 6841,
+      "rows": 188178
+    },
+    "model (synth), held-out trials": {
+      "roc_auc": 0.9364,
+      "avg_precision": 0.4181,
+      "positives": 6841,
+      "rows": 188178
+    },
+    "model (synth), held-out design": {
+      "roc_auc": 0.7568,
+      "avg_precision": 0.0963,
+      "positives": 6841,
+      "rows": 188178
+    },
+    "model (cts), held-out trials": {
+      "roc_auc": 0.9672,
+      "avg_precision": 0.6324,
+      "positives": 6841,
+      "rows": 188178
+    },
+    "model (cts), held-out design": {
+      "roc_auc": 0.8719,
+      "avg_precision": 0.3956,
+      "positives": 6841,
+      "rows": 188178
+    },
+    "regression (listed endpoints, held-out trials)": {
+      "rows": 62958,
+      "mae_model_ps": 6.75,
+      "mae_cts_slack_linear_fit_ps": 8.08,
+      "mae_cts_slack_as_is_ps": 13.19,
+      "mae_synth_slack_as_is_ps": 20.7
+    }
+  },
+  "hold": {
+    "baseline: synth slack": {
+      "roc_auc": 0.6031,
+      "avg_precision": 0.1084,
+      "positives": 12466,
+      "rows": 167988
+    },
+    "baseline: CTS slack": {
+      "roc_auc": 0.9879,
+      "avg_precision": 0.9649,
+      "positives": 12466,
+      "rows": 167988
+    },
+    "model (synth), held-out trials": {
+      "roc_auc": 0.9917,
+      "avg_precision": 0.9631,
+      "positives": 12466,
+      "rows": 167988
+    },
+    "model (synth), held-out design": {
+      "roc_auc": 0.6306,
+      "avg_precision": 0.094,
+      "positives": 12466,
+      "rows": 167988
+    },
+    "model (cts), held-out trials": {
+      "roc_auc": 0.9927,
+      "avg_precision": 0.976,
+      "positives": 12466,
+      "rows": 167988
+    },
+    "model (cts), held-out design": {
+      "roc_auc": 0.7718,
+      "avg_precision": 0.4326,
+      "positives": 12466,
+      "rows": 167988
+    },
+    "regression (listed endpoints, held-out trials)": {
+      "rows": 62682,
+      "mae_model_ps": 3.11,
+      "mae_cts_slack_linear_fit_ps": 4.0,
+      "mae_cts_slack_as_is_ps": 4.02,
+      "mae_synth_slack_as_is_ps": 57.58
+    }
+  }
+}
