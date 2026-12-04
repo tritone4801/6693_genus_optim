@@ -141,6 +141,15 @@ def propose(observations, pending, k, seed=0, n_init=6):
     return chosen
 
 
+def random_order(seed):
+    """Baseline for the BO studies: every point of SPACE in a seeded random order.
+    A random-search study takes the next point not started yet, so it never repeats
+    a point and a restart continues the same sequence."""
+    pts = all_points()
+    random.Random(seed).shuffle(pts)
+    return pts
+
+
 def observation_from_metrics(info, m):
     """Turn a finished trial into (area or None, margin_ps)."""
     try:

@@ -1,0 +1,5 @@
+design,study,search,trials,feasible,died,best_die_area,best_trial,best_found_at_trial,trials_to_within_1pct_of_best_overall,best_after_6,best_after_12
+original,orig_fix,BO,24,6,0,62046.5,original__tie-tdr-skew50-hm5__d0.70__p1000,21,15,70356.0816,70356.0816
+original,orig_rand,random,24,13,0,70365.8,original__tdr-skew50-hm5__d0.60__p1000,9,,87261.64992,70365.8016
+winner,win_fix,BO,24,2,0,75959.9,winner__tie-nousk-tdr-skew50-hm10__d0.60__p1000,9,9,85670.68032,75959.856
+winner,win_rand,random,24,8,0,87483.3,winner__tie-nousk-tdr-skew100-hm10__d0.50__p1000,15,,143422.8768,143422.8768

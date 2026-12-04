@@ -13,6 +13,9 @@ be stopped and restarted at any time.
 
 --grid runs a fixed list of design:knobs@density trials (any design) instead of the
 Bayesian optimizer; --budget defaults to the list length.
+--random runs uniform random search over the same knob space (the BO baseline):
+
+  python3 scheduler.py --study orig_rand --design original --random --hosts ... --budget 24
 
 Every event is appended to <study>/events.csv (time, trial, event, host), which is
 what the speedup-vs-workers analysis uses.
@@ -154,7 +157,10 @@ class Study:
         obs = [(j["point"], j.get("area"), j["margin"]) for j in self.jobs if j["status"] == "done"]
         obs += [(j["point"], None, -200.0) for j in self.jobs if j["status"] == "died"]
         pending = [j["point"] for j in self.running()]
-        if self.grid is not None:
+        if self.a.random:
+            started = {policy.point_key(j["point"]) for j in self.jobs}
+            todo = [p for p in policy.random_order(self.a.seed) if policy.point_key(p) not in started][:k]
+        elif self.grid is not None:
             started = {json.dumps(j["point"], sort_keys=True) for j in self.jobs}
             todo = [p for p in self.grid if json.dumps(p, sort_keys=True) not in started][:k]
         else:
@@ -194,7 +200,10 @@ def main():
     ap.add_argument("--seed", type=int, default=20261123)
     ap.add_argument("--fake", type=int, default=0, help="dry run: trials sleep N s and return synthetic metrics")
     ap.add_argument("--grid", help="fixed trials design:knobs@density,... instead of the optimizer")
+    ap.add_argument("--random", action="store_true", help="uniform random search (BO baseline) instead of BO")
     a = ap.parse_args()
+    if a.random and a.grid:
+        ap.error("--random and --grid are exclusive")
     if a.budget is None and not a.grid:
         ap.error("--budget is required without --grid")
     Study(a).loop()

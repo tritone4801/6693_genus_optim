@@ -46,3 +46,9 @@ def test_knob_string_hold_margin():
 
 def test_first_point_is_course_default():
     assert policy.propose([], [], 1, seed=0)[0] == P
+
+
+def test_random_order_is_seeded_and_complete():
+    a, b = policy.random_order(7), policy.random_order(7)
+    assert a == b and a != policy.random_order(8)
+    assert len({policy.point_key(p) for p in a}) == len(policy.all_points()) == 480

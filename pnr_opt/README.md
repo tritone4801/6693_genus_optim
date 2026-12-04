@@ -10,7 +10,7 @@ winner (trial_0016 S-boxes). Both trees carry the AES-1 fix (`make_rtl.py`, see 
 | Designs around the core | `rtl_ext/` | `aes_axi4l.v` (AXI4-Lite wrapper), `aes_lp_top.v` (power sequencer + switchable core, UPF in `dv/upf/`), `aes128_pipe.v` (unrolled AES-128), `aes_axi4l_dbg.v` + `aes_dbg_mon.v` (debug monitor: counters, trace, APB and AXI-Stream ports), `aes_axi4l_jtag.v` (+ JTAG TAP/access port `aes_jtag_dap.v` on its own clock, APB arbiter `aes_apb_arb.v`, cross-trigger `aes_cti.v`), `aes_dma_sys.v` (2x2 AXI4-Lite crossbar `aes_axil_xbar.v` + block DMA `aes_dma.v` with an AXI4 memory master); verification of all of them in `dv/README.md` |
 | Extension tops outside the course flow | `mclk/` | Genus synthesis with the top's own SDC (multi-clock for the JTAG top), Conformal LEC, standalone Tempus STA |
 | One trial | `run_trial.py` | synth → place → CTS → route with P&R knobs, harvests metrics (and netlist/SDF/SPEF with `export`) |
-| Batch search | `batch/scheduler.py`, `batch/policy.py` | parallel trials over cluster hosts in tmux; Bayesian optimization or a fixed grid |
+| Batch search | `batch/scheduler.py`, `batch/policy.py` | parallel trials over cluster hosts in tmux; Bayesian optimization, random search or a fixed grid |
 | Scaling model | `batch/replay.py` | discrete-event replay of a study for a different worker count |
 | Summary | `collect.py` | `results/<trial>/metrics.txt` → `results/summary.csv` |
 | Signoff | `signoff/` | QRC signoff timing, signoff ECO, standalone Tempus STA, SAIF power |
@@ -65,6 +65,30 @@ improvement × P(feasible), with a Gaussian-process model of min(setup, hold) sl
 
 The winner is harder to close than the original: 2 of 24 trials feasible vs 6 of 24, and
 its best route slack is +1 ps vs +5 ps.
+
+### Bayesian optimization vs random search
+
+Baseline: uniform random search over the same 480-point knob space, same budget (24 runs per
+design), same feasibility rule (`scheduler.py --random --seed 1`, studies `orig_rand`,
+`win_rand`; `batch/compare_search.py`). Three settings that both searches happened to run
+gave identical area and slack, so the earlier BO studies reproduce with the current flow.
+
+| Design | Search | Feasible | Best feasible die area (µm²) | Found at trial |
+|---|---|---:|---:|---:|
+| original | BO | 6 | **62,047** (tie+tdr+skew50+hm5, d0.70) | 21 (within 1% at 15) |
+| original | random | 13 | 70,366 (tdr+skew50+hm5, d0.60), +13.4% | 9 |
+| winner | BO | 2 | **75,960** (tie+nousk+tdr+skew50+hm10, d0.60) | 9 |
+| winner | random | 8 | 87,483 (tie+nousk+tdr+skew100+hm10, d0.50), +15.2% | 15 |
+
+![best feasible die area vs trials launched](docs/bo_vs_random.png)
+
+- BO found a 13% (original) and 15% (winner) smaller feasible die with the same budget;
+  random search never came within 1% of either.
+- Random search has more feasible trials because most of its draws are at low density, which
+  closes easily but gives a large die. BO spends its trials at the timing edge (density
+  0.60-0.70), where most runs fail and the small feasible dies are.
+- One random seed per design: this shows BO was better on these two studies, not by how
+  much on average.
 
 ## Signoff timing
 
