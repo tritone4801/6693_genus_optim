@@ -24,7 +24,8 @@
 #
 # Xcelium 21.09 xmsim crashes (INTERR at time 0, even on a one-line module) on every
 # cadpc/micro host after the kernel update to 4.18.0-553.189.1 (SELinux enforcing); until that
-# is fixed, run with SIM=vcs on `logic` (VCS U-2023.03).
+# is fixed, run with SIM=vcs on `logic` (VCS U-2023.03). The base testbench also runs on
+# Xcelium 25.03 through EDA Playground: see dv/edaplayground/README.md.
 # Work and coverage databases go to /workdir (local disk), not the NFS home.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
