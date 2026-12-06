@@ -1,0 +1,194 @@
+{
+  "hold | cts | layers 0 | held-out design | seed 0": {
+    "roc_auc": 0.974,
+    "avg_precision": 0.8939,
+    "rows": 167988,
+    "positives": 12466,
+    "route_slack_mae_ps": 6.2,
+    "seconds": 275
+  },
+  "hold | cts | layers 0 | held-out trials | seed 0": {
+    "roc_auc": 0.9897,
+    "avg_precision": 0.9753,
+    "rows": 167988,
+    "positives": 12466,
+    "route_slack_mae_ps": 3.45,
+    "seconds": 263
+  },
+  "hold | cts | layers 8 | held-out design | seed 0": {
+    "roc_auc": 0.9561,
+    "avg_precision": 0.7865,
+    "rows": 167988,
+    "positives": 12466,
+    "route_slack_mae_ps": 6.82,
+    "seconds": 5247
+  },
+  "hold | cts | layers 8 | held-out trials | seed 0": {
+    "roc_auc": 0.9903,
+    "avg_precision": 0.9756,
+    "rows": 167988,
+    "positives": 12466,
+    "route_slack_mae_ps": 3.37,
+    "seconds": 5230
+  },
+  "hold | synth | layers 0 | held-out design | seed 0": {
+    "roc_auc": 0.6472,
+    "avg_precision": 0.0917,
+    "rows": 167988,
+    "positives": 12466,
+    "route_slack_mae_ps": 23.11,
+    "seconds": 176
+  },
+  "hold | synth | layers 0 | held-out trials | seed 0": {
+    "roc_auc": 0.8769,
+    "avg_precision": 0.4648,
+    "rows": 167988,
+    "positives": 12466,
+    "route_slack_mae_ps": 11.83,
+    "seconds": 172
+  },
+  "hold | synth | layers 8 | held-out design | seed 0": {
+    "roc_auc": 0.6603,
+    "avg_precision": 0.0948,
+    "rows": 167988,
+    "positives": 12466,
+    "route_slack_mae_ps": 24.16,
+    "seconds": 3715
+  },
+  "hold | synth | layers 8 | held-out trials | seed 0": {
+    "roc_auc": 0.9303,
+    "avg_precision": 0.7104,
+    "rows": 167988,
+    "positives": 12466,
+    "route_slack_mae_ps": 9.25,
+    "seconds": 3725
+  },
+  "setup | cts | layers 0 | held-out design | seed 0": {
+    "roc_auc": 0.8895,
+    "avg_precision": 0.4568,
+    "rows": 188178,
+    "positives": 6841,
+    "route_slack_mae_ps": 13.2,
+    "seconds": 185
+  },
+  "setup | cts | layers 0 | held-out design | seed 100": {
+    "roc_auc": 0.8838,
+    "avg_precision": 0.5098,
+    "rows": 188178,
+    "positives": 6841,
+    "route_slack_mae_ps": 13.16,
+    "seconds": 129
+  },
+  "setup | cts | layers 0 | held-out design | seed 200": {
+    "roc_auc": 0.9031,
+    "avg_precision": 0.5075,
+    "rows": 188178,
+    "positives": 6841,
+    "route_slack_mae_ps": 12.03,
+    "seconds": 185
+  },
+  "setup | cts | layers 0 | held-out trials | seed 0": {
+    "roc_auc": 0.9712,
+    "avg_precision": 0.7097,
+    "rows": 188178,
+    "positives": 6841,
+    "route_slack_mae_ps": 7.61,
+    "seconds": 185
+  },
+  "setup | cts | layers 8 | held-out design | seed 0": {
+    "roc_auc": 0.936,
+    "avg_precision": 0.6026,
+    "rows": 188178,
+    "positives": 6841,
+    "route_slack_mae_ps": 10.12,
+    "seconds": 3831
+  },
+  "setup | cts | layers 8 | held-out design | seed 100": {
+    "roc_auc": 0.9407,
+    "avg_precision": 0.6063,
+    "rows": 188178,
+    "positives": 6841,
+    "route_slack_mae_ps": 10.77,
+    "seconds": 2806
+  },
+  "setup | cts | layers 8 | held-out design | seed 200": {
+    "roc_auc": 0.9408,
+    "avg_precision": 0.6198,
+    "rows": 188178,
+    "positives": 6841,
+    "route_slack_mae_ps": 10.34,
+    "seconds": 3185
+  },
+  "setup | cts | layers 8 | held-out trials | seed 0": {
+    "roc_auc": 0.975,
+    "avg_precision": 0.7212,
+    "rows": 188178,
+    "positives": 6841,
+    "route_slack_mae_ps": 6.56,
+    "seconds": 3832
+  },
+  "setup | synth | layers 0 | held-out design | seed 0": {
+    "roc_auc": 0.7394,
+    "avg_precision": 0.0676,
+    "rows": 188178,
+    "positives": 6841,
+    "route_slack_mae_ps": 17.02,
+    "seconds": 203
+  },
+  "setup | synth | layers 0 | held-out design | seed 100": {
+    "roc_auc": 0.7307,
+    "avg_precision": 0.0688,
+    "rows": 188178,
+    "positives": 6841,
+    "route_slack_mae_ps": 16.8,
+    "seconds": 120
+  },
+  "setup | synth | layers 0 | held-out design | seed 200": {
+    "roc_auc": 0.7357,
+    "avg_precision": 0.0638,
+    "rows": 188178,
+    "positives": 6841,
+    "route_slack_mae_ps": 18.46,
+    "seconds": 134
+  },
+  "setup | synth | layers 0 | held-out trials | seed 0": {
+    "roc_auc": 0.9252,
+    "avg_precision": 0.2628,
+    "rows": 188178,
+    "positives": 6841,
+    "route_slack_mae_ps": 9.37,
+    "seconds": 104
+  },
+  "setup | synth | layers 8 | held-out design | seed 0": {
+    "roc_auc": 0.878,
+    "avg_precision": 0.2123,
+    "rows": 188178,
+    "positives": 6841,
+    "route_slack_mae_ps": 13.17,
+    "seconds": 3645
+  },
+  "setup | synth | layers 8 | held-out design | seed 100": {
+    "roc_auc": 0.8691,
+    "avg_precision": 0.1724,
+    "rows": 188178,
+    "positives": 6841,
+    "route_slack_mae_ps": 12.41,
+    "seconds": 2203
+  },
+  "setup | synth | layers 8 | held-out design | seed 200": {
+    "roc_auc": 0.8628,
+    "avg_precision": 0.1576,
+    "rows": 188178,
+    "positives": 6841,
+    "route_slack_mae_ps": 13.66,
+    "seconds": 2499
+  },
+  "setup | synth | layers 8 | held-out trials | seed 0": {
+    "roc_auc": 0.9402,
+    "avg_precision": 0.2943,
+    "rows": 188178,
+    "positives": 6841,
+    "route_slack_mae_ps": 7.88,
+    "seconds": 3719
+  }
+}

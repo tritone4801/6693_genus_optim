@@ -33,6 +33,9 @@ sta -lib ... -verilog <design>.syn.v.gz -top aes -sdc aes.sdc \
     -dump_endpoints sta/<design>.ends.tsv -dump_pins sta/<design>.pins.tsv
 python3 build_dataset.py --labels data/labels.tsv.gz --runs data/runs.tsv --sta sta --syn syn --out dataset.csv.gz
 python3 train.py --data dataset.csv.gz --runs data/runs.tsv --out results
+# graph model: also dump the timing graph (-dump_edges, -dump_clock_pins) for each design
+sta ... -dump_pins sta/<design>.pins.tsv -dump_edges sta/<design>.edges.tsv -dump_clock_pins sta/<design>.clk.txt
+python3 gnn.py --data dataset.csv.gz --sta sta --out gnn_results.json --layers 0 8
 ```
 
 Models are scikit-learn histogram gradient boosting. Every number below is on data the
@@ -101,14 +104,65 @@ the trial it decides on). Stopping saves the trial's post-CTS hours.
   separate them from feasible trials.
 - The ML endpoint model does not beat the one-number rule for stopping trials.
 
+## Graph neural network on the timing graph
+
+The models above see an endpoint only through a few numbers. `gnn.py` gives the model the
+netlist around it. Every pin of the synthesized netlist is a node (zero-wire arrival, slew
+and slack, cell family, drive strength, VT, pin name, fanin/fanout), and every timing arc
+is an edge (about 60K pins and 170K arcs per design, exported by the sta-engine with
+`-dump_edges`). Eight message-passing layers aggregate fanin and fanout, separately over
+cell arcs and nets. The embedding of each register D pin or output port then goes, with the
+trial's knobs (and the post-CTS slack for the "+ CTS" set), into a head that predicts
+both the failure and the route slack.
+
+The same network with 0 layers (an MLP on the endpoint pin's own features) shows what the
+graph adds. Splits are the same as above. Each run is 600 steps (one design graph per step),
+trained in PyTorch on CPU. ROC-AUC / AP:
+
+| Setup | GBM | MLP (no graph) | GNN (8 layers) |
+|---|---:|---:|---:|
+| Synthesis features, held-out design | 0.757 / 0.096 | 0.731–0.739 / 0.064–0.069 | **0.863–0.878 / 0.158–0.212** |
+| + CTS slack, held-out design | 0.872 / 0.396 | 0.884–0.903 / 0.457–0.510 | **0.936–0.941 / 0.603–0.620** |
+| + CTS slack, held-out trials | 0.967 / 0.632 | 0.971 / 0.710 | **0.975 / 0.721** |
+| Synthesis features, held-out trials | 0.936 / **0.418** | 0.925 / 0.263 | **0.940** / 0.294 |
+
+| Hold | GBM | MLP (no graph) | GNN (8 layers) |
+|---|---:|---:|---:|
+| Synthesis features, held-out design | 0.631 / 0.094 | 0.647 / 0.092 | 0.660 / 0.095 |
+| + CTS slack, held-out design | 0.772 / 0.433 | **0.974 / 0.894** | 0.956 / 0.786 |
+| + CTS slack, held-out trials | **0.993 / 0.976** | 0.990 / 0.975 | 0.990 / 0.976 |
+| Synthesis features, held-out trials | **0.992 / 0.963** | 0.877 / 0.465 | 0.930 / 0.710 |
+
+Ranges are over 3 training seeds (setup, held-out design); the other rows are one seed.
+Route-slack MAE on the listed endpoints, held-out trials, + CTS: setup 6.56 ps (GBM 6.75),
+hold 3.37 ps (GBM 3.11).
+
+What this shows:
+
+- **For setup, the graph is what generalizes to a design the model has not seen.** From
+  synthesis alone, held-out-design AUC rises from 0.76 (GBM) and 0.74 (no graph) to
+  0.86–0.88 in all 3 seeds. With the CTS slack, AP rises from 0.40 to 0.60–0.62. Setup
+  failures after routing depend on the logic cone in front of the register, which the
+  endpoint's own numbers do not describe and the message passing does.
+- **With the CTS slack, the GNN beats the CTS slack alone on setup** (held-out trials AP
+  0.721 vs 0.661). The GBM did not (0.632).
+- **For hold, the graph does not help.** Hold after routing is decided by the clock tree and
+  hold fixing, which the synthesized netlist does not have: from synthesis, every model
+  stays near 0.65 AUC on a new design. With the CTS slack, the post-CTS slack alone
+  (0.988 / 0.965) is still better than every model, GBM included.
+- On held-out trials from synthesis features, the GBM still has the best AP: it learns which
+  register groups fail in the trials of a design it has seen, which the GNN does not encode.
+
 ## Limits
 
 - 63 trials of one design family on one flow and corner; 5 designs for the held-out-design
-  test. More designs would be needed to claim generalization.
+  test. The 5 designs are AES cores that differ in the S-box logic, so "held-out design"
+  means a new S-box implementation, not a new design. More designs would be needed to
+  claim generalization.
 - Route labels exist only for the 1,000 worst endpoints per check; the regression is scored
   on those.
 - The synthesis features are zero-wire. Placement-stage features (wire length, congestion)
   were not kept in the archives (the placement report has only the 50 worst paths).
 
-`results/` holds the run table, the endpoint scores and the early-stop table from the run
-above.
+`results/` holds the run table, the endpoint scores, the early-stop table and the GNN scores
+(`gnn_results.json`, every split, layer count and seed) from the runs above.

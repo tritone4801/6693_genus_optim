@@ -30,3 +30,6 @@ Thumbs.db
 # Local run state and harvested trial results (kept on the cluster)
 /pnr_opt/results/
 /pnr_opt/batch/studies/
+
+# Rebuilt ML inputs (netlists, STA dumps, dataset); see pnr_opt/predict/README.md.
+/pnr_opt/predict/work/
