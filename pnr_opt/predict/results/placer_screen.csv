@@ -1,0 +1,29 @@
+score,mode,skipped,infeasible_skipped,setup_failures_skipped,feasible_skipped,study_best_skipped,hours_saved,share
+density (lower is better),loo,0,0 of 73,0 of 37,0,none,0,0.0%
+density (lower is better),lodo,24,22 of 73,4 of 37,2,orig_fix,32.0,15.9%
+syn_wns,loo,1,0 of 73,0 of 37,1,none,2.8,1.4%
+syn_wns,lodo,3,2 of 73,2 of 37,1,none,8.6,4.3%
+syn_tns,loo,0,0 of 73,0 of 37,0,none,0,0.0%
+syn_tns,lodo,3,1 of 73,1 of 37,2,none,7.7,3.8%
+hpwl,loo,16,15 of 73,15 of 37,1,none,47.8,23.7%
+hpwl,lodo,16,15 of 73,15 of 37,1,none,47.8,23.7%
+wns,loo,0,0 of 73,0 of 37,0,none,0,0.0%
+wns,lodo,20,11 of 73,3 of 37,9,win_rand,33.2,16.4%
+tns,loo,0,0 of 73,0 of 37,0,none,0,0.0%
+tns,lodo,10,4 of 73,0 of 37,6,none,10.2,5.0%
+nviol,loo,0,0 of 73,0 of 37,0,none,0,0.0%
+nviol,lodo,24,22 of 73,4 of 37,2,orig_fix,32.0,15.9%
+cong_peak,loo,1,0 of 73,0 of 37,1,none,2.3,1.1%
+cong_peak,lodo,13,8 of 73,3 of 37,5,none,17.4,8.6%
+cong_p99,loo,0,0 of 73,0 of 37,0,none,0,0.0%
+cong_p99,lodo,13,8 of 73,3 of 37,5,none,17.4,8.6%
+td_wns,loo,1,0 of 73,0 of 37,1,none,2.3,1.1%
+td_wns,lodo,3,2 of 73,1 of 37,1,none,4.0,2.0%
+td_tns,loo,1,0 of 73,0 of 37,1,none,2.3,1.1%
+td_tns,lodo,3,2 of 73,1 of 37,1,none,4.0,2.0%
+td_hpwl,loo,16,15 of 73,15 of 37,1,none,47.8,23.7%
+td_hpwl,lodo,16,15 of 73,15 of 37,1,none,47.8,23.7%
+die_est,loo,15,15 of 73,15 of 37,0,none,45.0,22.3%
+die_est,lodo,39,37 of 73,19 of 37,2,orig_fix,77.0,38.2%
+syn_area,loo,0,0 of 73,0 of 37,0,none,0,0.0%
+syn_area,lodo,3,1 of 73,1 of 37,2,none,7.7,3.8%

@@ -1,0 +1,16 @@
+{
+ "density (lower is better)": 0.707,
+ "syn_wns": 0.753,
+ "syn_tns": 0.747,
+ "hpwl": 0.892,
+ "wns": 0.394,
+ "tns": 0.397,
+ "nviol": 0.522,
+ "cong_peak": 0.752,
+ "cong_p99": 0.586,
+ "td_wns": 0.684,
+ "td_tns": 0.656,
+ "td_hpwl": 0.894,
+ "die_est": 0.78,
+ "syn_area": 0.747
+}

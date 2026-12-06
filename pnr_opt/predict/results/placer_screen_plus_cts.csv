@@ -1,0 +1,30 @@
+screen,mode,trials,skipped,stopped_after_cts,feasible_lost,study_best_lost,hours_saved,share
+none (CTS rule only),-,63,0,18,1,orig_fix,16.2,12.0%
+density (lower is better),loo,63,0,18,1,orig_fix,16.2,12.0%
+density (lower is better),lodo,63,20,11,2,orig_fix,36.6,26.9%
+syn_wns,loo,63,1,18,2,orig_fix,19.0,14.0%
+syn_wns,lodo,63,3,17,2,orig_fix,23.9,17.6%
+syn_tns,loo,63,0,18,1,orig_fix,16.2,12.0%
+syn_tns,lodo,63,3,17,3,orig_fix,23.0,16.9%
+hpwl,loo,63,12,7,2,orig_fix,43.3,31.9%
+hpwl,lodo,63,12,7,2,orig_fix,43.3,31.9%
+wns,loo,63,2,18,1,orig_fix,20.7,15.2%
+wns,lodo,63,7,18,3,orig_fix,31.8,23.4%
+tns,loo,63,0,18,1,orig_fix,16.2,12.0%
+tns,lodo,63,2,18,3,orig_fix,18.7,13.7%
+nviol,loo,63,0,18,1,orig_fix,16.2,12.0%
+nviol,lodo,63,22,11,4,orig_fix,39.2,28.9%
+cong_peak,loo,63,3,18,2,orig_fix,23.0,17.0%
+cong_peak,lodo,63,3,18,2,orig_fix,23.0,17.0%
+cong_p99,loo,63,2,18,1,orig_fix,20.7,15.2%
+cong_p99,lodo,63,4,18,3,orig_fix,23.1,17.0%
+td_wns,loo,63,1,18,2,orig_fix,18.6,13.7%
+td_wns,lodo,63,1,18,2,orig_fix,18.6,13.7%
+td_tns,loo,63,1,18,2,orig_fix,18.6,13.7%
+td_tns,lodo,63,1,18,2,orig_fix,18.6,13.7%
+td_hpwl,loo,63,12,7,2,orig_fix,43.3,31.9%
+td_hpwl,lodo,63,12,7,2,orig_fix,43.3,31.9%
+die_est,loo,63,11,7,1,orig_fix,40.5,29.8%
+die_est,lodo,63,31,0,2,orig_fix,60.8,44.8%
+syn_area,loo,63,0,18,1,orig_fix,16.2,12.0%
+syn_area,lodo,63,3,17,3,orig_fix,23.0,16.9%

@@ -94,8 +94,10 @@ the trial it decides on). Stopping saves the trial's post-CTS hours.
 
 - The one-number rule stops 17 of the 46 infeasible trials and saves 12% of the study
   budget (orig_fix 4.9 h, win_fix 6.4 h, rank_fix 5.0 h). It also stops one feasible trial
-  (original, tie+tdr+skew50+hm5, density 0.70, CTS hold WNS −24.9 ps), which is not the
-  best of its study: the smallest-area feasible trial of every study runs to the end.
+  (original, tie+tdr+skew50+hm5, density 0.70, CTS hold WNS −24.9 ps). That trial is the
+  smallest feasible die of `orig_fix` (62,046), so the rule loses the study's best; the
+  next-best trial (tie+nousk+tdr+skew50+hm5, density 0.70, 62,110) runs to the end and is
+  0.1% larger. The best trials of `win_fix` and `rank_fix` run to the end.
 - The logistic model saves twice as much but stops 3 feasible trials, including the best
   one of `orig_fix`, so it is not usable as is.
 - The 29 infeasible trials the one-number rule misses fail in routing itself: mostly small
@@ -103,6 +105,79 @@ the trial it decides on). Stopping saves the trial's post-CTS hours.
   useful skew on. Their CTS timing is close to clean, so a stop-after-CTS rule cannot
   separate them from feasible trials.
 - The ML endpoint model does not beat the one-number rule for stopping trials.
+
+## Trial level: skip before P&R (placement screen)
+
+A trial's placement depends only on its design and density; the other knobs (useful skew,
+CTS skew target, tie cells, timing-driven routing, hold margin) act after placement. So each
+of the 19 (design, density) pairs used by the BO studies and the random-search studies
+(`orig_rand`, `win_rand`) was placed once on its Innovus floorplan by a 25-second analytical
+placer ([placer](https://github.com/kevinliu0402/placer)) and timed with sta-engine. That
+gives every one of the 111 trials (201.8 trial-hours, 38 feasible) a score before it starts.
+
+A screen skips a trial if its score is below that of every feasible trial in a reference
+set, and saves the trial's whole wall time:
+
+- **leave-one-trial-out (LOO):** all other trials, as in the stop-after-CTS rule;
+- **leave-one-design-out (LODO):** only trials of the other designs, i.e. a design the search
+  has never run.
+
+| Score (higher = keep) | Ref. | Skipped | Infeasible skipped | Feasible skipped | Study best skipped | Hours saved |
+|---|---|---:|---:|---:|---|---:|
+| Placed HPWL | LOO | 16 | 15 of 73 | 1 | none | 47.8 (23.7%) |
+| Placed HPWL | LODO | 16 | 15 of 73 | 1 | none | 47.8 (23.7%) |
+| Die size (synthesized area / density), no placement | LOO | 15 | 15 of 73 | 0 | none | 45.0 (22.3%) |
+| Die size, no placement | LODO | 39 | 37 of 73 | 2 | `orig_fix` | 77.0 (38.2%) |
+| Density | LODO | 24 | 22 of 73 | 2 | `orig_fix` | 32.0 (15.9%) |
+| Placed WNS (sta-engine) | LODO | 20 | 11 of 73 | 9 | `win_rand` | 33.2 (16.4%) |
+| Peak routing demand (RUDY) | LODO | 13 | 8 of 73 | 5 | none | 17.4 (8.6%) |
+
+All 15 infeasible trials the HPWL screen skips fail setup; they are every trial at density
+0.70 of `winner`, `en_cr`, `nd_cr` and `nd_nd`. The feasible trial it skips is `en_cr` at
+density 0.60, not a study best. The `original` design at density 0.70, where the best
+`orig_fix` die is, keeps more wire than the threshold and runs.
+
+How well each score separates trials that fail setup from those that pass (AUC, 0.5 =
+chance): placed HPWL 0.89, die size 0.78, synthesis WNS 0.75, peak routing demand 0.75,
+density 0.71, placed WNS 0.39, placed TNS 0.40.
+
+Combined with the stop-after-CTS rule on the 63 BO trials that have CTS times (135.8 h):
+
+| Policy | Skipped before P&R | Stopped after CTS | Feasible lost | Study best lost | Hours saved |
+|---|---:|---:|---:|---|---:|
+| Stop after CTS only | 0 | 18 | 1 | `orig_fix` | 16.2 (12.0%) |
+| HPWL screen + stop after CTS | 12 | 7 | 2 | `orig_fix` | 43.3 (31.9%) |
+| Die-size screen (LOO) + stop after CTS | 11 | 7 | 1 | `orig_fix` | 40.5 (29.8%) |
+
+(The lost `orig_fix` best is the CTS rule's; the next-best `orig_fix` trial is 0.1% larger.)
+
+What this says:
+
+- **Wire length predicts setup failure; placed timing does not.** Within a design, less wire
+  per die means a more crowded die and longer critical paths after optimization. The
+  placed WNS/TNS (ideal clocks, no sizing or buffering) ranks trials worse than chance: the
+  timing Innovus reaches depends on its optimization, which the placer does not model.
+- **On a design the search has already run, the placer adds little over a free rule.**
+  Die size alone (LOO) skips the same kind of trials and saves 22.3% against 23.7%.
+- **On a new design it is stable where the free rule is not.** With only other designs as
+  reference, the die-size threshold moves and skips 39 trials, including the best `orig_fix`
+  die; the HPWL screen skips the same 16 trials as in LOO and loses no study best.
+- **Routing demand is not the limit here.** Peak RUDY demand is 11.7–17.6 µm of wire per µm²
+  for every pair, against about 32 µm/µm² of M2–M7 track supply, and no trial failed on route
+  DRC, so congestion cannot predict failures in this data.
+- **Hold failures cannot be screened from placement.** They depend on CTS and the hold margin.
+- **Accounting:** each skipped trial counts its recorded wall time as saved. A search that
+  skipped trials would have proposed others; their outcomes are unknown, so this is not a
+  full replay of the BO search.
+
+Files: `placer_screen.py`; `results/placer_scores.tsv` (per-pair placer scores; `wns`/`tns`
+in ps, `hpwl` in µm, `td_*` from the timing-driven mode), `results/trials.tsv` (the 111
+trials), `results/placer_screen*.csv`, `results/placer_screen_auc.json`.
+
+```sh
+python3 placer_screen.py --trials results/trials.tsv --scores results/placer_scores.tsv \
+    --runs results/runs.tsv --out results
+```
 
 ## Graph neural network on the timing graph
 
@@ -162,7 +237,12 @@ What this shows:
 - Route labels exist only for the 1,000 worst endpoints per check; the regression is scored
   on those.
 - The synthesis features are zero-wire. Placement-stage features (wire length, congestion)
-  were not kept in the archives (the placement report has only the 50 worst paths).
+  were not kept in the archives (the placement report has only the 50 worst paths); the
+  placement screen re-places each (design, density) with a different placer, so its scores
+  describe that placer's result, not Innovus's.
+- The placement screen rests on 5 designs, 4 of them close S-box variants, and on 19
+  (design, density) pairs; the skipped trials come from 5 of them.
 
-`results/` holds the run table, the endpoint scores, the early-stop table and the GNN scores
-(`gnn_results.json`, every split, layer count and seed) from the runs above.
+`results/` holds the run table, the endpoint scores, the early-stop table, the GNN scores
+(`gnn_results.json`, every split, layer count and seed) and the placement-screen tables
+from the runs above.

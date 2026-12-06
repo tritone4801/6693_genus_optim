@@ -59,7 +59,7 @@ improvement × P(feasible), with a Gaussian-process model of min(setup, hold) sl
 
 | Study | Design(s) | Trials | Feasible | Best feasible |
 |---|---|---|---|---|
-| `orig_fix` | original | 24 (BO) | 6 | tie+nousk+tdr+skew50+hm5, density 0.70 |
+| `orig_fix` | original | 24 (BO) | 6 | tie+tdr+skew50+hm5, density 0.70 (die 62,046); tie+nousk+tdr+skew50+hm5 d0.70 is 0.1% larger |
 | `win_fix` | winner | 24 (BO) | 2 | tie+nousk+tdr+skew50+hm5 d0.50; +hm10 d0.60 |
 | `rank_fix` | 5 S-box variants × density 0.5/0.6/0.7, tie+tdr+skew30+hm5 | 15 (grid) | 9 | every variant feasible at 0.60; all fail at 0.70 (−62 to −187 ps) |
 
