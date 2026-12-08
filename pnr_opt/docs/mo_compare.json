@@ -1,0 +1,78 @@
+{
+ "budget_h": 60.0,
+ "ref": [
+  150000.0,
+  14.0
+ ],
+ "studies": {
+  "mo_plain": {
+   "trials_run": 30,
+   "skipped": 0,
+   "stopped_after_cts": 0,
+   "feasible": 12,
+   "hours": 58.7,
+   "hypervolume": 494.6,
+   "best_area": 62258,
+   "best_power": 7.75,
+   "front": [
+    [
+     62258,
+     8.879,
+     "original__tie-nousk-tdr-skew20-hm5__d0.70__p1000"
+    ],
+    [
+     88282,
+     8.517,
+     "original__tdr-skew50-hm10__d0.50__p1000"
+    ],
+    [
+     108639,
+     8.072,
+     "original__tdr-skew100-hm10__d0.40__p1000"
+    ],
+    [
+     135892,
+     7.752,
+     "original__skew100__d0.30__p1000"
+    ],
+    [
+     142337,
+     7.75,
+     "original__tdr-skew100-hm10__d0.30__p1000"
+    ]
+   ]
+  },
+  "mo_rules": {
+   "trials_run": 34,
+   "skipped": 8,
+   "stopped_after_cts": 5,
+   "feasible": 14,
+   "hours": 59.4,
+   "hypervolume": 523.8,
+   "best_area": 62258,
+   "best_power": 7.75,
+   "front": [
+    [
+     62258,
+     8.879,
+     "original__tie-nousk-tdr-skew20-hm5__d0.70__p1000"
+    ],
+    [
+     70588,
+     7.983,
+     "original__nousk-skew100-hm5__d0.60__p1000"
+    ],
+    [
+     135892,
+     7.752,
+     "original__skew100__d0.30__p1000"
+    ],
+    [
+     142337,
+     7.75,
+     "original__tdr-skew100-hm10__d0.30__p1000"
+    ]
+   ]
+  }
+ }
+}

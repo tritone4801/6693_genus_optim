@@ -17,10 +17,25 @@ Bayesian optimizer; --budget defaults to the list length.
 
   python3 scheduler.py --study orig_rand --design original --random --hosts ... --budget 24
 
+Area and power together (--mo): the S-box design is a knob, power is TT power with the activity
+of a gate-level run of each design's synthesized netlist (--act_saif_root/<design>/sdf.saif.gz),
+and the budget can be trial-hours (--budget_h).  Optional budget savers, both calibrated on the
+earlier studies and tightened by this study's own feasible trials:
+  --screen scores.tsv --hpwl_min UM   skip a point whose placed HPWL (placer, per design and
+                                      density) is below every feasible trial's
+  --cts_gate PS                       stop a trial after CTS if its CTS hold WNS is below every
+                                      feasible trial's
+
+  python3 scheduler.py --study mo_plain --mo --budget_h 60 --hosts ... --act_saif_root ~/ee6693/aes_pnr_code/results/pwr_saif
+  python3 scheduler.py --study mo_rules --mo --budget_h 60 --hosts ... --act_saif_root ... \
+      --screen ../predict/results/placer_scores.tsv --hpwl_min 174783 --cts_gate -25
+
 Every event is appended to <study>/events.csv (time, trial, event, host), which is
 what the speedup-vs-workers analysis uses.
 """
-import argparse, csv, json, os, shlex, subprocess, sys, time
+import argparse, csv, json, os, shlex, subprocess, sys, time, warnings
+
+warnings.filterwarnings("ignore", module="sklearn")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import policy  # noqa: E402
@@ -63,6 +78,10 @@ class Study:
                 self.grid.append(dict(design=design, knobs=knobs, density=float(dens)))
             if a.budget is None:
                 a.budget = len(self.grid)
+        self.scores = {}
+        if a.screen:
+            for r in csv.DictReader(open(a.screen), delimiter="\t"):
+                self.scores[(r["design"], round(float(r["density"]), 2))] = float(r["hpwl"])
 
     # -- bookkeeping ------------------------------------------------------------
     def save(self):
@@ -110,9 +129,19 @@ class Study:
             if j["name"] in done:
                 info, m = done[j["name"]]
                 area, margin = policy.observation_from_metrics(info, m)
+                power = info.get("power_act_sdf")
+                try:
+                    cts_hold = float(m["cts.timing.hold.wns"]) * 1000
+                except (KeyError, ValueError):
+                    cts_hold = info.get("cts_hold_ps")
+                if info.get("stopped") == "cts":   # stop-after-CTS rule: no route result
+                    area, power = None, None
+                    margin = min(cts_hold if cts_hold is not None else -200.0, -0.5)
                 j.update(status="done", end=time.time(), rc=info.get("rc"), area=area, margin=margin,
-                         wall_s=info.get("wall_s"))
-                self.event(j, "done rc=%s area=%s margin=%.1f" % (info.get("rc"), area and round(area, 1), margin))
+                         power=power, cts_hold=cts_hold, stopped=info.get("stopped"), wall_s=info.get("wall_s"))
+                self.event(j, "done rc=%s area=%s power=%s margin=%.1f%s" % (
+                    info.get("rc"), area and round(area, 1), power and round(power, 3), margin,
+                    " stopped after CTS" if info.get("stopped") else ""))
             elif time.time() - j["start"] > 300:   # alive? (grace period for tmux start)
                 rc, out = ssh(j["host"], "tmux has-session -t %s 2>/dev/null && echo ALIVE" % j["session"])
                 if rc == 0 and "ALIVE" not in out:
@@ -133,12 +162,19 @@ class Study:
     def launch(self, point, host):
         knobs = point.get("knobs") or policy.knob_string(point)
         design = point.get("design", self.a.design)
+        extra = ""
+        if self.a.act_saif_root:
+            extra += " --act_saif %s/%s" % (self.a.act_saif_root, design)
+        gate = self.cts_gate()
+        if gate is not None:
+            extra += " --cts_gate %.1f" % gate
         name = trial_name(design, knobs, point["density"], self.a.period)
-        session = "aes_" + name.replace(".", "p")[:80]
+        session = ("aes_%s_%s" % (self.a.study, name)).replace(".", "p")[:90]
         cmd = ("cd %s && %s && python run_trial.py --design %s --knobs %s --density %.2f --period %d "
-               "--stop %s --result_root ~/%s --trial_root /workdir/%s/aes_pnr/%s%s > /workdir/%s/aes_pnr/%s.log 2>&1"
+               "--stop %s --result_root ~/%s --trial_root /workdir/%s/aes_pnr/%s%s > /workdir/%s/aes_pnr/%s/%s.log 2>&1"
                % (REMOTE_CODE, REMOTE_ENV, design, knobs, point["density"], self.a.period, self.a.stop,
-                  self.result_root, USER, self.a.study, " --fake %d" % self.a.fake if self.a.fake else "", USER, name))
+                  self.result_root, USER, self.a.study,
+                  extra + (" --fake %d" % self.a.fake if self.a.fake else ""), USER, self.a.study, name))
         remote = "mkdir -p /workdir/%s/aes_pnr/%s && tmux new-session -d -s %s %s" % (
             USER, self.a.study, session, shlex.quote("bash -c " + shlex.quote(cmd)))
         rc, _ = ssh(host, remote)
@@ -148,8 +184,75 @@ class Study:
         self.save()
         self.event(job, "start" if rc == 0 else "launch_failed")
 
+    # -- budget savers ------------------------------------------------------------
+    SKIP_COST_S = 30   # one placer run per (design, density)
+
+    def feasible(self):
+        return [j for j in self.jobs if j["status"] == "done" and j["margin"] >= 0 and j.get("area") is not None]
+
+    def cts_gate(self):
+        if self.a.cts_gate is None:
+            return None
+        own = [j["cts_hold"] for j in self.feasible() if j.get("cts_hold") is not None]
+        return min([self.a.cts_gate] + own)
+
+    def hpwl_floor(self):
+        own = [self.scores.get((j["point"].get("design", self.a.design), round(j["point"]["density"], 2)))
+               for j in self.feasible()]
+        return min([self.a.hpwl_min] + [v for v in own if v is not None])
+
+    def screened_out(self, point):
+        if not self.scores:
+            return False
+        v = self.scores.get((point.get("design", self.a.design), round(point["density"], 2)))
+        return v is not None and v < self.hpwl_floor()   # no score for the pair: run it
+
+    def hours_used(self):
+        t = time.time()
+        s = 0.0
+        for j in self.jobs:
+            if j["status"] == "done":
+                s += j.get("wall_s") or 0
+            elif j["status"] == "running":
+                s += t - j["start"]
+            elif j["status"] == "died":
+                s += j.get("end", t) - j["start"]
+            elif j["status"] == "skipped":
+                s += self.SKIP_COST_S
+        return s / 3600.0
+
+    def budget_left(self):
+        if self.a.budget_h is not None:
+            return self.hours_used() < self.a.budget_h
+        return sum(1 for j in self.jobs if j["status"] in ("running", "done", "died")) < self.a.budget
+
+    def fill_mo(self, free):
+        obs = [(j["point"], j.get("area"), j.get("power"), j["margin"]) for j in self.jobs if j["status"] == "done"]
+        obs += [(j["point"], None, None, -200.0) for j in self.jobs if j["status"] == "died"]
+        obs += [(j["point"], None, None, -20.0) for j in self.jobs if j["status"] == "skipped"]
+        pending = [j["point"] for j in self.running()]
+        designs = self.a.designs.split(",")
+        while free and self.budget_left():
+            todo = policy.propose_mo(obs, pending, 1, seed=self.a.seed, designs=designs)
+            if not todo:
+                return
+            p = todo[0]
+            if self.screened_out(p):
+                name = trial_name(p["design"], policy.knob_string(p), p["density"], self.a.period)
+                job = dict(name=name, point=p, host="", session="", start=time.time(), end=time.time(),
+                           status="skipped", margin=-20.0, hpwl=self.scores.get((p["design"], round(p["density"], 2))))
+                self.jobs.append(job)
+                self.save()
+                self.event(job, "skipped (placed HPWL %.0f < %.0f)" % (job["hpwl"], self.hpwl_floor()))
+                obs.append((p, None, None, -20.0))
+                continue
+            self.launch(p, free.pop(0))
+            pending.append(p)
+
     def fill(self):
         free = self.free_slots()
+        if self.a.mo:
+            return self.fill_mo(free)
         launched = sum(1 for j in self.jobs if j["status"] in ("running", "done", "died"))
         k = min(len(free), self.a.budget - launched)
         if k <= 0:
@@ -169,6 +272,14 @@ class Study:
             self.launch(point, host)
 
     def report(self):
+        if self.a.mo:
+            feas = self.feasible()
+            front = policy.pareto_front([(j["area"], j["power"], j["name"]) for j in feas if j.get("power") is not None])
+            print("%.1f h used  done %d  running %d  skipped %d  stopped %d  feasible %d  front %s" % (
+                self.hours_used(), sum(j["status"] == "done" for j in self.jobs), len(self.running()),
+                sum(j["status"] == "skipped" for j in self.jobs), sum(bool(j.get("stopped")) for j in self.jobs),
+                len(feas), " ".join("%.0f/%.2f" % (a, p) for a, p, _ in front)), flush=True)
+            return
         done = [j for j in self.jobs if j["status"] == "done"]
         feas = [j for j in done if j["margin"] >= 0 and j["area"] is not None]
         best = min(feas, key=lambda j: j["area"]) if feas else None
@@ -181,8 +292,7 @@ class Study:
             self.refresh()
             self.fill()
             self.report()
-            launched = sum(1 for j in self.jobs if j["status"] in ("running", "done", "died"))
-            if not self.running() and launched >= self.a.budget:
+            if not self.running() and not self.budget_left():
                 print("budget reached, all trials finished", flush=True)
                 return
             time.sleep(self.a.poll)
@@ -201,11 +311,20 @@ def main():
     ap.add_argument("--fake", type=int, default=0, help="dry run: trials sleep N s and return synthetic metrics")
     ap.add_argument("--grid", help="fixed trials design:knobs@density,... instead of the optimizer")
     ap.add_argument("--random", action="store_true", help="uniform random search (BO baseline) instead of BO")
+    ap.add_argument("--mo", action="store_true", help="BO on area and activity-based power, design as a knob")
+    ap.add_argument("--designs", default=",".join(policy.DESIGNS))
+    ap.add_argument("--budget_h", type=float, help="budget in trial-hours instead of trials")
+    ap.add_argument("--act_saif_root", help="remote dir with <design>/{sdf,zero}.saif.gz")
+    ap.add_argument("--screen", help="placer scores (design, density, hpwl) for the placement screen")
+    ap.add_argument("--hpwl_min", type=float, default=0.0, help="screen threshold from earlier studies (um)")
+    ap.add_argument("--cts_gate", type=float, help="stop-after-CTS threshold from earlier studies (CTS hold WNS, ps)")
     a = ap.parse_args()
     if a.random and a.grid:
         ap.error("--random and --grid are exclusive")
-    if a.budget is None and not a.grid:
-        ap.error("--budget is required without --grid")
+    if a.budget is None and a.budget_h is None and not a.grid:
+        ap.error("--budget or --budget_h is required without --grid")
+    if a.mo and (a.random or a.grid):
+        ap.error("--mo runs BO only")
     Study(a).loop()
 
 

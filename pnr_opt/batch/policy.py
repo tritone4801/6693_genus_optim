@@ -173,3 +173,120 @@ def observation_from_metrics(info, m):
     if drc > 0:
         margin = min(margin, -20.0 - 10.0 * math.log10(drc))
     return area, margin
+
+
+# ---------------------------------------------------------------------------------------------
+# Area and power together (ParEGO): the S-box design is a knob too, because power differs most
+# between designs (glitches).  Each proposal draws a weight w and scalarizes the two normalized
+# objectives with the augmented Tchebycheff function
+#     s = max(w*a, (1-w)*p) + 0.05*(w*a + (1-w)*p),   a, p in [0, 1] over the runs so far,
+# then maximizes EI(s) x P(feasible) as the single-objective policy does.
+DESIGNS = ["original", "winner", "en_cr", "nd_nd", "nd_cr"]
+
+
+def all_points_mo(designs=DESIGNS):
+    return [dict(p, design=d) for d in designs for p in all_points()]
+
+
+def point_key_mo(p):
+    return (p["design"],) + point_key(p)
+
+
+def encode_mo(p, designs=DESIGNS):
+    return [1.0 if p["design"] == d else 0.0 for d in designs] + encode(p)
+
+
+def _gp_dim(n):
+    k = ConstantKernel(1.0, (1e-2, 1e2)) * Matern(length_scale=[0.5] * n, length_scale_bounds=(0.05, 20), nu=2.5) \
+        + WhiteKernel(1e-2, (1e-6, 1.0))
+    return GaussianProcessRegressor(kernel=k, normalize_y=True, n_restarts_optimizer=3, random_state=0)
+
+
+def _fit_dim(X, y):
+    X, y = np.asarray(X, float), np.asarray(y, float)
+    keep = np.isfinite(y)
+    X, y = X[keep], y[keep]
+    if len(y) < 2 or np.ptp(y) < 1e-6:
+        return None
+    try:
+        return _gp_dim(X.shape[1]).fit(X, y)
+    except (ValueError, np.linalg.LinAlgError):
+        return None
+
+
+def tcheby(a, p, w, rho=0.05):
+    return np.maximum(w * a, (1 - w) * p) + rho * (w * a + (1 - w) * p)
+
+
+def propose_mo(observations, pending, k, seed=0, n_init=8, designs=DESIGNS, exclude=()):
+    """observations: list of (point, area or None, power or None, margin_ps); pending: points.
+    exclude: point keys never to propose (e.g. skipped by a screen).  Returns up to k points."""
+    rng = random.Random(seed + len(observations) + len(pending))
+    taken = {point_key_mo(p) for p, *_ in observations} | {point_key_mo(p) for p in pending} | set(exclude)
+    cands = [p for p in all_points_mo(designs) if point_key_mo(p) not in taken]
+    chosen = []
+    # Space-filling start: the course default of every design, then random points.
+    while len(observations) + len(pending) + len(chosen) < n_init and cands and len(chosen) < k:
+        base = [p for p in cands if dict((kk, p[kk]) for kk in SPACE) ==
+                dict(tie=0, usk=1, tdr=0, skew=100, density=0.30, hm=0)]
+        p = base[0] if base else cands[rng.randrange(len(cands))]
+        chosen.append(p)
+        cands.remove(p)
+    if len(chosen) >= k or not cands:
+        return chosen
+
+    X = [encode_mo(p, designs) for p, *_ in observations]
+    margin = [m for *_, m in observations]
+    obj = [(encode_mo(p, designs), a, pw, m) for p, a, pw, m in observations if a is not None and pw is not None]
+    fant_X = [encode_mo(p, designs) for p in pending] + [encode_mo(p, designs) for p in chosen]
+    while len(chosen) < k and cands:
+        w = rng.random()
+        C = np.array([encode_mo(p, designs) for p in cands])
+        gm = _fit_dim(X, margin)
+        if gm is not None and fant_X:
+            gm = _fit_dim(X + fant_X, np.concatenate([margin, gm.predict(np.array(fant_X))])) or gm
+        if gm is not None:
+            mu_m, sd_m = gm.predict(C, return_std=True)
+            pfeas = _norm_cdf(mu_m / np.maximum(sd_m, 1e-9))
+        else:
+            pfeas = _const_pfeas(margin, len(cands))
+        ei = np.ones(len(cands))
+        if len(obj) >= 2:
+            A = np.array([a for _, a, _, _ in obj]); P = np.array([pw for _, _, pw, _ in obj])
+            an = (A - A.min()) / max(np.ptp(A), 1e-9); pn = (P - P.min()) / max(np.ptp(P), 1e-9)
+            s = tcheby(an, pn, w)
+            gs = _fit_dim([x for x, *_ in obj], s)
+            feas = [i for i, (_, _, _, m) in enumerate(obj) if m >= 0]
+            if gs is not None and feas:
+                if fant_X:
+                    gs = _fit_dim([x for x, *_ in obj] + fant_X,
+                                  np.concatenate([s, gs.predict(np.array(fant_X))])) or gs
+                mu, sd = gs.predict(C, return_std=True)
+                best = min(s[i] for i in feas)
+                z = (best - mu) / np.maximum(sd, 1e-9)
+                ei = (best - mu) * _norm_cdf(z) + sd * _norm_pdf(z)
+        score = np.maximum(ei, 1e-12) * pfeas
+        i = int(np.argmax(score))
+        p = cands.pop(i)
+        chosen.append(p)
+        fant_X.append(encode_mo(p, designs))
+    return chosen
+
+
+def pareto_front(rows):
+    """rows: (area, power, ...) of feasible runs -> the non-dominated ones, by area."""
+    front, best_p = [], math.inf
+    for r in sorted(rows, key=lambda r: (r[0], r[1])):
+        if r[1] < best_p:
+            front.append(r)
+            best_p = r[1]
+    return front
+
+
+def hypervolume(rows, ref):
+    """Area dominated by the feasible (area, power) points, bounded by ref = (area, power)."""
+    hv, prev_p = 0.0, ref[1]
+    for a, p, *_ in pareto_front([r for r in rows if r[0] < ref[0] and r[1] < ref[1]]):
+        hv += (ref[0] - a) * (prev_p - p)
+        prev_p = p
+    return hv

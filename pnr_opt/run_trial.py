@@ -388,6 +388,58 @@ def harvest(rundir, resdir, info):
     os.replace(tmp, os.path.join(resdir, "trial_info.json"))
 
 
+def read_metric(rundir, key):
+    """Value of one course-flow metric (metrics/metrics.txt), or None."""
+    try:
+        for line in open(os.path.join(rundir, "metrics", "metrics.txt")):
+            p = line.split()
+            if len(p) >= 2 and p[0] == key:
+                return float(p[-1])
+    except (OSError, ValueError):
+        pass
+    return None
+
+
+# Activity-based power of the routed DB, in its own Innovus session so the flow's reports and
+# metrics stay as they were.  The SAIF comes from a gate-level run of the synthesized netlist
+# (power/run_glitch.sh): flops, ports and synthesis nets keep their names through P&R; Innovus
+# propagates activity to the nets P&R added (buffers, clock tree).
+ACT_TCL = """source ../../input/project_setup.tcl
+source ../../code/tcl/adam_flow_procs.tcl
+set_asap7_units
+read_db ../output/dbs/route.db
+set_db power_handle_glitch true
+foreach tag {sdf zero} {
+    read_activity_file -reset -format SAIF -scope tb_top/dut ../../input/act_$tag.saif
+    eval_legacy "set_power_analysis_mode -analysis_view av_normal_typ"
+    report_power -out_file ../report/aes_power_act_${tag}_typ.rpt
+}
+puts "AES_ACT done"
+exit
+"""
+
+
+def activity_power(rundir, saif_dir, log):
+    """TT power (mW) with simulated activity: with delays (functional + glitches) and zero delay."""
+    out = {}
+    for tag in ("sdf", "zero"):
+        sh("gzip -dc %s > %s" % (os.path.join(os.path.expanduser(saif_dir), tag + ".saif.gz"),
+                                 os.path.join(rundir, "input", "act_%s.saif" % tag)))
+    work = os.path.join(rundir, "pnr", "work")
+    open(os.path.join(work, "aes_act.tcl"), "w").write(ACT_TCL)
+    sh(". ../../set_paths.sh > /dev/null && innovus -stylus -no_gui -files aes_act.tcl -log aes_act.log",
+       cwd=work, log=log)
+    for tag in ("sdf", "zero"):
+        try:
+            txt = open(os.path.join(rundir, "pnr", "report", "aes_power_act_%s_typ.rpt" % tag)).read()
+            parts = [float(re.search(r"Total %s Power:\s+([\d.eE+-]+)" % k, txt).group(1))
+                     for k in ("Internal", "Switching", "Leakage")]
+            out["power_act_%s" % tag] = round(sum(parts), 6)
+        except (OSError, AttributeError, ValueError):
+            out["power_act_%s" % tag] = None
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--design", required=True, choices=EFFORTS)
@@ -401,6 +453,9 @@ def main():
     ap.add_argument("--result_root", default=os.path.join(HERE, "results"))
     ap.add_argument("--setup_only", action="store_true")
     ap.add_argument("--fake", type=int, default=0, help="scheduler dry run: sleep N s, write synthetic metrics")
+    ap.add_argument("--cts_gate", type=float, help="stop after CTS if the CTS hold WNS (ps) is below this")
+    ap.add_argument("--act_saif", help="dir with sdf.saif.gz / zero.saif.gz of a gate-level run of the synthesized"
+                    " netlist: after route, report TT power with that switching activity")
     a = ap.parse_args()
     name = "%s__%s__d%.2f__p%d" % (a.design, a.knobs.replace("+", "-"), a.density, a.period)
     eff = None
@@ -416,10 +471,25 @@ def main():
     if a.setup_only:
         return
     t0 = time.time()
-    target = "run_syn" if a.stop == "syn" else "run_pnr-%s" % a.stop
-    rc = sh(". ./set_paths.sh && make %s" % target, cwd=rundir, log=os.path.join(rundir, "run_make.log"))
+    log = os.path.join(rundir, "run_make.log")
+    extra, stopped = {}, None
+    if a.cts_gate is not None and a.stop == "route":
+        # Stop-after-CTS rule: run to CTS, then route only if the CTS hold WNS clears the gate.
+        rc = sh(". ./set_paths.sh && make run_pnr-cts", cwd=rundir, log=log)
+        hold = read_metric(rundir, "cts.timing.hold.wns")
+        extra["cts_hold_ps"] = None if hold is None else round(hold * 1000, 1)
+        if rc == 0 and (hold is None or hold * 1000 < a.cts_gate):
+            stopped = "cts"
+        elif rc == 0:   # CTS left its make stamp (pnr/make/cts), so this runs only the route step
+            rc = sh(". ./set_paths.sh && make run_pnr-route", cwd=rundir, log=log)
+    else:
+        target = "run_syn" if a.stop == "syn" else "run_pnr-%s" % a.stop
+        rc = sh(". ./set_paths.sh && make %s" % target, cwd=rundir, log=log)
+    if a.act_saif and rc == 0 and stopped is None and a.stop == "route":
+        extra.update(activity_power(rundir, a.act_saif, log))
     info = dict(name=name, design=a.design, knobs=a.knobs, density=a.density, period=a.period, stop=a.stop,
-                rc=rc, wall_s=round(time.time() - t0), host=socket.gethostname(), rundir=rundir)
+                rc=rc, wall_s=round(time.time() - t0), host=socket.gethostname(), rundir=rundir,
+                stopped=stopped, **extra)
     harvest(rundir, os.path.join(a.result_root, name), info)
     print(json.dumps(info))
     # Keep synthesis-only runs (netlist for LEC) and export runs (routed DB for STA/power).
@@ -436,15 +506,24 @@ def fake_trial(a, name):
     wns = 0.02 - 0.0004 * sk + 0.015 * ("nousk" not in k) + 0.005 * ("tdr" in k) - 0.08 * max(0, a.density - 0.5)
     drc = 0 if a.density <= 0.6 else 40
     area = 40000 * (1 + 0.05 * ("nousk" not in k)) + random.gauss(0, 200)
+    cts_hold = -0.002 * ("hm5" not in k and "hm10" not in k) - 0.04 * max(0, a.density - 0.6)
+    stopped = "cts" if a.cts_gate is not None and cts_hold * 1000 < a.cts_gate else None
+    power = 8.5 + 0.6 * next(i for i, d in enumerate(["original", "winner", "en_cr", "nd_nd", "nd_cr"]) if a.design.startswith(d)) \
+        + 0.004 * (100 - sk) + random.gauss(0, 0.1)
     resdir = os.path.join(a.result_root, name)
     os.makedirs(resdir, exist_ok=True)
+    rows = [("syn.design.area", 2053), ("cts.timing.hold.wns", cts_hold)]
+    if not stopped:
+        rows += [("route.timing.setup.wns", wns), ("route.timing.setup.tns", min(0, wns)),
+                 ("route.timing.hold.wns", 0.0), ("route.design.area", area), ("route.route.drc", drc),
+                 ("route.check.drc", drc), ("route.power", 8.0)]
     with open(os.path.join(resdir, "metrics.txt"), "w") as f:
-        for key, v in [("syn.design.area", 2053), ("route.timing.setup.wns", wns), ("route.timing.setup.tns", min(0, wns)),
-                       ("route.timing.hold.wns", 0.0), ("route.design.area", area), ("route.route.drc", drc),
-                       ("route.check.drc", drc), ("route.power", 8.0)]:
+        for key, v in rows:
             f.write("%-40s %s\n" % (key, v))
     json.dump(dict(name=name, design=a.design, knobs=a.knobs, density=a.density, period=a.period, stop=a.stop,
-                   rc=0, wall_s=a.fake, host=socket.gethostname(), rundir="fake"),
+                   rc=0, wall_s=a.fake // (2 if stopped else 1), host=socket.gethostname(), rundir="fake",
+                   stopped=stopped, cts_hold_ps=round(cts_hold * 1000, 1),
+                   power_act_sdf=None if stopped or not a.act_saif else round(power, 4)),
               open(os.path.join(resdir, "trial_info.json"), "w"), indent=2)
 
 

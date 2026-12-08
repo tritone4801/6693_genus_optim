@@ -90,6 +90,82 @@ gave identical area and slack, so the earlier BO studies reproduce with the curr
 - One random seed per design: this shows BO was better on these two studies, not by how
   much on average.
 
+### Area and power together, under a fixed compute budget
+
+The studies above minimize die area only. This one searches for the best trade-off between
+die area and power, and asks whether two budget rules from `predict/` let the search do
+better with the same trial-hours.
+
+- **Search space:** 2,400 points, the 5 S-box designs × the 480 P&R settings above. The
+  design is a knob because power differs most between S-boxes (glitches, see Power below).
+- **Power:** TT power of the routed design with the switching activity of a gate-level run
+  of the *synthesized* netlist (`power/run_glitch.sh`, delays from the synthesis SDF, so
+  glitches count). After route, a separate Innovus session reads the routed DB and that SAIF
+  (`run_trial.py --act_saif`, about 1 min). Check on a routed winner DB: 10.46 mW, against
+  10.44 mW with the activity of a gate-level run of the routed netlist itself (0.2%).
+- **Optimizer:** ParEGO (`policy.propose_mo`): each proposal draws a weight, scalarizes the
+  normalized area and power (augmented Tchebycheff) and maximizes expected improvement ×
+  P(feasible), with the same feasibility model as the area-only BO.
+- **Budget:** 60 trial-hours per arm (`scheduler.py --budget_h`), the same 5 cluster hosts
+  with one slot each, the same seed, run at the same time.
+- **Rules arm** (`mo_rules`), both thresholds from the 111 earlier trials and tightened by
+  the study's own feasible trials:
+  - placement screen: skip a point if its placed HPWL (25-s analytical placer, one run per
+    design and density) is below every feasible trial's, 174,783 µm (costs 30 s);
+  - stop after CTS if the CTS hold WNS is below every feasible trial's, −25 ps
+    (`run_trial.py --cts_gate`; the route continues from the CTS database otherwise).
+
+Results at 60 trial-hours (`batch/compare_mo.py`; hypervolume of the feasible
+(die area, power) points against the reference 150,000 µm², 14 mW):
+
+| Arm | Trials run | Skipped | Stopped after CTS | Feasible | Hypervolume | Smallest die | Lowest power |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `mo_plain` | 30 | 0 | 0 | 12 | 494.6 | 62,258 µm² | 7.750 mW |
+| `mo_rules` | 34 | 8 | 5 | 14 | **523.8 (+5.9%)** | 62,258 µm² | 7.750 mW |
+
+Pareto fronts (all on the original S-box):
+
+| `mo_plain` | `mo_rules` |
+|---|---|
+| 62,258 µm², 8.88 mW (tie+nousk+tdr+skew20+hm5, d0.70) | 62,258 µm², 8.88 mW (same trial) |
+| 88,282 µm², 8.52 mW (tdr+skew50+hm10, d0.50) | **70,588 µm², 7.98 mW** (nousk+skew100+hm5, d0.60) |
+| 108,639 µm², 8.07 mW (tdr+skew100+hm10, d0.40) | |
+| 135,892 µm², 7.75 mW (skew100, d0.30) | 135,892 µm², 7.75 mW (same trial) |
+
+![hypervolume vs trial-hours, and the fronts](docs/mo_compare.png)
+
+- **Same extremes, better middle.** Both arms find the same smallest die (62,258 µm², 0.3%
+  above the area-only BO's 62,046) and the same lowest power. The rules arm also finds a
+  point at 70,588 µm² and 7.98 mW, which dominates the plain arm's two middle points: 20%
+  smaller and 6% lower power than its 88,282 µm² point. That one point is the whole
+  hypervolume difference.
+- **Where the hours went.** The plain arm spent 34 of its trial-hours on 15 runs at density
+  0.70; one was feasible. The rules arm skipped 8 points without running them (all at
+  density 0.70 on the four new S-boxes) and stopped 5 after CTS, and used the time for 4
+  more full trials.
+- **No wrong cut seen.** The plain arm ran 4 of the 13 points the rules arm cut; all 4
+  failed (margins −41 to −158 ps). The other 9 were not run by either arm, so their
+  outcome is unknown. Applied to the plain arm after the fact, the CTS rule would have
+  stopped 7 of its trials, none feasible.
+- **The original S-box wins on power.** Every point on both fronts uses it. At the course
+  defaults (skew100, density 0.30) the original draws 7.75 mW and the four composite-field
+  S-boxes 9.46-9.85 mW (+22-27%), as the glitch analysis predicted; every original trial
+  was 7.73-9.21 mW.
+- **Evidence is one seed per arm.** The arms launch the same first 13 trials and then
+  diverge; the gain is one extra Pareto point. Showing that the rules help on average
+  would need several seeds per arm (about 120 trial-hours each).
+
+Per-trial data: `docs/mo_trials.csv`; curves: `docs/mo_compare.csv`, `docs/mo_compare.json`.
+
+```sh
+python3 batch/scheduler.py --study mo_plain --mo --budget_h 60 --hosts H1:1,... \
+    --act_saif_root ~/ee6693/aes_pnr_code/results/pwr_saif
+python3 batch/scheduler.py --study mo_rules --mo --budget_h 60 --hosts H1:1,... \
+    --act_saif_root ~/ee6693/aes_pnr_code/results/pwr_saif \
+    --screen predict/results/placer_scores.tsv --hpwl_min 174783 --cts_gate -25
+python3 batch/compare_mo.py mo_plain mo_rules --budget_h 60 --out docs/mo_compare
+```
+
 ## Signoff timing
 
 The route step times with default extraction. The course `signoff_qrc` step re-times with
