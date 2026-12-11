@@ -47,8 +47,8 @@ default. The patched course lines (`skewN`, `nousk`, `tdr`, `hmN`) did apply. Th
 | `padN` | N sites of right-side placement padding on pin-dense AOI/OAI 221/222/322 cells | none |
 | `export` | keep the routed DB; write netlist, min/typ/max SDF, SPEF per RC corner | — |
 | `syncrst` | rewrite the asynchronous resets of the RTL as synchronous (scan-ready baseline) | asynchronous |
-| `scanN` | muxed-scan insertion in Genus with N chains, Modus ATPG inputs written (needs `syncrst`); in P&R the scan DEF is loaded so placement reorders the chains | no scan |
-| `noreorder` | keep the Genus scan order in placement (`place_global_reorder_scan` off) | reorder on |
+| `scanN` | muxed-scan insertion in Genus with N chains, Modus ATPG inputs written (needs `syncrst`); in P&R the scan DEF is loaded so `place_global_reorder_scan` is active (in these runs Innovus reordered nothing) | no scan |
+| `noreorder` | `place_global_reorder_scan` off | on |
 
 ## Search
 
@@ -425,21 +425,26 @@ waveform calls are stripped). Zero delay, TT cell models, every scan-out and out
 ### Scan through P&R
 
 The scan netlists through the same P&R recipe as the non-scan ones (tie+tdr+skew30+hm5, density
-0.60, 1 ns). The `scanN` knob now also loads the Genus scan DEF before placement, so the course
-setting `place_global_reorder_scan` can reorder the chains (all sections FLOATING, 8 chains traced,
-sanity check passed); `noreorder` keeps the Genus order for comparison.
+0.60, 1 ns). The `scanN` knob also loads the Genus scan DEF before placement, so the course
+setting `place_global_reorder_scan` is active (8 chains traced, sanity check passed); `noreorder`
+turns that setting off.
 
 | Design | Placed area | Route wirelength | Setup / hold at route (failing paths) | DRC |
 |---|---|---|---|---|
 | original, sync reset, no scan | 43,826 | 418,231 | +9 / +3 ps | 0 |
-| original, scan, reordered | 48,817 (+11.4%) | 506,786 (+21%) | +7 / +5 ps | 0 |
+| original, scan, reorder setting on | 48,817 (+11.4%) | 506,786 (+21%) | +7 / +5 ps | 0 |
 | winner, sync reset, no scan | 42,014 | 363,682 | +4 / +5 ps | 0 |
-| winner, scan, reordered | 48,073 (+14.4%) | 516,194 (+42%) | +1 / −2 ps (2 hold) | 0 |
-| winner, scan, Genus order | 50,408 (+20.0%) | 566,741 (+56%) | −0 / −36 ps (3 setup, 27 hold) | 0 |
+| winner, scan, reorder setting on | 48,073 (+14.4%) | 516,194 (+42%) | +1 / −2 ps (2 hold) | 0 |
+| winner, scan, reorder setting off | 50,408 (+20.0%) | 566,741 (+56%) | −0 / −36 ps (3 setup, 27 hold) | 0 |
 
-- **Placement reordering cuts the winner's scan cost from +20% to +14.4% area** and brings hold
-  from −36 ps (27 paths) to −2 ps (2 paths): the Genus chain order, made without placement,
-  strings flops across the die and the hold fixer pays for the long shift paths.
+- **Innovus did not reorder the chains.** With the setting on, the log's reorder step reports 0
+  floating scan bits and 0.000% improvement, in both runs and both times it runs (winner: scan
+  wire 50,436 µm before and after). Every run kept the Genus chain order.
+- **The setting still changed the result.** The winner placed at +14.4% area and −2 ps hold
+  (2 paths) with it on, and at +20.0% and −36 ps (27 paths) with it off. The cause was not
+  isolated: the setting is the only scripted difference, and there is one run of each.
+  (An earlier version of this section credited the gap to chain reordering; the logs show
+  no reordering happened.)
 - **After P&R, scan costs the winner more than the original** (+14.4% vs +11.4% area, +42% vs +21%
   wirelength). The cause was not isolated; it is the same direction as the winner's harder
   timing closure without scan.

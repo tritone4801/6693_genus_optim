@@ -87,8 +87,10 @@ Scan costs +9.6-11.1% area on every variant at met timing; stuck-at coverage 99.
 parallel format with zero miscompares. The table S-box needs 2.5× the stuck-at and 2.1× the
 transition patterns.
 
-Through P&R (density 0.60), placement reordering of the chains matters: on the winner it
-cuts scan's area cost from +20% to +14.4% and hold failures from 27 paths at −36 ps to 2 at −2 ps.
+Through P&R (density 0.60), the winner's scan cost +14.4% area and 2 hold failures at −2 ps
+with Innovus's `place_global_reorder_scan` on, and +20.0% and 27 at −36 ps with it off. Innovus's
+reorder step itself changed nothing (0 floating scan bits, 0.000% improvement in the log), so
+the gap does not come from reordering; its cause was not isolated.
 After P&R scan costs the winner more than the original (+14.4% vs +11.4% area, +42% vs +21%
 wirelength).
 

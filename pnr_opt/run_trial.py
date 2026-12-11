@@ -190,7 +190,7 @@ def script_patches(knob):
                 ("4_cts.tcl", "set_db opt_useful_skew_post_route true", "set_db opt_useful_skew_post_route false"),
                 ("4_cts.tcl", "set_db opt_useful_skew_pre_cts true", "set_db opt_useful_skew_pre_cts false"),
                 ("5_route.tcl", "set_db opt_useful_skew true", "set_db opt_useful_skew false")]
-    if knob == "noreorder":   # keep the Genus scan order (to measure what placement reordering buys)
+    if knob == "noreorder":   # place_global_reorder_scan off (in these runs Innovus's reorder changed nothing even when on)
         return [("3_place.tcl", "set_db place_global_reorder_scan 1",
                  "set_db place_global_reorder_scan 0\n" + READBACK % ("place_global_reorder_scan", "place_global_reorder_scan"))]
     if knob == "tdr":
@@ -231,7 +231,7 @@ def apply_knobs(rundir, spec):
             plugs.setdefault("genus.syn_opt_post", []).extend(["# knob " + k] + SCAN_STITCH_PLUG(int(k[4:])))
             # P&R: the course 3_place.tcl sets place_global_reorder_scan, which needs the scan DEF
             plugs.setdefault("place_pre", []).extend([
-                "# knob %s: scan DEF from Genus, so placement can reorder the chains" % k,
+                "# knob %s: scan DEF from Genus, for place_global_reorder_scan" % k,
                 "read_def ../../syn/output/[get_db current_design .name].scandef",
                 "report_scan_chain > ../report/scan_chains_preplace.rpt"])
             plugs.setdefault("route_post", []).append("report_scan_chain > ../report/scan_chains_route.rpt")
